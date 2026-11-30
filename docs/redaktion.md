@@ -27,13 +27,24 @@ Vollbild (`src/pages/intern/redaktion/seite-bearbeiten/`, Logik `src/scripts/int
 Hier lässt sich alles ändern, was auf der Seite steht:
 
 - **Feste Texte** (Überschriften, Einleitungen, Knöpfe, Menü, Fuß) anklicken und tippen; zweizeilige Überschriften mit
-  der Eingabetaste. Über dem Text: wo er steht, Zeichen, Zurücksetzen, Ausblenden (wo erlaubt). Texte mit Platzhaltern
+  der Eingabetaste. Über dem Text: wo er steht, Zeichen, Zurücksetzen, Ausblenden (wo erlaubt), **Abschnitt
+  ausblenden** (nur Abschnitte mit `ausblendbar` in `texte.json`; markiert wird die `section` um seine Texte, unter
+  „Mehr Texte → Ganze Abschnitte“ auch wieder einblenden). Texte mit Platzhaltern
   („Acht Formate.“ aus „{zahlwort} Formate.“) zeigen beim Bearbeiten die Vorlage; der Platzhalter muss bleiben.
   Gespeichert wird mit **Speichern** oben (schreibt `texte.json` wie unter Texte, online nach 2–3 Minuten).
 - **Inhalte aus Listen** (Formate, Personen, Partner, Orte, Statements, Vereinsdaten, Chronik …) und **Fotos**: Mit der
   Maus darüber zeigt ein Knopf, was es ist („Format „POP UP“ bearbeiten“). Ein Klick öffnet das Formular daneben in
   einer Seitenleiste, gleich beim angeklickten Feld bzw. Foto. Was man dort tippt, ausblendet oder an Fotos wählt,
-  zeigt die Seite sofort. Gespeichert wird im Formular; die Seite behält die Änderung, bis die Website neu gebaut ist.
+  zeigt die Seite sofort. Gespeichert wird im Formular oder mit **Speichern** oben (speichert das offene Formular mit;
+  hat es Fehler, bleibt alles ungespeichert und die Meldung sagt es). Die Seite behält die Änderung, bis die Website
+  neu gebaut ist (zweimal gespeichert: die neueste Fassung).
+- **Verschieben, Ausblenden, Löschen, Kopie, Neu**: in derselben Leiste über einem Eintrag. Pfeile (↑↓ oder ←→ je nach
+  Anordnung) nur in Listen mit eigener Reihenfolge (`sortierung: 'hand'` bzw. `'order'`) und nur, wo die Seite die
+  gespeicherte Reihenfolge zeigt – eine Liste, die die Seite selbst sortiert (Netzwerk nach Namen), trägt
+  `data-sb-sortiert`. Ausblenden setzt „Auf der Website anzeigen“ (`sichtbar`/`draft`), Löschen fragt nach und prüft
+  vorher, ob der Eintrag noch verwendet wird. Vorgemerkt wird auf der Seite (blass bzw. umgestellt), mit Rückgängig und
+  Verwerfen; gespeichert mit **Speichern** oben zusammen mit Texten und Fotos in einer Speicherung (die Dateien werden
+  dafür frisch gelesen: `src/scripts/intern/redaktion/seite-listen.ts`). Kopie und Neu öffnen das Formular daneben.
   Logik `src/scripts/intern/redaktion/seite-inhalte.ts`: Welche Bereiche zu einer Seite gehören, steht in `texte.json`
   (Abschnitt → `auch`; Personen kommen dazu, sobald der Inhalt auf Profile verlinkt). Gefunden wird ein Eintrag der
   Reihe nach über `data-sb-eintrag="<bereich>|<id>"` in der Seite (z. B. Ausgaben im Tanzkalender-Archiv), seinen
@@ -57,7 +68,7 @@ Hier lässt sich alles ändern, was auf der Seite steht:
 
 Oben außerdem: Seite wählen, Desktop/Mobil, DE/EN (englische Seiten unter ihrer englischen Adresse, z. B.
 `en/formats/`; Leichte Sprache bleibt deutsch). Seiten ohne eigenen Eintrag im Seitenplan (Datenschutz, Transparenz,
-Spendennachweis) gehören zur Seite mit dem gleichnamigen Abschnitt, Leichte Sprache zu Barrierefreiheit; Rückgängig/Wiederholen für Texte und Fotos (auch Strg+Z), **Markieren** (umrandet alles, was sich
+Spendennachweis) gehören zur Seite mit dem gleichnamigen Abschnitt, Leichte Sprache zu Barrierefreiheit; Rückgängig/Wiederholen für Texte, Abschnitte, Fotos und Einträge (auch Strg+Z), **Markieren** (umrandet alles, was sich
 bearbeiten lässt: Texte magenta, Inhalte cyan), Verwerfen, Speichern. Gefunden wird jedes Element oder Textstück, das
 genau den Text zeigt (auch innerhalb eines längeren Texts, mehrzeilige Texte Zeile für Zeile); ein gleicher Text an
 mehreren Stellen wird nach Teil der Seite zugeordnet (Kopfleiste und Login-Blende, Fuß, Einwilligung, Newsletter,
@@ -194,10 +205,18 @@ Oben rechts steht der Zustand der Website:
 
 Auf der Übersicht steht unter „Zuletzt geändert“, wer wann was gespeichert hat.
 
+In „Website bearbeiten“ steht es neben Speichern: „Gespeichert · Website wird aktualisiert …“, dann „Website ist
+aktuell“. Bis dahin zeigt der Editor das Gespeicherte schon auf der Seite, auch nach dem Weiternavigieren (er findet
+die Texte über den Stand vor dem Speichern). Nach dem Speichern rechnet der Editor die Prüfsumme der Datei selbst
+(`blobSha()` in `api.ts`) statt sie gleich neu zu lesen – GitHub liefert direkt nach einem Commit mitunter noch den
+alten Stand.
+
 ### Zwei Leute gleichzeitig
 
 Speichert jemand anderes dieselbe Datei, während du noch tippst, sagt die Redaktion beim Speichern Bescheid, statt
 die andere Änderung zu überschreiben. Dann die Seite neu laden und die eigene Änderung noch einmal eintragen.
+„Website bearbeiten“ macht das bei den Texten und Fotos selbst: Datei neu lesen, die eigenen Änderungen darauf
+anwenden, noch einmal speichern.
 
 ### Änderungen
 

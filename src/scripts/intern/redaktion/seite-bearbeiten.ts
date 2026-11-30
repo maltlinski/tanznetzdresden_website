@@ -20,7 +20,9 @@
  * Partner, Vereinsdaten …) öffnen per Klick ihr Formular in einer Seitenleiste (seite-inhalte.ts).
  */
 import { pfadIn, routes } from '../../../lib/i18n';
-import { alleTexte, dateiText, fuellen, platzhalter, textId, textPruefen, uebernehmen, type TextEintrag, type TextSeite } from '../../../lib/texte-regeln';
+import { abschnitteUebernehmen, alleTexte, dateiText, fuellen, platzhalter, textId, textPruefen, uebernehmen, type TextEintrag, type TextSeite } from '../../../lib/texte-regeln';
+import { ApiFehler, blobSha, type WebsiteStatus } from './api';
+import { keineOps, type ListenOps } from './seite-listen';
 import type { Redaktion } from './seite';
 import { meldung, websiteUrl, zielName, zielUrl } from './seite';
 import { inhalte } from './seite-inhalte';
@@ -116,10 +118,15 @@ const STIL = `
   [data-sb-feld], [data-sb-foto] { cursor: pointer; }
   [data-sb-inhalt].sb-ueber, [data-sb-extern].sb-ueber { outline: 2px dashed var(--cyan) !important; outline-offset: 3px; }
   html[data-sb-alles] [data-sb-feld], html[data-sb-alles] [data-sb-foto] { outline: 1.5px dashed color-mix(in srgb, var(--cyan) 80%, transparent); outline-offset: 2px; }
-  .sb-chip { position: absolute; z-index: 2147483001; padding: 5px 9px; border: 0; border-radius: 0; background: var(--cyan); color: var(--purple); cursor: pointer;
+  .sb-werkzeug { position: absolute; z-index: 2147483001; display: flex; flex-wrap: wrap; max-width: calc(100vw - 16px); }
+  .sb-werkzeug[hidden] { display: none; }
+  .sb-chip { padding: 5px 9px; border: 0; border-radius: 0; background: var(--cyan); color: var(--purple); cursor: pointer;
     font: 600 11px/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
-  .sb-chip[hidden] { display: none; }
-  .sb-chip:hover, .sb-chip:focus-visible { background: #fff; outline: 2px solid var(--purple); }
+  .sb-chip--klein { background: var(--purple); color: #fff; border-left: 1px solid rgba(255, 255, 255, 0.3); }
+  .sb-chip:hover, .sb-chip:focus-visible { background: #fff; color: var(--purple); outline: 2px solid var(--purple); outline-offset: -2px; }
+  [data-sb-e='aus'] { opacity: 0.4; outline: 2px dashed var(--magenta) !important; outline-offset: 2px; }
+  [data-sb-e='weg'] { opacity: 0.25; filter: grayscale(1); outline: 2px solid var(--magenta) !important; outline-offset: 2px; }
+  [data-sb-abschnitt-aus] { opacity: 0.35; outline: 3px dashed var(--magenta) !important; outline-offset: -3px; }
   html[data-sb-alles] [data-sb-text]:not(:focus):not(.sb-geaendert) { outline: 1.5px dashed color-mix(in srgb, var(--magenta) 70%, transparent); }
   .sb-leiste { position: absolute; z-index: 2147483000; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; max-width: calc(100vw - 16px);
     padding: 4px 6px; background: var(--purple); color: #fff; font: 600 11px/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
@@ -135,7 +142,16 @@ export function seiteBearbeiten(r: Redaktion) {
   const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel);
   const root = $('[data-sb]')!;
   const frame = root.querySelector<HTMLIFrameElement>('.sb__buehne iframe')!;
-  const inh = inhalte(r, (text, art) => meldung(text, art, $('[data-sb-meldung]')));
+  const inh = inhalte(r, {
+    meldung: (text, art) => meldung(text, art, $('[data-sb-meldung]')),
+    aenderung: () => {
+      merken(true);
+      stand();
+    },
+    stand: () => stand(),
+    commit: (c) => beobachten(c),
+    gesperrt: () => root.dataset.gesperrt === 'true',
+  });
   const buehne = frame.parentElement as HTMLElement;
   const params = new URLSearchParams(location.search);
   let seite = params.get('s') ?? 'startseite';
@@ -156,10 +172,17 @@ export function seiteBearbeiten(r: Redaktion) {
   let bilderNeu: BildStile = {};
   let fotos: Fotos | null = null;
   let fotoModus = false;
-  /** Verlauf: Texte und Fotos zusammen */
-  const schnappschuss = () => JSON.stringify({ t: [...neu], f: bilderNeu });
-  const ohneAenderung = () => JSON.stringify({ t: [], f: bilderGespeichert });
-  let letzter = '{"t":[],"f":{}}';
+  /** ganze Abschnitte aus- oder einblenden: „seite.abschnitt“ → aus */
+  let abschnitteNeu = new Map<string, boolean>();
+  /**
+   * gespeichert, aber die Website zeigt noch den vorigen Stand (sie baut 2–3 Minuten): id → was sie gerade zeigt.
+   * So findet der Editor den Text auch nach dem Weiternavigieren und zeigt die neue Fassung.
+   */
+  const aufWebsite = new Map<string, { de: string; en: string }[]>();
+  /** Verlauf: Texte, Abschnitte, Fotos und Einträge (Verschieben, Ausblenden, Löschen) zusammen */
+  const schnappschuss = () => JSON.stringify({ t: [...neu], a: [...abschnitteNeu], f: bilderNeu, o: inh.ops() });
+  const ohneAenderung = () => JSON.stringify({ t: [], a: [], f: bilderGespeichert, o: keineOps() });
+  let letzter = '';
 
   const seiteVon = (id: string) => datei[id] as TextSeite | undefined;
   const wahl = $<HTMLSelectElement>('[data-sb-seite]')!;
@@ -171,6 +194,13 @@ export function seiteBearbeiten(r: Redaktion) {
   };
   /** alle ungespeicherten Änderungen, auch auf Seiten, die man inzwischen verlassen hat */
   const offen = () => alleTexte(datei).filter((x) => geaendert(textId(x.seite, x.abschnitt, x.key), x.e));
+  /** Abschnitte: [„seite.abschnitt“, Abschnitt, aus] – nur geänderte */
+  const abschnitte = () =>
+    (Object.entries(datei) as [string, TextSeite][])
+      .filter(([k, x]) => !k.startsWith('_') && x?.abschnitte)
+      .flatMap(([k, x]) => Object.entries(x.abschnitte).filter(([, a]) => a.ausblendbar).map(([id, a]) => [`${k}.${id}`, a] as const));
+  const abschnittAus = (id: string, a: { aus?: boolean }) => abschnitteNeu.get(id) ?? !!a.aus;
+  const abschnittAenderungen = () => abschnitte().filter(([id, a]) => abschnitteNeu.has(id) && abschnitteNeu.get(id) !== !!a.aus);
   /** geänderte Fotos: [Seite, Foto] */
   const fotoAenderungen = () =>
     [...new Set([...Object.keys(bilderNeu), ...Object.keys(bilderGespeichert)])].flatMap((p) =>
@@ -209,13 +239,32 @@ export function seiteBearbeiten(r: Redaktion) {
     url.origin === location.origin && url.pathname.startsWith(basis) && !/^(en\/)?intern\//.test(url.pathname.slice(basis.length)) && !/\.[a-z0-9]{2,4}$/i.test(url.pathname);
 
   // ---------- Leiste oben ----------
+  /** Aktualisierung der Website nach dem Speichern: läuft, fertig oder fehlgeschlagen */
+  let website: 'laeuft' | 'ok' | 'fehler' | null = null;
   function stand() {
-    const n = offen().length + fotoAenderungen().length;
+    const n = offen().length + fotoAenderungen().length + abschnittAenderungen().length + inh.opsZahl();
+    const form = inh.offen();
     const seiten = new Set([...offen().map((x) => seiteVon(x.seite)?.pfad ?? x.seite), ...fotoAenderungen().map(([p]) => p)]).size;
     const standEl = $('[data-sb-stand]')!;
-    standEl.textContent = n ? `${n} ${n === 1 ? 'Änderung' : 'Änderungen'}${seiten > 1 ? ` auf ${seiten} Seiten` : ''}` : 'Alles gespeichert';
-    standEl.title = n ? 'Noch nicht gespeichert' : '';
-    $<HTMLButtonElement>('[data-sb-speichern]')!.disabled = !n;
+    const teile = [n ? `${n} ${n === 1 ? 'Änderung' : 'Änderungen'}${seiten > 1 ? ` auf ${seiten} Seiten` : ''}` : '', form ? 'Formular nicht gespeichert' : ''].filter(Boolean);
+    standEl.textContent = teile.length
+      ? teile.join(' · ')
+      : website === 'laeuft'
+        ? 'Gespeichert · Website wird aktualisiert …'
+        : website === 'fehler'
+          ? 'Gespeichert · Aktualisierung fehlgeschlagen'
+          : website === 'ok'
+            ? 'Gespeichert · Website ist aktuell'
+            : 'Alles gespeichert';
+    standEl.title = teile.length
+      ? 'Noch nicht gespeichert'
+      : website === 'laeuft'
+        ? 'Die Website zeigt Gespeichertes nach 2–3 Minuten. Bis dahin zeigt der Editor es schon hier.'
+        : website === 'fehler'
+          ? 'Die Website zeigt noch den vorherigen Stand. Bitte gib dem Vorstand oder Admin Bescheid.'
+          : '';
+    standEl.dataset.zustand = teile.length ? 'offen' : (website ?? '');
+    $<HTMLButtonElement>('[data-sb-speichern]')!.disabled = !n && !form;
     $<HTMLButtonElement>('[data-sb-verwerfen]')!.disabled = !n;
     $<HTMLButtonElement>('[data-sb-zurueck]')!.disabled = !zurueckL.length;
     $<HTMLButtonElement>('[data-sb-vor]')!.disabled = !vorL.length;
@@ -235,12 +284,15 @@ export function seiteBearbeiten(r: Redaktion) {
     else tippTimer = window.setTimeout(tun, 600);
   }
   function wiederherstellen(s: string) {
-    const x = JSON.parse(s) as { t: [string, Wert][]; f: BildStile };
+    const x = JSON.parse(s) as { t: [string, Wert][]; a: [string, boolean][]; f: BildStile; o: ListenOps };
     neu = new Map(x.t);
+    abschnitteNeu = new Map(x.a);
     bilderNeu = x.f;
     letzter = s;
+    inh.opsSetzen(x.o);
     fotos?.zeichnen();
     for (const t of treffer) zeigen(t);
+    abschnitteZeigen();
     weitere();
     stand();
   }
@@ -252,7 +304,6 @@ export function seiteBearbeiten(r: Redaktion) {
     const box = $('[data-sb-weitere]');
     if (!box) return;
     const liste = eintraege().filter((x) => !gefunden.has(textId(x.seite, x.abschnitt, x.key)));
-    $('[data-sb-weitere-zahl]')!.textContent = String(liste.length);
     const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = '') => {
       const x = document.createElement(tag);
       if (cls) x.className = cls;
@@ -309,10 +360,55 @@ export function seiteBearbeiten(r: Redaktion) {
       ['Diese Seite', liste.filter((x) => x.seite === seite)],
       ['Auf jeder Seite (Menü, Fuß, Hinweise)', liste.filter((x) => x.seite !== seite)],
     ];
+    // ganze Abschnitte dieser Seite, die sich ausblenden lassen (ausgeblendete stehen nicht auf der Seite)
+    const absch = abschnitte().filter(([id]) => id.startsWith(`${seite}.`));
+    const abschnittZeile = ([id, a]: (typeof absch)[number]) => {
+      const zeile = el('div', 'sb-w');
+      zeile.classList.toggle('is-geaendert', abschnitteNeu.has(id) && abschnitteNeu.get(id) !== !!a.aus);
+      const box2 = el('input');
+      box2.type = 'checkbox';
+      box2.checked = !abschnittAus(id, a);
+      box2.disabled = gesperrt;
+      box2.addEventListener('change', () => abschnittSetzen(id, !box2.checked));
+      const l = el('label', 'sb-w__an');
+      l.append(box2, document.createTextNode(` ${a.titel}: auf der Website anzeigen`));
+      zeile.append(l);
+      return zeile;
+    };
+    $('[data-sb-weitere-zahl]')!.textContent = String(liste.length + absch.length);
     box.replaceChildren(
       el('p', 'sb-w__info', 'Texte, die nicht sichtbar auf der Seite stehen: Platzhalter in Feldern, Betreff von E-Mails, Meldungen, Texte mit Zahlen, Titel für Suchmaschinen, Ausgeblendetes.'),
+      ...(absch.length ? [el('h3', 'sb-w__h', 'Ganze Abschnitte'), ...absch.map(abschnittZeile)] : []),
       ...gruppen.filter(([, xs]) => xs.length).flatMap(([titel, xs]) => [el('h3', 'sb-w__h', titel), ...xs.map(eintrag)]),
     );
+  }
+
+  /** Abschnitt aus- oder einblenden (vorgemerkt, gespeichert mit den Texten) */
+  function abschnittSetzen(id: string, aus: boolean) {
+    const a = abschnitte().find(([x]) => x === id)?.[1];
+    if (!a) return;
+    if (aus === !!a.aus) abschnitteNeu.delete(id);
+    else abschnitteNeu.set(id, aus);
+    merken(true);
+    abschnitteZeigen();
+    weitere();
+    stand();
+  }
+  /** Element eines Abschnitts auf der Seite: der Block um seine Texte (section, sonst das gemeinsame Elternelement) */
+  function abschnittElement(id: string): HTMLElement | null {
+    const els = treffer.filter((t) => t.id.startsWith(`${id}.`)).flatMap((t) => t.els).filter((e) => e.isConnected);
+    if (!els.length) return null;
+    const sec = els[0].closest<HTMLElement>('section, aside, footer, header');
+    if (sec && els.every((e) => sec.contains(e)) && sec.tagName === 'SECTION') return sec;
+    let p: HTMLElement | null = els[0].parentElement;
+    while (p && !els.every((e) => p!.contains(e))) p = p.parentElement;
+    return p && !/^(MAIN|BODY|HTML)$/.test(p.tagName) ? p : null;
+  }
+  function abschnitteZeigen() {
+    const d = frame.contentDocument;
+    if (!d?.body) return;
+    d.querySelectorAll('[data-sb-abschnitt-aus]').forEach((x) => x.removeAttribute('data-sb-abschnitt-aus'));
+    for (const [id, a] of abschnitte()) if (abschnittAus(id, a)) abschnittElement(id)?.setAttribute('data-sb-abschnitt-aus', '');
   }
 
   function inhalteListe() {
@@ -427,7 +523,7 @@ export function seiteBearbeiten(r: Redaktion) {
     // Externe Links, Dateien und der interne Bereich öffnen in einem neuen Tab.
     d.addEventListener('click', (ev) => {
       const t = ev.target as Element;
-      if (t.closest('.sb-leiste, .sb-chip')) return;
+      if (t.closest('.sb-leiste, .sb-werkzeug')) return;
       const text = t.closest<HTMLElement>('[data-sb-text]');
       // Text wird gerade bearbeitet (auch ein Linktext nach dem Doppelklick): nicht folgen
       if (text?.isContentEditable) return ev.preventDefault();
@@ -577,7 +673,7 @@ export function seiteBearbeiten(r: Redaktion) {
       const mehrzeilig = (e.zeilen ?? 1) > 1 || e.de.includes('\n');
       if (platzhalter(e.de).length) {
         // gespeicherter Stand, sonst (fester Testlauf) die ursprüngliche Fassung
-        const vorlagen = lang === 'en' ? [e.en || e.de, e.ursprung?.en || e.ursprung?.de] : [e.de, e.ursprung?.de];
+        const vorlagen = lang === 'en' ? [e.en || e.de, ...(aufWebsite.get(id) ?? []).map((v) => v.en || v.de), e.ursprung?.en || e.ursprung?.de] : [e.de, ...(aufWebsite.get(id) ?? []).map((v) => v.de), e.ursprung?.de];
         let gruppen: ReturnType<typeof findenMuster> = [];
         for (const v of vorlagen) if (v && !gruppen.length) gruppen = findenMuster(v, b);
         for (const g of gruppen) {
@@ -589,8 +685,9 @@ export function seiteBearbeiten(r: Redaktion) {
         if (gruppen.length) gefundenIds.add(id);
         continue;
       }
-      // wie die Website den Text gerade zeigt: gespeicherter Stand oder (fester Testlauf) die ursprüngliche Fassung
-      const kandidaten = lang === 'en' ? [e.en || e.de, e.ursprung?.en || e.ursprung?.de] : [e.de, e.ursprung?.de];
+      // wie die Website den Text gerade zeigt: gespeicherter Stand, der Stand vor dem Speichern (die Website baut noch)
+      // oder (fester Testlauf) die ursprüngliche Fassung
+      const kandidaten = lang === 'en' ? [e.en || e.de, ...(aufWebsite.get(id) ?? []).map((v) => v.en || v.de), e.ursprung?.en || e.ursprung?.de] : [e.de, ...(aufWebsite.get(id) ?? []).map((v) => v.de), e.ursprung?.de];
       const neueTreffer: Treffer[] = [];
       for (const k of kandidaten) {
         if (!k) continue;
@@ -617,6 +714,7 @@ export function seiteBearbeiten(r: Redaktion) {
       if (neueTreffer.length) gefundenIds.add(id);
     }
     weitere(gefundenIds);
+    abschnitteZeigen();
     const zahl = $('[data-sb-zahl]')!;
     zahl.textContent = `${gefundenIds.size} Texte direkt auf der Seite`;
     // Inhalte aus Listen und Fotos (Formate, Personen, Partner …): Klick öffnet das Formular
@@ -699,6 +797,16 @@ export function seiteBearbeiten(r: Redaktion) {
           leisteZeigen();
         }));
       }
+      // ganzer Abschnitt (nur wo die Website ohne ihn sauber aussieht)
+      const aid = t.id.split('.').slice(0, 2).join('.');
+      const ab = abschnitte().find(([x]) => x === aid)?.[1];
+      if (ab) {
+        const aus = abschnittAus(aid, ab);
+        leiste.append(knopf(aus ? 'Abschnitt wieder anzeigen' : 'Abschnitt ausblenden', () => {
+          el.blur();
+          abschnittSetzen(aid, !aus);
+        }));
+      }
       leiste.hidden = false;
       const rect = el.getBoundingClientRect();
       // über dem Text, wenn oben Platz ist, sonst darunter (nie über dem Text selbst)
@@ -743,7 +851,11 @@ export function seiteBearbeiten(r: Redaktion) {
       leisteZeigen();
     });
     el.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Escape') el.blur();
+      // Leerzeichen in einem Knopf (Text auf einem Button): sonst „drückt“ der Browser den Knopf statt zu tippen
+      if (ev.key === ' ' && el.closest('button, summary, [role="button"]')) {
+        ev.preventDefault();
+        d.execCommand('insertText', false, ' ');
+      } else if (ev.key === 'Escape') el.blur();
       else if (ev.key === 'Enter') {
         ev.preventDefault();
         if (mehrzeilig && !ev.shiftKey) d.execCommand('insertLineBreak');
@@ -873,55 +985,178 @@ export function seiteBearbeiten(r: Redaktion) {
     zurueckL.push(letzter);
     wiederherstellen(ohneAenderung());
   });
-  $<HTMLButtonElement>('[data-sb-speichern]')!.addEventListener('click', async () => {
-    const liste = offen();
-    for (const x of liste) {
+  /** prüft die geänderten Texte; false = Fehler (gemeldet, Cursor im Text) */
+  function textePruefen(): boolean {
+    for (const x of offen()) {
       const id = textId(x.seite, x.abschnitt, x.key);
       const w = neu.get(id)!;
       const fehler = textPruefen(x.e, w.de, x.e.de, 'de') ?? textPruefen(x.e, w.en, x.e.en || x.e.de, 'en');
       if (fehler) {
         meldung(`${x.e.wo}: ${fehler}`, 'error', $('[data-sb-meldung]'));
         treffer.find((t) => t.id === id)?.els[0]?.focus();
-        return;
+        return false;
       }
     }
+    return true;
+  }
+  /**
+   * Texte, Abschnitte, Fotos und Einträge (Verschieben, Ausblenden, Löschen) in einem Rutsch speichern.
+   * Gibt die Beschreibung des Gespeicherten zurück (leer = nichts zu speichern).
+   */
+  async function allesSpeichern(): Promise<string> {
+    const liste = offen();
     const kopie = structuredClone(datei);
     const n = uebernehmen(kopie, new Map(liste.map((x) => [textId(x.seite, x.abschnitt, x.key), neu.get(textId(x.seite, x.abschnitt, x.key))!])));
-    const nf = fotoAenderungen().length;
-    if (!n && !nf) return stand();
+    const ab = abschnittAenderungen();
+    const na = abschnitteUebernehmen(kopie, new Map(ab.map(([id]) => [id, abschnitteNeu.get(id)!])));
+    // Fotos: nur die geänderten auf den gespeicherten Stand, nur geprüfte Werte, leere Seiten fallen weg
+    const fa = fotoAenderungen();
+    const bilder = structuredClone(bilderGespeichert);
+    for (const [p, f] of fa) {
+      const st = bilderNeu[p]?.[f];
+      if (st) (bilder[p] ??= {})[f] = st;
+      else if (bilder[p]) delete bilder[p][f];
+    }
+    const bilderText = `${JSON.stringify(Object.fromEntries(Object.entries(bilder).map(([p, fs]) => [p, Object.fromEntries(Object.entries(fs).map(([f, st]) => [f, bildStilPruefen(st)]).filter(([, st]) => st))]).filter(([, fs]) => Object.keys(fs).length)), null, 2)}\n`;
+    const ops = await inh.opsSpeichern();
+    const texteText = dateiText(kopie);
+    const aenderungen = [
+      ...(n || na ? [{ pfad: PFAD, text: texteText, alt: sha }] : []),
+      ...(fa.length ? [{ pfad: BILDER, text: bilderText, alt: bilderSha }] : []),
+      ...(ops?.aenderungen ?? []),
+    ];
+    if (!aenderungen.length) {
+      // vorgemerkt, aber schon so gespeichert (z. B. zurückgeschoben)
+      if (ops) inh.opsGespeichert();
+      return '';
+    }
+    const seitenNamen = [...new Set(liste.map((x) => (datei[x.seite] as TextSeite).titel))].join(', ');
+    const was = [
+      n ? `Texte: ${seitenNamen} (${n} ${n === 1 ? 'Text' : 'Texte'})` : '',
+      ...ab.map(([id, a]) => `Abschnitt „${a.titel}“ ${abschnitteNeu.get(id) ? 'ausgeblendet' : 'angezeigt'}`),
+      fa.length ? `${fa.length} ${fa.length === 1 ? 'Foto' : 'Fotos'} formatiert` : '',
+      ...(ops?.text ?? []),
+    ].filter(Boolean);
+    const { commit } = await r.a.speichern(`${was.join(' · ')} – auf der Seite`, aenderungen);
+    // gespeichert: ab jetzt der eigene Stand (Prüfsummen selbst gerechnet, nicht neu gelesen); die Website zeigt bis
+    // zur Aktualisierung noch die bisherigen Texte – die findet der Editor weiterhin
+    for (const x of liste) {
+      const id = textId(x.seite, x.abschnitt, x.key);
+      const bisher = aufWebsite.get(id) ?? [];
+      if (!bisher.some((v) => v.de === x.e.de && v.en === x.e.en)) aufWebsite.set(id, [...bisher, { de: x.e.de, en: x.e.en }]);
+    }
+    if (n || na) {
+      datei = kopie;
+      sha = await blobSha(texteText);
+    }
+    if (fa.length) {
+      bilderGespeichert = JSON.parse(bilderText) as BildStile;
+      bilderSha = await blobSha(bilderText);
+    }
+    if (ops) inh.opsGespeichert();
+    beobachten(commit);
+    // für die Meldung kürzer als im Verlauf
+    return [n ? `${n} ${n === 1 ? 'Text' : 'Texte'}` : '', ...was.slice(n ? 1 : 0)].filter(Boolean).join(', ');
+  }
+
+  let speichertGerade = false;
+  $<HTMLButtonElement>('[data-sb-speichern]')!.addEventListener('click', async () => {
     const knopf = $<HTMLButtonElement>('[data-sb-speichern]')!;
+    if (speichertGerade || !textePruefen()) return;
+    speichertGerade = true;
     knopf.disabled = true;
+    knopf.textContent = 'Wird gespeichert …';
     try {
-      const namen = [...new Set(liste.map((x) => (datei[x.seite] as TextSeite).titel))].join(', ');
-      // Fotos: nur geprüfte Werte, leere Seiten fallen weg
-      const bilderText = `${JSON.stringify(Object.fromEntries(Object.entries(bilderNeu).map(([p, fs]) => [p, Object.fromEntries(Object.entries(fs).map(([f, st]) => [f, bildStilPruefen(st)]).filter(([, st]) => st))]).filter(([, fs]) => Object.keys(fs).length)), null, 2)}\n`;
-      const teile = [n ? `Texte: ${namen} (${n} ${n === 1 ? 'Text' : 'Texte'}` : '', nf ? `${n ? '' : 'Fotos ('}${n ? ', ' : ''}${nf} ${nf === 1 ? 'Foto' : 'Fotos'} formatiert` : ''].filter(Boolean).join('');
-      await r.a.speichern(`${teile}, auf der Seite)`, [
-        ...(n ? [{ pfad: PFAD, text: dateiText(kopie), alt: sha }] : []),
-        ...(nf ? [{ pfad: BILDER, text: bilderText, alt: bilderSha }] : []),
-      ]);
-      await dateiLaden();
+      // das offene Formular zuerst (es prüft seine Felder selbst und zeigt Fehler dort)
+      const formular = inh.offen() ? inh.formTitel() : '';
+      if (formular && !(await inh.formSpeichern())) {
+        meldung(`Das Formular „${inh.formTitel()}“ ist noch nicht gespeichert: Bitte prüfe die markierten Felder rechts.`, 'error', $('[data-sb-meldung]'));
+        return;
+      }
+      let was = '';
+      for (let versuch = 0; ; versuch++) {
+        try {
+          was = await allesSpeichern();
+          break;
+        } catch (e) {
+          // jemand hat inzwischen dieselbe Datei gespeichert (andere Texte, anderes Foto): neu lesen und eigene Änderungen
+          // darauf noch einmal anwenden
+          if (versuch > 0 || !(e instanceof ApiFehler) || e.status !== 409) throw e;
+          await dateiLaden();
+        }
+      }
       // neue Fassung ist jetzt der gespeicherte Stand; die Treffer zeigen auf die neuen Einträge
       const nach = new Map(alleTexte(datei).map((x) => [textId(x.seite, x.abschnitt, x.key), x.e]));
       for (const t of treffer) t.e = nach.get(t.id) ?? t.e;
       neu = new Map();
+      abschnitteNeu = new Map();
       bilderNeu = structuredClone(bilderGespeichert);
       zurueckL.length = 0;
       vorL.length = 0;
       letzter = schnappschuss();
       for (const t of treffer) zeigen(t);
       fotos?.zeichnen();
+      abschnitteZeigen();
       weitere();
-      const was = [n ? `${n} ${n === 1 ? 'Text' : 'Texte'}` : '', nf ? `${nf} ${nf === 1 ? 'Foto' : 'Fotos'}` : ''].filter(Boolean).join(' und ');
-      meldung(`Gespeichert: ${was}. Die Website zeigt das in 2–3 Minuten.`, 'ok', $('[data-sb-meldung]'));
+      if (formular) was = [formular, was].filter(Boolean).join(', ');
+      if (was) meldung(`Gespeichert: ${was}. Die Website zeigt das in 2–3 Minuten – hier siehst du es schon.`, 'ok', $('[data-sb-meldung]'));
     } catch (e) {
       meldung((e as Error).message, 'error', $('[data-sb-meldung]'));
     } finally {
+      speichertGerade = false;
+      knopf.textContent = 'Speichern';
       stand();
     }
   });
+
+  // ---------- Aktualisierung der Website verfolgen ----------
+  const wartend: { commit: string; seit: number }[] = [];
+  let beobTimer = 0;
+  /** nach dem Speichern: nachsehen, bis die Website mit diesem Stand neu gebaut ist */
+  function beobachten(commit: string) {
+    if (!wartend.some((x) => x.commit === commit)) wartend.push({ commit, seit: Date.now() });
+    website = 'laeuft';
+    stand();
+    window.clearTimeout(beobTimer);
+    beobTimer = window.setTimeout(nachsehen, 20_000);
+  }
+  async function nachsehen() {
+    let s: WebsiteStatus;
+    try {
+      s = await r.a.status();
+    } catch {
+      beobTimer = window.setTimeout(nachsehen, 30_000);
+      return;
+    }
+    const w = s.website;
+    const stelle = (c: string) => s.verlauf.findIndex((x) => x.sha === c);
+    // fertig: der letzte Lauf gehört zu diesem Commit oder einem späteren und ist durch (nicht abgebrochen)
+    const fertig = (x: (typeof wartend)[number]) => {
+      const a = stelle(x.commit);
+      if (a < 0) return Date.now() - x.seit > 10 * 60_000;
+      const b = w ? stelle(w.commit) : -1;
+      return !!w && b >= 0 && b <= a && w.status === 'completed' && w.ergebnis !== 'cancelled';
+    };
+    if (!wartend.every(fertig)) {
+      beobTimer = window.setTimeout(nachsehen, 15_000);
+      return;
+    }
+    wartend.length = 0;
+    website = !w || w.ergebnis === 'success' ? 'ok' : 'fehler';
+    if (website === 'ok') {
+      // nächste Seiten mit den Daten der neuen Website (Gespeichertes bleibt hier sichtbar, falls der Browser noch
+      // eine ältere Fassung einer Seite zeigt)
+      inh.aufgefrischt();
+      try {
+        r.stand = await r.a.stand();
+      } catch {
+        // dann eben mit dem bisherigen Stand weiter
+      }
+    }
+    stand();
+  }
   addEventListener('beforeunload', (ev) => {
-    if (offen().length || fotoAenderungen().length || inh.offen()) ev.preventDefault();
+    if (offen().length || fotoAenderungen().length || abschnittAenderungen().length || inh.opsZahl() || inh.offen()) ev.preventDefault();
   });
 
   async function dateiLaden() {

@@ -2,7 +2,10 @@
  * „Website bearbeiten“ (seite-bearbeiten.ts): Inhalte aus den Bereichen der Redaktion – Formate, Personen, Partner,
  * Vereinsdaten, Fotos … – direkt auf der Seite. Ein Klick öffnet das Formular des Eintrags in einer Seitenleiste
  * (Eintrag-Seite mit ?eingebettet=1). Was man dort tippt, ausblendet oder an Fotos wählt, zeigt die Seite sofort
- * (vorschau.ts → anwender); gespeichert wird im Formular. Gespeichertes bleibt sichtbar, bis die Website neu gebaut ist.
+ * (vorschau.ts → anwender); gespeichert wird im Formular oder mit „Speichern“ oben (speichert das offene Formular mit).
+ * Gespeichertes bleibt sichtbar, bis die Website neu gebaut ist. Die Leiste über einem Eintrag hat außerdem
+ * Verschieben (Pfeile, nur Listen mit eigener Reihenfolge), Ausblenden, Löschen, Kopie und Neu; Verschieben,
+ * Ausblenden und Löschen werden vorgemerkt und mit „Speichern“ oben gespeichert (seite-listen.ts).
  *
  * Gefunden wird ein Eintrag 1. über seinen Anker (bereiche.ts → anker, z. B. #pop-up), 2. über die Texte seiner Felder
  * (ein Element mit genau diesem Text; ein Text, den mehrere Einträge haben, zählt nur innerhalb des Ankers) und 3. über
@@ -10,11 +13,14 @@
  * Welche Bereiche zu einer Seite gehören, steht in src/settings/texte.json (Abschnitt → auch: redaktion:<bereich>).
  */
 import type { TextSeite } from '../../../lib/texte-regeln';
-import { bereich as bereichNach, type Bereich } from './bereiche';
+import { ausblendbar, bereich as bereichNach, type Bereich } from './bereiche';
 import { pfadIn } from '../../../lib/i18n';
+import { istSichtbar } from '../../../lib/sichtbar';
 import { internUrl } from '../session';
-import { laden, type Eintrag, type Geladen } from './daten';
-import { redaktionUrl, type Redaktion } from './seite';
+import type { Aenderung } from './api';
+import { dateiPfad, enPfad, laden, type Eintrag, type Geladen } from './daten';
+import { namenLaden, redaktionUrl, verwendungen, type Namen, type Redaktion } from './seite';
+import { keineOps, opsAenderungen, opsBereiche, opsMischen, opsZahl, ordnung, sortierbar, type ListenOps } from './seite-listen';
 import { anwender, bildPasst, type Zustand } from './vorschau';
 
 interface Inhalt {
@@ -355,16 +361,60 @@ function externMarkieren(d: Document, termineDateien: Set<string>, pfad: string)
   }
 }
 
-/** Zustände zusammenlegen (Gespeichertes und das offene Formular) */
-const zusammen = (zs: Zustand[]): Zustand => ({
-  ersetzen: zs.flatMap((z) => z.ersetzen ?? []),
-  html: zs.flatMap((z) => z.html ?? []),
-  aus: zs.flatMap((z) => z.aus ?? []),
-  bilder: zs.flatMap((z) => z.bilder ?? []),
-});
+/**
+ * Zustände zusammenlegen (Gespeichertes und das offene Formular). Ersetzungen verketten sich: zweimal gespeichert
+ * (A → B, danach B → C) zeigt die Seite C, auch solange die Website noch A ausliefert.
+ */
+const zusammen = (zs: Zustand[]): Zustand => {
+  const ersetzen: [string, string][] = [];
+  for (const z of zs) {
+    for (const [alt, neu] of z.ersetzen ?? []) {
+      // weiter verketten (A → B, B → C) oder denselben Text noch einmal ersetzt (A → B, A → C): das Spätere gilt
+      const i = ersetzen.findIndex(([a, n]) => n === alt || a === alt);
+      if (i >= 0) ersetzen[i] = [ersetzen[i][0], neu];
+      else ersetzen.push([alt, neu]);
+    }
+  }
+  return {
+    ersetzen,
+    html: zs.flatMap((z) => z.html ?? []),
+    aus: zs.flatMap((z) => z.aus ?? []),
+    bilder: zs.flatMap((z) => z.bilder ?? []),
+  };
+};
+
+const idVon = (key: string) => key.slice(key.indexOf('|') + 1);
+/** Block eines Eintrags: das äußerste Element mit seinem Schlüssel (Karte statt Feld darin), nie die ganze Seite */
+function aussen(el: HTMLElement, key: string): HTMLElement {
+  let b = el;
+  for (let o = b.parentElement?.closest<HTMLElement>(`[data-sb-inhalt="${CSS.escape(key)}"]`); o && o.tagName !== 'MAIN'; o = o.parentElement?.closest<HTMLElement>(`[data-sb-inhalt="${CSS.escape(key)}"]`)) b = o;
+  return b;
+}
+/** Einträge desselben Bereichs nebeneinander (Karten einer Liste): zum Verschieben auf der Seite */
+interface Gruppe {
+  bid: string;
+  /** Blöcke in der ursprünglichen Folge (je Eintrag das Element in der Liste, z. B. die Hülle um eine Karte) */
+  bloecke: HTMLElement[];
+  /** Schlüssel je Block */
+  keys: string[];
+  /** Platzhalter vor jedem ursprünglichen Platz (Kommentare) */
+  plaetze: Comment[];
+}
+
+export interface InhalteOptionen {
+  meldung(text: string, art?: 'error' | 'ok'): void;
+  /** Vorgemerktes (Verschieben, Ausblenden, Löschen) hat sich geändert: Verlauf und Zähler oben */
+  aenderung(): void;
+  /** Formular hat (keine) ungespeicherten Änderungen mehr: Zähler oben */
+  stand(): void;
+  /** im Formular gespeichert: Commit, damit oben die Aktualisierung der Website verfolgt wird */
+  commit(sha: string): void;
+  /** Seite gesperrt (ändert nur der Vorstand) */
+  gesperrt(): boolean;
+}
 
 export interface Inhalte {
-  /** nach dem Laden einer Seite im Rahmen: Inhalte finden, Knopf und Klicks einrichten; gibt die Zahl der Einträge zurück */
+  /** nach dem Laden einer Seite im Rahmen: Inhalte finden, Werkzeuge und Klicks einrichten; gibt die Zahl der Einträge zurück */
   seite(d: Document, seiten: (TextSeite | undefined)[], pfad: string): Promise<number>;
   /** Formular zu einem markierten Element öffnen (Klick auf Feld oder Foto) */
   oeffnen(el: HTMLElement): void;
@@ -372,18 +422,42 @@ export interface Inhalte {
   liste(href: string): void;
   /** Formular hat ungespeicherte Änderungen */
   offen(): boolean;
+  /** Titel des offenen Formulars */
+  formTitel(): string;
+  /** offenes Formular speichern (wie sein eigener Knopf); false = Fehler im Formular */
+  formSpeichern(): Promise<boolean>;
+  /** Vorgemerktes für den Verlauf (Rückgängig) */
+  ops(): ListenOps;
+  opsSetzen(o: ListenOps): void;
+  opsZahl(): number;
+  /** Dateien mit dem Vorgemerkten (frisch gelesen) und was es ist; null = nichts vorgemerkt */
+  opsSpeichern(): Promise<{ aenderungen: Aenderung[]; text: string[] } | null>;
+  /** gespeichert: bleibt auf der Seite sichtbar, bis die Website neu gebaut ist */
+  opsGespeichert(): void;
+  /** die Website ist neu gebaut: Gespeichertes zeigt sie jetzt selbst, Daten neu lesen */
+  aufgefrischt(): void;
 }
 
-export function inhalte(r: Redaktion, meldung: (text: string, art?: 'error' | 'ok') => void): Inhalte {
+export function inhalte(r: Redaktion, opt: InhalteOptionen): Inhalte {
+  const { meldung } = opt;
   const fach = document.querySelector<HTMLElement>('[data-sb-fach]')!;
   const rahmen = fach.querySelector<HTMLIFrameElement>('iframe')!;
   const geladen = new Map<string, Promise<Geladen | null>>();
   let liste: Inhalt[] = [];
   let seiteJetzt: ReturnType<typeof anwender> | null = null;
+  let dok: Document | null = null;
   /** gespeichert, aber noch nicht auf der Website (sie baut 2–3 Minuten) */
   const gespeichert: Zustand[] = [];
   let entwurf: Zustand = {};
   let ungespeichert = false;
+  let titelJetzt = '';
+  /** Verschieben, Ausblenden, Löschen: vorgemerkt bzw. gespeichert, aber noch nicht auf der Website */
+  let ops = keineOps();
+  let live = keineOps();
+  let gruppen: Gruppe[] = [];
+  let werkzeugNeu: (() => void) | null = null;
+  let warten: ((ok: boolean) => void) | null = null;
+  let namen: Namen | null = null;
 
   const anwenden = () => seiteJetzt?.anwenden(zusammen([...gespeichert, entwurf]));
   // shortcut: Adressen der Fotos werden nie freigegeben, reicht für eine Sitzung im Editor
@@ -394,9 +468,11 @@ export function inhalte(r: Redaktion, meldung: (text: string, art?: 'error' | 'o
     ungespeichert = false;
     entwurf = {};
     anwenden();
+    titelJetzt = titel;
     fach.querySelector('[data-sb-fach-titel]')!.textContent = titel;
     rahmen.src = href;
     fach.hidden = false;
+    opt.stand();
   }
   function zu() {
     if (ungespeichert && !confirm('Im Formular gibt es ungespeicherte Änderungen. Verwerfen?')) return;
@@ -405,24 +481,41 @@ export function inhalte(r: Redaktion, meldung: (text: string, art?: 'error' | 'o
     anwenden();
     fach.hidden = true;
     rahmen.src = 'about:blank';
+    opt.stand();
   }
   fach.querySelector('[data-sb-fach-zu]')!.addEventListener('click', zu);
   addEventListener('keydown', (ev) => ev.key === 'Escape' && !fach.hidden && document.activeElement === document.body && zu());
 
   addEventListener('message', (ev) => {
     if (ev.origin !== location.origin || ev.source !== rahmen.contentWindow || ev.data?.quelle !== 'sb-fach') return;
-    const m = ev.data as { sb: string; ja?: boolean; titel?: string; zustand?: FachZustand };
-    if (m.sb === 'offen') ungespeichert = !!m.ja;
-    else if (m.sb === 'schliessen') zu();
+    const m = ev.data as { sb: string; ja?: boolean; titel?: string; zustand?: FachZustand; commit?: string; neu?: boolean; b?: string; id?: string; text?: string };
+    if (m.sb === 'offen') {
+      ungespeichert = !!m.ja;
+      opt.stand();
+    } else if (m.sb === 'schliessen') zu();
     else if (m.sb === 'zustand' && m.zustand) {
       entwurf = umwandeln(m.zustand);
       anwenden();
-    } else if (m.sb === 'gespeichert' && m.zustand) {
-      gespeichert.push(umwandeln(m.zustand));
+    } else if (m.sb === 'gespeichert') {
+      if (m.zustand) gespeichert.push(umwandeln(m.zustand));
       entwurf = {};
       ungespeichert = false;
       anwenden();
-      meldung(`Gespeichert: ${m.titel ?? 'Eintrag'}. Die Website zeigt das in 2–3 Minuten.`, 'ok');
+      if (m.commit) opt.commit(m.commit);
+      meldung(`Gespeichert: ${m.titel ?? 'Eintrag'}. ${m.neu ? 'Neue Einträge erscheinen auf der Seite, sobald die Website aktualisiert ist (2–3 Minuten).' : 'Die Website zeigt das in 2–3 Minuten.'}`, 'ok');
+      warten?.(true);
+      warten = null;
+      opt.stand();
+    } else if (m.sb === 'geloescht' && m.b && m.id) {
+      live = opsMischen(live, { ...keineOps(), weg: [`${m.b}|${m.id}`] });
+      ungespeichert = false;
+      anzeigen();
+      if (m.commit) opt.commit(m.commit);
+      meldung(`Gelöscht: ${m.titel ?? 'Eintrag'}. Die Website zeigt das in 2–3 Minuten.`, 'ok');
+      opt.stand();
+    } else if (m.sb === 'fehler') {
+      warten?.(false);
+      warten = null;
     }
   });
 
@@ -436,23 +529,185 @@ export function inhalte(r: Redaktion, meldung: (text: string, art?: 'error' | 'o
     window.setTimeout(() => el.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior }), 150);
   }
 
-  /** Knopf über dem Inhalt unter der Maus (Name des Eintrags) */
-  function knopf(d: Document) {
-    const chip = d.createElement('button');
-    chip.type = 'button';
-    chip.className = 'sb-chip';
-    chip.hidden = true;
-    d.body.append(chip);
+  // ---------- Verschieben, Ausblenden, Löschen ----------
+  const gemischt = () => opsMischen(live, ops);
+  const sichtbarJetzt = (x: Inhalt) => {
+    const a = gemischt().aus[schluessel(x)];
+    return a === undefined ? istSichtbar(x.e) : !a;
+  };
+  /** Vorgemerktes auf der Seite zeigen: ausgeblendet und gelöscht blass, Reihenfolge umgestellt */
+  function anzeigen() {
+    const d = dok;
+    if (!d?.defaultView) return;
+    const alle = gemischt();
+    d.querySelectorAll('[data-sb-e]').forEach((el) => el.removeAttribute('data-sb-e'));
+    for (const k of new Set([...alle.weg, ...Object.keys(alle.aus)])) {
+      const x = finde(k);
+      const art = alle.weg.includes(k) ? 'weg' : x && !sichtbarJetzt(x) ? 'aus' : null;
+      if (!art) continue;
+      for (const el of d.querySelectorAll<HTMLElement>(`[data-sb-inhalt="${CSS.escape(k)}"]`)) if (el.tagName !== 'MAIN' && aussen(el, k) === el) el.dataset.sbE = art;
+    }
+    for (const g of gruppen) {
+      const reihe = alle.reihe[g.bid];
+      const key = (el: HTMLElement) => g.keys[g.bloecke.indexOf(el)];
+      const rang = (el: HTMLElement) => {
+        const i = reihe ? reihe.indexOf(idVon(key(el))) : -1;
+        return i >= 0 ? i : 1e6 + g.bloecke.indexOf(el);
+      };
+      // Laufband und Mosaik wiederholen die Liste: jede Wiederholung für sich sortieren
+      const laeufe: HTMLElement[][] = [[]];
+      for (const el of g.bloecke) {
+        if (laeufe.at(-1)!.some((o) => key(o) === key(el))) laeufe.push([]);
+        laeufe.at(-1)!.push(el);
+      }
+      const neu = laeufe.flatMap((l) => (reihe ? [...l].sort((a, b) => rang(a) - rang(b)) : l));
+      neu.forEach((el, i) => {
+        if (g.plaetze[i].nextSibling !== el) g.plaetze[i].after(el);
+      });
+    }
+  }
+  function nachAenderung() {
+    anzeigen();
+    opt.aenderung();
+    werkzeugNeu?.();
+  }
+  /** Nachbarn eines Blocks in seiner Gruppe (Schlüssel) und ob sie nebeneinander stehen */
+  function nachbarn(blk: HTMLElement): { vor?: string; nach?: string; quer: boolean } {
+    const g = gruppen.find((x) => x.bloecke.some((o) => o.contains(blk)));
+    if (!g) return { quer: false };
+    const item = g.bloecke.find((o) => o.contains(blk))!;
+    const key = (el: HTMLElement) => g.keys[g.bloecke.indexOf(el)];
+    const folge = [...g.bloecke].sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    const i = folge.indexOf(item);
+    const k = key(item);
+    const vorEl = folge.slice(0, i).reverse().find((o) => key(o) !== k);
+    const nachEl = folge.slice(i + 1).find((o) => key(o) !== k);
+    const r0 = item.getBoundingClientRect();
+    const n = vorEl ?? nachEl;
+    const quer = !!n && Math.abs(n.getBoundingClientRect().top - r0.top) < 12;
+    return { vor: vorEl && key(vorEl), nach: nachEl && key(nachEl), quer };
+  }
+  function verschieben(key: string, nachbar: string, davor: boolean) {
+    const bid = key.split('|')[0];
+    const b = bereichNach(bid);
+    if (!b) return;
+    const basis = live.reihe[bid] ?? ordnung(b, liste.filter((x) => x.b.id === bid).map((x) => x.e));
+    const reihe = [...(ops.reihe[bid] ?? basis)];
+    const id = idVon(key);
+    const nid = idVon(nachbar);
+    if (!reihe.includes(id) || !reihe.includes(nid)) return;
+    reihe.splice(reihe.indexOf(id), 1);
+    reihe.splice(reihe.indexOf(nid) + (davor ? 0 : 1), 0, id);
+    if (reihe.join('\n') === basis.join('\n')) delete ops.reihe[bid];
+    else ops.reihe[bid] = reihe;
+    nachAenderung();
+  }
+  function ausUmschalten(x: Inhalt) {
+    const k = schluessel(x);
+    const basis = live.aus[k] !== undefined ? !live.aus[k] : istSichtbar(x.e);
+    const soll = !sichtbarJetzt(x);
+    if (soll === basis) delete ops.aus[k];
+    else ops.aus[k] = !soll;
+    nachAenderung();
+  }
+  async function loeschen(x: Inhalt) {
+    const k = schluessel(x);
+    if (ops.weg.includes(k)) {
+      ops.weg = ops.weg.filter((o) => o !== k);
+      return nachAenderung();
+    }
+    const titel = titelVon(x);
+    meldung('Prüfe, ob der Eintrag noch verwendet wird …', 'ok');
+    let benutzt: string[];
+    try {
+      namen ??= await namenLaden(r, []);
+      benutzt = await verwendungen(r, x.b, x.e.id, namen);
+    } catch (e) {
+      return meldung((e as Error).message);
+    }
+    meldung('');
+    if (benutzt.length) {
+      return meldung(`„${titel}“ wird noch verwendet: ${benutzt.join(', ')}. Bitte entferne den Eintrag zuerst dort${ausblendbar(x.b) ? ' – oder blende ihn nur aus' : ''}.`);
+    }
+    const tipp = ausblendbar(x.b) ? '\n\nTipp: „Ausblenden“ nimmt ihn nur von der Website und lässt sich jederzeit rückgängig machen.' : '';
+    if (!confirm(`„${titel}“ löschen?\n\nBeim Speichern verschwindet der Eintrag von der Website und aus der Redaktion. Zurückholen kann ihn danach nur der Admin.${tipp}`)) return;
+    ops.weg.push(k);
+    delete ops.aus[k];
+    nachAenderung();
+  }
+
+  /** Leiste über dem Inhalt unter der Maus: Bearbeiten (Name des Eintrags), dazu Verschieben, Ausblenden, Löschen, Kopie, Neu */
+  function werkzeug(d: Document) {
+    const box = d.createElement('div');
+    box.className = 'sb-werkzeug';
+    box.hidden = true;
+    d.body.append(box);
     let ziel: HTMLElement | null = null;
     let timer = 0;
     const weg = () => {
       ziel?.classList.remove('sb-ueber');
       ziel = null;
-      chip.hidden = true;
+      box.hidden = true;
     };
+    const knopf = (text: string, titel: string, fn: () => void, haupt = false) => {
+      const b = d.createElement('button');
+      b.type = 'button';
+      b.className = haupt ? 'sb-chip' : 'sb-chip sb-chip--klein';
+      b.textContent = text;
+      b.title = titel;
+      if (!haupt) b.setAttribute('aria-label', titel);
+      b.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        fn();
+      });
+      return b;
+    };
+    const werkzeuge = (el: HTMLElement, x: Inhalt): HTMLButtonElement[] => {
+      const b = x.b;
+      const k = schluessel(x);
+      if (b.art === 'einstellung' || el.tagName === 'MAIN' || opt.gesperrt() || (b.nurVorstand?.(x.e.id) && !r.vorstand)) return [];
+      if (live.weg.includes(k)) return [];
+      const out: HTMLButtonElement[] = [];
+      const istWeg = ops.weg.includes(k);
+      const blk = aussen(el, k);
+      if (!istWeg && sortierbar(b)) {
+        const n = nachbarn(blk);
+        if (n.vor) out.push(knopf(n.quer ? '←' : '↑', n.quer ? 'Nach links (davor)' : 'Nach oben (davor)', () => verschieben(k, n.vor!, true)));
+        if (n.nach) out.push(knopf(n.quer ? '→' : '↓', n.quer ? 'Nach rechts (dahinter)' : 'Nach unten (dahinter)', () => verschieben(k, n.nach!, false)));
+      }
+      if (!istWeg && ausblendbar(b)) {
+        const an = sichtbarJetzt(x);
+        out.push(knopf(an ? 'Ausblenden' : 'Anzeigen', an ? 'Ausblenden: bleibt in der Redaktion, erscheint aber nicht auf der Website' : 'Wieder auf der Website anzeigen', () => ausUmschalten(x)));
+      }
+      if (b.loeschen) out.push(knopf(istWeg ? 'Doch behalten' : 'Löschen', istWeg ? 'Nicht löschen' : `${b.einzahl} löschen (beim Speichern)`, () => void loeschen(x)));
+      if (!istWeg && b.art === 'ordner' && b.duplizieren) {
+        out.push(knopf('Kopie', `${b.einzahl} als Vorlage für einen neuen kopieren`, () => auf(redaktionUrl('eintrag/', { b: b.id, neu: '1', kopie: x.e.id, eingebettet: '1' }), `${b.einzahl} anlegen`)));
+      }
+      if (b.anlegen) out.push(knopf('+ Neu', `${b.einzahl} neu anlegen`, () => auf(redaktionUrl('eintrag/', { b: b.id, neu: '1', eingebettet: '1' }), `${b.einzahl} anlegen`)));
+      return out;
+    };
+    const zeichnen = () => {
+      const el = ziel;
+      if (!el || !el.isConnected) return weg();
+      const x = finde(el.dataset.sbInhalt ?? '');
+      const art = el.dataset.sbE;
+      const haupt = knopf(`✎ ${x ? name(x) : el.dataset.sbName}${art === 'weg' ? ' · wird gelöscht' : art === 'aus' ? ' · ausgeblendet' : ''}`, 'Formular öffnen', () => {
+        if (el.dataset.sbExtern === undefined) oeffnen(el);
+        else if (el.dataset.sbDaneben !== undefined) auf(el.dataset.sbExtern, el.dataset.sbName ?? '');
+        else window.open(el.dataset.sbExtern, '_blank', 'noopener');
+      }, true);
+      box.replaceChildren(haupt, ...(x ? werkzeuge(el, x) : []));
+      box.hidden = false;
+      const rect = el.getBoundingClientRect();
+      const win = d.defaultView!;
+      box.style.top = `${win.scrollY + Math.max(4, rect.top - box.offsetHeight)}px`;
+      box.style.left = `${win.scrollX + Math.max(4, Math.min(rect.left, win.innerWidth - box.offsetWidth - 8))}px`;
+    };
+    werkzeugNeu = zeichnen;
     d.addEventListener('mouseover', (ev) => {
       const t = ev.target as Element;
-      if (chip.contains(t)) return window.clearTimeout(timer);
+      if (box.contains(t)) return window.clearTimeout(timer);
       const el = t.closest('[data-sb-text]') ? null : t.closest<HTMLElement>('[data-sb-inhalt], [data-sb-extern]');
       if (el === ziel) return window.clearTimeout(timer);
       window.clearTimeout(timer);
@@ -460,37 +715,68 @@ export function inhalte(r: Redaktion, meldung: (text: string, art?: 'error' | 'o
         timer = window.setTimeout(weg, 350);
         return;
       }
-      const x = finde(el.dataset.sbInhalt ?? '');
-      if (!x && !el.dataset.sbExtern) return;
+      if (!finde(el.dataset.sbInhalt ?? '') && !el.dataset.sbExtern) return;
       ziel?.classList.remove('sb-ueber');
       ziel = el;
       el.classList.add('sb-ueber');
-      chip.textContent = `✎ ${x ? name(x) : el.dataset.sbName}`;
-      chip.hidden = false;
-      const rect = el.getBoundingClientRect();
-      const win = d.defaultView!;
-      chip.style.top = `${win.scrollY + Math.max(4, rect.top - chip.offsetHeight)}px`;
-      chip.style.left = `${win.scrollX + Math.max(4, Math.min(rect.left, win.innerWidth - chip.offsetWidth - 8))}px`;
+      zeichnen();
     });
-    // Maus verlässt die Seite (zur Leiste, ins Formular) oder die Seite scrollt: Knopf weg
+    // Maus verlässt die Seite (zur Leiste, ins Formular) oder die Seite scrollt: Leiste weg
     d.documentElement.addEventListener('mouseleave', () => {
       window.clearTimeout(timer);
       timer = window.setTimeout(weg, 350);
     });
     d.addEventListener('scroll', weg, { passive: true });
-    chip.addEventListener('click', (ev) => {
-      ev.preventDefault();
-      ev.stopPropagation();
-      if (!ziel) return;
-      if (ziel.dataset.sbExtern === undefined) oeffnen(ziel);
-      else if (ziel.dataset.sbDaneben !== undefined) auf(ziel.dataset.sbExtern, ziel.dataset.sbName ?? '');
-      else window.open(ziel.dataset.sbExtern, '_blank', 'noopener');
-    });
+  }
+
+  /** Gruppen verschiebbarer Einträge (gleicher Bereich, gleiche Liste) auf der Seite */
+  function gruppieren(d: Document) {
+    gruppen = [];
+    const proEltern = new Map<Element, Map<string, Map<HTMLElement, string>>>();
+    for (const el of d.querySelectorAll<HTMLElement>('[data-sb-inhalt]')) {
+      const k = el.dataset.sbInhalt!;
+      if (el.tagName === 'MAIN' || el.hasAttribute('data-sb-feld') || el.hasAttribute('data-sb-foto') || !el.parentElement || aussen(el, k) !== el) continue;
+      const b = bereichNach(k.split('|')[0]);
+      if (!b || !sortierbar(b)) continue;
+      // das Element in der Liste: nach oben, solange darin kein anderer Eintrag desselben Bereichs steht (Hülle um die Karte)
+      const fremd = `[data-sb-inhalt^="${CSS.escape(b.id)}|"]:not([data-sb-inhalt="${CSS.escape(k)}"])`;
+      let item = el;
+      for (let i = 0; i < 4; i++) {
+        const p: HTMLElement | null = item.parentElement;
+        if (!p?.parentElement || /^(BODY|MAIN)$/.test(p.tagName) || p.querySelector(fremd)) break;
+        item = p;
+      }
+      const eltern = item.parentElement!;
+      // Liste, die die Seite selbst sortiert (nach Namen, Datum): Verschieben hätte keine Wirkung
+      if (eltern.closest('[data-sb-sortiert]')) continue;
+      const m = proEltern.get(eltern) ?? proEltern.set(eltern, new Map()).get(eltern)!;
+      (m.get(b.id) ?? m.set(b.id, new Map()).get(b.id)!).set(item, k);
+    }
+    for (const m of proEltern.values()) {
+      for (const [bid, items] of m) {
+        if (new Set(items.values()).size < 2) continue;
+        // nur, wo die Seite die gespeicherte Reihenfolge zeigt (das Netzwerk sortiert z. B. nach Namen: dort keine Pfeile)
+        const b = bereichNach(bid)!;
+        const daten = ordnung(b, liste.filter((x) => x.b.id === bid).map((x) => x.e));
+        const folge = [...new Set(items.values())].map((k) => daten.indexOf(idVon(k)));
+        if (folge.some((x, i) => x < 0 || (i > 0 && x < folge[i - 1]))) continue;
+        const bloecke = [...items.keys()];
+        const plaetze = bloecke.map((el) => {
+          const c = d.createComment('sb-platz');
+          el.before(c);
+          return c;
+        });
+        gruppen.push({ bid, bloecke, keys: [...items.values()], plaetze });
+      }
+    }
   }
 
   return {
     async seite(d, seiten, pfad) {
       seiteJetzt = anwender(d);
+      dok = d;
+      gruppen = [];
+      werkzeugNeu = null;
       const bereicheVon = (s: TextSeite | undefined) =>
         Object.values(s?.abschnitte ?? {}).flatMap((a) => (a.auch ?? []).map((z) => z.ziel)).filter((z) => z.startsWith('redaktion:')).map((z) => z.slice(10));
       const eigen = new Set(bereicheVon(seiten[0]));
@@ -516,18 +802,79 @@ export function inhalte(r: Redaktion, meldung: (text: string, art?: 'error' | 'o
         return geladen.get(key)!;
       }));
       // Rahmen ist inzwischen woanders (schnell weiternavigiert)
-      if (!d.defaultView) return 0;
+      if (!d.defaultView || dok !== d) return 0;
       liste = gs.flatMap((g, i) => (g ? g.eintraege.map((e) => ({ b: bs[i], e, eigen: eigen.has(bs[i].id), allgemein: ueberall.has(bs[i].id) })) : []));
       const n = markieren(d, liste, pfad);
       externMarkieren(d, new Set(r.stand.dateien.map((x) => /^src\/content\/termine\/(.+)\.md$/.exec(x.pfad)?.[1]).filter((x): x is string => !!x)), pfad);
-      knopf(d);
+      gruppieren(d);
+      werkzeug(d);
       anwenden();
+      anzeigen();
       return n;
     },
     oeffnen,
     liste(href) {
       auf(href, 'Listen und Inhalte');
     },
-    offen: () => ungespeichert,
+    offen: () => ungespeichert && !fach.hidden,
+    formTitel: () => titelJetzt,
+    formSpeichern() {
+      if (!ungespeichert || fach.hidden) return Promise.resolve(true);
+      return new Promise<boolean>((fertig) => {
+        warten = fertig;
+        rahmen.contentWindow?.postMessage({ quelle: 'sb-editor', sb: 'speichern' }, location.origin);
+        window.setTimeout(() => {
+          if (warten !== fertig) return;
+          warten = null;
+          fertig(false);
+        }, 60_000);
+      });
+    },
+    ops: () => structuredClone(ops),
+    opsSetzen(o) {
+      ops = structuredClone(o);
+      anzeigen();
+      werkzeugNeu?.();
+    },
+    opsZahl: () => opsZahl(ops),
+    async opsSpeichern() {
+      const bids = opsBereiche(ops);
+      if (!bids.length) return null;
+      // frisch: das Formular daneben hat vielleicht dieselbe Datei gespeichert
+      const stand = await r.a.stand();
+      r.stand = stand;
+      const aenderungen: Aenderung[] = [];
+      const text: string[] = [];
+      for (const bid of bids) {
+        const b = bereichNach(bid);
+        if (!b) continue;
+        let dateien = stand.dateien;
+        if (b.art === 'ordner' && !ops.reihe[bid]) {
+          const pfade = new Set([...ops.weg, ...Object.keys(ops.aus)].filter((k) => k.startsWith(`${bid}|`)).flatMap((k) => [dateiPfad(b, idVon(k)), enPfad(b, idVon(k))]));
+          dateien = dateien.filter((x) => pfade.has(x.pfad));
+        }
+        aenderungen.push(...opsAenderungen(await laden(r.a, b, dateien), ops));
+        const titel = (k: string) => {
+          const x = finde(k);
+          return x ? `„${titelVon(x)}“` : `„${idVon(k)}“`;
+        };
+        if (ops.reihe[bid]) text.push(`Reihenfolge ${b.label}`);
+        for (const [k, a] of Object.entries(ops.aus)) if (k.startsWith(`${bid}|`)) text.push(`${b.einzahl} ${titel(k)} ${a ? 'ausgeblendet' : 'angezeigt'}`);
+        for (const k of ops.weg) if (k.startsWith(`${bid}|`)) text.push(`${b.einzahl} ${titel(k)} gelöscht`);
+      }
+      return { aenderungen, text };
+    },
+    opsGespeichert() {
+      live = opsMischen(live, ops);
+      ops = keineOps();
+      anzeigen();
+      werkzeugNeu?.();
+    },
+    aufgefrischt() {
+      live = keineOps();
+      gespeichert.length = 0;
+      geladen.clear();
+      anwenden();
+    },
   };
 }

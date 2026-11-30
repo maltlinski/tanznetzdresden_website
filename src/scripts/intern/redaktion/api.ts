@@ -105,3 +105,18 @@ export async function neuBauenLassen(sb: SupabaseClient): Promise<boolean> {
     return false;
   }
 }
+
+/**
+ * Prüfsumme einer Datei, wie GitHub sie führt (Blob-SHA). Nach dem Speichern rechnet die Redaktion damit selbst
+ * weiter, statt die Datei gleich wieder zu lesen – direkt nach einem Commit liefert GitHub mitunter noch den alten
+ * Stand, und die nächste Speicherung meldete dann „inzwischen geändert“.
+ */
+export async function blobSha(text: string): Promise<string> {
+  const inhalt = new TextEncoder().encode(text);
+  const kopf = new TextEncoder().encode(`blob ${inhalt.length}\0`);
+  const alles = new Uint8Array(kopf.length + inhalt.length);
+  alles.set(kopf);
+  alles.set(inhalt, kopf.length);
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-1', alles));
+  return [...h].map((x) => x.toString(16).padStart(2, '0')).join('');
+}

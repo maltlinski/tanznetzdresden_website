@@ -692,7 +692,8 @@ test('Auf der Seite bearbeiten: feste Texte direkt auf der Seite ändern, Rückg
   expect(gespeichert).toHaveLength(1);
   expect(gespeichert[0].aenderungen[0].pfad).toBe('src/settings/texte.json');
   expect(gespeichert[0].aenderungen[0].text).toContain('"Kooperationspartner & Freunde"');
-  await expect(sb.locator('[data-sb-stand]')).toHaveText('Alles gespeichert');
+  // gespeichert: oben steht, dass die Website gerade aktualisiert wird
+  await expect(sb.locator('[data-sb-stand]')).toHaveText('Gespeichert · Website wird aktualisiert …');
 });
 
 test('Auf der Seite bearbeiten: Menü und Fuß getrennt, Teiltexte, Mehr Texte', async ({ page, isMobile }) => {
@@ -790,7 +791,7 @@ test('Auf der Seite bearbeiten: Inhalte und Fotos öffnen ihr Formular daneben',
   const name = f.locator('[data-sb-inhalt="formate|pop-up"][data-sb-feld="POP UP"]').first();
   await name.scrollIntoViewIfNeeded();
   await name.hover();
-  await expect(f.locator('.sb-chip')).toHaveText('✎ Format „POP UP“ bearbeiten');
+  await expect(f.locator('.sb-werkzeug .sb-chip').first()).toHaveText('✎ Format „POP UP“ bearbeiten');
   await name.click();
   await expect(sb.locator('[data-sb-fach]')).toBeVisible();
   await expect(fach.locator('[data-titel]')).toHaveText('POP UP');
@@ -821,6 +822,128 @@ test('Auf der Seite bearbeiten: Inhalte und Fotos öffnen ihr Formular daneben',
   await sb.getByRole('button', { name: 'Schließen' }).click();
   await expect(sb.locator('[data-sb-fach]')).toBeHidden();
   await expect(foto).not.toHaveAttribute('src', /^blob:/);
+});
+
+test('Auf der Seite bearbeiten: Einträge verschieben, ausblenden, löschen, Abschnitte ausblenden – alles mit einem Speichern', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Vollbild-Bearbeiten ist für große Bildschirme gedacht');
+  const gespeichert = await redaktion(page);
+  await page.goto('/intern/redaktion/seite-bearbeiten/?s=formate');
+  const sb = page.locator('[data-sb]');
+  const f = page.frameLocator('.sb__buehne iframe');
+  const stand = sb.locator('[data-sb-stand]');
+  await expect(sb.locator('[data-sb-zahl]')).toContainText('Inhalte');
+  const werkzeug = f.locator('.sb-werkzeug');
+  const knopf = (name: string) => werkzeug.getByRole('button', { name, exact: true });
+  // Karte eines Formats: Leiste mit Bearbeiten, Verschieben, Ausblenden, Löschen, Neu
+  const popup = f.locator('article[data-sb-inhalt="formate|pop-up"]');
+  await popup.scrollIntoViewIfNeeded();
+  await popup.hover({ position: { x: 10, y: 10 } });
+  await expect(werkzeug.locator('.sb-chip').first()).toHaveText('✎ Format „POP UP“ bearbeiten');
+  await expect(knopf('Ausblenden: bleibt in der Redaktion, erscheint aber nicht auf der Website')).toBeVisible();
+  await expect(knopf('Format neu anlegen')).toBeVisible();
+  // nach unten: KEEP UP steht jetzt vor POP UP
+  await knopf('Nach unten (dahinter)').click();
+  const reihe = () => f.locator('article.fo-kap[data-sb-inhalt]').evaluateAll((els) => els.map((e) => e.getAttribute('data-sb-inhalt')!.slice(8)).slice(0, 3));
+  await expect.poll(reihe).toEqual(['studio-round', 'keep-up', 'pop-up']);
+  await expect(stand).toHaveText('1 Änderung');
+  // ausblenden: blass auf der Seite
+  await popup.hover({ position: { x: 10, y: 10 } });
+  await knopf('Ausblenden: bleibt in der Redaktion, erscheint aber nicht auf der Website').click();
+  await expect(popup).toHaveAttribute('data-sb-e', 'aus');
+  await expect(stand).toHaveText('2 Änderungen');
+  // löschen mit Rückfrage
+  const gala = f.locator('article[data-sb-inhalt="formate|dresdance"]');
+  await gala.scrollIntoViewIfNeeded();
+  await gala.hover({ position: { x: 10, y: 10 } });
+  page.once('dialog', (d) => d.accept());
+  await knopf('Format löschen (beim Speichern)').click();
+  await expect(gala).toHaveAttribute('data-sb-e', 'weg');
+  await expect(stand).toHaveText('3 Änderungen');
+  // Rückgängig nimmt das Löschen zurück, Wiederholen macht es wieder
+  await sb.getByRole('button', { name: 'Rückgängig' }).click();
+  await expect(gala).not.toHaveAttribute('data-sb-e', /./);
+  await sb.getByRole('button', { name: 'Wiederholen' }).click();
+  await expect(gala).toHaveAttribute('data-sb-e', 'weg');
+  // ein Text dazu, dann ein Speichern für alles
+  const kicker = f.locator('[data-sb-text="formate.kopf.kicker"]');
+  await kicker.click();
+  await page.keyboard.press('End');
+  await page.keyboard.type(' X');
+  await page.keyboard.press('Escape');
+  await expect(stand).toHaveText('4 Änderungen');
+  await sb.getByRole('button', { name: 'Speichern', exact: true }).click();
+  await expect(sb.locator('[data-sb-meldung]')).toContainText('Gespeichert: 1 Text, Reihenfolge Formate, Format „POP UP“ ausgeblendet, Format „Dresdance Gala“ gelöscht');
+  expect(gespeichert).toHaveLength(1);
+  const dateien = Object.fromEntries(gespeichert[0].aenderungen.map((a) => [a.pfad, a]));
+  expect(dateien['src/content/formate/dresdance.md'].loeschen).toBe(true);
+  expect(frontmatter(dateien['src/content/formate/pop-up.md'].text!)).toMatchObject({ order: 3, sichtbar: false });
+  expect(frontmatter(dateien['src/content/formate/keep-up.md'].text!)).toMatchObject({ order: 2 });
+  expect(dateien['src/settings/texte.json'].text).toContain(' X"');
+  // die Seite zeigt den gespeicherten Stand weiter, bis die Website neu gebaut ist
+  await expect(stand).toHaveText('Gespeichert · Website wird aktualisiert …');
+  await expect(popup).toHaveAttribute('data-sb-e', 'aus');
+  await expect.poll(reihe).toEqual(['studio-round', 'keep-up', 'pop-up']);
+
+  // Netzwerk sortiert nach Namen: dort keine Pfeile
+  await sb.locator('[data-sb-seite]').selectOption('netzwerk');
+  const person = f.locator('[data-sb-sortiert] [data-sb-inhalt^="personen|"]:not([data-sb-feld]):not([data-sb-foto])').first();
+  await person.scrollIntoViewIfNeeded();
+  await person.hover({ position: { x: 10, y: 10 } });
+  await expect(werkzeug.locator('.sb-chip').first()).toContainText('Person');
+  await expect(werkzeug.getByRole('button', { name: /^Nach / })).toHaveCount(0);
+
+  // ganzer Abschnitt (wo erlaubt): über die Leiste am Text und unter „Mehr Texte“
+  await sb.locator('[data-sb-seite]').selectOption('startseite');
+  const titel = f.locator('[data-sb-text="startseite.mitglied.kicker"]');
+  await titel.scrollIntoViewIfNeeded();
+  await titel.click();
+  await f.locator('.sb-leiste').getByRole('button', { name: 'Abschnitt ausblenden' }).click();
+  await expect(f.locator('section[data-sb-abschnitt-aus]')).toHaveCount(1);
+  await expect(stand).toHaveText('1 Änderung');
+  await sb.getByText(/^Mehr Texte/).click();
+  await expect(sb.locator('[data-sb-weitere]').getByLabel('Mitglied werden: auf der Website anzeigen')).not.toBeChecked();
+  await sb.getByRole('button', { name: 'Speichern', exact: true }).click();
+  await expect(sb.locator('[data-sb-meldung]')).toContainText('Abschnitt „Mitglied werden“ ausgeblendet');
+  expect(JSON.parse(gespeichert[1].aenderungen[0].text!).startseite.abschnitte.mitglied.aus).toBe(true);
+});
+
+test('Auf der Seite bearbeiten: Speichern oben speichert das offene Formular mit, Leerzeichen in Knöpfen', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Vollbild-Bearbeiten ist für große Bildschirme gedacht');
+  const gespeichert = await redaktion(page);
+  await page.goto('/intern/redaktion/seite-bearbeiten/?s=formate');
+  const sb = page.locator('[data-sb]');
+  const f = page.frameLocator('.sb__buehne iframe');
+  const fach = page.frameLocator('[data-sb-fach] iframe');
+  const stand = sb.locator('[data-sb-stand]');
+  await expect(sb.locator('[data-sb-zahl]')).toContainText('Inhalte');
+  const name = f.locator('[data-sb-inhalt="formate|pop-up"][data-sb-feld="POP UP"]').first();
+  await name.scrollIntoViewIfNeeded();
+  await name.click();
+  await expect(fach.locator('[data-titel]')).toHaveText('POP UP');
+  // Pflichtfeld leer: oben steht, dass das Formular offen ist; Speichern meldet den Fehler, nichts wird gespeichert
+  await fach.locator(':focus').fill('');
+  await expect(stand).toHaveText('Formular nicht gespeichert');
+  await sb.getByRole('button', { name: 'Speichern', exact: true }).click();
+  await expect(sb.locator('[data-sb-meldung]')).toContainText('ist noch nicht gespeichert');
+  expect(gespeichert).toHaveLength(0);
+  await fach.getByLabel(/^Name/).first().fill('POP UP Herbst');
+  await sb.getByRole('button', { name: 'Speichern', exact: true }).click();
+  await expect(sb.locator('[data-sb-meldung]')).toContainText('Gespeichert: Format „POP UP“');
+  expect(gespeichert[0].aenderungen[0].pfad).toBe('src/content/formate/pop-up.md');
+  await expect(stand).toHaveText('Gespeichert · Website wird aktualisiert …');
+  // das Formular bleibt daneben offen (lädt mit dem gespeicherten Stand neu): noch einmal ändern und dort speichern
+  await expect(fach.locator('[data-msg]')).toContainText('Gespeichert');
+  await fach.getByLabel(/^Name/).first().fill('POP UP Winter');
+  await fach.getByRole('button', { name: 'Speichern', exact: true }).click();
+  await expect(sb.locator('[data-sb-meldung]')).toContainText('Gespeichert: POP UP Winter');
+  await expect(name).toHaveText('POP UP Winter');
+
+  // Text auf einem Knopf: Leerzeichen lassen sich tippen
+  const knopfText = f.locator('button[data-sb-text]').first();
+  await knopfText.click();
+  await page.keyboard.press('End');
+  await page.keyboard.type(' A');
+  await expect(knopfText).toHaveText(/ A$/);
 });
 
 test('Auf der Seite bearbeiten: Fotos frei formatieren (erweitert)', async ({ page, isMobile }) => {

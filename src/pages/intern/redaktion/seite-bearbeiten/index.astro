@@ -116,6 +116,8 @@ const gruppen = [...new Set(plan.map((s) => s.gruppe))];
   .sb__beitrag[hidden] { display: none; }
   .sb__beitrag:hover { background: #fff; }
   .sb__stand { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan); white-space: nowrap; }
+  .sb__stand[data-zustand='offen'] { color: #fff; }
+  .sb__stand[data-zustand='fehler'] { color: var(--magenta); }
   .sb__speichern { background: var(--magenta) !important; border-color: var(--magenta) !important; }
   .sb__inhalte { position: relative; }
   .sb__inhalte summary { list-style: none; }

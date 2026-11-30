@@ -254,6 +254,14 @@ import '../../../../styles/mediathek.css';
         ev.preventDefault();
         melden({ sb: 'schliessen' });
       });
+      // „Speichern“ oben in „Website bearbeiten“ speichert das offene Formular mit
+      window.addEventListener('message', (ev) => {
+        if (ev.origin !== location.origin || ev.source !== window.parent || ev.data?.quelle !== 'sb-editor') return;
+        if (ev.data.sb === 'speichern') {
+          if (gesperrt) melden({ sb: 'fehler' });
+          else $<HTMLFormElement>('[data-form]')!.requestSubmit();
+        }
+      });
       // angeklickte Stelle der Seite: das passende Feld zeigen
       const feld = params.get('feld');
       if (feld) requestAnimationFrame(() => form.zeigen(feld));
@@ -302,7 +310,10 @@ import '../../../../styles/mediathek.css';
       if (gesperrt) return;
       meldung('');
       const fehler = form.pruefen(zusatz());
-      if (fehler) return meldung(fehler === 1 ? 'Ein Feld braucht noch deine Aufmerksamkeit.' : `${fehler} Felder brauchen noch deine Aufmerksamkeit.`);
+      if (fehler) {
+        if (eingebettet) melden({ sb: 'fehler' });
+        return meldung(fehler === 1 ? 'Ein Feld braucht noch deine Aufmerksamkeit.' : `${fehler} Felder brauchen noch deine Aufmerksamkeit.`);
+      }
       // Kennung für neue Einträge
       if (neu && !b.felder.some((f) => f.key === 'id')) {
         const wunsch = b.neueId?.(e.data) ?? '';
@@ -321,14 +332,17 @@ import '../../../../styles/mediathek.css';
           if (JSON.stringify(e).includes(pfad.split('/').pop()!)) dateien.push({ pfad, base64: await base64(blob), alt: null });
         }
         const aenderungen = [...aenderungenFuer(g, e, neu), ...dateien];
-        await r!.a.speichern(`${b.einzahl} „${titel}“ ${neu ? 'angelegt' : 'geändert'}`, aenderungen);
+        const { commit } = await r!.a.speichern(`${b.einzahl} „${titel}“ ${neu ? 'angelegt' : 'geändert'}`, aenderungen);
         geaendert = false;
         // „Website bearbeiten“: Änderung bleibt auf der Seite daneben sichtbar, bis die Website neu gebaut ist
-        if (eingebettet) melden({ sb: 'gespeichert', titel, zustand: await zustandFuerSeite() });
+        if (eingebettet) melden({ sb: 'gespeichert', titel, neu, commit, zustand: await zustandFuerSeite() });
+        // gleich lädt das Formular mit dem gespeicherten Stand neu: bis dahin nichts mehr eintippen (ginge verloren)
+        $<HTMLFormElement>('[data-form]')!.inert = true;
         if (b.art === 'einstellung') location.href = redaktionUrl('eintrag/', { b: b.id, gespeichert: '1' });
         else location.href = redaktionUrl('eintrag/', { b: b.id, id: e.id, gespeichert: '1' });
       } catch (err) {
         meldung((err as Error).message);
+        if (eingebettet) melden({ sb: 'fehler' });
         speichernBtn.disabled = false;
         speichernBtn.textContent = neu ? `${b.einzahl} anlegen` : 'Speichern';
       }
@@ -363,8 +377,10 @@ import '../../../../styles/mediathek.css';
             if (dialog.returnValue !== 'ok' || benutzt.length) return;
             try {
               // Liste: vollständig laden, damit die anderen Einträge erhalten bleiben (ist bei Listen schon der Fall)
-              await r!.a.speichern(`${b.einzahl} „${titel}“ gelöscht`, loeschAenderungen(g, idParam));
+              const { commit } = await r!.a.speichern(`${b.einzahl} „${titel}“ gelöscht`, loeschAenderungen(g, idParam));
               geaendert = false;
+              // „Website bearbeiten“: auf der Seite daneben als gelöscht zeigen, bis die Website neu gebaut ist
+              if (eingebettet) melden({ sb: 'geloescht', b: b.id, id: idParam, titel, commit });
               location.href = redaktionUrl('liste/', { b: b.id, gespeichert: 'geloescht' });
             } catch (err) {
               meldung((err as Error).message);

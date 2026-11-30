@@ -37,7 +37,7 @@ const t = {
         </div>
       </div>
       <p class="visually-hidden" role="status" data-net-status data-msg={t.shown}></p>
-      <ul class="cards" data-net-list>
+      <ul class="cards" data-net-list data-sb-sortiert>
         {profiles.map((p) => { const demo = demoFuer(p, lang); return (
           <li
             class="card"
