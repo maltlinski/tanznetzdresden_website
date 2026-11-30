@@ -954,7 +954,11 @@ test('Auf der Seite bearbeiten: Fotos frei formatieren (erweitert)', async ({ pa
   const f = page.frameLocator('.sb__buehne iframe');
   await expect(sb.locator('[data-sb-zahl]')).toContainText('Inhalte');
   await sb.getByRole('button', { name: 'Fotos formatieren' }).click();
-  const foto = f.locator('img[src*="/ensemble-curtain-call."]').first();
+  // ein Foto der Seite, das noch nicht formatiert ist (die Redaktion tauscht Fotos und formatiert selbst)
+  const schon = Object.keys(JSON.parse(readFileSync('src/settings/bilder.json', 'utf8'))['formate/'] ?? {});
+  const stamm = await f.locator('img[data-sb-foto]').evaluateAll((imgs, schon) =>
+    imgs.map((i) => (i.getAttribute('data-sb-foto') ?? '').replace(/\.[^.]+$/, '')).find((n) => n && !schon.includes(n))!, schon);
+  const foto = f.locator(`img[src*="/${stamm}."]`).first();
   await foto.scrollIntoViewIfNeeded();
   const box = (await foto.boundingBox())!;
   // Ausschnitt ziehen
@@ -963,7 +967,7 @@ test('Auf der Seite bearbeiten: Fotos frei formatieren (erweitert)', async ({ pa
   await page.mouse.move(box.x + box.width / 2 + 100, box.y + box.height / 2 + 30, { steps: 5 });
   await page.mouse.up();
   const werkzeug = f.getByRole('group', { name: 'Foto formatieren' });
-  await expect(werkzeug).toContainText('ensemble-curtain-call');
+  await expect(werkzeug).toContainText(stamm);
   // Zoom und „Ganz zeigen“
   await werkzeug.getByLabel('Zoom').fill('150');
   await werkzeug.getByLabel('Zoom').dispatchEvent('change');
@@ -978,7 +982,7 @@ test('Auf der Seite bearbeiten: Fotos frei formatieren (erweitert)', async ({ pa
   await sb.getByRole('button', { name: 'Speichern' }).click();
   await expect(sb.locator('[data-sb-meldung]')).toContainText('Gespeichert: 1 Foto');
   expect(gespeichert[0].aenderungen.map((a) => a.pfad)).toEqual(['src/settings/bilder.json']);
-  const stil = JSON.parse(gespeichert[0].aenderungen[0].text!)['formate/']['ensemble-curtain-call'];
+  const stil = JSON.parse(gespeichert[0].aenderungen[0].text!)['formate/'][stamm];
   expect(stil).toMatchObject({ zoom: 1.5, ganz: true });
   expect(stil.x).toBeLessThan(50);
 });
