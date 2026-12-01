@@ -687,7 +687,7 @@ test('Auf der Seite bearbeiten: feste Texte direkt auf der Seite ändern, Rückg
   await expect(sb.locator('[data-sb-beitrag]')).toBeVisible();
 
   // Speichern schreibt die Datei mit den Texten (auch von anderen Seiten)
-  await sb.getByRole('button', { name: 'Speichern' }).click();
+  await sb.getByRole('button', { name: 'Alles speichern' }).click();
   await expect(sb.locator('[data-sb-meldung]')).toContainText('Gespeichert: 1 Text');
   expect(gespeichert).toHaveLength(1);
   expect(gespeichert[0].aenderungen[0].pfad).toBe('src/settings/texte.json');
@@ -713,7 +713,7 @@ test('Auf der Seite bearbeiten: Menü und Fuß getrennt, Teiltexte, Mehr Texte',
   await expect(titel).toBeVisible();
   await titel.fill('Partner:innen');
   await expect(sb.locator('[data-sb-stand]')).toHaveText('1 Änderung');
-  await sb.getByRole('button', { name: 'Speichern' }).click();
+  await sb.getByRole('button', { name: 'Alles speichern' }).click();
   await expect(sb.locator('[data-sb-meldung]')).toContainText('Gespeichert: 1 Text');
   expect(gespeichert[0].aenderungen[0].text).toContain('"Partner:innen"');
 });
@@ -736,7 +736,7 @@ test('Auf der Seite bearbeiten: Texte mit Platzhaltern, englische Adressen', asy
   await expect(titel).not.toContainText('{zahlwort}');
   await expect(titel).toContainText('Ein Netz.!');
   await expect(sb.locator('[data-sb-stand]')).toHaveText('1 Änderung');
-  await sb.getByRole('button', { name: 'Speichern' }).click();
+  await sb.getByRole('button', { name: 'Alles speichern' }).click();
   await expect(sb.locator('[data-sb-meldung]')).toContainText('Gespeichert: 1 Text');
   expect(JSON.parse(gespeichert[0].aenderungen[0].text!).formate.abschnitte.kopf.texte.titel.de).toBe('{zahlwort} Formate.\nEin Netz.!');
 
@@ -800,12 +800,14 @@ test('Auf der Seite bearbeiten: Inhalte und Fotos öffnen ihr Formular daneben',
   await page.keyboard.press('End');
   await page.keyboard.type(' Sommer');
   await expect(name).toHaveText('POP UP Sommer');
-  // speichern im Formular: Meldung oben, die Seite behält die Änderung, bis die Website neu gebaut ist
-  await fach.getByRole('button', { name: 'Speichern', exact: true }).click();
-  await expect(sb.locator('[data-sb-meldung]')).toContainText('Gespeichert: POP UP Sommer');
-  expect(gespeichert[0].aenderungen[0].pfad).toBe('src/content/formate/pop-up.md');
-  expect(gespeichert[0].aenderungen[0].text).toContain('POP UP Sommer');
+  // übernehmen im Formular: noch nichts gespeichert, die Seite zeigt es, oben zählt es als Änderung
+  await fach.getByRole('button', { name: 'Übernehmen', exact: true }).click();
+  await expect(sb.locator('[data-sb-meldung]')).toContainText('Übernommen: POP UP Sommer');
+  await expect(sb.locator('[data-sb-stand]')).toHaveText('1 Änderung');
+  expect(gespeichert).toHaveLength(0);
   await expect(name).toHaveText('POP UP Sommer');
+  // das Formular lädt mit dem übernommenen Stand neu
+  await expect(fach.getByLabel(/^Name/).first()).toHaveValue('POP UP Sommer');
 
   // Foto anklicken: Formular beim Foto, ein anderes Foto erscheint sofort auf der Seite
   const foto = f.locator('img[data-sb-foto]').first();
@@ -871,7 +873,7 @@ test('Auf der Seite bearbeiten: Einträge verschieben, ausblenden, löschen, Abs
   await page.keyboard.type(' X');
   await page.keyboard.press('Escape');
   await expect(stand).toHaveText('4 Änderungen');
-  await sb.getByRole('button', { name: 'Speichern', exact: true }).click();
+  await sb.getByRole('button', { name: 'Alles speichern' }).click();
   await expect(sb.locator('[data-sb-meldung]')).toContainText('Gespeichert: 1 Text, Reihenfolge Formate, Format „POP UP“ ausgeblendet, Format „Dresdance Gala“ gelöscht');
   expect(gespeichert).toHaveLength(1);
   const dateien = Object.fromEntries(gespeichert[0].aenderungen.map((a) => [a.pfad, a]));
@@ -902,7 +904,7 @@ test('Auf der Seite bearbeiten: Einträge verschieben, ausblenden, löschen, Abs
   await expect(stand).toHaveText('1 Änderung');
   await sb.getByText(/^Mehr Texte/).click();
   await expect(sb.locator('[data-sb-weitere]').getByLabel('Mitglied werden: auf der Website anzeigen')).not.toBeChecked();
-  await sb.getByRole('button', { name: 'Speichern', exact: true }).click();
+  await sb.getByRole('button', { name: 'Alles speichern' }).click();
   await expect(sb.locator('[data-sb-meldung]')).toContainText('Abschnitt „Mitglied werden“ ausgeblendet');
   expect(JSON.parse(gespeichert[1].aenderungen[0].text!).startseite.abschnitte.mitglied.aus).toBe(true);
 });
@@ -922,21 +924,46 @@ test('Auf der Seite bearbeiten: Speichern oben speichert das offene Formular mit
   await expect(fach.locator('[data-titel]')).toHaveText('POP UP');
   // Pflichtfeld leer: oben steht, dass das Formular offen ist; Speichern meldet den Fehler, nichts wird gespeichert
   await fach.locator(':focus').fill('');
-  await expect(stand).toHaveText('Formular nicht gespeichert');
-  await sb.getByRole('button', { name: 'Speichern', exact: true }).click();
-  await expect(sb.locator('[data-sb-meldung]')).toContainText('ist noch nicht gespeichert');
+  await expect(stand).toHaveText('Formular nicht übernommen');
+  await sb.getByRole('button', { name: 'Alles speichern' }).click();
+  await expect(sb.locator('[data-sb-meldung]')).toContainText('ist noch nicht übernommen');
   expect(gespeichert).toHaveLength(0);
   await fach.getByLabel(/^Name/).first().fill('POP UP Herbst');
-  await sb.getByRole('button', { name: 'Speichern', exact: true }).click();
-  await expect(sb.locator('[data-sb-meldung]')).toContainText('Gespeichert: Format „POP UP“');
-  expect(gespeichert[0].aenderungen[0].pfad).toBe('src/content/formate/pop-up.md');
+  await sb.getByRole('button', { name: 'Alles speichern' }).click();
+  await expect(sb.locator('[data-sb-meldung]')).toContainText('Gespeichert: Format „POP UP Herbst“ geändert');
+  expect(gespeichert).toHaveLength(1);
+  expect(gespeichert[0].aenderungen.map((a) => a.pfad)).toEqual(['src/content/formate/pop-up.md']);
   await expect(stand).toHaveText('Gespeichert · Website wird aktualisiert …');
-  // das Formular bleibt daneben offen (lädt mit dem gespeicherten Stand neu): noch einmal ändern und dort speichern
-  await expect(fach.locator('[data-msg]')).toContainText('Gespeichert');
+  // das Formular bleibt daneben offen (lädt mit dem gespeicherten Stand neu): mehrere Formulare übernehmen,
+  // dazu einen Text – alles in einer Speicherung
+  await expect(fach.locator('[data-msg]')).toContainText('Übernommen');
   await fach.getByLabel(/^Name/).first().fill('POP UP Winter');
-  await fach.getByRole('button', { name: 'Speichern', exact: true }).click();
-  await expect(sb.locator('[data-sb-meldung]')).toContainText('Gespeichert: POP UP Winter');
+  await fach.getByRole('button', { name: 'Übernehmen', exact: true }).click();
+  await expect(sb.locator('[data-sb-meldung]')).toContainText('Übernommen: POP UP Winter');
   await expect(name).toHaveText('POP UP Winter');
+  const zweiter = f.locator('[data-sb-inhalt="formate|keep-up"][data-sb-feld]').first();
+  await zweiter.scrollIntoViewIfNeeded();
+  await zweiter.click();
+  await expect(fach.locator('[data-titel]')).toHaveText(/KEEP UP/);
+  await fach.getByLabel(/^Name/).first().fill('KEEP UP Profitraining');
+  await fach.getByRole('button', { name: 'Übernehmen', exact: true }).click();
+  await expect(stand).toHaveText('2 Änderungen');
+  expect(gespeichert).toHaveLength(1);
+  // dasselbe Format zusätzlich ausblenden: setzt auf dem übernommenen Stand auf
+  await sb.getByRole('button', { name: 'Schließen' }).click();
+  const popup = f.locator('[data-sb-inhalt="formate|pop-up"]:not([data-sb-feld]):not([data-sb-foto])').first();
+  await popup.scrollIntoViewIfNeeded();
+  await popup.hover({ position: { x: 10, y: 10 } });
+  await f.getByRole('button', { name: 'Ausblenden: bleibt in der Redaktion, erscheint aber nicht auf der Website' }).first().click();
+  await expect(stand).toHaveText('3 Änderungen');
+  await sb.getByRole('button', { name: 'Alles speichern' }).click();
+  await expect(sb.locator('[data-sb-meldung]')).toContainText('Gespeichert:');
+  expect(gespeichert).toHaveLength(2);
+  expect(gespeichert[1].aenderungen.map((a) => a.pfad).sort()).toEqual(['src/content/formate/keep-up.md', 'src/content/formate/pop-up.md']);
+  const popupText = gespeichert[1].aenderungen.find((a) => a.pfad.endsWith('pop-up.md'))!.text!;
+  expect(popupText).toContain('POP UP Winter');
+  expect(popupText).toContain('sichtbar: false');
+  expect(gespeichert[1].nachricht).toContain('KEEP UP Profitraining');
 
   // Text auf einem Knopf: Leerzeichen lassen sich tippen
   const knopfText = f.locator('button[data-sb-text]').first();
@@ -979,7 +1006,7 @@ test('Auf der Seite bearbeiten: Fotos frei formatieren (erweitert)', async ({ pa
   await expect.poll(() => foto.evaluate((i) => getComputedStyle(i).objectFit)).toBe('cover');
   await sb.getByRole('button', { name: 'Wiederholen' }).click();
   // Speichern: geprüfte Werte in src/settings/bilder.json (Seite → Foto)
-  await sb.getByRole('button', { name: 'Speichern' }).click();
+  await sb.getByRole('button', { name: 'Alles speichern' }).click();
   await expect(sb.locator('[data-sb-meldung]')).toContainText('Gespeichert: 1 Foto');
   expect(gespeichert[0].aenderungen.map((a) => a.pfad)).toEqual(['src/settings/bilder.json']);
   const stil = JSON.parse(gespeichert[0].aenderungen[0].text!)['formate/'][stamm];
@@ -1016,7 +1043,7 @@ test('Auf der Seite bearbeiten: Fotorahmen vergrößern, Format ändern, mit dem
     return [Math.round(b.width - b.height), b.x > r0.x + r0.width];
   }).toEqual([0, true]);
   await expect(sb.locator('[data-sb-stand]')).toHaveText('1 Änderung');
-  await sb.getByRole('button', { name: 'Speichern' }).click();
+  await sb.getByRole('button', { name: 'Alles speichern' }).click();
   await expect(sb.locator('[data-sb-meldung]')).toContainText('Gespeichert: 1 Fotorahmen geändert');
   expect(gespeichert[0].aenderungen.map((a) => a.pfad)).toEqual(['src/settings/bilder.json']);
   expect(JSON.parse(gespeichert[0].aenderungen[0].text!)['verein/']['#haltung']).toEqual({ format: '1/1', breite: 70, tausch: true });

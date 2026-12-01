@@ -29,6 +29,7 @@ import { inhalte } from './seite-inhalte';
 import { bereich } from './bereiche';
 import type { Eintrag } from './daten';
 import { fotosFormatieren, type Fotos } from './seite-fotos';
+import { vormerker, type Vormerker } from './vormerken';
 import { bildStilPruefen, type BildStil, type BildStile } from '../../../lib/bild-stil';
 
 const PFAD = 'src/settings/texte.json';
@@ -141,6 +142,14 @@ const STIL = `
 export function seiteBearbeiten(r: Redaktion) {
   const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel);
   const root = $('[data-sb]')!;
+  // Formulare der Seitenleiste merken nur vor (vormerken.ts); auch der Editor liest den vorgemerkten Stand und
+  // speichert alles zusammen über die echte Verbindung
+  const vm = vormerker();
+  (window as unknown as { sbVormerken: Vormerker }).sbVormerken = vm;
+  const roh = r.a;
+  r.a = vm.api(roh);
+  r.stand = vm.standUeber(r.stand);
+  vm.beiAenderung(() => stand());
   const frame = root.querySelector<HTMLIFrameElement>('.sb__buehne iframe')!;
   const inh = inhalte(r, {
     meldung: (text, art) => meldung(text, art, $('[data-sb-meldung]')),
@@ -242,11 +251,11 @@ export function seiteBearbeiten(r: Redaktion) {
   /** Aktualisierung der Website nach dem Speichern: läuft, fertig oder fehlgeschlagen */
   let website: 'laeuft' | 'ok' | 'fehler' | null = null;
   function stand() {
-    const n = offen().length + fotoAenderungen().length + abschnittAenderungen().length + inh.opsZahl();
+    const n = offen().length + fotoAenderungen().length + abschnittAenderungen().length + inh.opsZahl() + vm.zahl();
     const form = inh.offen();
     const seiten = new Set([...offen().map((x) => seiteVon(x.seite)?.pfad ?? x.seite), ...fotoAenderungen().map(([p]) => p)]).size;
     const standEl = $('[data-sb-stand]')!;
-    const teile = [n ? `${n} ${n === 1 ? 'Änderung' : 'Änderungen'}${seiten > 1 ? ` auf ${seiten} Seiten` : ''}` : '', form ? 'Formular nicht gespeichert' : ''].filter(Boolean);
+    const teile = [n ? `${n} ${n === 1 ? 'Änderung' : 'Änderungen'}${seiten > 1 ? ` auf ${seiten} Seiten` : ''}` : '', form ? 'Formular nicht übernommen' : ''].filter(Boolean);
     standEl.textContent = teile.length
       ? teile.join(' · ')
       : website === 'laeuft'
@@ -980,7 +989,9 @@ export function seiteBearbeiten(r: Redaktion) {
     laden();
   });
   $('[data-sb-verwerfen]')!.addEventListener('click', () => {
-    if (!confirm('Alle ungespeicherten Änderungen verwerfen?')) return;
+    if (!confirm(vm.zahl() ? 'Alle ungespeicherten Änderungen verwerfen, auch die übernommenen Formulare?' : 'Alle ungespeicherten Änderungen verwerfen?')) return;
+    vm.verwerfen();
+    inh.vorgemerktVerwerfen();
     merken(true);
     zurueckL.push(letzter);
     wiederherstellen(ohneAenderung());
@@ -1025,7 +1036,7 @@ export function seiteBearbeiten(r: Redaktion) {
       ...(fa.length ? [{ pfad: BILDER, text: bilderText, alt: bilderSha }] : []),
       ...(ops?.aenderungen ?? []),
     ];
-    if (!aenderungen.length) {
+    if (!aenderungen.length && !vm.zahl()) {
       // vorgemerkt, aber schon so gespeichert (z. B. zurückgeschoben)
       if (ops) inh.opsGespeichert();
       return '';
@@ -1040,7 +1051,18 @@ export function seiteBearbeiten(r: Redaktion) {
       ),
       ...(ops?.text ?? []),
     ].filter(Boolean);
-    const { commit } = await r.a.speichern(`${was.join(' · ')} – auf der Seite`, aenderungen);
+    // Formulare (vorgemerkt) und eigene Änderungen in einem Commit
+    let formulare: string[] = [];
+    const ergebnis = await vm.festschreiben(roh, (schritte) => {
+      formulare = schritte;
+      return `${[...schritte, ...was].join(' · ')} – auf der Seite`;
+    }, aenderungen);
+    if (!ergebnis) {
+      if (ops) inh.opsGespeichert();
+      return '';
+    }
+    const { commit } = ergebnis;
+    inh.vorgemerktGespeichert();
     // gespeichert: ab jetzt der eigene Stand (Prüfsummen selbst gerechnet, nicht neu gelesen); die Website zeigt bis
     // zur Aktualisierung noch die bisherigen Texte – die findet der Editor weiterhin
     for (const x of liste) {
@@ -1059,7 +1081,7 @@ export function seiteBearbeiten(r: Redaktion) {
     if (ops) inh.opsGespeichert();
     beobachten(commit);
     // für die Meldung kürzer als im Verlauf
-    return [n ? `${n} ${n === 1 ? 'Text' : 'Texte'}` : '', ...was.slice(n ? 1 : 0)].filter(Boolean).join(', ');
+    return [...formulare, n ? `${n} ${n === 1 ? 'Text' : 'Texte'}` : '', ...was.slice(n ? 1 : 0)].filter(Boolean).join(', ');
   }
 
   let speichertGerade = false;
@@ -1070,10 +1092,9 @@ export function seiteBearbeiten(r: Redaktion) {
     knopf.disabled = true;
     knopf.textContent = 'Wird gespeichert …';
     try {
-      // das offene Formular zuerst (es prüft seine Felder selbst und zeigt Fehler dort)
-      const formular = inh.offen() ? inh.formTitel() : '';
-      if (formular && !(await inh.formSpeichern())) {
-        meldung(`Das Formular „${inh.formTitel()}“ ist noch nicht gespeichert: Bitte prüfe die markierten Felder rechts.`, 'error', $('[data-sb-meldung]'));
+      // das offene Formular zuerst übernehmen (es prüft seine Felder selbst und zeigt Fehler dort)
+      if (inh.offen() && !(await inh.formSpeichern())) {
+        meldung(`Das Formular „${inh.formTitel()}“ ist noch nicht übernommen: Bitte prüfe die markierten Felder rechts.`, 'error', $('[data-sb-meldung]'));
         return;
       }
       let was = '';
@@ -1101,13 +1122,12 @@ export function seiteBearbeiten(r: Redaktion) {
       fotos?.zeichnen();
       abschnitteZeigen();
       weitere();
-      if (formular) was = [formular, was].filter(Boolean).join(', ');
       if (was) meldung(`Gespeichert: ${was}. Die Website zeigt das in 2–3 Minuten – hier siehst du es schon.`, 'ok', $('[data-sb-meldung]'));
     } catch (e) {
       meldung((e as Error).message, 'error', $('[data-sb-meldung]'));
     } finally {
       speichertGerade = false;
-      knopf.textContent = 'Speichern';
+      knopf.textContent = 'Alles speichern';
       stand();
     }
   });
@@ -1159,7 +1179,7 @@ export function seiteBearbeiten(r: Redaktion) {
     stand();
   }
   addEventListener('beforeunload', (ev) => {
-    if (offen().length || fotoAenderungen().length || abschnittAenderungen().length || inh.opsZahl() || inh.offen()) ev.preventDefault();
+    if (offen().length || fotoAenderungen().length || abschnittAenderungen().length || inh.opsZahl() || vm.zahl() || inh.offen()) ev.preventDefault();
   });
 
   async function dateiLaden() {

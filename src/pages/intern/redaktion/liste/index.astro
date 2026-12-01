@@ -73,6 +73,7 @@ import '../../../../styles/redaktion.css';
   import { laden, loeschAenderungen, reihenfolgeAenderungen, type Eintrag, type Geladen } from '../../../../scripts/intern/redaktion/daten';
   import { $, bereichOrt, brotkrumen, erscheintAuf, meldung, namenLaden, ortsKrumen, redaktionUrl, starten, statusAnzeigen, titelVon, verweisQuellen, verwendungen, websiteUrl, type Namen } from '../../../../scripts/intern/redaktion/seite';
   import { planLesen } from '../../../../scripts/intern/redaktion/seitenplan';
+  import { vormerkerOben } from '../../../../scripts/intern/redaktion/vormerken';
 
   const b = bereichNach(new URLSearchParams(location.search).get('b'));
   const r = await starten();
@@ -327,7 +328,9 @@ import '../../../../styles/redaktion.css';
         text.append(p, ul);
       } else {
         const p = document.createElement('p');
-        p.textContent = 'Der Eintrag verschwindet mit dem nächsten Update von der Website. Zurückholen kann ihn danach nur der Admin.';
+        p.textContent = vormerkerOben()
+          ? 'Der Eintrag wird mit „Alles speichern“ oben gelöscht (bis dahin lässt sich das mit „Verwerfen“ zurücknehmen). Danach kann ihn nur der Admin zurückholen.'
+          : 'Der Eintrag verschwindet mit dem nächsten Update von der Website. Zurückholen kann ihn danach nur der Admin.';
         text.append(p);
       }
       ok.hidden = benutzt.length > 0;
@@ -340,6 +343,8 @@ import '../../../../styles/redaktion.css';
           if (dialog.returnValue !== 'ok' || benutzt.length) return;
           try {
             await r!.a.speichern(`${b!.einzahl} „${titel}“ gelöscht`, loeschAenderungen(g, e.id));
+            // „Website bearbeiten“: auf der Seite daneben als gelöscht zeigen
+            if (vormerkerOben()) window.parent.postMessage({ quelle: 'sb-fach', sb: 'geloescht', b: b!.id, id: e.id, titel }, location.origin);
             location.href = redaktionUrl('liste/', { b: b!.id, gespeichert: 'geloescht' });
           } catch (err) {
             meldung((err as Error).message);
@@ -351,7 +356,12 @@ import '../../../../styles/redaktion.css';
 
     const gespeichert = new URLSearchParams(location.search).get('gespeichert');
     if (gespeichert) {
-      meldung(gespeichert === 'geloescht' ? 'Gelöscht. Die Website ist in etwa 2–3 Minuten aktualisiert.' : 'Gespeichert. Die Website ist in etwa 2–3 Minuten aktualisiert.', 'ok');
+      meldung(
+        vormerkerOben()
+          ? `${gespeichert === 'geloescht' ? 'Zum Löschen vorgemerkt' : 'Übernommen'}. Gespeichert wird mit „Alles speichern“ oben.`
+          : gespeichert === 'geloescht' ? 'Gelöscht. Die Website ist in etwa 2–3 Minuten aktualisiert.' : 'Gespeichert. Die Website ist in etwa 2–3 Minuten aktualisiert.',
+        'ok',
+      );
       status?.neu();
       history.replaceState(null, '', redaktionUrl('liste/', { b: b.id }));
     }

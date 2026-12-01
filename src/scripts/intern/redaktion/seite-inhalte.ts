@@ -2,7 +2,8 @@
  * „Website bearbeiten“ (seite-bearbeiten.ts): Inhalte aus den Bereichen der Redaktion – Formate, Personen, Partner,
  * Vereinsdaten, Fotos … – direkt auf der Seite. Ein Klick öffnet das Formular des Eintrags in einer Seitenleiste
  * (Eintrag-Seite mit ?eingebettet=1). Was man dort tippt, ausblendet oder an Fotos wählt, zeigt die Seite sofort
- * (vorschau.ts → anwender); gespeichert wird im Formular oder mit „Speichern“ oben (speichert das offene Formular mit).
+ * (vorschau.ts → anwender); das Formular übernimmt nur (vormerken.ts), gespeichert wird mit „Alles speichern“ oben
+ * (übernimmt das offene Formular mit).
  * Gespeichertes bleibt sichtbar, bis die Website neu gebaut ist. Die Leiste über einem Eintrag hat außerdem
  * Verschieben (Pfeile, nur Listen mit eigener Reihenfolge), Ausblenden, Löschen, Kopie und Neu; Verschieben,
  * Ausblenden und Löschen werden vorgemerkt und mit „Speichern“ oben gespeichert (seite-listen.ts).
@@ -436,6 +437,10 @@ export interface Inhalte {
   opsGespeichert(): void;
   /** die Website ist neu gebaut: Gespeichertes zeigt sie jetzt selbst, Daten neu lesen */
   aufgefrischt(): void;
+  /** „Alles speichern“ hat die übernommenen Formulare gespeichert: bleiben sichtbar, bis die Website neu gebaut ist */
+  vorgemerktGespeichert(): void;
+  /** übernommene Formulare verworfen */
+  vorgemerktVerwerfen(): void;
 }
 
 export function inhalte(r: Redaktion, opt: InhalteOptionen): Inhalte {
@@ -454,12 +459,18 @@ export function inhalte(r: Redaktion, opt: InhalteOptionen): Inhalte {
   /** Verschieben, Ausblenden, Löschen: vorgemerkt bzw. gespeichert, aber noch nicht auf der Website */
   let ops = keineOps();
   let live = keineOps();
+  /** im Formular gelöscht, aber erst mit „Alles speichern“ (vormerken.ts) */
+  let vorOps = keineOps();
+  /** im Formular übernommen, gespeichert wird mit „Alles speichern“ */
+  let vorgemerkt: Zustand[] = [];
+  /** Stand ohne das hier Vorgemerkte: gespeichert oder in einem Formular übernommen */
+  const basisOps = () => opsMischen(live, vorOps);
   let gruppen: Gruppe[] = [];
   let werkzeugNeu: (() => void) | null = null;
   let warten: ((ok: boolean) => void) | null = null;
   let namen: Namen | null = null;
 
-  const anwenden = () => seiteJetzt?.anwenden(zusammen([...gespeichert, entwurf]));
+  const anwenden = () => seiteJetzt?.anwenden(zusammen([...gespeichert, ...vorgemerkt, entwurf]));
   // shortcut: Adressen der Fotos werden nie freigegeben, reicht für eine Sitzung im Editor
   const umwandeln = (z: FachZustand): Zustand => ({ ...z, bilder: (z.fotos ?? []).map(([stamm, blob]) => [stamm, URL.createObjectURL(blob)]) });
 
@@ -497,21 +508,28 @@ export function inhalte(r: Redaktion, opt: InhalteOptionen): Inhalte {
       entwurf = umwandeln(m.zustand);
       anwenden();
     } else if (m.sb === 'gespeichert') {
-      if (m.zustand) gespeichert.push(umwandeln(m.zustand));
+      if (m.zustand) (m.commit ? gespeichert : vorgemerkt).push(umwandeln(m.zustand));
       entwurf = {};
       ungespeichert = false;
       anwenden();
       if (m.commit) opt.commit(m.commit);
-      meldung(`Gespeichert: ${m.titel ?? 'Eintrag'}. ${m.neu ? 'Neue Einträge erscheinen auf der Seite, sobald die Website aktualisiert ist (2–3 Minuten).' : 'Die Website zeigt das in 2–3 Minuten.'}`, 'ok');
+      meldung(
+        m.commit
+          ? `Gespeichert: ${m.titel ?? 'Eintrag'}. ${m.neu ? 'Neue Einträge erscheinen auf der Seite, sobald die Website aktualisiert ist (2–3 Minuten).' : 'Die Website zeigt das in 2–3 Minuten.'}`
+          : `Übernommen: ${m.titel ?? 'Eintrag'}. Gespeichert wird mit „Alles speichern“ oben.${m.neu ? ' Neue Einträge erscheinen auf der Seite, sobald die Website danach aktualisiert ist.' : ''}`,
+        'ok',
+      );
       warten?.(true);
       warten = null;
       opt.stand();
     } else if (m.sb === 'geloescht' && m.b && m.id) {
-      live = opsMischen(live, { ...keineOps(), weg: [`${m.b}|${m.id}`] });
+      const weg = { ...keineOps(), weg: [`${m.b}|${m.id}`] };
+      if (m.commit) live = opsMischen(live, weg);
+      else vorOps = opsMischen(vorOps, weg);
       ungespeichert = false;
       anzeigen();
       if (m.commit) opt.commit(m.commit);
-      meldung(`Gelöscht: ${m.titel ?? 'Eintrag'}. Die Website zeigt das in 2–3 Minuten.`, 'ok');
+      meldung(m.commit ? `Gelöscht: ${m.titel ?? 'Eintrag'}. Die Website zeigt das in 2–3 Minuten.` : `Wird gelöscht: ${m.titel ?? 'Eintrag'} – mit „Alles speichern“ oben.`, 'ok');
       opt.stand();
     } else if (m.sb === 'fehler') {
       warten?.(false);
@@ -530,7 +548,7 @@ export function inhalte(r: Redaktion, opt: InhalteOptionen): Inhalte {
   }
 
   // ---------- Verschieben, Ausblenden, Löschen ----------
-  const gemischt = () => opsMischen(live, ops);
+  const gemischt = () => opsMischen(basisOps(), ops);
   const sichtbarJetzt = (x: Inhalt) => {
     const a = gemischt().aus[schluessel(x)];
     return a === undefined ? istSichtbar(x.e) : !a;
@@ -591,7 +609,7 @@ export function inhalte(r: Redaktion, opt: InhalteOptionen): Inhalte {
     const bid = key.split('|')[0];
     const b = bereichNach(bid);
     if (!b) return;
-    const basis = live.reihe[bid] ?? ordnung(b, liste.filter((x) => x.b.id === bid).map((x) => x.e));
+    const basis = basisOps().reihe[bid] ?? ordnung(b, liste.filter((x) => x.b.id === bid).map((x) => x.e));
     const reihe = [...(ops.reihe[bid] ?? basis)];
     const id = idVon(key);
     const nid = idVon(nachbar);
@@ -604,7 +622,8 @@ export function inhalte(r: Redaktion, opt: InhalteOptionen): Inhalte {
   }
   function ausUmschalten(x: Inhalt) {
     const k = schluessel(x);
-    const basis = live.aus[k] !== undefined ? !live.aus[k] : istSichtbar(x.e);
+    const bo = basisOps();
+    const basis = bo.aus[k] !== undefined ? !bo.aus[k] : istSichtbar(x.e);
     const soll = !sichtbarJetzt(x);
     if (soll === basis) delete ops.aus[k];
     else ops.aus[k] = !soll;
@@ -667,7 +686,7 @@ export function inhalte(r: Redaktion, opt: InhalteOptionen): Inhalte {
       const b = x.b;
       const k = schluessel(x);
       if (b.art === 'einstellung' || el.tagName === 'MAIN' || opt.gesperrt() || (b.nurVorstand?.(x.e.id) && !r.vorstand)) return [];
-      if (live.weg.includes(k)) return [];
+      if (basisOps().weg.includes(k)) return [];
       const out: HTMLButtonElement[] = [];
       const istWeg = ops.weg.includes(k);
       const blk = aussen(el, k);
@@ -875,6 +894,21 @@ export function inhalte(r: Redaktion, opt: InhalteOptionen): Inhalte {
       gespeichert.length = 0;
       geladen.clear();
       anwenden();
+    },
+    vorgemerktGespeichert() {
+      gespeichert.push(...vorgemerkt);
+      vorgemerkt = [];
+      live = opsMischen(live, vorOps);
+      vorOps = keineOps();
+      anwenden();
+    },
+    vorgemerktVerwerfen() {
+      vorgemerkt = [];
+      vorOps = keineOps();
+      geladen.clear();
+      anwenden();
+      anzeigen();
+      werkzeugNeu?.();
     },
   };
 }

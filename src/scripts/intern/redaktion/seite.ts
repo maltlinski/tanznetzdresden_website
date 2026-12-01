@@ -4,6 +4,7 @@
  */
 import { fuerAnzeige, initIntern, internUrl, type InternContext } from '../session';
 import { api, type Api, type Stand, type WebsiteStatus } from './api';
+import { vormerkerOben } from './vormerken';
 import { bereich as bereichNach, type Bereich, type Kontext, type Option } from './bereiche';
 import { laden, verweisFelder, type Eintrag, type Geladen } from './daten';
 import { INTERN_ZIELE, orte, ortNach, type Ort, type PlanSeite } from './seitenplan';
@@ -35,7 +36,9 @@ export async function starten(): Promise<Redaktion | null> {
     if (ohne) ohne.hidden = false;
     return null;
   }
-  const a = api(ctx.sb);
+  // in der Seitenleiste von „Website bearbeiten“: nur vormerken, gespeichert wird oben mit „Alles speichern“
+  const vm = vormerkerOben();
+  const a = vm ? vm.api(api(ctx.sb)) : api(ctx.sb);
   const laedt = $('[data-loading]');
   if (laedt) laedt.hidden = false;
   try {

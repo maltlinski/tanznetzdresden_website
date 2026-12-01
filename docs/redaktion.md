@@ -31,19 +31,26 @@ Hier lässt sich alles ändern, was auf der Seite steht:
   ausblenden** (nur Abschnitte mit `ausblendbar` in `texte.json`; markiert wird die `section` um seine Texte, unter
   „Mehr Texte → Ganze Abschnitte“ auch wieder einblenden). Texte mit Platzhaltern
   („Acht Formate.“ aus „{zahlwort} Formate.“) zeigen beim Bearbeiten die Vorlage; der Platzhalter muss bleiben.
-  Gespeichert wird mit **Speichern** oben (schreibt `texte.json` wie unter Texte, online nach 2–3 Minuten).
+  Gespeichert wird mit **Alles speichern** oben (schreibt `texte.json` wie unter Texte, online nach 2–3 Minuten).
 - **Inhalte aus Listen** (Formate, Personen, Partner, Orte, Statements, Vereinsdaten, Chronik …) und **Fotos**: Mit der
   Maus darüber zeigt ein Knopf, was es ist („Format „POP UP“ bearbeiten“). Ein Klick öffnet das Formular daneben in
   einer Seitenleiste, gleich beim angeklickten Feld bzw. Foto. Was man dort tippt, ausblendet oder an Fotos wählt,
-  zeigt die Seite sofort. Gespeichert wird im Formular oder mit **Speichern** oben (speichert das offene Formular mit;
-  hat es Fehler, bleibt alles ungespeichert und die Meldung sagt es). Die Seite behält die Änderung, bis die Website
-  neu gebaut ist (zweimal gespeichert: die neueste Fassung).
+  zeigt die Seite sofort. **Übernehmen** im Formular merkt nur vor (auch Anlegen und Löschen, ebenso in der Liste
+  der Seitenleiste); so lassen sich beliebig viele Formulare, Texte, Fotos und Einträge auf allen Seiten ändern.
+  **Alles speichern** oben speichert alles zusammen in *einer* Speicherung und übernimmt dabei das offene Formular mit
+  (hat es Fehler, bleibt alles ungespeichert und die Meldung sagt es). **Verwerfen** nimmt auch Übernommenes zurück.
+  Die Seite behält die Änderung, bis die Website neu gebaut ist (zweimal übernommen: die neueste Fassung).
+  Technik: `src/scripts/intern/redaktion/vormerken.ts` – der Vormerker liegt im Fenster des Editors
+  (`window.sbVormerken`); Seiten in der Seitenleiste bekommen über `starten()` eine Verbindung, die den vorgemerkten
+  Stand liest und beim Speichern nur vormerkt. Der Editor liest ebenso (Verschieben/Ausblenden setzt auf
+  Übernommenem auf) und schreibt mit `festschreiben()` alles in einem Commit; der Stand auf GitHub (`alt`) stammt vom
+  ersten Vormerken, Konflikte meldet die Funktion `inhalte` wie sonst.
 - **Verschieben, Ausblenden, Löschen, Kopie, Neu**: in derselben Leiste über einem Eintrag. Pfeile (↑↓ oder ←→ je nach
   Anordnung) nur in Listen mit eigener Reihenfolge (`sortierung: 'hand'` bzw. `'order'`) und nur, wo die Seite die
   gespeicherte Reihenfolge zeigt – eine Liste, die die Seite selbst sortiert (Netzwerk nach Namen), trägt
   `data-sb-sortiert`. Ausblenden setzt „Auf der Website anzeigen“ (`sichtbar`/`draft`), Löschen fragt nach und prüft
   vorher, ob der Eintrag noch verwendet wird. Vorgemerkt wird auf der Seite (blass bzw. umgestellt), mit Rückgängig und
-  Verwerfen; gespeichert mit **Speichern** oben zusammen mit Texten und Fotos in einer Speicherung (die Dateien werden
+  Verwerfen; gespeichert mit **Alles speichern** oben zusammen mit Texten und Fotos in einer Speicherung (die Dateien werden
   dafür frisch gelesen: `src/scripts/intern/redaktion/seite-listen.ts`). Kopie und Neu öffnen das Formular daneben.
   Logik `src/scripts/intern/redaktion/seite-inhalte.ts`: Welche Bereiche zu einer Seite gehören, steht in `texte.json`
   (Abschnitt → `auch`; Personen kommen dazu, sobald der Inhalt auf Profile verlinkt). Gefunden wird ein Eintrag der
@@ -63,7 +70,7 @@ Hier lässt sich alles ändern, was auf der Seite steht:
 - **Fotos formatieren** (Knopf oben): Foto anklicken, Ausschnitt mit der Maus ziehen (oder Pfeiltasten),
   Zoom 100–300 % (Regler, Strg + Mausrad bzw. Zwei-Finger-Geste am Touchpad, zwei Finger am Tablet, Tasten +/−),
   „Ganz zeigen“ statt die Fläche zu füllen, Zurücksetzen. Gilt für dieses Foto auf dieser Seite (beide
-  Sprachen, alle Bildschirmgrößen), gespeichert mit **Speichern** oben in `src/settings/bilder.json`
+  Sprachen, alle Bildschirmgrößen), gespeichert mit **Alles speichern** oben in `src/settings/bilder.json`
   (`{ "<seite>": { "<dateiname ohne endung>": { x, y, zoom, ganz } } }`). `src/layouts/Base.astro` schreibt daraus CSS
   in den Kopf der Seite; nur geprüfte Zahlen und sichere Dateinamen kommen hinein (`src/lib/bild-stil.ts`).
 - **Fotorahmen** (türkis umrandet, nur an einigen Stellen: Über uns, Kopf von Profitraining und Spenden, jedes Kapitel

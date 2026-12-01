@@ -75,6 +75,7 @@ import '../../../../styles/mediathek.css';
   import { vorschau } from '../../../../scripts/intern/redaktion/vorschau';
   import { eintragZiel, eintragZustand } from '../../../../scripts/intern/redaktion/vorschau-eintrag';
   import { medienWaehlen } from '../../../../scripts/intern/news/medien';
+  import { vormerkerOben } from '../../../../scripts/intern/redaktion/vormerken';
 
   const params = new URLSearchParams(location.search);
   const b = bereichNach(params.get('b'));
@@ -285,9 +286,13 @@ import '../../../../styles/mediathek.css';
     }
     // Sprung zu einem Abschnitt, z. B. #abschnitt-kontakt-und-bankverbindung (aus der Verwaltung)
     if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ block: 'start' });
+    // in „Website bearbeiten“: nur übernehmen, gespeichert wird oben mit „Alles speichern“ (vormerken.ts)
+    const vorgemerkt = !!vormerkerOben();
+    const knopfText = neu ? `${b.einzahl} anlegen` : vorgemerkt ? 'Übernehmen' : 'Speichern';
     const speichernBtn = $<HTMLButtonElement>('[data-speichern]')!;
     speichernBtn.hidden = gesperrt;
-    if (neu) speichernBtn.textContent = `${b.einzahl} anlegen`;
+    speichernBtn.textContent = knopfText;
+    if (vorgemerkt) speichernBtn.title = 'Änderungen übernehmen – gespeichert wird mit „Alles speichern“ oben';
     window.addEventListener('beforeunload', (ev) => {
       if (geaendert) ev.preventDefault();
     });
@@ -324,7 +329,7 @@ import '../../../../styles/mediathek.css';
       }
       const titel = titelVon(b, e, namen);
       speichernBtn.disabled = true;
-      speichernBtn.textContent = 'Wird gespeichert …';
+      speichernBtn.textContent = vorgemerkt ? 'Wird übernommen …' : 'Wird gespeichert …';
       try {
         const dateien: Aenderung[] = [];
         for (const [pfad, blob] of uploads) {
@@ -344,7 +349,7 @@ import '../../../../styles/mediathek.css';
         meldung((err as Error).message);
         if (eingebettet) melden({ sb: 'fehler' });
         speichernBtn.disabled = false;
-        speichernBtn.textContent = neu ? `${b.einzahl} anlegen` : 'Speichern';
+        speichernBtn.textContent = knopfText;
       }
     });
 
@@ -365,7 +370,11 @@ import '../../../../styles/mediathek.css';
         const text = $('[data-dialog-text]')!;
         text.replaceChildren();
         const p = document.createElement('p');
-        p.textContent = benutzt.length ? `Bitte entferne den Eintrag zuerst dort: ${benutzt.join(', ')}.` : 'Der Eintrag verschwindet mit dem nächsten Update von der Website. Zurückholen kann ihn danach nur der Admin.';
+        p.textContent = benutzt.length
+          ? `Bitte entferne den Eintrag zuerst dort: ${benutzt.join(', ')}.`
+          : vorgemerkt
+            ? 'Der Eintrag wird mit „Alles speichern“ oben gelöscht (bis dahin lässt sich das mit „Verwerfen“ zurücknehmen). Danach kann ihn nur der Admin zurückholen.'
+            : 'Der Eintrag verschwindet mit dem nächsten Update von der Website. Zurückholen kann ihn danach nur der Admin.';
         text.append(p);
         $('[data-dialog-ok]')!.hidden = benutzt.length > 0;
         $('[data-dialog-abbrechen]')!.textContent = benutzt.length ? 'Schließen' : 'Abbrechen';
@@ -392,7 +401,7 @@ import '../../../../styles/mediathek.css';
     }
 
     if (params.get('gespeichert')) {
-      meldung('Gespeichert. Die Website ist in etwa 2–3 Minuten aktualisiert.', 'ok');
+      meldung(vorgemerkt ? 'Übernommen. Gespeichert wird mit „Alles speichern“ oben.' : 'Gespeichert. Die Website ist in etwa 2–3 Minuten aktualisiert.', 'ok');
       status?.neu();
       params.delete('gespeichert');
       history.replaceState(null, '', `${location.pathname}?${params}`);
