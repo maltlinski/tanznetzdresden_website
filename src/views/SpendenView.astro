@@ -68,7 +68,7 @@ const kopieren = [
         <Tag color="cyan" class="kopf__kicker">{t.kicker}</Tag>
         <h1 id="spenden-h" class="sk__h">{t.h1}{' '}<br /><span>{t.accent}</span></h1>
         {t.lead && <p class="sk__lead" data-kopf-folgt>{t.lead}</p>}
-        <div class="sk__foto" data-kopf-folgt>
+        <div class="sk__foto" data-kopf-folgt data-sb-rahmen="kopf">
           <Image src={kopfFoto} alt={t.photoAlt} widths={[480, 760, 1120]} sizes="(min-width: 1000px) 560px, 100vw" loading="eager" />
         </div>
       </div>

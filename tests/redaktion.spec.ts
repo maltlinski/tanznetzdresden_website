@@ -987,6 +987,41 @@ test('Auf der Seite bearbeiten: Fotos frei formatieren (erweitert)', async ({ pa
   expect(stil.x).toBeLessThan(50);
 });
 
+test('Auf der Seite bearbeiten: Fotorahmen vergrößern, Format ändern, mit dem Text tauschen', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Vollbild-Bearbeiten ist für große Bildschirme gedacht');
+  const gespeichert = await redaktion(page);
+  await page.goto('/intern/redaktion/seite-bearbeiten/?s=verein');
+  const sb = page.locator('[data-sb]');
+  const f = page.frameLocator('.sb__buehne iframe');
+  await expect(sb.locator('[data-sb-zahl]')).toContainText('Inhalte');
+  await sb.getByRole('button', { name: 'Fotos formatieren' }).click();
+  const rahmen = f.locator('[data-sb-rahmen="haltung"]');
+  await rahmen.scrollIntoViewIfNeeded();
+  const r0 = (await rahmen.boundingBox())!;
+  await page.mouse.click(r0.x + r0.width / 2, r0.y + r0.height / 2);
+  const werkzeug = f.getByRole('group', { name: 'Foto formatieren' });
+  await expect(werkzeug.getByRole('group', { name: 'Rahmen' })).toBeVisible();
+  // Breite am Griff ziehen (rastet in 5-%-Schritten ein)
+  const gb = (await f.locator('.sb-griff--breite').boundingBox())!;
+  await page.mouse.move(gb.x + 6, gb.y + 20);
+  await page.mouse.down();
+  await page.mouse.move(gb.x + 6 - r0.width * 0.3, gb.y + 20, { steps: 5 });
+  await page.mouse.up();
+  await expect.poll(async () => Math.round(((await rahmen.boundingBox())!.width / r0.width) * 20) * 5).toBe(70);
+  // Format in der Leiste, Tauschen mit dem Text
+  await werkzeug.getByRole('combobox', { name: 'Format' }).selectOption('1/1');
+  await werkzeug.getByRole('button', { name: 'Mit Text tauschen' }).click();
+  await expect.poll(async () => {
+    const b = (await rahmen.boundingBox())!;
+    return [Math.round(b.width - b.height), b.x > r0.x + r0.width];
+  }).toEqual([0, true]);
+  await expect(sb.locator('[data-sb-stand]')).toHaveText('1 Änderung');
+  await sb.getByRole('button', { name: 'Speichern' }).click();
+  await expect(sb.locator('[data-sb-meldung]')).toContainText('Gespeichert: 1 Fotorahmen geändert');
+  expect(gespeichert[0].aenderungen.map((a) => a.pfad)).toEqual(['src/settings/bilder.json']);
+  expect(JSON.parse(gespeichert[0].aenderungen[0].text!)['verein/']['#haltung']).toEqual({ format: '1/1', breite: 70, tausch: true });
+});
+
 test('Fotos frei formatieren: nur geprüfte Werte kommen ins CSS', async ({}, info) => {
   test.skip(info.project.name !== 'desktop', 'ohne Browser, einmal reicht');
   const { bildStilCss, seitenPfad, bildStamm } = await import('../src/lib/bild-stil');
@@ -1002,6 +1037,18 @@ test('Fotos frei formatieren: nur geprüfte Werte kommen ins CSS', async ({}, in
   expect(css).not.toContain('boese');
   expect(css).not.toContain('display:none');
   expect(css).not.toContain('/leer.');
+  // Fotorahmen: Format überall, Breite, Lage und Tausch erst auf großen Bildschirmen; nur bekannte Werte
+  const rahmen = bildStilCss({
+    '#haltung': { format: '4/5', breite: 65, lage: 'rechts', tausch: true },
+    '#kopf': { format: '1/1;}x{', breite: 5, lage: 'oben' as never },
+    '#boese"]{': { format: '1/1' },
+  });
+  expect(rahmen).toContain('[data-sb-rahmen="haltung"]{aspect-ratio:4 / 5 !important;max-height:none !important;height:auto !important}');
+  expect(rahmen).toContain('@media (min-width:760px){[data-sb-rahmen="haltung"]{width:65% !important;max-width:none !important;margin-left:auto !important;margin-right:0 !important;justify-self:end !important;order:2 !important}}');
+  expect(rahmen).toContain('[data-sb-rahmen="kopf"]{width:30% !important');
+  expect(rahmen).not.toContain('x{');
+  expect(rahmen).not.toContain('oben');
+  expect(rahmen).not.toContain('boese');
   const zuDeutsch = (p: string) => p.replace(/^formats\/dance-calendar\//, 'formate/tanzkalender/');
   expect(seitenPfad('/en/formats/dance-calendar/', '/', zuDeutsch)).toBe('formate/tanzkalender/');
   expect(seitenPfad('/basis/netzwerk/pia/', '/basis', zuDeutsch)).toBe('netzwerk/pia/');

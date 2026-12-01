@@ -60,11 +60,22 @@ Hier lässt sich alles ändern, was auf der Seite steht:
   Beiträgen kommen, tragen `data-sb-quelle="kalender"` bzw. `"news"` (Kalender, nächstes Training, Chronik) und zeigen
   denselben Knopf. „Listen“ oben öffnet die Listen der Seite ebenfalls in der Seitenleiste. Neuer Baustein mit
   Inhalten, die so nicht zu finden sind → `data-sb-eintrag` oder `data-sb-quelle` setzen.
-- **Fotos formatieren** (erweitert, Knopf oben): Foto anklicken, Ausschnitt mit der Maus ziehen (oder Pfeiltasten),
-  Zoom 100–300 %, „Ganz zeigen“ statt die Fläche zu füllen, Zurücksetzen. Gilt für dieses Foto auf dieser Seite (beide
+- **Fotos formatieren** (Knopf oben): Foto anklicken, Ausschnitt mit der Maus ziehen (oder Pfeiltasten),
+  Zoom 100–300 % (Regler, Strg + Mausrad bzw. Zwei-Finger-Geste am Touchpad, zwei Finger am Tablet, Tasten +/−),
+  „Ganz zeigen“ statt die Fläche zu füllen, Zurücksetzen. Gilt für dieses Foto auf dieser Seite (beide
   Sprachen, alle Bildschirmgrößen), gespeichert mit **Speichern** oben in `src/settings/bilder.json`
   (`{ "<seite>": { "<dateiname ohne endung>": { x, y, zoom, ganz } } }`). `src/layouts/Base.astro` schreibt daraus CSS
   in den Kopf der Seite; nur geprüfte Zahlen und sichere Dateinamen kommen hinein (`src/lib/bild-stil.ts`).
+- **Fotorahmen** (türkis umrandet, nur an einigen Stellen: Über uns, Kopf von Profitraining und Spenden, jedes Kapitel
+  der Formate): Griffe am gewählten Foto ändern die **Breite** (Griff rechts, bei rechtsbündigen Fotos links; rastet in
+  5-%-Schritten ein, 30–100 %), das **Format** (Griff unten, rastet bei 2:3, 4:5, 1:1, 4:3, 3:2, 16:9, 21:9 ein) und die
+  **Lage** („Verschieben“ oben links: links, mittig, rechts; bei Über uns auch auf die andere Seite des Texts).
+  Dasselbe in der Leiste („Rahmen“) und mit den Pfeiltasten an den Griffen; beim Ziehen zeigt eine Marke die Werte.
+  Breite, Lage und Tausch gelten ab 760 px Breite – auf dem Handy steht das Foto in voller Breite –, das Format überall.
+  Gespeichert unter `"#<name>"` bei der Seite (`{ "verein/": { "#haltung": { format, breite, lage, tausch } } }`).
+  Neue Stelle: am Rahmen um das Foto `data-sb-rahmen="<name>"` setzen (Name je Seite eindeutig, nur a–z, 0–9, -),
+  `data-sb-rahmen-tausch`, wenn er in einem zweispaltigen Raster neben Text steht (Tausch = `order: 2`). Der Rahmen
+  muss Breite und Seitenverhältnis selbst bestimmen (Foto darin `position: absolute; inset: 0` oder `height: 100%`).
 
 Oben außerdem: Seite wählen, Desktop/Mobil, DE/EN (englische Seiten unter ihrer englischen Adresse, z. B.
 `en/formats/`; Leichte Sprache bleibt deutsch). Seiten ohne eigenen Eintrag im Seitenplan (Datenschutz, Transparenz,

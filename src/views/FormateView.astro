@@ -162,7 +162,7 @@ const daten = jsonImHtml({
           const anfang = beginn(f);
           return (
             <article id={f.id} class="fo-kap" data-kap={f.id} data-rubriken={f.rubriken.join(' ')} aria-labelledby={`${f.id}-h`}>
-              <div class="fo-kap__bild">
+              <div class="fo-kap__bild" data-sb-rahmen={`kapitel-${f.id}`}>
                 <div class="fo-kap__wisch" data-wipe>
                   <Image src={f.bild} alt={f.alt} widths={[640, 960, 1280, 1800]} sizes="(min-width: 1320px) 1224px, calc(100vw - 40px)" data-par />
                 </div>

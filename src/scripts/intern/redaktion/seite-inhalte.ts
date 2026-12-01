@@ -42,7 +42,7 @@ const linkNorm = (h: string) => h.trim().replace(/^https?:\/\/(www\.)?/i, '').re
 const schluessel = (x: Inhalt) => `${x.b.id}|${x.e.id}`;
 const BUCHSTABE = /[\p{L}\p{N}]/u;
 /** hier nichts markieren: Leisten des Editors, feste Texte (die haben Vorrang) */
-const FREMD = 'svg, script, style, template, noscript, .sb-leiste, .sb-chip, .sb-werkzeug, [data-sb-text]';
+const FREMD = 'svg, script, style, template, noscript, .sb-leiste, .sb-chip, .sb-werkzeug, .sb-griff, .sb-masz, [data-sb-text]';
 /** Karten: der Block um die Felder eines Eintrags (Klick auf Datum, Nummer, Initialen öffnet ihn) */
 const KARTE = 'li, article, figure, details, blockquote, a, tr, [class*="card"], [class*="karte"], [class*="kachel"], [class*="venue"]';
 /** darüber hinaus keine Karte (Abschnitte, Listen, Seite) */

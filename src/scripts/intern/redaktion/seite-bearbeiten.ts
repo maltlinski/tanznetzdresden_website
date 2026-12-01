@@ -504,7 +504,7 @@ export function seiteBearbeiten(r: Redaktion) {
     stil.textContent = STIL;
     d.head.append(stil);
     markierenAn();
-    // Fotos frei formatieren (erweitert): Stile dieser Seite aus dem Arbeitsstand
+    // Fotos formatieren (Ausschnitt, Zoom, Fotorahmen): Stile dieser Seite aus dem Arbeitsstand
     const fp = pfadJetzt();
     fotos = fotosFormatieren(d, {
       lesen: () => bilderNeu[fp] ?? {},
@@ -523,7 +523,7 @@ export function seiteBearbeiten(r: Redaktion) {
     // Externe Links, Dateien und der interne Bereich öffnen in einem neuen Tab.
     d.addEventListener('click', (ev) => {
       const t = ev.target as Element;
-      if (t.closest('.sb-leiste, .sb-werkzeug')) return;
+      if (t.closest('.sb-leiste, .sb-werkzeug, .sb-griff')) return;
       const text = t.closest<HTMLElement>('[data-sb-text]');
       // Text wird gerade bearbeitet (auch ein Linktext nach dem Doppelklick): nicht folgen
       if (text?.isContentEditable) return ev.preventDefault();
@@ -1034,7 +1034,10 @@ export function seiteBearbeiten(r: Redaktion) {
     const was = [
       n ? `Texte: ${seitenNamen} (${n} ${n === 1 ? 'Text' : 'Texte'})` : '',
       ...ab.map(([id, a]) => `Abschnitt „${a.titel}“ ${abschnitteNeu.get(id) ? 'ausgeblendet' : 'angezeigt'}`),
-      fa.length ? `${fa.length} ${fa.length === 1 ? 'Foto' : 'Fotos'} formatiert` : '',
+      ...((nf, nr) => [nf ? `${nf} ${nf === 1 ? 'Foto' : 'Fotos'} formatiert` : '', nr ? `${nr} Fotorahmen geändert` : ''])(
+        fa.filter(([, f]) => !f.startsWith('#')).length,
+        fa.filter(([, f]) => f.startsWith('#')).length,
+      ),
       ...(ops?.text ?? []),
     ].filter(Boolean);
     const { commit } = await r.a.speichern(`${was.join(' · ')} – auf der Seite`, aenderungen);
