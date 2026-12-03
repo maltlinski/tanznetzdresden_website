@@ -841,6 +841,31 @@ test('Profitraining: Kalender mit Tagesansicht, Monaten und Filter nach Dozent:i
   if (await fremd.count()) await expect(fremd).toBeDisabled();
 });
 
+test('Profitraining: eigenes Farbschema, Monatsplan und Dozent:in der Woche im Kopf', async ({ page }) => {
+  await openTraining(page);
+  // Verlaufsfeld nur auf dieser Seite, auch in der Kopfleiste (Höhe wie überall)
+  const leiste = async () => page.locator('.site-header').evaluate((e) => [getComputedStyle(e).backgroundImage, Math.round(e.getBoundingClientRect().height)] as const);
+  const [bildKu, hoeheKu] = await leiste();
+  expect(bildKu).toContain('radial-gradient');
+  await expect(page.locator('.ku-hero')).toHaveClass(/kopf/);
+  ohneTraining();
+  // Monatsplan: Wochen mit Name und Datum (Datumsschrift), nächste Einheit mit Uhrzeit
+  const wochen = page.locator('.ku-plan__woche');
+  expect(await wochen.count()).toBeGreaterThan(0);
+  await expect(wochen.first().locator('.ku-plan__name')).not.toBeEmpty();
+  await expect(wochen.first().locator('.datum')).toHaveText(/\d{2}[./]\d{2}/);
+  await expect(page.locator('.ku-plan [data-next-time]')).toHaveText(/\d{1,2}:\d{2}/);
+  await expect(page.locator('.ku-plan [data-next-info]')).not.toContainText(/\d{1,2}:\d{2}/);
+  await expect(page.locator('.ku-plan__k')).toHaveText(/^KEEP UP · \p{L}+ \d{4}$/u);
+  await expect(page.locator('.ku-hero__monat')).toBeVisible();
+  // auf dem Kopffoto: Dozent:in der laufenden oder nächsten Woche
+  await expect(page.locator('.ku-hero__woche-name')).not.toBeEmpty();
+  await page.goto('/verein/');
+  const [bildAndere, hoeheAndere] = await leiste();
+  expect(bildAndere).toBe('none');
+  expect(hoeheKu).toBe(hoeheAndere);
+});
+
 test('Profitraining: Workshop im Kalender führt zur Terminseite', async ({ page }) => {
   const ws = kcalTage().find((t) => /Workshop/.test(t.label));
   test.skip(!ws, 'kein Workshop im Plan ab dem Build-Monat');

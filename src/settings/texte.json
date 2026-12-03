@@ -454,7 +454,12 @@
           "desc": { "wo": "Beschreibung für Suchmaschinen und geteilte Links", "de": "Profitraining für Tänzer:innen der freien Szene in Dresden: Kalender, Dozent:innen, Ort und Beitrag.", "en": "Professional training for dancers of Dresden’s independent scene: calendar, teachers, venue and fee.", "max": 160 },
           "toCal": { "wo": "Knopf im Kopf", "de": "Zum Kalender", "en": "To the calendar", "max": 30 },
           "who": { "wo": "Link im Kopf", "de": "Wer unterrichtet →", "en": "Who teaches →", "max": 30 },
-          "next": { "wo": "Kasten mit dem nächsten Training: Überschrift", "de": "Nächste Einheit", "en": "Next class", "max": 30 }
+          "next": { "wo": "Kasten mit dem nächsten Training: Überschrift", "de": "Nächste Einheit", "en": "Next class", "max": 30 },
+          "partner": { "wo": "Kleine Zeile im Kopf unter den Knöpfen", "de": "TanzNetzDresden × TENZA", "en": "TanzNetzDresden × TENZA", "max": 40, "ausblendbar": true },
+          "woche": { "wo": "Auf dem Kopffoto: Dozent:in der laufenden Woche", "de": "Dozent:in der Woche", "en": "Teacher of the week", "max": 30 },
+          "naechsteWoche": { "wo": "Auf dem Kopffoto, wenn diese Woche kein Training ist", "de": "Nächste Trainingswoche", "en": "Next training week", "max": 30 },
+          "planWoche": { "wo": "Monatsplan unter dem Kopf: vor der Nummer der Woche", "de": "Woche", "en": "Week", "max": 12 },
+          "planAlle": { "wo": "Monatsplan unter dem Kopf: Link zum Kalender", "de": "Alle Termine im Kalender →", "en": "All dates in the calendar →", "max": 40 }
         }
       },
       "dozentinnen": {

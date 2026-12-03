@@ -395,7 +395,10 @@ const hId = `${id}-h`;
       if (nk && e) {
         const d = utc(nk);
         head.querySelector('[data-next-date]')!.textContent = `${fmt({ weekday: 'short' }).format(d).replace('.', '')} · ${fmt({ day: 'numeric', month: 'long' }).format(d)}`;
-        head.querySelector('[data-next-info]')!.textContent = [e.time, e.title, e.sub].filter(Boolean).join(' · ');
+        // Uhrzeit eigenes Feld (Datumsschrift), sonst vorne in der Zeile
+        const zeit = head.querySelector('[data-next-time]');
+        if (zeit) zeit.textContent = e.time ?? '';
+        head.querySelector('[data-next-info]')!.textContent = [!zeit && e.time, e.title, e.sub].filter(Boolean).join(' · ');
       }
     }
 

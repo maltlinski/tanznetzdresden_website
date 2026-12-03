@@ -105,7 +105,9 @@ async function messen(page: Page): Promise<Messung> {
         const r = el.getBoundingClientRect();
         if (r.height === 0 || r.width === 0) continue;
         const linie = parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none' && !cs.borderTopColor.endsWith(', 0)');
-        const flaeche = cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== getComputedStyle(block).backgroundColor;
+        // Fläche: eigene Farbe oder eigener Verlauf (KEEP UP: Monatsplan im Farbverlauf)
+        const flaeche = (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== getComputedStyle(block).backgroundColor) ||
+          (cs.backgroundImage.includes('gradient') && cs.backgroundImage !== getComputedStyle(block).backgroundImage);
         // Marker-Quadrat vor Zwischenüberschriften (::before als Block oben)
         const vor = getComputedStyle(el, '::before');
         const marker = vor.content !== 'none' && vor.display === 'block' && vor.backgroundColor !== 'rgba(0, 0, 0, 0)';

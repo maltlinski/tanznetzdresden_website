@@ -16,4 +16,21 @@
      nur dort, nur als kurze Bewegung. */
   --logo-rainbow: linear-gradient(105deg, transparent 0%, transparent 34%, #ff3b3b 39%, #ff9f1c 43%, #ffe600 47%,
     #3ddc84 51%, #2fb8ff 55%, #6b5bff 59%, #d14bff 63%, transparent 67%, transparent 100%);
+
+  /* KEEP UP · Profitraining: eigene Bildsprache wie auf den Instagram-Postern (Entwurf
+     design/entwuerfe/2026-12-keep-up/). Bewusste Ausnahme von „keine Verläufe“: nur auf der Seite
+     Profitraining (/profitraining/, /en/training/) – Verlaufsfeld in Kopfleiste, Kopf, Monatsplan und
+     Mitglieds-Band, Linie über Infos und Tagesansicht. Alles andere bleibt im Farbschema der Website. */
+  --ku-grund: #A9C9D6;
+  --ku-mesh:
+    radial-gradient(38% 30% at 100% 100%, #9A5ED6 0%, rgba(154, 94, 214, 0) 100%),
+    radial-gradient(30% 40% at 0% 0%, #7EE8F7 0%, rgba(126, 232, 247, 0) 100%),
+    radial-gradient(35% 32% at 100% 22%, #5FE6E4 0%, rgba(95, 230, 228, 0) 100%),
+    radial-gradient(40% 30% at 15% 100%, #5DE3EA 0%, rgba(93, 227, 234, 0) 100%),
+    linear-gradient(118deg, #8EDDEB 0%, #F59599 26%, #F4999C 34%, #B4C7CE 50%, #79DCE4 62%, #F2A0A4 76%, #93B4E2 88%, #9C62D6 100%);
+  --ku-panel: linear-gradient(115deg, rgba(128, 240, 251, 0.94) 0%, rgba(186, 204, 214, 0.92) 46%, rgba(247, 150, 155, 0.94) 100%);
+  --ku-linie: linear-gradient(90deg, #7EE8F7 0%, #F59599 38%, #79DCE4 68%, #9C62D6 100%);
+  --ku-foto-schatten: linear-gradient(to top, rgba(26, 14, 44, 0.86) 0%, rgba(26, 14, 44, 0.55) 55%, rgba(26, 14, 44, 0) 100%);
+  --ku-cyan-hell: #8FEFF8;
+  --ku-rule: rgba(46, 26, 77, 0.16);
 }

@@ -29,7 +29,11 @@
 - **Testlauf auf GitHub** (Workflow „CI“, `src/lib/testlauf.ts`) baut einen festen Stand: nur die Dateien, ohne
   Daten aus Supabase, und die ursprünglichen Texte aus `texte.json` (`ursprung`, nichts ausgeblendet). So werden
   Tests nicht rot, wenn die Redaktion Texte ändert. Lokal genauso: `GITHUB_WORKFLOW=CI npm run build && GITHUB_WORKFLOW=CI npm test`.
-  Texte in Erwartungen am besten über `text()` aus `tests/texte.ts` statt fest eingetippt.
+  Texte in Erwartungen am besten über `text()` aus `tests/texte.ts` statt fest eingetippt. Inhalte aus Dateien
+  (Formate, Fotos, Termine, `bilder.json`) bleiben aber nicht fest: Die Redaktion tauscht Fotos aus und ändert
+  Einträge, jeder ihrer Commits startet die CI. Tests lesen solche Werte deshalb aus den Dateien (z. B. das Foto eines
+  Formats aus `src/content/formate/`), nie einen festen Dateinamen wie `duo-rot.jpg` (daran sind CI #68, #79 und #80
+  gescheitert).
 - **Tests grün halten:** `npm run build && npm test`. Die CI prüft Funktion, „keine externen Anfragen ohne
   Einwilligung“ und Barrierefreiheit (WCAG 2.1 AA). Jeder Test läuft als Computer und als Handy – außer was von der
   Breite nicht abhängt: Rechenregeln (`playwright.config.ts`, `testIgnore`), axe außer auf der Startseite, der Auftritt
