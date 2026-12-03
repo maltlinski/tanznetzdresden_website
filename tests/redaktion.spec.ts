@@ -1418,7 +1418,11 @@ test('Medien: Reiter, Fotos der Seiten mit Verwendung, PDFs hochladen', async ({
   const reiter = page.getByRole('navigation', { name: 'Medien' });
   await expect(reiter.getByRole('link', { name: 'Fotos der Seiten' })).toHaveAttribute('aria-current', 'page');
   await expect(reiter.getByRole('link', { name: 'Fotos für Beiträge' })).toHaveAttribute('href', /intern\/news\/medien\/$/);
-  const zeile = page.locator('.mr-zeile', { hasText: 'duo-rot.jpg' });
+  // Foto eines Formats aus den Dateien (die Redaktion tauscht Fotos aus – kein fester Dateiname)
+  const formatFoto = readdirSync('src/content/formate').sort()
+    .map((n) => readFileSync(`src/content/formate/${n}`, 'utf8').match(/^image:\s*["']?[^"'\n]*\/([^/"'\n]+)["']?\s*$/m)?.[1])
+    .find(Boolean)!;
+  const zeile = page.locator('.mr-zeile', { hasText: formatFoto }).first();
   await expect(zeile).toContainText('Wird verwendet auf');
   await expect(zeile.getByRole('link', { name: /^Format „/ }).first()).toHaveAttribute('href', /eintrag\/\?b=formate&id=/);
   // verwendete Fotos lassen sich nicht löschen
