@@ -29,12 +29,13 @@
       "y": 48
     },
     "duo-rot": {
-      "x": 49.55,
-      "y": 18.36
+      "x": 50.2,
+      "y": 12.04
     },
     "tenza-schmiede-dresden-tanznetzdresden-training-1080x720-1-1-1": {
-      "x": 49.22,
-      "y": 40.14
+      "x": 47.26,
+      "y": 48.35,
+      "ganz": true
     },
     "20260429aw200m": {
       "x": 52.77,
@@ -43,6 +44,14 @@
     "tanznetdresden-tanzpakt-in-residence-caroline-beach": {
       "x": 40.85,
       "y": 100
+    },
+    "tanznetzdresden-tanzpakt-in-residence-2022-2024": {
+      "x": 46.61,
+      "y": 98.73
+    },
+    "cde2db12-d90b-4dfb-9598-17fb42e1c101": {
+      "x": 61.01,
+      "y": 19.9
     }
   },
   "profitraining/": {
