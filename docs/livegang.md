@@ -33,12 +33,9 @@ Maßgeblich ist immer der Wortlaut im jeweiligen Bescheid bzw. dessen Anlage zur
 - [ ] **Welche Förderungen laufen noch?** Nur zeigen, was aktuell gefördert wird oder laut Bescheid weiter genannt
       werden muss. NEUSTART KULTUR (über den Dachverband Tanz, Programme DIS-TANZEN u. a.) lief 2020–2023 und ist
       entfernt; den Eintrag „Dachverband Tanz“ ebenfalls entfernen, wenn keine Nennungspflicht mehr besteht.
-- [ ] **BKM**: Seit Mai 2025 heißt das Amt „Der Beauftragte der Bundesregierung für Kultur und Medien“
-      (Wolfram Weimer); das Logo wurde 2025 entsprechend geändert. Die Datei `src/assets/foerderer/bkm.png` zeigt
-      noch „Die Beauftragte“. Neue Logodatei aus den Unterlagen zum Bescheid bzw. von kulturstaatsminister.de
-      holen (Read-me der BKM beachten: Logo nicht verändern, nicht verzerren, Wort- und Bildmarke zusammen;
-      auf Websites mit kulturstaatsminister.de verlinkt) und unter *Förderer → Logo* hochladen. Name ist schon
-      angepasst.
+- [x] **BKM**: Logo „Der Beauftragte der Bundesregierung für Kultur und Medien“ (seit 2025, Wolfram Weimer) liegt
+      als `src/assets/foerderer/bkm.svg` vor (Web-Fassung farbig, unverändert, nur der weiße Rand abgeschnitten –
+      den Schutzraum gibt der Förderer-Streifen im Fuß). Verlinkt auf kulturstaatsminister.de.
 - [ ] **Landeshauptstadt Dresden, Amt für Kultur und Denkmalschutz**: offizielles Förderlogo und ggf. Pflichttext
       beim Amt anfragen (kultur-denkmalschutz@dresden.de); das jetzige Logo ist aus der Förderer-Grafik ausgeschnitten.
 - [ ] **Kulturstiftung des Freistaates Sachsen**: Logodatei und Pflichttext laut Bescheid prüfen (der jetzige Text

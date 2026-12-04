@@ -4,6 +4,8 @@
  * Förderer stehen in src/settings/verein.json → funders, die Logos in
  * src/assets/foerderer/. Logos stehen auf Weiß – so verlangen es die meisten
  * Gestaltungsvorgaben, und farbige Logos bleiben lesbar.
+ * Die Logos teilen sich die ganze Breite in gleich breite Felder mit feinen
+ * Trennlinien (am Handy zwei Spalten); das Feld gibt jedem Logo seinen Schutzraum.
  * Pflichttexte (notice) werden als echter Text ausgegeben, nicht im Bild.
  */
 import { Image } from 'astro:assets';
@@ -27,7 +29,7 @@ const notices = funders.map((f) => f.notice).filter(Boolean);
   <section class="funding" aria-labelledby="funding-h">
     <div class="funding__inner">
       <h2 id="funding-h" class="funding__h">{t.heading}</h2>
-      <ul class="funding__list">
+      <ul class="funding__list" style={`--n: ${Math.min(funders.length, 5)}`}>
         {funders.map((f) => (
           <li>
             <a href={f.url} rel="noopener" target="_blank" class="funding__item" title={f.name}>
@@ -36,7 +38,7 @@ const notices = funders.map((f) => f.notice).filter(Boolean);
                   src={f.image}
                   alt={f.name}
                   height={f.height}
-                  densities={[1, 2]}
+                  densities={f.image.format === 'svg' ? undefined : [1, 2]}
                   class="funding__logo"
                   loading="lazy"
                 />
@@ -60,24 +62,29 @@ const notices = funders.map((f) => f.notice).filter(Boolean);
 
 <style>
   .funding { background: #fff; color: var(--ink); border-bottom: 1px solid var(--rule); }
-  .funding__inner {
-    max-width: var(--wrap); margin: 0 auto; padding: 28px var(--gutter) 24px;
-    display: grid; grid-template-columns: auto 1fr; gap: 16px 40px; align-items: center;
-  }
+  .funding__inner { max-width: var(--wrap); margin: 0 auto; padding: 28px var(--gutter) 26px; }
   .funding__h {
-    margin: 0; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.18em;
+    margin: 0 0 18px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.18em;
     text-transform: uppercase; color: var(--magenta-2); white-space: nowrap;
   }
-  .funding__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 44px; }
-  .funding__item { display: inline-flex; align-items: center; color: inherit; transition: opacity var(--dur-base); }
+  /* gleich breite Felder über die ganze Breite; Trennlinien links und oben, die am Rand schneidet overflow ab */
+  .funding__list {
+    list-style: none; margin: 0; padding: 0; overflow: hidden;
+    display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    border-block: 1px solid var(--rule);
+  }
+  .funding__list > li {
+    display: flex; align-items: center; justify-content: center; min-height: 112px; padding: 20px clamp(16px, 2.4vw, 36px);
+    border-left: 1px solid var(--rule); border-top: 1px solid var(--rule); margin: -1px 0 0 -1px;
+  }
+  .funding__item { display: inline-flex; align-items: center; justify-content: center; max-width: 100%; color: inherit; transition: opacity var(--dur-base); }
   .funding__item:hover { opacity: 0.75; }
-  .funding__item :global(.funding__logo) { display: block; max-width: none; }
-  .funding__name { font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--purple); border-bottom: 1.5px solid var(--magenta); }
-  .funding__notices { grid-column: 2; display: grid; gap: 4px; max-width: 760px; font-size: 12.5px; line-height: var(--lh-text); color: var(--ink-soft); }
+  .funding__item :global(.funding__logo) { display: block; max-width: 100%; height: auto; }
+  .funding__name { font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--purple); border-bottom: 1.5px solid var(--magenta); text-align: center; }
+  .funding__notices { display: grid; gap: 4px; max-width: 860px; margin-top: 16px; font-size: 12.5px; line-height: var(--lh-text); color: var(--ink-soft); }
   .funding__notices p { margin: 0; }
-  @media (max-width: 760px) {
-    .funding__inner { grid-template-columns: 1fr; }
-    .funding__notices { grid-column: 1; }
-    .funding__list { gap: 18px 28px; }
+  @media (max-width: 860px) {
+    .funding__list { grid-template-columns: repeat(min(var(--n), 2), minmax(0, 1fr)); }
+    .funding__list > li { min-height: 96px; padding: 18px 14px; }
   }
 </style>

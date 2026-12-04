@@ -99,9 +99,8 @@
       "name": "Der Beauftragte der Bundesregierung für Kultur und Medien",
       "name_en": "Federal Government Commissioner for Culture and the Media",
       "url": "https://kulturstaatsminister.de/",
-      "logo": "bkm.png",
-      "height": 62,
-      "note": "Logo-Datei bkm.png zeigt noch „Die Beauftragte“. Seit Mai 2025 heißt das Amt „Der Beauftragte“ (Wolfram Weimer), das Logo wurde 2025 entsprechend geändert. Neue Datei laut Zuwendungsbescheid bzw. von kulturstaatsminister.de unter Redaktion → Verein → Förderer hochladen (docs/livegang.md)."
+      "logo": "bkm.svg",
+      "height": 62
     },
     {
       "name": "Dachverband Tanz Deutschland",

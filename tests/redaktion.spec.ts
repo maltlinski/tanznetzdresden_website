@@ -951,7 +951,8 @@ test('Auf der Seite bearbeiten: Speichern oben speichert das offene Formular mit
   expect(gespeichert).toHaveLength(1);
   // dasselbe Format zusätzlich ausblenden: setzt auf dem übernommenen Stand auf
   await sb.getByRole('button', { name: 'Schließen' }).click();
-  const popup = f.locator('[data-sb-inhalt="formate|pop-up"]:not([data-sb-feld]):not([data-sb-foto])').first();
+  // die Karte unten, nicht der Knoten im Netz des Kopfs (der bewegt sich und liegt mal unter der Überschrift)
+  const popup = f.locator('[data-sb-inhalt="formate|pop-up"]:not([data-sb-feld]):not([data-sb-foto]):not(.fo-knoten__a)').first();
   await popup.scrollIntoViewIfNeeded();
   await popup.hover({ position: { x: 10, y: 10 } });
   await f.getByRole('button', { name: 'Ausblenden: bleibt in der Redaktion, erscheint aber nicht auf der Website' }).first().click();
