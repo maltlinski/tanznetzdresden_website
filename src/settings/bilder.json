@@ -62,6 +62,15 @@
     "d820defb-df99-48b9-ada6-0b3fb0795284": {
       "x": 82.48,
       "y": 22.85
+    },
+    "#kopf": {
+      "format": "1/1",
+      "breite": 95,
+      "lage": "links"
+    },
+    "tenza-schmiede-dresden-tanznetzdresden-training-1080x720-1-1-1": {
+      "x": 45.45,
+      "y": 62.93
     }
   }
 }
