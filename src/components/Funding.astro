@@ -4,8 +4,8 @@
  * Förderer stehen in src/settings/verein.json → funders, die Logos in
  * src/assets/foerderer/. Logos stehen auf Weiß – so verlangen es die meisten
  * Gestaltungsvorgaben, und farbige Logos bleiben lesbar.
- * Die Logos teilen sich die ganze Breite in gleich breite Felder mit feinen
- * Trennlinien (am Handy zwei Spalten); das Feld gibt jedem Logo seinen Schutzraum.
+ * Die Logos teilen sich die ganze Breite in gleich breite Felder, ohne Rahmen,
+ * nur mit feinen Trennlinien dazwischen (am Handy zwei Spalten); das Feld gibt jedem Logo seinen Schutzraum.
  * Pflichttexte (notice) werden als echter Text ausgegeben, nicht im Bild.
  */
 import { Image } from 'astro:assets';
@@ -67,11 +67,11 @@ const notices = funders.map((f) => f.notice).filter(Boolean);
     margin: 0 0 18px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.18em;
     text-transform: uppercase; color: var(--magenta-2); white-space: nowrap;
   }
-  /* gleich breite Felder über die ganze Breite; Trennlinien links und oben, die am Rand schneidet overflow ab */
+  /* gleich breite Felder über die ganze Breite, ohne Rahmen: nur Trennlinien zwischen den Logos
+     (links und oben an jedem Feld, die am Rand schneidet overflow ab) */
   .funding__list {
     list-style: none; margin: 0; padding: 0; overflow: hidden;
     display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-    border-block: 1px solid var(--rule);
   }
   .funding__list > li {
     display: flex; align-items: center; justify-content: center; min-height: 112px; padding: 20px clamp(16px, 2.4vw, 36px);
