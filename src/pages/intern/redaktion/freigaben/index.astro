@@ -20,7 +20,8 @@ const personen = jsonImHtml((await getPersonen()).map((p) => ({ id: p.id, name: 
   <p class="i-lead">
     Mitglieder pflegen ihr Profil selbst unter <a href={href('intern/profil/')}>Mein Profil</a>. Auf der Website (Netzwerk,
     Dozent:innen beim Profitraining) erscheint es erst, wenn du es hier freigibst. Neue Fotos brauchen jedes Mal eine
-    Freigabe (Porträt und Galerie), Textänderungen nicht.
+    Freigabe (Porträt und Galerie), Textänderungen nicht. Profilbilder von Mitgliedern ohne öffentliches Profil sehen nur
+    die Mitglieder im internen Bereich; auch sie gibst du hier frei.
   </p>
 
   <div class="i-card" data-no-access hidden>
@@ -64,6 +65,8 @@ const personen = jsonImHtml((await getPersonen()).map((p) => ({ id: p.id, name: 
     photo_pending: string | null;
     /** fehlt, solange Migration 20261020000000_profil_seite.sql nicht eingespielt ist */
     gallery?: GalerieEintrag[];
+    /** kein öffentliches Profil: das Foto ist nur im internen Bereich zu sehen */
+    intern?: boolean;
   }
   type Aktion = 'profil' | 'foto' | 'foto_ablehnen' | 'foto_entfernen' | 'zurueckziehen';
 
@@ -97,7 +100,11 @@ const personen = jsonImHtml((await getPersonen()).map((p) => ({ id: p.id, name: 
     if (error && /gallery/.test(error.message)) ({ data, error } = await abfrage(SPALTEN));
     if (error) return meldung(errorText(error));
     const zeilen = (data ?? []) as unknown as Zeile[];
-    const offen = zeilen.filter((z) => !z.verified || z.photo_pending || wartend(z).length);
+    // Profilbilder nur für den internen Bereich (ohne öffentliches Profil)
+    const intern = await ctx!.sb.from('profiles').select(SPALTEN)
+      .not('photo_pending', 'is', null).or('public_listing.eq.false,slug.is.null').order('display_name');
+    const nurIntern = ((intern.data ?? []) as unknown as Zeile[]).filter((z) => z.photo_pending).map((z) => ({ ...z, intern: true }));
+    const offen = [...zeilen.filter((z) => !z.verified || z.photo_pending || wartend(z).length), ...nurIntern];
     const online = zeilen.filter((z) => z.verified);
     $('[data-offen]').replaceChildren(...offen.map((z) => karte(z, true)));
     $('[data-online]').replaceChildren(...online.map((z) => karte(z, false)));
@@ -156,9 +163,10 @@ const personen = jsonImHtml((await getPersonen()).map((p) => ({ id: p.id, name: 
     const body = h('div', 'fg__body');
     const top = h('div', 'fg__top');
     top.append(h('strong', 'fg__name', z.display_name || 'Ohne Namen'));
-    const neueGalerie = offen ? wartend(z) : [];
+    const neueGalerie = offen && !z.intern ? wartend(z) : [];
     const marken = [
-      !z.verified ? 'Neues Profil' : '',
+      z.intern ? 'Nur intern' : '',
+      !z.verified && !z.intern ? 'Neues Profil' : '',
       offen && z.photo_pending ? 'Neues Foto' : '',
       neueGalerie.length ? `${neueGalerie.length} ${neueGalerie.length === 1 ? 'Galeriefoto' : 'Galeriefotos'}` : '',
       z.is_trainer ? 'Training' : '',
@@ -167,7 +175,9 @@ const personen = jsonImHtml((await getPersonen()).map((p) => ({ id: p.id, name: 
     body.append(top);
 
     const adr = h('p', 'fg__adr');
-    if (z.slug) {
+    if (z.intern) {
+      adr.textContent = 'Kein öffentliches Profil: Das Foto sehen nur Mitglieder im internen Bereich (Mitgliederliste, Ausweis, Open Calls).';
+    } else if (z.slug) {
       const a = h('a', '', `/netzwerk/${z.slug}/`);
       a.href = websiteUrl(`netzwerk/${z.slug}/`);
       a.target = '_blank';
@@ -180,7 +190,7 @@ const personen = jsonImHtml((await getPersonen()).map((p) => ({ id: p.id, name: 
     }
     body.append(adr);
 
-    if (offen) {
+    if (offen && !z.intern) {
       const b = bezug(z);
       body.append(h('p', b.warnung ? 'fg__hinweis fg__hinweis--warn' : 'fg__hinweis', b.text));
       if (z.pronouns) body.append(h('p', 'fg__meta', z.pronouns));
@@ -198,7 +208,7 @@ const personen = jsonImHtml((await getPersonen()).map((p) => ({ id: p.id, name: 
     if (neueGalerie.length) body.append(galerieBlock(z, neueGalerie));
     if (offen) {
       const mitFotos = neueGalerie.length ? 'Profil und Fotos freigeben' : z.photo_pending ? 'Profil und Foto freigeben' : 'Profil freigeben';
-      if (!z.verified) knopf(mitFotos, 'profil', true);
+      if (!z.verified && !z.intern) knopf(mitFotos, 'profil', true);
       else if (z.photo_pending) knopf('Foto freigeben', 'foto', true);
       if (z.photo_pending) knopf('Foto ablehnen', 'foto_ablehnen', false, `Das neue Foto von ${z.display_name} ablehnen? Sag der Person am besten kurz Bescheid, warum.`);
     } else {
@@ -302,8 +312,8 @@ const personen = jsonImHtml((await getPersonen()).map((p) => ({ id: p.id, name: 
       if (fehler) meldung(fehler);
     }
     let text = erledigt[aktion];
-    // ein abgelehntes Foto war nie auf der Website, alles andere ändert sie
-    if (aktion !== 'foto_ablehnen') text += await neubauText();
+    // ein abgelehntes Foto war nie auf der Website, alles andere ändert sie (nur intern: nichts auf der Website)
+    if (aktion !== 'foto_ablehnen' && !z.intern) text += await neubauText();
     meldung(text, 'ok');
     await laden();
   }

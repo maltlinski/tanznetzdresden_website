@@ -35,6 +35,8 @@ interface Gespeichert {
 interface Mitglied {
   id: string; display_name: string; slug: string; verified: boolean; photo_path: string | null; photo_pending: string | null;
   pronouns?: string | null; bio?: string | null; tags?: string[]; is_trainer?: boolean;
+  /** false: kein öffentliches Profil (Profilbild nur für den internen Bereich) */
+  public_listing?: boolean;
 }
 
 /**
@@ -55,7 +57,8 @@ const LOG_DB = () => [
   { id: 2, zeit: vor(45), bereich: 'termine', eintrag: '2026-11-20-studio', titel: 'Studio Round', aktion: 'geaendert', von_name: 'Pia Presse', vorher: { sichtbar: true }, nachher: { sichtbar: false } },
 ];
 
-async function redaktion(page: Page, rolle: 'presse' | 'vorstand' | 'mitglied' = 'presse', mitglieder: Mitglied[] = [], aufrufe: string[] = []) {
+async function redaktion(page: Page, rolle: 'presse' | 'vorstand' | 'mitglied' = 'presse', alleMitglieder: Mitglied[] = [], aufrufe: string[] = []) {
+  let mitglieder = alleMitglieder;
   const gespeichert: Gespeichert[] = [];
   // Die Vorschau daneben zeigt die Website samt Animationen; bei vier Browsern gleichzeitig hielt das die Rechner so
   // beschäftigt, dass das Schließen nach dem Test über 30 Sekunden dauerte. Geprüft werden hier die Formulare.
@@ -77,7 +80,14 @@ async function redaktion(page: Page, rolle: 'presse' | 'vorstand' | 'mitglied' =
     const url = new URL(req.url());
     const json = (body: unknown, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body), headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' } });
     if (req.method() === 'OPTIONS') return json({});
+    // Profilbilder ohne öffentliches Profil (eigene Abfrage der Freigaben)
+    if (url.pathname === '/rest/v1/profiles' && url.searchParams.get('or')?.includes('public_listing.eq.false')) {
+      const intern = alleMitglieder.filter((m) => m.public_listing === false && m.photo_pending);
+      if (req.method() === 'HEAD') return route.fulfill({ status: 200, headers: { 'content-range': `0-0/${intern.length}`, 'Access-Control-Allow-Origin': '*', 'Access-Control-Expose-Headers': 'content-range' } });
+      return json(intern.map((m) => ({ pronouns: null, bio: null, tags: [], is_trainer: false, ...m })));
+    }
     if (url.pathname === '/rest/v1/profiles' && url.searchParams.has('public_listing')) {
+      mitglieder = alleMitglieder.filter((m) => m.public_listing !== false);
       const offen = mitglieder.filter((m) => !m.verified || m.photo_pending).length;
       if (req.method() === 'HEAD') return route.fulfill({ status: 200, headers: { 'content-range': `0-0/${offen}`, 'Access-Control-Allow-Origin': '*', 'Access-Control-Expose-Headers': 'content-range' } });
       return json(mitglieder.map((m) => ({ pronouns: null, bio: null, tags: [], is_trainer: false, ...m })));
@@ -498,6 +508,25 @@ test('Freigaben: Profil mit Foto freigeben, neues Foto ablehnen, Hinweis auf dop
   await expect(page.getByRole('status').filter({ hasText: 'Foto abgelehnt.' })).toBeVisible();
   // ein abgelehntes Foto war nie online: kein Neubau
   expect(aufrufe).toEqual(['freigabe {"person":"u3","aktion":"foto_ablehnen"}', 'löschen ["alt/foto.jpg"]']);
+});
+
+test('Freigaben: Profilbild ohne öffentliches Profil (nur intern) freigeben, ohne Neubau der Website', async ({ page }) => {
+  const aufrufe: string[] = [];
+  await redaktion(page, 'presse', [
+    { id: 'u5', display_name: 'Ida Intern', slug: 'ida-intern', verified: false, photo_path: null, photo_pending: 'u5/neu.jpg', public_listing: false },
+    { id: 'u6', display_name: 'Nora Nichts', slug: 'nora', verified: false, photo_path: null, photo_pending: null, public_listing: false },
+  ], aufrufe);
+  await page.goto('/intern/redaktion/freigaben/');
+  const offen = page.locator('[data-offen] > li');
+  await expect(offen).toHaveCount(1);
+  const ida = offen.filter({ hasText: 'Ida Intern' });
+  await expect(ida.locator('.fg__marke')).toHaveText(['Nur intern', 'Neues Foto']);
+  await expect(ida).toContainText('Das Foto sehen nur Mitglieder im internen Bereich');
+  await expect(ida.getByRole('button', { name: /Profil/ })).toHaveCount(0);
+  await ida.getByRole('button', { name: 'Foto freigeben' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Foto freigegeben.' })).toBeVisible();
+  await expect(page.getByRole('status')).not.toContainText('Website');
+  expect(aufrufe).toEqual(['freigabe {"person":"u5","aktion":"foto"}', 'löschen ["alt/foto.jpg"]']);
 });
 
 test('Freigaben: Zahl der offenen Freigaben auf Übersicht und in der Redaktion', async ({ page }) => {

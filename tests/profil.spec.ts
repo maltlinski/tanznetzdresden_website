@@ -264,6 +264,26 @@ test.describe('Mein Profil und Freigaben', () => {
     expect(alt.privatGespeichert).toEqual([]);
   });
 
+  test('Profilbild auch ohne öffentliches Profil: steht oben, wartet auf Freigabe', async ({ page }) => {
+    const m = await redaktion(page, { profil: { display_name: 'Pia Presse', public_listing: false, photo_path: null, photo_pending: null } });
+    await page.goto('/intern/profil/');
+    await expect(page.locator('[data-public-fields]')).toBeHidden();
+    const feld = page.getByLabel('Profilbild', { exact: true });
+    await expect(feld).toBeVisible();
+    await expect(page.locator('#p-photo-hint')).toContainText('Sehen alle Mitglieder im internen Bereich');
+    // steht vor dem Namen
+    const oben = await page.locator('[data-profile-form] .photo').boundingBox();
+    const name = await page.getByLabel('Name', { exact: true }).boundingBox();
+    expect(oben!.y).toBeLessThan(name!.y);
+    await feld.setInputFiles(FOTOS[0]);
+    await expect(page.locator('[data-profile-msg]')).toHaveText('Foto hochgeladen. Es erscheint, sobald Presse oder Vorstand es freigegeben haben.');
+    expect(m.hochgeladen[0]).toMatch(/^u1\/portrait-\d+\.jpg$/);
+    expect(m.profilGespeichert.at(-1)).toEqual({ photo_pending: m.hochgeladen[0] });
+    await expect(page.locator('[data-photo-wait]')).toBeVisible();
+    // Arbeitsgruppen: Hinweis, wo Mitglieder sie sehen
+    await expect(page.getByRole('link', { name: '„Mitglieder“' })).toHaveAttribute('href', '/intern/mitglieder/');
+  });
+
   test('Freigaben: wartende Galeriefotos freigeben und ablehnen', async ({ page }) => {
     const m = await redaktion(page, {
       freigaben: [

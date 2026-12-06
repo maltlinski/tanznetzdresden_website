@@ -82,6 +82,42 @@ test('Mein Status: Beitrag offen, ohne Daten und ohne Tabelle', async ({ page })
   }
 });
 
+test('Mitglieder: Profilbild auf der Karte, Arbeitsgruppen zum Filtern', async ({ page }) => {
+  await redaktion(page, {
+    profil: lea,
+    verzeichnis: [
+      { id: 'u1', display_name: 'Lea Sommer', role: 'mitglied', ags: ['POP UP', 'Sharing'] },
+      { id: 'm2', display_name: 'Max Muster', role: 'mitglied', ags: ['Sharing'] },
+      { id: 'm3', display_name: 'Ohne Gruppe', role: 'mitglied', ags: [] },
+    ],
+    personen: [{ id: 'm2', photo_path: 'm2/portrait-1.jpg', photo_focus: { 'm2/portrait-1.jpg': '30% 20%' } }],
+  });
+  await page.goto('/intern/mitglieder/');
+  const karten = page.locator('.dir__card');
+  await expect(karten).toHaveCount(3);
+  // freigegebenes Profilbild, sonst Initialen
+  const max = karten.filter({ hasText: 'Max Muster' });
+  await expect(max.locator('.dir__foto img')).toHaveAttribute('src', /profilbilder\/m2\/portrait-1\.jpg$/);
+  await expect(max.locator('.dir__foto img')).toHaveCSS('object-position', '30% 20%');
+  await expect(karten.filter({ hasText: 'Lea Sommer' }).locator('.dir__ini')).toHaveText('LS');
+  await expect(karten.filter({ hasText: 'Lea Sommer' }).locator('.dir__foto img')).toBeHidden();
+
+  // Knöpfe nur für Gruppen, in denen jemand ist, Reihenfolge wie im Profil
+  const wahl = page.locator('[data-dir-ag-wahl] button');
+  await expect(wahl).toHaveText(['Alle', 'POP UP 1', 'Sharing 2']);
+  await wahl.filter({ hasText: 'Sharing' }).click();
+  await expect(wahl.filter({ hasText: 'Sharing' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.dir__card:visible')).toHaveCount(2);
+  await expect(page.locator('[data-dir-ag-info]')).toHaveText('2 Mitglieder in „Sharing“');
+  // AG auf der Karte wählt die Gruppe
+  await max.getByRole('button', { name: 'Sharing' }).click(); // schon gewählt: bleibt
+  await karten.filter({ hasText: 'Lea Sommer' }).getByRole('button', { name: 'POP UP' }).click();
+  await expect(page.locator('.dir__card:visible')).toHaveCount(1);
+  await expect(page.locator('[data-dir-ag-info]')).toHaveText('1 Mitglied in „POP UP“');
+  await wahl.filter({ hasText: 'Alle' }).click();
+  await expect(page.locator('.dir__card:visible')).toHaveCount(3);
+});
+
 test('Mitglieder: Vorstand pflegt die Mitgliedschaft und bucht den Beitrag', async ({ page }) => {
   const m = await redaktion(page, {
     profil: { display_name: 'Vera Vorstand', role: 'vorstand' },

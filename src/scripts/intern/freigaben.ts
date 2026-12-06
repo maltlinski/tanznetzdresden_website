@@ -9,7 +9,10 @@ export async function offeneFreigaben(sb: SupabaseClient): Promise<number> {
   // gallery_offen gibt es ab Migration 20261020000000_profil_seite.sql
   let { count, error } = await zaehlen('verified.eq.false,photo_pending.not.is.null,gallery_offen.eq.true');
   if (error) ({ count, error } = await zaehlen('verified.eq.false,photo_pending.not.is.null'));
-  return error ? 0 : (count ?? 0);
+  // Profilbilder ohne öffentliches Profil (nur für den internen Bereich)
+  const intern = await sb.from('profiles').select('id', { count: 'exact', head: true })
+    .not('photo_pending', 'is', null).or('public_listing.eq.false,slug.is.null');
+  return (error ? 0 : (count ?? 0)) + (intern.error ? 0 : (intern.count ?? 0));
 }
 
 /** Hinweis „n warten auf Freigabe →“ in ein Element schreiben (bleibt versteckt, wenn nichts wartet). */

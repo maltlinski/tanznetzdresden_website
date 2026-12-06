@@ -65,8 +65,9 @@ keine Animationen, der Filmstreifen ist dann eine wischbare Reihe. Code: `src/vi
 Alles außer `name` und `roles` ist freiwillig. In der Redaktion (*Website-Inhalte → Personen*) stehen dieselben Felder.
 
 **2. Selbst gepflegt (interner Bereich):** Mitglieder öffnen *Intern → Mein Profil*, setzen den Haken
-„Öffentliches Profil“, wählen eine Adresse und füllen Tätigkeit, Basis, „In einem Satz“, Text, Schwerpunkte und Porträt
-aus. Aufklappbar darunter: Galerie (bis 12 Fotos, mit Bildunterschrift, Reihenfolge und Darstellung), Arbeiten,
+„Öffentliches Profil“, wählen eine Adresse und füllen Tätigkeit, Basis, „In einem Satz“, Text und Schwerpunkte aus.
+Das Profilbild steht ganz oben im Formular und geht auch ohne öffentliches Profil: Dann sehen es nur die Mitglieder
+im internen Bereich (Mitgliederliste, Seitenleiste, Ausweis, Open Calls); freigegeben wird es wie jedes Porträt. Aufklappbar darunter: Galerie (bis 12 Fotos, mit Bildunterschrift, Reihenfolge und Darstellung), Arbeiten,
 Ausbildung/Sprachen/…, Kontakt (öffentliche E-Mail, offen für, Video) und die englische Fassung.
 
 - **Vorschau daneben** (wie in der Redaktion): Rechts neben dem Formular steht das öffentliche Profil so, wie es auf der
@@ -105,7 +106,8 @@ Ausbildung/Sprachen/…, Kontakt (öffentliche E-Mail, offen für, Video) und di
 - **Presse, Vorstand oder Admin geben frei** (*Intern → Redaktion → Freigaben*). Erst dann erscheint das Profil.
   Ändert eine Person später ihre Adresse, muss neu freigegeben werden. Textänderungen brauchen keine neue Freigabe.
 - **Fotos:** Ein neues Foto wartet auf Freigabe, bis dahin bleibt das bisherige online. Unter *Freigaben* steht
-  „bisher“ neben „neu“. Abgelehnte und ersetzte Fotos werden gelöscht.
+  „bisher“ neben „neu“. Abgelehnte und ersetzte Fotos werden gelöscht. Profilbilder von Mitgliedern ohne
+  öffentliches Profil stehen dort mit „Nur intern“ (nur „Foto freigeben“/„Foto ablehnen“, kein Neubau der Website).
 - **Galerie:** Jedes neue Galeriefoto wartet ebenso auf Freigabe (einzeln oder „Alle Galeriefotos freigeben“). Wird ein
   neues Profil freigegeben, gehen seine Galeriefotos mit online. Bildunterschriften ändern braucht keine neue Freigabe.
   Abgelehnte Fotos werden gelöscht.

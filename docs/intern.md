@@ -168,10 +168,10 @@ und die Prüfseite `/mitglied/pruefen/`.
 
 | Daten | Wer sieht es |
 |---|---|
-| Name, Pronomen, Kurzbio, Website, Instagram, AGs | alle angemeldeten Mitglieder |
+| Name, Pronomen, Kurzbio, Website, Instagram, AGs | alle angemeldeten Mitglieder; *Intern → Mitglieder* zeigt je Karte die AGs und filtert nach Arbeitsgruppe (wer ist in welcher Gruppe) |
 | E-Mail, Telefon | in der Mitgliederliste nur, wenn die Person es freigibt; das Telefon steht in `profil_privat` (lesen: die Person selbst und der Vorstand), nicht in der für alle lesbaren Tabelle `profiles` |
 | `public_listing` | öffentliches Profil gewünscht; erscheint nach Freigabe (`verified`) in der Ansicht `public_profiles` |
-| Porträt (Bucket `profilbilder`) | öffentlich; ein neues Foto (`photo_pending`) erscheint erst nach Freigabe auf der Website. Freigegebene Fotos lassen sich weder überschreiben noch löschen und neu hochladen (erst austragen, dann löschen) |
+| Porträt (Bucket `profilbilder`) | öffentlich; ein neues Foto (`photo_pending`) erscheint erst nach Freigabe – auf der Website nur mit öffentlichem Profil, sonst nur im internen Bereich (Mitgliederliste, Seitenleiste, Ausweis). Freigegebene Fotos lassen sich weder überschreiben noch löschen und neu hochladen (erst austragen, dann löschen) |
 | Dokumente (Bucket `intern`) | Lesen: alle Mitglieder · Hochladen/Löschen: Vorstand |
 | Rolle | ändern kann nur der Vorstand |
 | News (`news_posts`, Bucket `newsbilder`) | Entwürfe: nur Presse/Vorstand/Admin · veröffentlicht: öffentlich über `public_news` |

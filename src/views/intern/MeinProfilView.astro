@@ -16,13 +16,14 @@ import { ANGABEN, GALERIE_LAYOUTS, OFFEN_FUER } from '../../lib/profil-felder';
 
 const lang = getLang(Astro);
 const en = lang === 'en';
+const ziel = (pfad: string) => href(internPfad(lang, pfad));
 const t = tr(lang, {
   de: {
     titel: 'Mein Profil',
     lead: 'Was du hier einträgst, sehen alle angemeldeten Mitglieder. E-Mail und Telefon nur, wenn du sie freigibst. Ein öffentliches Profil auf der Website ist freiwillig.',
     name: 'Name', optional: 'optional', pronomen: 'Pronomen', pronomenBsp: 'z. B. sie/ihr', bio: 'Kurzbio',
     bioHinweis: 'Höchstens 1.200 Zeichen. Woran arbeitest du, was bietest du an? Absätze mit einer Leerzeile trennen.',
-    website: 'Website', telefon: 'Telefon', ags: 'Arbeitsgruppen', sichtbar: 'Für Mitglieder sichtbar',
+    website: 'Website', telefon: 'Telefon', ags: 'Arbeitsgruppen', agsHinweis: 'Sehen alle Mitglieder, nicht auf der Website: wer in welcher Gruppe ist, steht unter', agsLink: '„Mitglieder“', sichtbar: 'Für Mitglieder sichtbar',
     trainer: 'Ich gebe Training (KEEP UP, Workshops)', zeigeMail: 'Meine E-Mail-Adresse für Mitglieder anzeigen',
     zeigeTel: 'Meine Telefonnummer für Mitglieder anzeigen', oeffentlich: 'Öffentliches Profil auf der Website',
     oeffentlichWahl: 'Ich möchte ein öffentliches Profil unter „Netzwerk“ (Name, Kurzbio, Fotos, Arbeiten, Kontakt)',
@@ -30,8 +31,9 @@ const t = tr(lang, {
     taetigkeit: 'Tätigkeit', taetigkeitBsp: 'z. B. Tänzerin und Choreografin', basis: 'Basis', basisBsp: 'z. B. Dresden-Neustadt',
     satz: 'In einem Satz', satzHinweis: 'Steht groß oben auf deinem Profil. Was nach einem Doppelpunkt kommt, wird pink hervorgehoben, z. B. „Ich bringe Tanz an Orte, an denen ihn niemand erwartet: Höfe, Haltestellen, leere Läden.“',
     schwerpunkte: 'Schwerpunkte', schwerpunkteBsp: 'z. B. Choreografie, Contemporary, Somatics', schwerpunkteHinweis: 'Mit Komma trennen, höchstens 6.',
-    keinFoto: 'Kein Foto', wartet: 'Wartet auf Freigabe', portraet: 'Porträt',
-    fotoHinweis: 'JPG, PNG oder WebP, am besten Hochformat. Große Fotos verkleinern wir beim Hochladen, Angaben wie der Aufnahmeort werden entfernt. Nur Fotos, an denen du die Rechte hast. Neue Fotos erscheinen nach der Freigabe durch Presse oder Vorstand, bis dahin bleibt das bisherige.',
+    keinFoto: 'Kein Foto', wartet: 'Wartet auf Freigabe',
+    profilbild: 'Profilbild',
+    fotoHinweis: 'Sehen alle Mitglieder im internen Bereich, mit öffentlichem Profil auch alle auf der Website. Neue Fotos erscheinen nach der Freigabe durch Presse oder Vorstand, bis dahin bleibt das bisherige. JPG, PNG oder WebP, am besten Hochformat. Große Fotos verkleinern wir beim Hochladen, Angaben wie der Aufnahmeort werden entfernt. Nur Fotos, an denen du die Rechte hast.',
     credit: 'Foto: Name der Fotograf:in', fotoWeg: 'Foto entfernen', ausschnitt: 'Ausschnitt wählen',
     neuFehlt: 'Galerie, Arbeiten und weitere Angaben kommen bald dazu. Bis dahin bleibt dein Profil wie bisher.',
     galerie: 'Galerie', galerieHinweis: 'Bis zu 12 Fotos aus deiner Arbeit. Das Porträt steht groß oben, die Galerie darunter. Nur Fotos, an denen du die Rechte hast.',
@@ -48,7 +50,7 @@ const t = tr(lang, {
     lead: 'All logged-in members can see what you enter here. Email and phone only if you share them. A public profile on the website is optional.',
     name: 'Name', optional: 'optional', pronomen: 'Pronouns', pronomenBsp: 'e.g. she/her', bio: 'Short bio',
     bioHinweis: 'Up to 1,200 characters. What are you working on, what do you offer? Separate paragraphs with a blank line. Shown on the German website, and on the English one unless you fill in the English version below.',
-    website: 'Website', telefon: 'Phone', ags: 'Working groups', sichtbar: 'Visible to members',
+    website: 'Website', telefon: 'Phone', ags: 'Working groups', agsHinweis: 'All members can see this, it is not on the website: who is in which group is listed under', agsLink: '“Members”', sichtbar: 'Visible to members',
     trainer: 'I teach (KEEP UP, workshops)', zeigeMail: 'Show my email address to members',
     zeigeTel: 'Show my phone number to members', oeffentlich: 'Public profile on the website',
     oeffentlichWahl: 'I would like a public profile under “Network” (name, short bio, photos, works, contact)',
@@ -56,8 +58,9 @@ const t = tr(lang, {
     taetigkeit: 'Profession', taetigkeitBsp: 'e.g. Dancer and choreographer', basis: 'Based in', basisBsp: 'e.g. Dresden-Neustadt',
     satz: 'In one sentence', satzHinweis: 'Shown large at the top of your profile. Whatever follows a colon is highlighted in pink, e.g. “I bring dance to places where nobody expects it: courtyards, tram stops, empty shops.”',
     schwerpunkte: 'Focus', schwerpunkteBsp: 'e.g. Choreography, Contemporary, Somatics', schwerpunkteHinweis: 'Separate with commas, up to 6.',
-    keinFoto: 'No photo', wartet: 'Waiting for approval', portraet: 'Portrait',
-    fotoHinweis: 'JPG, PNG or WebP, portrait format works best. We shrink large photos when uploading and remove details such as the location. Only photos you hold the rights to. New photos appear once the press team or the board has approved them; until then the previous one stays.',
+    keinFoto: 'No photo', wartet: 'Waiting for approval',
+    profilbild: 'Profile picture',
+    fotoHinweis: 'All members see it in the members area, and with a public profile everyone on the website. New photos appear once the press team or the board has approved them; until then the previous one stays. JPG, PNG or WebP, portrait format works best. We shrink large photos when uploading and remove details such as the location. Only photos you hold the rights to.',
     credit: 'Photo: name of the photographer', fotoWeg: 'Remove photo', ausschnitt: 'Choose crop',
     neuFehlt: 'Gallery, works and more details are coming soon. Until then your profile stays as it is.',
     galerie: 'Gallery', galerieHinweis: 'Up to 12 photos of your work. The portrait is shown large at the top, the gallery below. Only photos you hold the rights to.',
@@ -77,6 +80,25 @@ const t = tr(lang, {
   <div class="r-split">
   <div class="i-card">
     <form class="i-form profile" data-profile-form>
+      <div class="photo">
+        <div class="photo__box">
+          <div class="photo__preview" data-photo-preview><span>{t.keinFoto}</span></div>
+          <span class="photo__wait" data-photo-wait hidden>{t.wartet}</span>
+          <button type="button" class="photo__ausschnitt" data-photo-ausschnitt hidden>{t.ausschnitt}</button>
+        </div>
+        <div class="photo__controls">
+          <div class="i-field">
+            <label for="p-photo">{t.profilbild}</label>
+            <input id="p-photo" type="file" accept="image/jpeg,image/png,image/webp" data-photo-input aria-describedby="p-photo-hint" />
+            <span class="i-hint" id="p-photo-hint">{t.fotoHinweis}</span>
+          </div>
+          <div class="i-field">
+            <label for="p-credit">{t.credit}</label>
+            <input id="p-credit" name="photo_credit" maxlength="80" />
+          </div>
+          <button type="button" class="i-linkbtn" data-photo-remove hidden>{t.fotoWeg}</button>
+        </div>
+      </div>
       <div class="i-field">
         <label for="p-name">{t.name}</label>
         <input id="p-name" name="display_name" required maxlength="80" autocomplete="name" />
@@ -109,6 +131,7 @@ const t = tr(lang, {
             <label class="i-check"><input type="checkbox" name="ags" value={ag.name} />{ag.name}</label>
           ))}
         </div>
+        <span class="i-hint">{t.agsHinweis} <a href={ziel('mitglieder/')}>{t.agsLink}</a>.</span>
       </fieldset>
       <fieldset class="i-fieldset">
         <legend class="i-legend">{t.sichtbar}</legend>
@@ -147,26 +170,6 @@ const t = tr(lang, {
             <input id="p-tags" name="tags" placeholder={t.schwerpunkteBsp} aria-describedby="p-tags-hint" />
             <span class="i-hint" id="p-tags-hint">{t.schwerpunkteHinweis}</span>
           </div>
-          <div class="photo">
-            <div class="photo__box">
-              <div class="photo__preview" data-photo-preview><span>{t.keinFoto}</span></div>
-              <span class="photo__wait" data-photo-wait hidden>{t.wartet}</span>
-              <button type="button" class="photo__ausschnitt" data-photo-ausschnitt hidden>{t.ausschnitt}</button>
-            </div>
-            <div class="photo__controls">
-              <div class="i-field">
-                <label for="p-photo">{t.portraet}</label>
-                <input id="p-photo" type="file" accept="image/jpeg,image/png,image/webp" data-photo-input aria-describedby="p-photo-hint" />
-                <span class="i-hint" id="p-photo-hint">{t.fotoHinweis}</span>
-              </div>
-              <div class="i-field">
-                <label for="p-credit">{t.credit}</label>
-                <input id="p-credit" name="photo_credit" maxlength="80" />
-              </div>
-              <button type="button" class="i-linkbtn" data-photo-remove hidden>{t.fotoWeg}</button>
-            </div>
-          </div>
-
           <p class="i-msg" data-neu-fehlt hidden>{t.neuFehlt}</p>
           <div class="mehr" data-neu-bereich>
             <details class="klapp" data-klapp="galerie">
@@ -456,8 +459,8 @@ const t = tr(lang, {
       if (fokusJe) await fokusSpeichern(path, fokusText((await vorschlagBerechnen(file)).fokus));
       showPhoto();
       showMessage(msg, t(
-        'Foto hochgeladen. Auf der Website erscheint es, sobald Presse oder Vorstand es freigegeben haben.',
-        'Photo uploaded. It appears on the website as soon as the press team or the board has approved it.',
+        'Foto hochgeladen. Es erscheint, sobald Presse oder Vorstand es freigegeben haben.',
+        'Photo uploaded. It appears as soon as the press team or the board has approved it.',
       ), 'ok');
       if (fokusJe) await portraetZuschneiden(lokal, true);
       URL.revokeObjectURL(lokal);
@@ -502,7 +505,7 @@ const t = tr(lang, {
       const path = pendingPath ?? photoPath;
       const frage = pending
         ? t('Das neue Foto verwerfen?', 'Discard the new photo?')
-        : t('Foto wirklich entfernen? Es verschwindet auch von der Website.', 'Really remove the photo? It will also disappear from the website.');
+        : t('Foto wirklich entfernen? Es verschwindet auch aus dem internen Bereich und von der Website.', 'Really remove the photo? It will also disappear from the members area and the website.');
       if (!path || !confirm(frage)) return;
       const { error } = await ctx.sb.from('profiles').update(pending ? { photo_pending: null } : { photo_path: null }).eq('id', ctx.user.id);
       if (error) return showMessage(msg, errorText(error));
@@ -644,6 +647,9 @@ const t = tr(lang, {
   .opt { color: var(--ink-muted); font-weight: 500; letter-spacing: 0.1em; margin-left: 6px; }
   :global(.i-fieldset) { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; }
   :global(.i-fieldset legend) { margin-bottom: 10px; }
+  .photo { padding-bottom: 22px; border-bottom: 1px solid var(--rule); }
+  .i-hint a { color: var(--purple); text-decoration: underline; text-decoration-color: var(--magenta); text-underline-offset: 3px; }
+  .i-hint a:hover { color: var(--magenta-2); }
   .ags { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px 20px; }
   .public { padding-top: 22px; border-top: 1px solid var(--rule); }
   .public__fields { display: grid; gap: 18px; margin-top: 8px; }
@@ -660,6 +666,7 @@ const t = tr(lang, {
   .photo__preview :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .photo__preview--knopf { cursor: pointer; }
   .photo__controls { display: grid; gap: 14px; align-content: start; }
+  .photo__controls .i-linkbtn { justify-self: start; }
   .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
   .i-field textarea.kurz { min-height: 0; }
   .mehr { display: grid; gap: 0; border-top: 1px solid var(--rule); }

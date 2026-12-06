@@ -157,7 +157,12 @@ export async function redaktion(page: Page, o: MockOptionen = {}): Promise<Mock>
       const ids = url.searchParams.get('id')?.match(/^in\.\((.*)\)$/)?.[1].split(',');
       if (ids) return json([profil, ...(o.personen ?? [])].filter((p) => ids.includes(String(p.id))));
       // eigenes Profil (id=eq.u1, auch per maybeSingle als Liste), sonst die Liste für die Freigaben
-      if (o.freigaben && url.searchParams.get('id') !== 'eq.u1') return json(o.freigaben);
+      if (o.freigaben && url.searchParams.get('id') !== 'eq.u1') {
+        // Profilbilder nur für den internen Bereich (ohne öffentliches Profil) kommen mit eigener Abfrage
+        const nurIntern = (z: Record<string, unknown>) => z.public_listing === false;
+        if (url.searchParams.get('or')?.includes('public_listing.eq.false')) return json(o.freigaben.filter((z) => nurIntern(z) && z.photo_pending));
+        return json(o.freigaben.filter((z) => !nurIntern(z)));
+      }
       return json(einzeln ? profil : [profil]);
     }
     if (url.pathname === '/rest/v1/profil_privat') {
