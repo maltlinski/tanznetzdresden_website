@@ -72,5 +72,21 @@
       "x": 45.45,
       "y": 62.93
     }
+  },
+  "spenden/": {
+    "ensemble-curtain-call": {
+      "x": 48.31,
+      "y": 77.21
+    }
+  },
+  "verein/": {
+    "#haltung": {
+      "format": "21/9",
+      "lage": "rechts"
+    },
+    "714bcae3-8ec2-4dd5-8614-17f53c65e3a2": {
+      "x": 48.5,
+      "y": 68.62
+    }
   }
 }
