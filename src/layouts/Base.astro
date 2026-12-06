@@ -27,6 +27,7 @@ import { token } from '../lib/tokens';
 import { jsonImHtml } from '../lib/json-im-html';
 import bilder from '../settings/bilder.json';
 import { bildStilCss, seitenPfad, type BildStile } from '../lib/bild-stil';
+import { testlauf } from '../lib/testlauf';
 
 export interface Alternates { de?: string | null; en?: string | null }
 
@@ -76,7 +77,8 @@ const jsonLd = {
     addressCountry: 'DE',
   },
 };
-const bildCss = bildStilCss((bilder as unknown as BildStile)[seitenPfad(Astro.url.pathname, import.meta.env.BASE_URL, (p) => pfadIn(p, 'de'))]);
+// im Testlauf ohne die Einstellungen der Redaktion (fester Stand, src/lib/testlauf.ts)
+const bildCss = testlauf ? '' : bildStilCss((bilder as unknown as BildStile)[seitenPfad(Astro.url.pathname, import.meta.env.BASE_URL, (p) => pfadIn(p, 'de'))]);
 ---
 <!doctype html>
 <html lang={htmlLang[lang as Lang]} data-consent-version={CONSENT_VERSION}>

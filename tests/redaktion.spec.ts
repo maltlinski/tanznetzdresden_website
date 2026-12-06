@@ -18,6 +18,9 @@ const SB = supabase.url.replace(/\/+$/, '');
 const ref = new URL(SB).hostname.split('.')[0];
 const ERLAUBT = /^(src\/content\/.+\.(md|ya?ml)|src\/settings\/[a-z0-9-]+\.json|src\/assets\/(photos|personen|foerderer)\/[^/]+\.(jpe?g|png|webp)|public\/downloads\/[^/]+\.pdf)$/;
 
+/** Dateiinhalt für die Redaktion; Fotoeinstellungen wie im Testlauf leer (die Redaktion ändert sie laufend) */
+const inhalt = (p: string): Buffer => (p === 'src/settings/bilder.json' ? Buffer.from('{}\n') : readFileSync(p));
+
 function alleDateien(dir: string): string[] {
   return readdirSync(dir).flatMap((n) => {
     const p = join(dir, n);
@@ -112,14 +115,14 @@ async function redaktion(page: Page, rolle: 'presse' | 'vorstand' | 'mitglied' =
       const body = req.postDataJSON();
       switch (body.aktion) {
         case 'stand':
-          return json({ head: 'h1', rolle, name: 'Pia Presse', dateien: dateien.map((p) => ({ pfad: p, sha: sha(readFileSync(p)), groesse: statSync(p).size })) });
+          return json({ head: 'h1', rolle, name: 'Pia Presse', dateien: dateien.map((p) => ({ pfad: p, sha: sha(inhalt(p)), groesse: inhalt(p).length })) });
         case 'lesen':
           return json({
             head: 'h1',
-            dateien: Object.fromEntries((body.pfade as string[]).map((p) => [p, dateien.includes(p) ? { sha: sha(readFileSync(p)), text: readFileSync(p, 'utf8') } : null])),
+            dateien: Object.fromEntries((body.pfade as string[]).map((p) => [p, dateien.includes(p) ? { sha: sha(inhalt(p)), text: inhalt(p).toString('utf8') } : null])),
           });
         case 'datei':
-          return json({ sha: sha(readFileSync(body.pfad)), base64: readFileSync(body.pfad).toString('base64') });
+          return json({ sha: sha(inhalt(body.pfad)), base64: inhalt(body.pfad).toString('base64') });
         case 'status':
           return json({
             website: { status: 'completed', ergebnis: 'success', zeit: '2026-10-13T10:00:00Z', url: '', commit: 'h1' },
@@ -1011,10 +1014,9 @@ test('Auf der Seite bearbeiten: Fotos frei formatieren (erweitert)', async ({ pa
   const f = page.frameLocator('.sb__buehne iframe');
   await expect(sb.locator('[data-sb-zahl]')).toContainText('Inhalte');
   await sb.getByRole('button', { name: 'Fotos formatieren' }).click();
-  // ein Foto der Seite, das noch nicht formatiert ist (die Redaktion tauscht Fotos und formatiert selbst)
-  const schon = Object.keys(JSON.parse(readFileSync('src/settings/bilder.json', 'utf8'))['formate/'] ?? {});
-  const stamm = await f.locator('img[data-sb-foto]').evaluateAll((imgs, schon) =>
-    imgs.map((i) => (i.getAttribute('data-sb-foto') ?? '').replace(/\.[^.]+$/, '')).find((n) => n && !schon.includes(n))!, schon);
+  // irgendein Foto der Seite (im Testlauf ohne Einstellungen der Redaktion)
+  const stamm = await f.locator('img[data-sb-foto]').evaluateAll((imgs) =>
+    imgs.map((i) => (i.getAttribute('data-sb-foto') ?? '').replace(/\.[^.]+$/, '')).find(Boolean)!);
   const foto = f.locator(`img[src*="/${stamm}."]`).first();
   await foto.scrollIntoViewIfNeeded();
   const box = (await foto.boundingBox())!;
