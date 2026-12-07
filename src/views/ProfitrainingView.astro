@@ -2,8 +2,8 @@
 /**
  * KEEP UP · Profitraining (Entwürfe design/entwuerfe/2026-10-profitraining/, Farben und Kopf 2026-12-keep-up/).
  * Eigenes Farbschema wie die Instagram-Poster (Verlaufsfeld, Tokens --ku-* in overrides.css) – nur auf dieser Seite,
- * auch für die Kopfleiste. Kopf so hoch wie überall (--buehne-h) mit Dozent:in der Woche auf dem Foto, darunter der
- * Monatsplan mit der nächsten Einheit, Monatskalender, Dozent:innen als laufendes Foto-Mosaik, Infos, Mitglieds-Band.
+ * auch für die Kopfleiste. Kopf so hoch wie überall (--buehne-h, auch auf dem Handy) mit Dozent:in der Woche auf dem
+ * Foto, darunter Monatskalender, Dozent:innen als laufendes Foto-Mosaik, Infos, Mitglieds-Band.
  */
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
@@ -39,13 +39,7 @@ const t = {
   ...tr(lang, { de: { filter: 'Nach Dozent:in filtern' }, en: { filter: 'Filter by teacher' } }),
 };
 
-// Nächste Einheit beim Build (der Kalender rechnet im Browser mit dem heutigen Datum nach)
-const nk = Object.keys(days).find((d) => d >= todayKey());
-const ne = nk ? days[nk][0] : undefined;
-const nd = nk ? new Date(`${nk}T00:00:00Z`) : undefined;
 const f = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(dateLocale[lang], { ...o, timeZone: 'UTC' });
-const nextDate = nd ? `${f({ weekday: 'short' }).format(nd).replace('.', '')} · ${f({ day: 'numeric', month: 'long' }).format(nd)}` : '';
-const nextInfo = ne ? [ne.title, ne.sub].filter(Boolean).join(' · ') : '';
 const [feeA, feeB] = verein.training.fee.split('/').map((x) => x.trim());
 
 // Liste für Browser ohne JavaScript
@@ -56,7 +50,7 @@ const wochen = dozentinnen
   .filter(({ w }) => w[1] >= today)
   .sort((a, b) => a.w[0].localeCompare(b.w[0]));
 
-// Monatsplan wie auf dem Monatsposter: alle Trainingswochen des Monats, in dem die laufende oder nächste Woche liegt
+// Laufende oder nächste Trainingswoche: Dozent:in auf dem Kopffoto, Monat im Kopf wie auf dem Monatsposter
 const utc = (iso: string) => new Date(`${iso}T00:00:00Z`);
 const alleWochen = dozentinnen.flatMap((d) => d.weeks.map((w) => ({ w, d }))).sort((a, b) => a.w[0].localeCompare(b.w[0]));
 const aktuell = alleWochen.find(({ w }) => w[1] >= today);
@@ -64,13 +58,7 @@ const jetzt = !!aktuell && aktuell.w[0] <= today;
 const planMonat = aktuell ? (jetzt ? today : aktuell.w[0]).slice(0, 7) : '';
 const kurz = new Intl.DateTimeFormat(dateLocale[lang], { day: '2-digit', month: '2-digit', timeZone: 'UTC' });
 const wocheDatum = ([a, b]: [string, string]) => (a === b ? kurz.format(utc(a)) : kurz.formatRange(utc(a), utc(b)));
-const plan = alleWochen
-  .filter(({ w }) => w[0].slice(0, 7) === planMonat || w[1].slice(0, 7) === planMonat)
-  .map(({ w, d }, i) => ({ nr: i + 1, name: d.name, datum: wocheDatum(w), vorbei: w[1] < today, jetzt: w[0] <= today && w[1] >= today }));
-// Verlaufsfeld läuft vom Kopf in den Monatsplan; der Keil schließt es unten ab
-const mitPlan = plan.length > 0 || !!ne;
 const monat = planMonat ? f({ month: 'long' }).format(utc(`${planMonat}-01`)) : '';
-const jahr = planMonat.slice(0, 4);
 const workshops = Object.entries(days).flatMap(([date, list]) =>
   list.filter((e) => e.color === 'magenta' && date >= today).map((e) => ({ date, e })),
 );
@@ -101,45 +89,8 @@ const workshops = Object.entries(days).flatMap(([date, list]) =>
         )}
       </div>
     </div>
-    {!mitPlan && <KeilBar color="var(--purple)" class="ku-hero__keil" />}
+    <KeilBar color="var(--purple)" class="ku-hero__keil" />
   </section>
-
-  {mitPlan && (
-    <section class="ku-plan ku-mesh" aria-labelledby="ku-plan-h">
-      <div class="wrap">
-        <div class="ku-plan__panel" data-sb-quelle="kalender">
-          <div class="ku-plan__kopf">
-            <h2 id="ku-plan-h" class="ku-plan__k">KEEP UP{monat && ` · ${monat} ${jahr}`}</h2>
-            <a href="#kalender" class="ku-plan__alle">{t.planAlle}</a>
-          </div>
-          {plan.length > 0 && (
-            <ol class="ku-plan__liste">
-              {plan.map((r) => (
-                <li class:list={['ku-plan__woche', r.vorbei && 'ist-vorbei', r.jetzt && 'ist-jetzt']} aria-current={r.jetzt ? 'true' : undefined}>
-                  <span class="ku-plan__nr"><span class="ku-plan__sq" aria-hidden="true"></span>{t.planWoche} {r.nr}:</span>
-                  <span class="ku-plan__wer">
-                    <span class="ku-plan__name">{r.name}</span>
-                    <span class="ku-plan__datum datum">{r.datum}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-          )}
-          <div class="ku-plan__next" data-next-unit hidden={!ne}>
-            <span class="ku-plan__next-k"><span aria-hidden="true">+++ </span>{t.next}<span aria-hidden="true"> +++</span></span>
-            <span class="ku-plan__next-z">
-              <span class="datum" data-next-date>{nextDate}</span>
-              <span class="ku-plan__punkt" aria-hidden="true">·</span>
-              <span class="datum" data-next-time>{ne?.time}</span>
-              <span class="ku-plan__punkt" aria-hidden="true">·</span>
-              <span data-next-info>{nextInfo}</span>
-            </span>
-          </div>
-        </div>
-      </div>
-      <KeilBar color="var(--purple)" class="ku-plan__keil" />
-    </section>
-  )}
 
   <Kalender
     days={days}
@@ -216,20 +167,6 @@ const workshops = Object.entries(days).flatMap(([date, list]) =>
   import { SplitText } from 'gsap/SplitText';
   import { gsap, EASE, motionOk } from '../scripts/gsap';
 
-  // Touch-Geräte (Verlaufsfeld nicht fest zum Fenster): Kopf und Monatsplan teilen sich ein Feld, ohne Kante dazwischen
-  const kopf = document.querySelector<HTMLElement>('.ku-hero');
-  const planEl = document.querySelector<HTMLElement>('.ku-plan');
-  if (kopf && planEl && matchMedia('(hover: none)').matches) {
-    const feld = () => {
-      const h = kopf.offsetHeight;
-      const gesamt = h + planEl.offsetHeight;
-      for (const el of [kopf, planEl]) el.style.backgroundSize = `100% ${gesamt}px`;
-      planEl.style.backgroundPosition = `0 ${-h}px`;
-    };
-    new ResizeObserver(feld).observe(document.body);
-    feld();
-  }
-
   // Kopfzeile: Buchstaben steigen aus einer Maske auf (Entwurf: SplitText)
   if (motionOk()) {
     gsap.registerPlugin(SplitText);
@@ -251,7 +188,7 @@ const workshops = Object.entries(days).flatMap(([date, list]) =>
 
 <style>
   /* KEEP UP: Verlaufsfeld wie auf den Instagram-Postern (Tokens --ku-* in overrides.css). Am Bildschirm steht es fest
-     zum Fenster, so laufen Kopfleiste, Kopf und Monatsplan ohne Kante ineinander; auf Touch-Geräten (kein „fixed“)
+     zum Fenster, so laufen Kopfleiste und Kopf ohne Kante ineinander; auf Touch-Geräten (kein „fixed“)
      bekommt jede Fläche ihr eigenes Feld. */
   .ku-mesh { background-color: var(--ku-grund); background-image: var(--ku-mesh); background-attachment: fixed; background-size: 100vw 100vh; }
   @media (hover: none) { .ku-mesh { background-attachment: scroll; background-size: auto; } }
@@ -279,7 +216,7 @@ const workshops = Object.entries(days).flatMap(([date, list]) =>
   :global(body:has(.ku-hero) .site-header__right),
   :global(body:has(.ku-hero) .site-header__mehr) { border-color: var(--ku-rule); }
 
-  /* so hoch wie der Kopf der Startseite (--buehne-h) */
+  /* so hoch wie alle Köpfe (--buehne-h) */
   .ku-hero { position: relative; display: flex; flex-direction: column; min-height: var(--buehne-h); color: var(--purple); overflow: hidden; }
   /* Netz im Kopf: hell auf dem Verlaufsfeld */
   .ku-hero :global(.kn line) { stroke: #fff; }
@@ -322,38 +259,15 @@ const workshops = Object.entries(days).flatMap(([date, list]) =>
   .ku-hero__woche-name { font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 3vw, 42px); line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
   .ku-hero__woche-datum { font-weight: 600; font-size: clamp(18px, 1.8vw, 24px); line-height: 1.1; }
   .ku-hero :global(.ku-hero__keil) { position: absolute; left: 0; bottom: 0; width: 34%; }
-
-  /* Monatsplan wie die Box auf dem Monatsposter */
-  .ku-plan { position: relative; color: var(--purple); padding-bottom: clamp(64px, 7vw, 96px); }
-  .ku-plan__panel { background: var(--ku-panel); padding: clamp(24px, 3vw, 44px) clamp(20px, 3.4vw, 52px); }
-  .ku-plan__kopf {
-    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px;
-    padding-bottom: 18px; margin-bottom: 8px; border-bottom: 1.5px solid rgba(46, 26, 77, 0.28);
+  /* Handy und Tablet (eine Spalte): Kopf bleibt so hoch wie überall, das Foto füllt den Platz unter dem Text */
+  @media (max-width: 999px) {
+    .ku-hero__grid { display: flex; flex-direction: column; gap: 28px; }
+    .ku-hero__photo { flex: 1 1 0; min-height: 140px; max-height: none; max-width: none; aspect-ratio: auto; }
+    .ku-hero__woche { padding-top: 40px; padding-bottom: 20px; gap: 4px; }
+    .ku-hero__monat { margin-bottom: 20px; }
+    .ku-hero__lead { margin-bottom: 24px; }
+    .ku-hero__partner { margin-top: 18px; }
   }
-  .ku-plan__k, .ku-plan__alle { font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--purple); margin: 0; }
-  .ku-plan__alle:hover { color: var(--magenta); }
-  .ku-plan__liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 0 clamp(28px, 4vw, 64px); }
-  .ku-plan__woche {
-    display: grid; grid-template-columns: clamp(104px, 10vw, 148px) minmax(0, 1fr); gap: 4px 16px; align-items: baseline;
-    padding: 16px 0; border-bottom: 1px solid rgba(46, 26, 77, 0.14);
-  }
-  .ku-plan__woche.ist-vorbei { opacity: 0.55; }
-  .ku-plan__nr { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 800; font-size: clamp(18px, 1.9vw, 26px); letter-spacing: -0.02em; white-space: nowrap; }
-  .ku-plan__sq { flex: none; width: 9px; height: 9px; background: var(--purple); }
-  .ist-jetzt .ku-plan__sq { background: var(--magenta); }
-  .ku-plan__wer { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .ku-plan__name { font-family: var(--font-display); font-weight: 800; font-size: clamp(20px, 2.1vw, 30px); line-height: 1.05; letter-spacing: -0.025em; text-wrap: balance; }
-  .ku-plan__datum { font-weight: 600; font-size: clamp(15px, 1.4vw, 19px); }
-  .ku-plan__next { margin-top: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
-  .ku-plan__next[hidden] { display: none; }
-  .ku-plan__next-k { font-family: var(--font-display); font-weight: 800; font-size: clamp(22px, 2.6vw, 36px); letter-spacing: -0.01em; text-transform: uppercase; }
-  .ku-plan__next-z {
-    display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 10px;
-    font-family: var(--font-display); font-weight: 700; font-size: clamp(16px, 1.6vw, 22px);
-  }
-  .ku-plan__next-z .datum { font-weight: 600; }
-  .ku-plan__next-z [data-next-time]:empty, .ku-plan__next-z [data-next-time]:empty + .ku-plan__punkt { display: none; }
-  .ku-plan :global(.ku-plan__keil) { position: absolute; left: 0; bottom: 0; width: 34%; }
 
   /* Linien im Farbverlauf von KEEP UP: Tagesansicht im Kalender und Infos */
   :global(#kalender .kcal__panel), .ku-info { border-top: 4px solid transparent; border-image: var(--ku-linie) 1; }

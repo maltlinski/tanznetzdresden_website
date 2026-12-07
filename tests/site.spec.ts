@@ -813,7 +813,6 @@ test('Profitraining: Kalender mit Tagesansicht, Monaten und Filter nach Dozent:i
   // nächster Trainingstag ist vorgewählt
   await expect(tagKnopf(page, ERSTER.datum)).toHaveAttribute('aria-pressed', 'true');
   await expect(cal.locator('[data-kcal-items]')).toContainText(dozentin(ERSTER));
-  await expect(page.locator('[data-next-date]')).toHaveText(new RegExp(`^\\p{L}{2} · ${tagLabel(ERSTER.datum)}$`, 'u'));
 
   // Tag wählen: ein Trainingstag desselben Monats mit einer anderen Dozent:in
   const anderer = TAGE.find((t) => t.datum.slice(0, 7) === ERSTER.datum.slice(0, 7) && t.keys[0] !== ERSTER.keys[0]);
@@ -841,29 +840,39 @@ test('Profitraining: Kalender mit Tagesansicht, Monaten und Filter nach Dozent:i
   if (await fremd.count()) await expect(fremd).toBeDisabled();
 });
 
-test('Profitraining: eigenes Farbschema, Monatsplan und Dozent:in der Woche im Kopf', async ({ page }) => {
+test('Profitraining: eigenes Farbschema und Dozent:in der Woche im Kopf, kein Monatsplan darunter', async ({ page }) => {
   await openTraining(page);
   // Verlaufsfeld nur auf dieser Seite, auch in der Kopfleiste (Höhe wie überall)
   const leiste = async () => page.locator('.site-header').evaluate((e) => [getComputedStyle(e).backgroundImage, Math.round(e.getBoundingClientRect().height)] as const);
   const [bildKu, hoeheKu] = await leiste();
   expect(bildKu).toContain('radial-gradient');
   await expect(page.locator('.ku-hero')).toHaveClass(/kopf/);
-  ohneTraining();
-  // Monatsplan: Wochen mit Name und Datum (Datumsschrift), nächste Einheit mit Uhrzeit
-  const wochen = page.locator('.ku-plan__woche');
-  expect(await wochen.count()).toBeGreaterThan(0);
-  await expect(wochen.first().locator('.ku-plan__name')).not.toBeEmpty();
-  await expect(wochen.first().locator('.datum')).toHaveText(/\d{2}[./]\d{2}/);
-  await expect(page.locator('.ku-plan [data-next-time]')).toHaveText(/\d{1,2}:\d{2}/);
-  await expect(page.locator('.ku-plan [data-next-info]')).not.toContainText(/\d{1,2}:\d{2}/);
-  await expect(page.locator('.ku-plan__k')).toHaveText(/^KEEP UP · \p{L}+ \d{4}$/u);
-  await expect(page.locator('.ku-hero__monat')).toBeVisible();
-  // auf dem Kopffoto: Dozent:in der laufenden oder nächsten Woche
-  await expect(page.locator('.ku-hero__woche-name')).not.toBeEmpty();
+  // auf Wunsch entfernt: der Kasten mit Wochenplan und nächster Einheit unter dem Kopf
+  await expect(page.locator('.ku-plan, [data-next-unit]')).toHaveCount(0);
   await page.goto('/verein/');
   const [bildAndere, hoeheAndere] = await leiste();
   expect(bildAndere).toBe('none');
   expect(hoeheKu).toBe(hoeheAndere);
+  ohneTraining();
+  await page.goto('/profitraining/');
+  await expect(page.locator('.ku-hero__monat')).toBeVisible();
+  // auf dem Kopffoto: Dozent:in der laufenden oder nächsten Woche
+  await expect(page.locator('.ku-hero__woche-name')).not.toBeEmpty();
+});
+
+test('Profitraining: Kopf so hoch wie auf den anderen Seiten, auch auf dem Handy', async ({ page }) => {
+  for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1440, height: 900 }]) {
+    await page.setViewportSize(viewport);
+    const hoehe = async (pfad: string) => {
+      await page.goto(pfad);
+      return page.locator('.kopf').first().evaluate((e) => Math.round(e.getBoundingClientRect().height));
+    };
+    expect(await hoehe('/profitraining/'), `${viewport.width} px breit`).toBe(await hoehe('/verein/'));
+    await page.goto('/profitraining/');
+    // Foto bleibt im Kopf sichtbar (mindestens so hoch, dass Dozent:in der Woche darauf Platz hat)
+    const foto = await page.locator('.ku-hero__photo').boundingBox();
+    expect(foto!.height).toBeGreaterThanOrEqual(140);
+  }
 });
 
 test('Profitraining: Workshop im Kalender führt zur Terminseite', async ({ page }) => {
