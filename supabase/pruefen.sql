@@ -72,6 +72,8 @@ begin
       ('profilbilder', b || '/neu-verworfen.jpg', b);
     insert into public.mitgliedschaften (person, nummer, bezahlt_bis) values (b, 'PRUEFUNG-B', extract(year from current_date)::int);
     perform public.mitgliedsantrag_stellen('Prüfung Antrag', 'pruefung-antrag@example.invalid');
+    insert into public.feedback (person, art, seite, text, foto) values (b, 'fehler', 'termine/', 'Prüfung: Rückmeldung von B', b || '/bildschirm.jpg');
+    insert into storage.objects (bucket_id, name, owner) values ('feedback', b || '/bildschirm.jpg', b);
 
     -- als Mitglied A ------------------------------------------------------
     perform set_config('request.jwt.claim.sub', a::text, true);
@@ -131,6 +133,33 @@ begin
     liste := liste || text 'Termine im internen Bereich sieht nur die Redaktion';
     ergebnisse := ergebnisse || case when n = 0 then 'ok' else 'FEHLER: ' || n || ' Termine lesbar' end;
 
+    -- Feedback (Migration 20261208000000) -----------------------------------
+    select count(*) into n from public.feedback where person <> a;
+    liste := liste || text 'Feedback: fremde Rückmeldungen sind nicht lesbar';
+    ergebnisse := ergebnisse || case when n = 0 then 'ok' else 'FEHLER: ' || n || ' fremde Rückmeldungen lesbar' end;
+
+    select count(*) into n from storage.objects where bucket_id = 'feedback' and name like b || '/%';
+    liste := liste || text 'Feedback: fremde Bildschirmfotos sind nicht sichtbar';
+    ergebnisse := ergebnisse || case when n = 0 then 'ok' else 'FEHLER: ' || n || ' fremde Fotos sichtbar' end;
+
+    insert into public.feedback (art, text, status, antwort) values ('idee', 'Prüfung: Rückmeldung von A', 'erledigt', 'selbst beantwortet')
+      returning status || '|' || antwort into wert;
+    liste := liste || text 'Feedback: eigene Rückmeldung startet als „neu“ ohne Antwort';
+    ergebnisse := ergebnisse || case when wert = 'neu|' then 'ok' else 'FEHLER: gespeichert als ' || wert end;
+
+    ok := false;
+    begin
+      insert into public.feedback (person, art, text) values (b, 'lob', 'Prüfung: im Namen von B');
+    exception when others then ok := true;
+    end;
+    liste := liste || text 'Feedback: nicht im Namen anderer schreiben';
+    ergebnisse := ergebnisse || case when ok then 'ok' else 'FEHLER: Rückmeldung im Namen von B gespeichert' end;
+
+    update public.feedback set status = 'erledigt' where person = a;
+    get diagnostics n = row_count;
+    liste := liste || text 'Feedback: Status setzt nur die Redaktion';
+    ergebnisse := ergebnisse || case when n = 0 then 'ok' else 'FEHLER: Mitglied hat den Status gesetzt' end;
+
     -- als Mitglied B (freigegebenes Foto) -----------------------------------
     perform set_config('role', 'postgres', true);
     perform set_config('request.jwt.claim.sub', b::text, true);
@@ -189,6 +218,13 @@ begin
     end;
     liste := liste || text 'Ohne Anmeldung: keine Mitgliedsanträge lesbar';
     ergebnisse := ergebnisse || case when n = 0 then 'ok' else 'FEHLER: ' || n || ' Anträge lesbar' end;
+
+    begin
+      select count(*) into n from public.feedback;
+    exception when insufficient_privilege then n := 0;
+    end;
+    liste := liste || text 'Ohne Anmeldung: kein Feedback lesbar';
+    ergebnisse := ergebnisse || case when n = 0 then 'ok' else 'FEHLER: ' || n || ' Rückmeldungen lesbar' end;
 
     -- KEEP UP-Uhrzeit (Migration 20261123000000) ------------------------------
     perform set_config('role', 'postgres', true);

@@ -16,7 +16,7 @@ import { getLang, tr, url } from '../lib/i18n';
 import { gegenstueck, internPfad, SPRACHE_KEY } from '../lib/intern-sprache';
 import '../styles/intern.css';
 
-type Punkt = 'website' | 'status' | 'profil' | 'opencalls' | 'mitglieder' | 'dokumente' | 'beitraege' | 'medien' | 'inhalte' | 'seiten' | 'texte' | 'freigaben' | 'kalender' | 'keepup-meine' | 'verwaltung' | 'aenderungen';
+type Punkt = 'website' | 'status' | 'profil' | 'opencalls' | 'mitglieder' | 'dokumente' | 'beitraege' | 'medien' | 'inhalte' | 'seiten' | 'texte' | 'freigaben' | 'kalender' | 'keepup-meine' | 'verwaltung' | 'aenderungen' | 'feedback';
 interface Props {
   title: string;
   /** aktiver Menüpunkt */
@@ -36,7 +36,7 @@ const ziel = (pfad: string) => href(internPfad(lang, pfad));
 const t = tr(lang, {
   de: {
     bereich: 'Interner Bereich', logo: 'Interner Bereich: Mein Status', status: 'Mein Status', profil: 'Mein Profil', mitglieder: 'Mitglieder',
-    dokumente: 'Dokumente', trainings: 'Meine Trainings', kalender: 'Termine', beitraege: 'Beiträge', medien: 'Medien',
+    dokumente: 'Dokumente', feedback: 'Feedback', trainings: 'Meine Trainings', kalender: 'Termine', beitraege: 'Beiträge', medien: 'Medien',
     inhalte: 'Website-Inhalte', uebersicht: 'Übersicht', website: 'Website bearbeiten', seiten: 'Seiten', texte: 'Texte', freigaben: 'Freigaben', verwaltung: 'Verwaltung', aenderungen: 'Änderungen',
     menue: 'Menü', web: 'Website ansehen →', aus: 'Abmelden',
     zurWebsite: '← Zur Website', moment: 'Einen Moment …', setupH: 'Noch nicht eingerichtet', sprache: 'Sprache',
@@ -44,7 +44,7 @@ const t = tr(lang, {
   },
   en: {
     bereich: 'Members area', logo: 'Members area: My status', status: 'My status', profil: 'My profile', mitglieder: 'Members',
-    dokumente: 'Documents', trainings: 'My classes', kalender: 'Events', beitraege: 'Posts', medien: 'Media',
+    dokumente: 'Documents', feedback: 'Feedback', trainings: 'My classes', kalender: 'Events', beitraege: 'Posts', medien: 'Media',
     inhalte: 'Website content', uebersicht: 'Overview', website: 'Edit website', seiten: 'Pages', texte: 'Texts', freigaben: 'Approvals', verwaltung: 'Administration', aenderungen: 'Changes',
     menue: 'Menu', web: 'View website →', aus: 'Log out',
     zurWebsite: '← To the website', moment: 'One moment …', setupH: 'Not set up yet', sprache: 'Language',
@@ -57,6 +57,7 @@ const mitglied: { id: Punkt; label: string; path: string; n?: string }[] = [
   { id: 'opencalls', label: 'Open Calls', path: 'open-calls/', n: 'opencalls' },
   { id: 'mitglieder', label: t.mitglieder, path: 'mitglieder/' },
   { id: 'dokumente', label: t.dokumente, path: 'dokumente/' },
+  { id: 'feedback', label: t.feedback, path: 'feedback/', n: 'feedback' },
 ];
 // KEEP UP: „Meine Trainings“ für eingeplante Dozent:innen (geplant wird im Kalender)
 const keepup: { id: Punkt; label: string; path: string; n: string }[] = [
@@ -307,6 +308,8 @@ const LEISTE_KEY = 'tndd-intern-leiste';
     void zaehlen('news_posts').then((n) => setzen('beitraege', n), () => {});
     void zaehlen('news_medien').then((n) => setzen('medien', n), () => {});
     void offeneFreigaben(ctx.sb).then((n) => setzen('freigaben', n), () => {});
+    // neue Rückmeldungen (Tabelle fehlt, solange Migration 20261208000000_feedback.sql nicht eingespielt ist)
+    void ctx.sb.from('feedback').select('id', { count: 'exact', head: true }).eq('status', 'neu').then(({ count }) => setzen('feedback', count), () => {});
   }
 </script>
 

@@ -82,8 +82,9 @@ async function messen(page: Page): Promise<Messung> {
       }
     }
     // erster Textblock danach: der oberste sichtbare Inhalt (Text, Linie, Fläche, Feld) im nächsten Block
+    // (ein Teil, der am Bildschirm über den Kopf gelegt ist – Spendenkonto, Stadtkarte –, gehört zum Kopf)
     let block = kopf.nextElementSibling;
-    while (block && ['SCRIPT', 'STYLE', 'TEMPLATE'].includes(block.tagName)) block = block.nextElementSibling;
+    while (block && (['SCRIPT', 'STYLE', 'TEMPLATE'].includes(block.tagName) || getComputedStyle(block).position === 'absolute')) block = block.nextElementSibling;
     let nach: number | null = null;
     let nachStelle = '';
     if (block) {

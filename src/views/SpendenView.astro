@@ -72,8 +72,15 @@ const kopieren = [
           <Image src={kopfFoto} alt={t.photoAlt} widths={[480, 760, 1120]} sizes="(min-width: 1000px) 560px, 100vw" loading="eager" />
         </div>
       </div>
+    </div>
+    <KeilBar class="sk__keil" />
+  </section>
 
-      <div id="spende" class="konto" data-kopf-folgt>
+  <!-- Spendenkonto: am Bildschirm rechts im Kopf (über den Kopf gelegt), auf dem Handy direkt darunter – so bleibt
+       der Kopf überall gleich hoch -->
+  <section class="sk-konto kopf-darueber" aria-label={t.account} data-sk-konto>
+    <div class="wrap sk-konto__grid">
+      <div id="spende" class="konto">
         <div class="konto__kopf">
           <span class="konto__k">{t.account}</span>
           <h2 class="konto__h">{t.accountH}</h2>
@@ -110,7 +117,6 @@ const kopieren = [
         </p>
       </div>
     </div>
-    <KeilBar class="sk__keil" />
   </section>
 
   <section class="section" aria-labelledby="bewegung-h">
@@ -190,6 +196,18 @@ const kopieren = [
   import { initKopfAuftritt } from '../scripts/kopf-auftritt';
   initKopfAuftritt();
 
+  // Konto im Kopf (Bildschirm): Kopf mindestens so hoch wie das Konto samt Abständen
+  const sk = document.querySelector<HTMLElement>('.sk');
+  const konto = document.querySelector<HTMLElement>('[data-sk-konto] .konto');
+  const raster = sk?.querySelector<HTMLElement>('.sk__grid');
+  if (sk && konto && raster) {
+    const hoehe = () => {
+      const cs = getComputedStyle(raster);
+      sk.style.setProperty('--sk-konto-h', `${Math.ceil(konto.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom))}px`);
+    };
+    new ResizeObserver(hoehe).observe(konto);
+  }
+
   // Kopieren
   document.querySelectorAll<HTMLElement>('[data-copy-scope]').forEach((scope) => {
     scope.addEventListener('click', async (e) => {
@@ -224,6 +242,26 @@ const kopieren = [
   .sk__foto { position: relative; width: 100%; aspect-ratio: 16 / 10; max-width: 560px; max-height: 26vh; min-height: 180px; background: #000; overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% 86%, 90% 100%, 0 100%); }
   .sk__foto :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; }
   .sk :global(.sk__keil) { position: absolute; left: 0; bottom: 0; width: 34%; }
+  /* Handy und Tablet (eine Spalte): Kopf so hoch wie überall, das Foto füllt den Platz unter dem Text; das Konto
+     steht direkt unter dem Kopf */
+  @media (max-width: 999px) {
+    .sk__grid { display: flex; flex-direction: column; }
+    .sk__links { flex: 1; }
+    .sk__foto { flex: 1 1 0; max-height: none; max-width: none; aspect-ratio: auto; }
+  }
+  .sk { --sk-konto-h: 0px; }
+  .sk-konto { background: var(--tint); padding-bottom: var(--section-y); }
+  .sk-konto .konto { justify-self: start; }
+  /* Bildschirm: Konto rechts im Kopf, darüber gelegt; der Kopf wächst mit, wenn das Konto höher ist (--sk-konto-h aus
+     dem Skript). Ohne Skript steht es wie auf dem Handy unter dem Kopf. */
+  @media (min-width: 1000px) {
+    .sk__grid, .sk-konto__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .sk { min-height: max(var(--buehne-h), var(--sk-konto-h)); }
+    :global(.js main:has(> .sk-konto)) { position: relative; }
+    :global(.js) .sk-konto { position: absolute; top: 0; left: 0; right: 0; z-index: 2; padding: var(--buehne-oben) 0 0 !important; background: none; pointer-events: none; }
+    .sk-konto__grid { display: grid; gap: 48px clamp(32px, 5vw, 80px); }
+    .sk-konto .konto { grid-column: 2; justify-self: end; pointer-events: auto; }
+  }
 
   .konto {
     justify-self: end; width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 24px;

@@ -136,7 +136,7 @@ export async function initIntern(requireLogin = true): Promise<InternContext | n
   const user = data.session?.user;
   if (!user) {
     if (requireLogin) {
-      location.replace(`${internUrl()}?weiter=${encodeURIComponent(location.pathname)}${fehler ? '&link=abgelaufen' : ''}`);
+      location.replace(`${internUrl()}?weiter=${encodeURIComponent(location.pathname + location.search)}${fehler ? '&link=abgelaufen' : ''}`);
     } else {
       setState('login');
       merken(false);

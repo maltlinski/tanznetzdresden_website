@@ -88,6 +88,12 @@ Beim Wechsel zwischen den Menüpunkten steht alles an derselben Stelle – man f
   der Abschnitt darf oben keinen eigenen Abstand haben. Eine mitlaufende Leiste direkt am Kopf trägt
   `kopf-leiste` (Kalender) und rückt mit dem Außenabstand ab. Folgt ein dunkles Band (Über uns: Haltung), gilt
   derselbe Abstand bis zu dessen erstem Text.
+- **Höhe:** jeder Kopf ist mindestens `--buehne-h` hoch und auf dem Handy nicht höher als die anderen. Köpfe mit
+  eigenem Inhalt lassen Foto, Netz oder Plakate den Platz unter dem Text füllen (Profitraining, News, Formate,
+  Tanzkalender-Archiv: `@media (max-width: …)` mit `flex: 1 1 0` am Foto). Inhalt, der dafür zu groß ist
+  (Spendenkonto, Stadtkarte bei Kooperationen), steht im HTML als eigener Abschnitt direkt nach dem Kopf mit der
+  Klasse **`kopf-darueber`**: auf dem Handy darunter, am Bildschirm rechts über den Kopf gelegt (die Seite misst dafür
+  den Kopf bzw. lässt ihn mitwachsen). Geprüft in `tests/site.spec.ts` („Köpfe mit eigenem Inhalt …“).
 - Ausnahme `data-kopf-frei`: Profilseiten (der Name steht unten am Porträt) – dort gelten nur erste Zeile und
   Abstand danach.
 - Auftritt beim Aufrufen: überall gleich (`data-kopf-auftritt`, siehe [Auftritt der Köpfe](#auftritt-der-köpfe)).

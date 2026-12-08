@@ -119,6 +119,11 @@ main > .kopf + :is(script, style) + :is(script, style) + :not(script, style, .ko
 /* Kicker als erste Zeile des Kopfs: eigener Block ohne Zeilenhöhe der Umgebung – so steht die Headline auf jeder
    Seite gleich hoch, egal wie der Kicker eingebunden ist */
 .kopf .kopf__kicker { display: flex; width: fit-content; margin-bottom: var(--kopf-kicker); }
+/* Teil, der am Bildschirm rechts über den Kopf gelegt ist und auf dem Handy darunter steht (Spendenkonto, Stadtkarte):
+   am Bildschirm rückt der Abschnitt danach ab */
+@media (min-width: 1000px) {
+  .js main > .kopf + .kopf-darueber + :not(script, style) { padding-top: var(--nach-kopf) !important; margin-top: 0 !important; }
+}
 main > .kopf + .kopf-leiste, main > .kopf + :is(script, style) + .kopf-leiste { margin-top: calc(var(--nach-kopf) - 14px) !important; /* 14px: Innenabstand der Leiste */ }
 /* Zeilen, die aus einer Maske steigen (Startseite, src/scripts/split-text.ts) */
 [data-sweep] { display: inline-block; position: relative; }

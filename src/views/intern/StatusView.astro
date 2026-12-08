@@ -224,8 +224,10 @@ const t = tr(lang, {
   const monat = (s: string) => monatDe(s, locale);
 
   const ctx = await initIntern(false);
-  const next = new URLSearchParams(location.search).get('weiter');
-  if (ctx && next?.startsWith('/')) location.replace(next);
+  // nur Seiten dieser Website („/…“, nicht „//andere-seite.de“ oder „/\andere-seite.de“)
+  const weiter = new URLSearchParams(location.search).get('weiter');
+  const next = weiter && /^\/(?![/\\])/.test(weiter) ? weiter : null;
+  if (ctx && next) location.replace(next);
   if (ctx?.isRedaktion) void freigabenHinweis(ctx.sb, document.querySelector('[data-freigaben]'));
   if (ctx) void meinStatus(ctx);
 
@@ -491,7 +493,7 @@ const t = tr(lang, {
       } else {
         const { error } = await sb.auth.signInWithPassword({ email, password: String(fd.get('password') ?? '') });
         if (error) throw error;
-        location.replace(next?.startsWith('/') ? next : internUrl());
+        location.replace(next ?? internUrl());
       }
     } catch (err) {
       showMessage(msg, errorText(err));

@@ -2,7 +2,7 @@
  * Nachgebautes Supabase für die Redaktions-Tests (Beiträge, Editor, Mediathek, Mein Profil, Freigaben):
  * Anmeldung als Pia (Presse), Tabellen news_posts, news_medien, profiles, mitgliedschaften und keepup_termine,
  * Buckets newsbilder, profilbilder und keepup, Funktionen „inhalte“, „ausweis“, galerie_freigabe, ausweis_pruefen,
- * keepup_ich und keepup_kontakte, Open Calls (open_calls, open_call_stand, open_call_netz).
+ * keepup_ich und keepup_kontakte, Open Calls (open_calls, open_call_stand, open_call_netz), Feedback (feedback, Bucket feedback).
  * Hochgeladene Fotos werden aus dem Speicher wieder ausgeliefert (echte Fotos aus src/assets/photos/).
  */
 import type { Page } from '@playwright/test';
@@ -45,6 +45,9 @@ export interface Mock {
   ocStand: Record<string, unknown>[];
   ocNetz: Record<string, unknown>[];
   ocAenderungen: { tabelle: string; methode: string; body: Record<string, unknown> | null; query: string }[];
+  /** Tabelle feedback (aktueller Stand) und jede Änderung daran */
+  feedback: Record<string, unknown>[];
+  feedbackAenderungen: { methode: string; body: Record<string, unknown> | null; query: string }[];
 }
 
 export interface MockOptionen {
@@ -85,7 +88,15 @@ export interface MockOptionen {
   ocNetz?: Record<string, unknown>[];
   /** andere Profile (profiles?id=in.(…)), z. B. für Namen bei Open Calls */
   personen?: Record<string, unknown>[];
+  /** Zeilen in feedback (Intern → Feedback); undefined = Tabelle fehlt (Migration 20261208) */
+  feedback?: Record<string, unknown>[];
 }
+
+/** Rückmeldung mit den Standardwerten der Tabelle */
+export const feedbackZeile = (z: Record<string, unknown>): Record<string, unknown> => ({
+  id: `f${Math.random().toString(36).slice(2, 8)}`, person: 'u1', art: 'fehler', seite: '', text: '', foto: null, status: 'neu', antwort: '',
+  beantwortet_von: null, beantwortet_am: null, created_at: '2026-12-01T10:00:00Z', ...z,
+});
 
 /** Open Call mit den Standardwerten der Tabelle */
 export const openCallZeile = (z: Record<string, unknown>): Record<string, unknown> => ({
@@ -110,7 +121,8 @@ export async function menue(page: Page) {
 export async function redaktion(page: Page, o: MockOptionen = {}): Promise<Mock> {
   const ref = new URL(SB).hostname.split('.')[0];
   const m: Mock = { gespeichert: [], hochgeladen: [], geloescht: [], medien: new Map((o.medien ?? []).map((r) => [String(r.datei), r])), hochgeladenDaten: [], neubau: 0, profilGespeichert: [], privatGespeichert: [], galerieFreigaben: [], mitgliedschaftGespeichert: [], wallet: 0, einladen: [], keepup: (o.keepup ?? []).map(keepupZeile), keepupAenderungen: [], kalender: [...(o.kalender ?? [])], kalenderAenderungen: [],
-    openCalls: (o.openCalls ?? []).map(openCallZeile), ocStand: [...(o.ocStand ?? [])], ocNetz: [...(o.ocNetz ?? [])], ocAenderungen: [] };
+    openCalls: (o.openCalls ?? []).map(openCallZeile), ocStand: [...(o.ocStand ?? [])], ocNetz: [...(o.ocNetz ?? [])], ocAenderungen: [],
+    feedback: (o.feedback ?? []).map(feedbackZeile), feedbackAenderungen: [] };
   const mitglieder = new Map<string, Record<string, unknown>>([...(o.mitgliedschaft ? [o.mitgliedschaft] : []), ...(o.mitgliedschaften ?? [])].map((z) => [String(z.person), z]));
   let privat = o.privat;
   let profil: Record<string, unknown> = { id: 'u1', display_name: 'Pia Presse', role: 'presse', verified: false, public_listing: false, tags: [], ags: [], ...o.profil };
@@ -217,7 +229,8 @@ export async function redaktion(page: Page, o: MockOptionen = {}): Promise<Mock>
       if (!prefix) return json([...new Set(namen.map((n) => n.split('/')[0]))].map((name) => ({ name, id: null })));
       return json(namen.filter((n) => n.startsWith(`${prefix}/`)).map((n) => ({ name: n.slice(prefix.length + 1), id: n, created_at: '2026-10-15T10:00:00Z' })));
     }
-    if ((t = url.pathname.match(/^\/storage\/v1\/object\/(newsbilder|profilbilder|keepup)\/(.+)$/)) && req.method() === 'POST') {
+    if ((t = url.pathname.match(/^\/storage\/v1\/object\/sign\/feedback\/(.+)$/))) return json({ signedURL: `/object/sign/feedback/${t[1]}?token=test` });
+    if ((t = url.pathname.match(/^\/storage\/v1\/object\/(newsbilder|profilbilder|keepup|feedback)\/(.+)$/)) && req.method() === 'POST') {
       const pfad = decodeURIComponent(t[2]);
       // supabase-js schickt das Foto als Formular; ausgeliefert wird einfach ein echtes Foto
       dateien.set(pfad, readFileSync(FOTOS[m.hochgeladen.length % FOTOS.length]));
@@ -225,7 +238,7 @@ export async function redaktion(page: Page, o: MockOptionen = {}): Promise<Mock>
       m.hochgeladenDaten.push(req.postDataBuffer() ?? Buffer.alloc(0));
       return json({ Key: `newsbilder/${pfad}` });
     }
-    if (/^\/storage\/v1\/object\/(newsbilder|profilbilder)$/.test(url.pathname) && req.method() === 'DELETE') {
+    if (/^\/storage\/v1\/object\/(newsbilder|profilbilder|feedback)$/.test(url.pathname) && req.method() === 'DELETE') {
       m.geloescht.push(req.postDataJSON().prefixes);
       return json([]);
     }
@@ -376,6 +389,34 @@ export async function redaktion(page: Page, o: MockOptionen = {}): Promise<Mock>
       if (alt) Object.assign(alt, body);
       else zeilen.push({ erinnert: [], ...body });
       return json(einzeln ? body : [body], 201);
+    }
+    if (url.pathname === '/rest/v1/feedback') {
+      if (!o.feedback) return json({ message: 'relation "public.feedback" does not exist', code: '42P01' }, 404);
+      // einfache PostgREST-Filter: spalte=eq.wert, spalte=in.(…); Mitglieder sehen nur ihre eigenen (wie die Regeln)
+      const redaktion = ['presse', 'vorstand', 'admin'].includes(String(profil.role));
+      const filter = (z: Record<string, unknown>) => (redaktion || z.person === 'u1') && [...url.searchParams].every(([k, v]) => {
+        if (['select', 'order', 'limit'].includes(k)) return true;
+        if (v.startsWith('eq.')) return String(z[k]) === v.slice(3);
+        if (v.startsWith('in.')) return v.slice(3).replace(/^\(|\)$/g, '').split(',').map((x) => x.replace(/^"|"$/g, '')).includes(String(z[k]));
+        return true;
+      });
+      const body = ['POST', 'PATCH'].includes(req.method()) ? (req.postDataJSON() as Record<string, unknown>) : null;
+      if (!['GET', 'HEAD'].includes(req.method())) m.feedbackAenderungen.push({ methode: req.method(), body, query: url.search });
+      if (req.method() === 'HEAD') return route.fulfill({ status: 200, headers: { ...cors, 'Content-Range': `0-0/${m.feedback.filter(filter).length}` } });
+      if (req.method() === 'GET') return json(m.feedback.filter(filter).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))));
+      if (req.method() === 'DELETE') {
+        m.feedback = m.feedback.filter((z) => !filter(z));
+        return json([]);
+      }
+      if (req.method() === 'POST') {
+        // wie der Trigger feedback_before_write: immer „neu“ ohne Antwort
+        const neu = feedbackZeile({ ...body, status: 'neu', antwort: '', created_at: '2026-12-08T09:00:00Z' });
+        m.feedback.push(neu);
+        return json(einzeln ? neu : [neu], 201);
+      }
+      if (!redaktion) return json([]);
+      m.feedback = m.feedback.map((z) => (filter(z) ? { ...z, ...body, beantwortet_am: body?.antwort ? '2026-12-08T10:00:00Z' : null } : z));
+      return json(m.feedback.filter(filter));
     }
     if (url.pathname === '/functions/v1/ausweis') {
       m.wallet++;

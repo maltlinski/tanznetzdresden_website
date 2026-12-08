@@ -25,8 +25,9 @@ sorgt dafür, dass nur angemeldete Mitglieder:innen Daten sehen. Der öffentlich
    `supabase/migrations/20261028000000_kalender_eintritt.sql` (Eintritt bei Terminen, siehe [kalender.md](kalender.md)),
    danach alle weiteren Dateien im Ordner in der Reihenfolge ihres Datums, darunter
    `supabase/migrations/20261115000000_mitgliedsantraege.sql` (Anträge aus dem Formular „Mitglied werden“, siehe unten),
-   zuletzt `supabase/migrations/20261123000000_pruefung.sql` (Telefonnummer nur für die Person selbst und den
-   Vorstand, freigegebene Fotos nicht mehr austauschbar, KEEP UP-Uhrzeit nur „von–bis“).
+   `supabase/migrations/20261123000000_pruefung.sql` (Telefonnummer nur für die Person selbst und den
+   Vorstand, freigegebene Fotos nicht mehr austauschbar, KEEP UP-Uhrzeit nur „von–bis“),
+   zuletzt `supabase/migrations/20261208000000_feedback.sql` (Feedback der Mitglieder, siehe unten).
    Oben rechts im SQL-Editor muss als Rolle `postgres` stehen. Alle Dateien dürfen erneut ausgeführt werden.
 4. **Danach und nach jeder neuen Migration:** `supabase/pruefen.sql` im SQL-Editor ausführen. Es spielt ein normales
    Mitglied, ein zweites Mitglied und einen Besuch ohne Anmeldung durch und zeigt eine Tabelle; in der Spalte
@@ -150,10 +151,28 @@ Stunde an. Ist die Migration nicht eingespielt oder Supabase nicht erreichbar, �
 vorbereitete E-Mail an den Vorstand. Eine Benachrichtigung per E-Mail bei neuen Anträgen gibt es noch nicht: bitte
 regelmäßig nachsehen.
 
+## Feedback
+
+Unter *Intern → Feedback* schicken Mitglieder Rückmeldungen zur Website und zum internen Bereich: Art (Fehler, Idee,
+Frage, Lob), Seite, Text und auf Wunsch ein Bildschirmfoto (verkleinert, Bucket `feedback`, nicht öffentlich). Darunter
+sehen sie ihre eigenen Rückmeldungen mit Status („Neu“, „In Arbeit“, „Erledigt“, „Nicht geplant“) und der Antwort;
+solange eine Rückmeldung „neu“ ist, lässt sie sich zurückziehen. Auf der Website steht für alle Angemeldeten unten
+links **„Feedback zu dieser Seite“**; der Knopf öffnet die Seite mit der passenden Auswahl (`?seite=…`,
+`src/components/BearbeitenKnopf.astro`).
+
+Presse, Vorstand und Admin sehen auf derselben Seite **alle Rückmeldungen** (Standard: offene), mit Namen, setzen den
+Status und antworten. Die Zahl neben „Feedback“ in der Seitenleiste zählt neue Rückmeldungen. Den Text eines Mitglieds
+ändert niemand; eine Mail bei neuen Rückmeldungen oder Antworten gibt es noch nicht (bitte regelmäßig nachsehen).
+
+Technik: Tabelle `feedback` und Bucket `feedback` aus `supabase/migrations/20261208000000_feedback.sql` (Mitglieder
+sehen nur ihre eigenen, höchstens 20 je Stunde; Prüfungen in `supabase/pruefen.sql`), Seite
+`src/views/intern/FeedbackView.astro` (auch englisch), Skript `src/scripts/intern/feedback.ts`, Arten und Status in
+`src/lib/feedback.ts`, Tests `tests/feedback.spec.ts`. Ohne die Migration zeigt die Seite „noch nicht eingerichtet“.
+
 ## Auf Englisch
 
 Die Seiten für Mitglieder gibt es auch auf Englisch unter `/en/intern/`: Anmelden, Mein Status mit Ausweis, Passwort,
-Mein Profil, Open Calls und KEEP UP (Meine Trainings, Training beschreiben). Wer auf der englischen Website auf „Login“ klickt,
+Mein Profil, Open Calls, Feedback und KEEP UP (Meine Trainings, Training beschreiben). Wer auf der englischen Website auf „Login“ klickt,
 landet dort. Oben in der Seitenleiste schaltet **DE | EN** um; der interne Bereich merkt sich die Wahl im Browser und
 öffnet beim nächsten Mal in dieser Sprache.
 
@@ -175,6 +194,7 @@ und die Prüfseite `/mitglied/pruefen/`.
 | Dokumente (Bucket `intern`) | Lesen: alle Mitglieder · Hochladen/Löschen: Vorstand |
 | Rolle | ändern kann nur der Vorstand |
 | News (`news_posts`, Bucket `newsbilder`) | Entwürfe: nur Presse/Vorstand/Admin · veröffentlicht: öffentlich über `public_news` |
+| Feedback (`feedback`, Bucket `feedback`) | die Person selbst und Presse/Vorstand/Admin; Status und Antwort setzen nur Presse/Vorstand/Admin |
 
 ## Mein Status und Mitgliedsausweis
 

@@ -158,9 +158,10 @@ const daten = jsonImHtml(
 
 <style>
   /* ---------- Kopf ---------- */
-  .tka-kopf { position: relative; background: var(--purple); color: #fff; overflow: hidden; }
+  /* so hoch wie alle Köpfe (--buehne-h) */
+  .tka-kopf { position: relative; display: flex; flex-direction: column; min-height: var(--buehne-h); background: var(--purple); color: #fff; overflow: hidden; }
   .tka-kopf__grid {
-    position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px clamp(32px, 6vw, 96px); align-items: start;
+    position: relative; flex: 1; width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px clamp(32px, 6vw, 96px); align-items: start;
     padding-top: var(--buehne-oben); padding-bottom: clamp(56px, 7vw, 96px);
   }
   .tka-kopf__text { min-width: 0; }
@@ -183,6 +184,12 @@ const daten = jsonImHtml(
   .tka-kopf__plakat:hover { outline: 3px solid var(--magenta); outline-offset: 0; }
   .tka-kopf__plakat img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .tka-kopf :global(.tka-kopf__keil) { position: absolute; left: 0; bottom: 0; width: 34%; }
+  /* Handy und Tablet (eine Spalte): Kopf bleibt so hoch wie überall; die Plakate füllen den Platz unter dem Text und
+     sind unten angeschnitten (alle Ausgaben stehen darunter in der Liste) */
+  @media (max-width: 899px) {
+    .tka-kopf__grid { display: flex; flex-direction: column; gap: 32px; }
+    .tka-kopf__plakate { flex: 1 1 0; min-height: 0; overflow: hidden; width: 100%; }
+  }
 
   /* ---------- Ausgaben ---------- */
   .tka-liste { background: #fff; padding: clamp(48px, 6vw, 88px) 0 clamp(64px, 8vw, 112px); }

@@ -64,7 +64,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
           ))}
         </ul>
       </div>
+    </div>
+    <KeilBar class="khero__keil" />
+  </section>
 
+  <!-- Stadtkarte: am Bildschirm rechts im Kopf (darübergelegt, so hoch wie der Kopf), auf dem Handy direkt darunter –
+       so bleibt der Kopf überall gleich hoch -->
+  <section class="kkarte kopf-darueber" aria-labelledby="orte-h" data-kkarte>
+    <div class="wrap kkarte__grid">
       <div class="netmap" data-netmap data-venues={JSON.stringify(venues)} data-links={JSON.stringify(links)}>
         <div class="netmap__map" data-netmap-map role="region" aria-label={t.mapLabel}></div>
         <canvas class="netmap__canvas" data-netmap-canvas aria-hidden="true"></canvas>
@@ -75,7 +82,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
         </div>
       </div>
     </div>
-    <KeilBar class="khero__keil" />
   </section>
 
   <section class="section" aria-labelledby="alle-h">
@@ -130,6 +136,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
   import { hasConsent, onConsent, readConsent, saveConsent } from '../scripts/consent';
 
   initKopfAuftritt();
+
+  // Stadtkarte im Kopf (Bildschirm): so hoch wie der Kopf
+  const kopf = document.querySelector<HTMLElement>('.khero');
+  const band = document.querySelector<HTMLElement>('[data-kkarte]');
+  if (kopf && band) new ResizeObserver(() => band.style.setProperty('--khero-h', `${kopf.offsetHeight}px`)).observe(kopf);
 
   const box = document.querySelector<HTMLElement>('[data-netmap]');
   const mapEl = box?.querySelector<HTMLElement>('[data-netmap-map]');
@@ -236,6 +247,19 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .netmap__always { border: 0; border-bottom: 1.5px solid var(--magenta); padding: 4px 0; }
   .netmap__always:hover { color: var(--cyan); }
   .khero :global(.khero__keil) { position: absolute; left: 0; bottom: 0; width: 34%; }
+  /* Stadtkarte: auf dem Handy ein lila Band unter dem Kopf; am Bildschirm rechts im Kopf, so hoch wie der Kopf
+     (--khero-h aus dem Skript). Ohne Skript steht sie auch am Bildschirm unter dem Kopf. */
+  .kkarte { --khero-h: var(--buehne-h); background: var(--purple); color: #fff; padding-bottom: clamp(40px, 6vw, 64px); }
+  @media (min-width: 1000px) {
+    .khero__grid, .kkarte__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    :global(.js main:has(> .kkarte)) { position: relative; }
+    :global(.js) .kkarte {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: var(--khero-h);
+      padding: var(--buehne-oben) 0 clamp(56px, 6vw, 72px) !important; background: none; pointer-events: none;
+    }
+    :global(.js) .kkarte__grid { display: grid; gap: 40px clamp(32px, 5vw, 72px); height: 100%; }
+    :global(.js) .kkarte .netmap { grid-column: 2; min-height: 0; pointer-events: auto; }
+  }
 
   /* ---------- Partnergruppen ---------- */
   .groups__head { margin-bottom: 48px; }

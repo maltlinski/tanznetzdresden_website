@@ -1,0 +1,184 @@
+---
+/**
+ * Intern → Feedback: Mitglieder schicken Rückmeldungen zur Website und zum internen Bereich (Fehler, Idee, Frage,
+ * Lob, auf Wunsch mit Bildschirmfoto) und sehen, was daraus wird. Presse, Vorstand und Admin sehen darunter alle
+ * Rückmeldungen, setzen den Status und antworten. Tabelle `feedback`, Bucket `feedback`
+ * (Migration 20261208000000_feedback.sql), Logik in src/scripts/intern/feedback.ts. Deutsch und Englisch.
+ * „Feedback zu dieser Seite“ auf der Website (src/components/BearbeitenKnopf.astro) öffnet die Seite mit ?seite=…
+ */
+import Intern from '../../layouts/Intern.astro';
+import { getLang, tr } from '../../lib/i18n';
+import texteJson from '../../settings/texte.json';
+import { ARTEN, STATUS, liste } from '../../lib/feedback';
+
+const lang = getLang(Astro);
+const t = tr(lang, {
+  de: {
+    titel: 'Feedback',
+    lead: 'Was funktioniert nicht, was fehlt, was gefällt dir? Deine Rückmeldung geht an Presse und Vorstand. Hier siehst du, was daraus wird.',
+    neu: 'Neue Rückmeldung', art: 'Worum geht es?', seite: 'Welche Seite?', allgemein: 'Allgemein (ganze Website)', intern: 'Interner Bereich',
+    website: 'Website', text: 'Deine Rückmeldung', textHinweis: 'Je genauer, desto besser: Was hast du gemacht, was ist passiert, was hättest du erwartet?',
+    foto: 'Bildschirmfoto (freiwillig)', fotoWahl: 'Foto wählen', fotoHinweis: 'Sehen nur du, Presse und Vorstand.', fotoWeg: 'Foto entfernen',
+    senden: 'Abschicken', meine: 'Meine Rückmeldungen', keine: 'Du hast noch keine Rückmeldung geschickt.',
+    alle: 'Alle Rückmeldungen', alleLead: 'Für Presse, Vorstand und Admin: Status setzen und antworten. Die Person sieht beides unter „Meine Rückmeldungen“.',
+    filterStatus: 'Status', filterArt: 'Art', offen: 'Offen (neu und in Arbeit)', alleStatus: 'Alle', alleArten: 'Alle Arten',
+  },
+  en: {
+    titel: 'Feedback',
+    lead: 'What does not work, what is missing, what do you like? Your feedback goes to the press team and the board. Here you can see what happens with it.',
+    neu: 'New feedback', art: 'What is it about?', seite: 'Which page?', allgemein: 'General (whole website)', intern: 'Members area',
+    website: 'Website', text: 'Your feedback', textHinweis: 'The more precise, the better: what did you do, what happened, what did you expect?',
+    foto: 'Screenshot (optional)', fotoWahl: 'Choose image', fotoHinweis: 'Only you, the press team and the board can see it.', fotoWeg: 'Remove image',
+    senden: 'Send', meine: 'My feedback', keine: 'You have not sent any feedback yet.',
+    alle: 'All feedback', alleLead: 'For press, board and admin: set the status and reply. The person sees both under “My feedback”.',
+    filterStatus: 'Status', filterArt: 'Type', offen: 'Open (new and in progress)', alleStatus: 'All', alleArten: 'All types',
+  },
+});
+const arten = liste(ARTEN, lang);
+const status = liste(STATUS, lang);
+
+// Seiten der Website aus dem Seitenplan (texte.json), ohne Fehlerseite
+const seiten = Object.entries(texteJson as Record<string, unknown>)
+  .filter(([k, v]) => !k.startsWith('_') && k !== 'fehler' && typeof v === 'object' && v !== null && 'pfad' in v)
+  .map(([, v]) => v as { titel: string; pfad: string })
+  .filter((v, i, alle) => v.pfad && alle.findIndex((x) => x.pfad === v.pfad) === i)
+  .map((v) => ({ wert: v.pfad, name: v.titel.replace(/\s*\(nur Vorstand\)/, '') }));
+---
+<Intern title={t.titel} current="feedback">
+  <h1 class="i-h1">{t.titel}</h1>
+  <p class="i-lead">{t.lead}</p>
+  <p class="i-msg" role="alert" data-fb-fehlt hidden></p>
+
+  <div class="fb" data-fb>
+    <section class="i-card fb-neu" aria-labelledby="fb-neu-h">
+      <h2 class="fb-h2" id="fb-neu-h">{t.neu}</h2>
+      <form class="i-form" data-fb-form novalidate>
+        <fieldset class="fb-arten">
+          <legend class="i-legend">{t.art}</legend>
+          <div class="fb-chips">
+            {arten.map(([wert, name], i) => (
+              <label class="fb-chip"><input type="radio" name="art" value={wert} checked={i === 0} /><span>{name}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="i-field">
+          <label for="fb-seite">{t.seite}</label>
+          <select id="fb-seite" name="seite" data-fb-seite>
+            <option value="">{t.allgemein}</option>
+            <option value="intern/">{t.intern}</option>
+            <optgroup label={t.website}>
+              {seiten.map((s) => <option value={s.wert}>{s.name}</option>)}
+            </optgroup>
+          </select>
+        </div>
+        <div class="i-field">
+          <label for="fb-text">{t.text}</label>
+          <textarea id="fb-text" name="text" required minlength="3" maxlength="4000" aria-describedby="fb-text-h"></textarea>
+          <span class="i-hint" id="fb-text-h">{t.textHinweis}</span>
+        </div>
+        <div class="i-field">
+          <span class="i-legend" id="fb-foto-l">{t.foto}</span>
+          <div class="fb-foto">
+            <label class="btn btn--secondary btn--sm">
+              <span>{t.fotoWahl}</span>
+              <input type="file" name="foto" accept="image/*" aria-labelledby="fb-foto-l" data-fb-foto />
+            </label>
+            <span class="fb-foto__name" data-fb-foto-name></span>
+            <button type="button" class="i-linkbtn" data-fb-foto-weg hidden>{t.fotoWeg}</button>
+          </div>
+          <span class="i-hint">{t.fotoHinweis}</span>
+        </div>
+        <p class="i-msg" role="status" data-fb-msg hidden></p>
+        <div><button type="submit" class="btn btn--primary btn--marker" data-fb-senden>{t.senden}</button></div>
+      </form>
+    </section>
+
+    <section class="fb-teil" aria-labelledby="fb-meine-h">
+      <h2 class="fb-h2" id="fb-meine-h">{t.meine}</h2>
+      <p class="fb-leer" data-fb-keine hidden>{t.keine}</p>
+      <ul class="fb-liste" data-fb-meine></ul>
+    </section>
+
+    <section class="fb-teil" aria-labelledby="fb-alle-h" data-redaktion-only hidden>
+      <h2 class="fb-h2" id="fb-alle-h">{t.alle}</h2>
+      <p class="fb-lead">{t.alleLead}</p>
+      <div class="fb-filter">
+        <div class="i-field">
+          <label for="fb-f-status">{t.filterStatus}</label>
+          <select id="fb-f-status" data-fb-f-status>
+            <option value="offen">{t.offen}</option>
+            {status.map(([wert, name]) => <option value={wert}>{name}</option>)}
+            <option value="">{t.alleStatus}</option>
+          </select>
+        </div>
+        <div class="i-field">
+          <label for="fb-f-art">{t.filterArt}</label>
+          <select id="fb-f-art" data-fb-f-art>
+            <option value="">{t.alleArten}</option>
+            {arten.map(([wert, name]) => <option value={wert}>{name}</option>)}
+          </select>
+        </div>
+      </div>
+      <p class="fb-leer" data-fb-alle-leer hidden></p>
+      <ul class="fb-liste" data-fb-alle></ul>
+    </section>
+  </div>
+</Intern>
+
+<script>
+  import { initFeedback } from '../../scripts/intern/feedback';
+  void initFeedback();
+</script>
+
+<style>
+  .fb { display: grid; gap: clamp(32px, 4vw, 48px); max-width: 860px; }
+  .fb-h2 { margin: 0 0 18px; font-family: var(--font-display); font-weight: 800; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.1; letter-spacing: -0.02em; color: var(--purple); }
+  .fb-lead { margin: -8px 0 20px; max-width: 60ch; color: var(--ink-soft); line-height: var(--lh-text); }
+  .fb-arten { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 9px; }
+  .fb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fb-chip { position: relative; cursor: pointer; }
+  .fb-chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .fb-chip span {
+    display: block; padding: 9px 14px; border: 1.5px solid var(--purple); color: var(--purple);
+    font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    transition: background var(--dur-base), color var(--dur-base), border-color var(--dur-base);
+  }
+  .fb-chip:hover span { border-color: var(--magenta); }
+  .fb-chip input:checked + span { background: var(--purple); color: #fff; }
+  .fb-chip input:focus-visible + span { outline: 2px solid var(--magenta); outline-offset: 2px; }
+  .fb-foto { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+  .fb-foto label { position: relative; overflow: hidden; }
+  .fb-foto input[type='file'] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .fb-foto__name { font-size: 14px; color: var(--ink-soft); overflow-wrap: anywhere; }
+  .fb-leer { margin: 0; color: var(--ink-muted); }
+  .fb-filter { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 18px; }
+  .fb-filter .i-field { min-width: 220px; }
+  .fb-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+</style>
+
+<!-- Karten der Rückmeldungen baut das Skript (src/scripts/intern/feedback.ts) -->
+<style is:global>
+  .fb-eintrag { display: grid; gap: 10px; padding: 16px 20px; background: var(--paper); border-left: 4px solid var(--rule); }
+  .fb-eintrag--neu { border-left-color: var(--magenta); }
+  .fb-eintrag--in_arbeit { border-left-color: var(--cyan-2); }
+  .fb-eintrag--erledigt { border-left-color: var(--purple); }
+  .fb-eintrag__kopf {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted);
+  }
+  .fb-eintrag__art { color: var(--magenta-2); }
+  .fb-eintrag__wer { color: var(--purple); }
+  .fb-eintrag__seite { color: var(--purple); text-decoration: underline; text-decoration-color: var(--magenta); text-underline-offset: 3px; }
+  .fb-eintrag__seite:hover { color: var(--magenta-2); }
+  .fb-eintrag__status { margin-left: auto; padding: 3px 8px; border: 1px solid currentColor; color: var(--purple); }
+  .fb-eintrag--neu .fb-eintrag__status { color: var(--magenta-2); }
+  .fb-eintrag__text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: var(--lh-text); color: var(--ink); }
+  .fb-eintrag > .i-linkbtn { justify-self: start; }
+  .fb-eintrag__antwort { display: grid; gap: 6px; padding: 12px 14px; background: var(--tint); border-left: 3px solid var(--cyan-2); }
+  .fb-eintrag__antwort-k { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--purple); }
+  .fb-eintrag__antwort p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: var(--lh-text); color: var(--ink); }
+  .fb-antwort { display: grid; grid-template-columns: minmax(160px, 220px) minmax(0, 1fr); gap: 12px 16px; align-items: start; padding-top: 12px; border-top: 1px solid var(--rule); }
+  .fb-antwort .i-field textarea { min-height: 84px; }
+  .fb-antwort .i-msg, .fb-antwort .btn { grid-column: 1 / -1; justify-self: start; }
+  @media (max-width: 620px) { .fb-antwort { grid-template-columns: minmax(0, 1fr); } }
+</style>

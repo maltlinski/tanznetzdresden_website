@@ -860,18 +860,29 @@ test('Profitraining: eigenes Farbschema und Dozent:in der Woche im Kopf, kein Mo
   await expect(page.locator('.ku-hero__woche-name')).not.toBeEmpty();
 });
 
-test('Profitraining: Kopf so hoch wie auf den anderen Seiten, auch auf dem Handy', async ({ page }) => {
+test('Köpfe mit eigenem Inhalt so hoch wie auf den anderen Seiten, auch auf dem Handy', async ({ page }) => {
+  // Profitraining, News, Formate, Tanzkalender-Archiv: Foto, Netz oder Plakate füllen den Platz unter dem Text;
+  // Spenden und Kooperationen: Konto bzw. Stadtkarte stehen auf dem Handy unter dem Kopf, am Bildschirm rechts darin
+  const seiten = ['/profitraining/', '/news/', '/formate/', '/formate/tanzkalender/', '/spenden/', '/kooperationen/'];
+  const hoehe = async (pfad: string) => {
+    await page.goto(pfad);
+    return page.locator('.kopf').first().evaluate((e) => Math.round(e.getBoundingClientRect().height));
+  };
   for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1440, height: 900 }]) {
     await page.setViewportSize(viewport);
-    const hoehe = async (pfad: string) => {
-      await page.goto(pfad);
-      return page.locator('.kopf').first().evaluate((e) => Math.round(e.getBoundingClientRect().height));
-    };
-    expect(await hoehe('/profitraining/'), `${viewport.width} px breit`).toBe(await hoehe('/verein/'));
+    const soll = await hoehe('/verein/');
+    for (const pfad of seiten) expect(await hoehe(pfad), `${pfad} bei ${viewport.width} px`).toBe(soll);
     await page.goto('/profitraining/');
     // Foto bleibt im Kopf sichtbar (mindestens so hoch, dass Dozent:in der Woche darauf Platz hat)
-    const foto = await page.locator('.ku-hero__photo').boundingBox();
-    expect(foto!.height).toBeGreaterThanOrEqual(140);
+    expect((await page.locator('.ku-hero__photo').boundingBox())!.height).toBeGreaterThanOrEqual(140);
+    // Spendenkonto und Stadtkarte: am Bildschirm im Kopf, sonst direkt darunter
+    for (const [pfad, teil] of [['/spenden/', '#spende'], ['/kooperationen/', '.netmap']]) {
+      await page.goto(pfad);
+      const kopf = (await page.locator('.kopf').first().boundingBox())!;
+      const box = (await page.locator(teil).boundingBox())!;
+      if (viewport.width >= 1000) expect(box.y + box.height, `${teil} im Kopf`).toBeLessThanOrEqual(kopf.y + kopf.height + 1);
+      else expect(box.y, `${teil} unter dem Kopf`).toBeGreaterThanOrEqual(kopf.y + kopf.height);
+    }
   }
 });
 

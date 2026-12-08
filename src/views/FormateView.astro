@@ -356,6 +356,20 @@ const daten = jsonImHtml({
   /* bis das Skript die Knoten gesetzt hat */
   :global(.js) .fo-buehne:not(.is-da) .fo-knoten { visibility: hidden; }
   .fo-kopf :global(.fo-kopf__keil) { position: absolute; left: 0; bottom: 0; width: 34%; z-index: 6; }
+  /* Handy: Kopf so hoch wie überall (--buehne-h), das Netz füllt den Platz unter dem Text (mindestens 360px,
+     das Skript verteilt die Namen auf die Höhe der Bühne) */
+  @media (max-width: 719px) {
+    :global(.js) .fo-kopf { display: flex; flex-direction: column; min-height: var(--buehne-h); }
+    :global(.js) .fo-kopf__inner { flex: 1; grid-template-rows: auto minmax(360px, 1fr); padding-bottom: 36px; }
+    :global(.js) .fo-intro { margin-bottom: 12px; }
+    .fo-info { min-height: 0; }
+    .fo-knuepfen { margin-top: 16px; }
+    /* kompaktere Namen, damit alle acht in der niedrigeren Bühne nebeneinander Platz haben */
+    .fo-knoten__a { gap: 2px; padding: 3px 8px; }
+    .fo-knoten__t { font-size: 20px; }
+    .fo-knoten__m { font-size: 10px; letter-spacing: 0.16em; }
+    :global(.js) .fo-buehne { height: auto; }
+  }
 
   @media (min-width: 720px) {
     .fo-intro { max-width: min(64%, 820px); }
