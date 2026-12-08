@@ -166,6 +166,39 @@ test('Mobiles Menü öffnet und schließt', async ({ page, isMobile }) => {
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
 
+test('Mobiles Menü nach dem Herunterscrollen: füllt den Bildschirm, Links lassen sich antippen, danach geht es weiter', async ({ page, isMobile }) => {
+  // Fehler 2026-12: weiter unten geöffnet stand das Menü oben am Seitenanfang (außerhalb des Bildschirms), die Seite
+  // ließ sich nicht mehr scrollen – auf dem Handy ging nichts mehr
+  test.skip(!isMobile, 'nur mobil');
+  const toggle = page.getByRole('button', { name: 'Menü' });
+  // wie ein Finger auf die Stelle tippen (ohne dass der Test vorher selbst scrollt)
+  const tippen = async () => {
+    const b = (await toggle.boundingBox())!;
+    await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2);
+  };
+  for (const pfad of ['/', '/news/', `/news/${neuester.id}/`, '/netzwerk/']) {
+    await page.goto(pfad);
+    if (pfad === '/') await keinHinweis(page);
+    await page.evaluate(() => scrollTo(0, 1500));
+    await expect.poll(() => page.evaluate(() => scrollY), pfad).toBeGreaterThan(1000);
+    const vorher = await page.evaluate(() => scrollY);
+    await tippen();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByRole('navigation', { name: 'Hauptnavigation' }), pfad).toBeInViewport();
+    const kopf = (await page.locator('[data-header]').boundingBox())!;
+    expect(kopf.y, pfad).toBe(0);
+    expect(Math.round(kopf.height), pfad).toBe(page.viewportSize()!.height);
+    // schließen: die Seite steht wieder an derselben Stelle
+    await tippen();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(Math.abs((await page.evaluate(() => scrollY)) - vorher), pfad).toBeLessThan(5);
+  }
+  // ein Link im Menü führt weiter
+  await tippen();
+  await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('link', { name: 'Kalender' }).click();
+  await expect(page).toHaveURL(/\/termine\/$/);
+});
+
 test('Menü auf dem Handy: Unterstrich sitzt dicht unter dem aktiven Punkt und ist so breit wie das Wort', async ({ page, isMobile }) => {
   // Feedback 2026-11-01 (Menü mobil)
   test.skip(!isMobile, 'nur mobil');

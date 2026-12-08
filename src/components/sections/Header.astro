@@ -98,6 +98,8 @@ const mehr = [
 
   // Handy-Menü: füllt den ganzen Bildschirm, die Seite dahinter scrollt solange nicht
   const setOpen = (open: boolean) => {
+    // Höhe der Leiste merken: geöffnet ist sie fest am Bildschirm, die Seite dahinter bekommt den Platz als Abstand
+    if (open && header) document.documentElement.style.setProperty('--kopfleiste-offen', `${header.offsetHeight}px`);
     toggle?.setAttribute('aria-expanded', String(open));
     header?.classList.toggle('is-open', open);
     document.documentElement.classList.toggle('menu-offen', open);
@@ -258,6 +260,8 @@ const mehr = [
 </script>
 
 <style>
+  /* Höhe der Leiste beim Öffnen des Handy-Menüs (setzt setOpen), Abstand der Seite dahinter */
+  :global(:root) { --kopfleiste-offen: 0px; }
   .site-header {
     position: sticky; top: 0; z-index: 30; background: var(--purple);
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
@@ -342,14 +346,20 @@ const mehr = [
        (geprüft in tests/site.spec.ts „Menü auf dem Handy: Unterstrich …“) */
     .site-nav a { font-family: var(--font-display); font-size: 30px; font-weight: 800; letter-spacing: -0.02em; text-transform: none; line-height: 1.1; padding: 2px 0 1px; }
     .site-header.is-open .site-header__right { display: flex; }
-    /* geöffnet füllt das Menü den Bildschirm (nichts von der Seite scheint durch); langes Menü scrollt in sich */
-    .site-header.is-open { height: 100vh; height: 100dvh; }
+    /* geöffnet füllt das Menü den Bildschirm (nichts von der Seite scheint durch); langes Menü scrollt in sich.
+       Fest am Bildschirm (fixed), nicht „sticky“: weiter unten geöffnet stünde es sonst am Seitenanfang, außerhalb
+       des Bildschirms, und die angehaltene Seite ließe sich nicht mehr bewegen (Fehler 2026-12, tests/site.spec.ts
+       „Mobiles Menü nach dem Herunterscrollen“) */
+    .site-header.is-open { position: fixed; inset: 0 0 auto; height: 100vh; height: 100dvh; }
     .site-header.is-open .site-header__inner { height: 100%; align-content: flex-start; overflow-y: auto; overscroll-behavior: contain; }
     .site-header.is-open .site-header__right { padding-bottom: 32px; }
     .site-header__mehr { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.12); align-self: stretch; }
     .site-header__mehr a { color: #fff; padding: 4px 0; }
     .site-header__mehr a:hover { color: var(--cyan); }
-    :global(html.menu-offen), :global(html.menu-offen body) { overflow: hidden; }
+    /* nur html anhalten: overflow am body machte ihn zu einem eigenen Scrollbereich (dann hängt „sticky“ am
+       Seitenanfang); Platz für die fehlende Kopfleiste hält padding, damit die Seite dahinter nicht springt */
+    :global(html.menu-offen) { overflow: hidden; }
+    :global(html.menu-offen body) { padding-top: var(--kopfleiste-offen); }
     .site-header.is-open .menu-toggle__icon span:first-child { transform: translateY(3.5px) rotate(45deg); }
     .site-header.is-open .menu-toggle__icon span:last-child { width: 22px; transform: translateY(-3.5px) rotate(-45deg); }
   }
