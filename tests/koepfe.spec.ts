@@ -168,11 +168,8 @@ test('Köpfe: erste Zeile, Headline und Abstand zum ersten Textblock überall gl
  * und Formate; Startseite und Profitraining (KEEP UP) behalten ihre eigene Bewegung. Danach steht alles wie ohne
  * Bewegung: keine geteilten Wörter, keine Reste von Verschiebung oder Deckkraft.
  */
-const AUFTRITT = [
-  '/termine/', '/formate/', '/news/', '/verein/', '/spenden/', '/kontakt/', '/netzwerk/', '/mitglied-werden/', '/kooperationen/',
-  '/impressum/', '/formate/tanzkalender/', '/en/about/', '/termine/2026-10-31-pop-up/', '/gibt-es-nicht/',
-  '/news/15-jahre-tanznetzdresden-der-rueckblick-von-rico-stehfest/', '/netzwerk/alba-t-alvarez/',
-];
+// je eine Seite jeder Art von Kopf (dasselbe Skript überall; alle Seiten durchzugehen kostete eine halbe Minute)
+const AUFTRITT = ['/verein/', '/termine/2026-10-31-pop-up/', '/gibt-es-nicht/', '/news/15-jahre-tanznetzdresden-der-rueckblick-von-rico-stehfest/', '/netzwerk/alba-t-alvarez/', '/en/about/'];
 
 test('Köpfe: gleicher Auftritt auf allen Unterseiten', async ({ page, isMobile }) => {
   // die Bewegung hängt nicht von der Bildschirmbreite ab (src/scripts/kopf-auftritt.ts)

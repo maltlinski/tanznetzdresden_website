@@ -18,8 +18,17 @@ export default defineConfig({
   },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    // Dateien nur mit Rechenregeln (ohne Seite) laufen einmal
-    { name: 'mobile', use: { ...devices['Pixel 7'] }, testIgnore: ['redaktion-funktion.spec.ts', 'sichtbar.spec.ts', 'sicherheit.spec.ts'] },
+    // Einmal laufen: Dateien nur mit Rechenregeln (ohne Seite) und die Redaktion (arbeitet am Computer; auf dem
+    // Handy wiederholten diese Tests nur denselben Ablauf). Mitgliederseiten und Website laufen auf beiden Geräten,
+    // redaktion-app.spec.ts prüft die Redaktion auf dem Handy auf Barrieren und seitliches Scrollen.
+    {
+      name: 'mobile',
+      use: { ...devices['Pixel 7'] },
+      testIgnore: [
+        'redaktion-funktion.spec.ts', 'sichtbar.spec.ts', 'sicherheit.spec.ts',
+        'redaktion.spec.ts', 'news-editor.spec.ts', 'kalender.spec.ts', 'bearbeiten-einstieg.spec.ts',
+      ],
+    },
   ],
   webServer: {
     // --ignore-lock: im Vordergrund bleiben (Astro startet die Vorschau sonst in manchen Umgebungen im Hintergrund)

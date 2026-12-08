@@ -36,8 +36,9 @@
   gescheitert).
 - **Tests grün halten:** `npm run build && npm test`. Die CI prüft Funktion, „keine externen Anfragen ohne
   Einwilligung“ und Barrierefreiheit (WCAG 2.1 AA). Jeder Test läuft als Computer und als Handy – außer was von der
-  Breite nicht abhängt: Rechenregeln (`playwright.config.ts`, `testIgnore`), axe außer auf der Startseite, der Auftritt
-  der Köpfe. Neue Seite in der Seitenliste von `tests/site.spec.ts` nur, wenn sie eigene Bausteine hat; englische
+  Breite nicht abhängt: Rechenregeln und die Redaktion, die am Computer arbeitet (`playwright.config.ts`, `testIgnore`;
+  auf dem Handy nur Barrieren und seitliches Scrollen in `redaktion-app.spec.ts`), axe außer auf der Startseite, der
+  Auftritt der Köpfe (eine Seite je Art von Kopf). Kein Test für etwas, das ein anderer schon prüft. Neue Seite in der Seitenliste von `tests/site.spec.ts` nur, wenn sie eigene Bausteine hat; englische
   Fassungen und interne Seiten (ohne Anmeldung nur die Anmeldung) prüfen eigene Tests.
 
 ## Designsystem

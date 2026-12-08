@@ -516,6 +516,7 @@ test('Direkt bearbeiten: Titel, Absätze und Fotobreite in der Vorschau ändern'
   // Titel auf der Seite tippen → steht im Formular
   const h1 = vs.locator('.ak__titel');
   await expect(h1).toHaveAttribute('contenteditable', /plaintext-only|true/);
+  await expect(h1).toHaveText('Rückblick'); // erst wenn der Titel aus dem Formular angekommen ist
   await h1.click();
   await page.keyboard.press('End');
   await page.keyboard.type(' 2026');
