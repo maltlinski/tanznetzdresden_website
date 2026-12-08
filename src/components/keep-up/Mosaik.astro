@@ -68,7 +68,7 @@ const TEMPO = { langsam: 28, mittel: 48, schnell: 80 };
                   id={kopie ? undefined : `dozentin-${d.id}`}
                   data-cal-filter={d.id}
                   data-kachel={d.id}
-                  aria-label={`${d.name}, ${d.stil}: ${t.toCal}`}
+                  aria-label={`${[d.name, d.stil].filter(Boolean).join(', ')}: ${t.toCal}`}
                   tabindex={kopie ? -1 : undefined}
                 >
                   {/* ohne eigenes Porträt Initialen wie im Netzwerk – kein Bühnenfoto einer anderen Person */}
@@ -78,7 +78,7 @@ const TEMPO = { langsam: 28, mittel: 48, schnell: 80 };
                     ? <Image src={d.photo} alt="" inferSize widths={[300, 560]} sizes="280px" style={d.photoFocus && `object-position: ${d.photoFocus}`} />
                     : <Image src={d.photo} alt="" widths={[300, 560]} sizes="280px" style={d.photoFocus && `object-position: ${d.photoFocus}`} />}
                   <span class="kachel__text">
-                    <span class="kachel__stil"><span class="kachel__sq" aria-hidden="true"></span>{d.stil}</span>
+                    {d.stil && <span class="kachel__stil"><span class="kachel__sq" aria-hidden="true"></span>{d.stil}</span>}
                     <span class="kachel__name">{d.name}</span>
                   </span>
                 </a>

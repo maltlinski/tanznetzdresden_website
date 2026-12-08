@@ -4,7 +4,8 @@ import { Image } from 'astro:assets';
 import { initials, type PublicProfile } from '../lib/profiles';
 
 interface Props {
-  profile: PublicProfile;
+  /** auch ohne volles Profil nutzbar (z. B. Pressestelle auf Über uns): Name, Foto, Ausschnitt */
+  profile: Pick<PublicProfile, 'name' | 'photo' | 'photoFocus'>;
   size?: 'card' | 'large';
   eager?: boolean;
   /** Beispielfoto für die Demo-Ansicht (src/lib/demo.ts) */

@@ -125,6 +125,26 @@ test.describe('Mein Profil und Freigaben', () => {
     gallery: [{ path: 'u1/galerie-alt.jpg', caption: 'Probe', frei: true }],
   };
 
+  test('Training: Hinweis, ob man auf der Seite Profitraining als Dozent:in erscheint', async ({ page }) => {
+    await redaktion(page, { profil: { ...profil, verified: false, is_trainer: false } });
+    await page.goto('/intern/profil/');
+    const hinweis = page.locator('[data-training-hinweis]');
+    const training = page.getByLabel('Ich gebe Training (KEEP UP, Workshops)');
+    await expect(training).toHaveAttribute('aria-describedby', 'p-training-hinweis');
+    await expect(hinweis).toHaveText(/^Mit einem öffentlichen, freigegebenen Profil erscheinst du dann auch auf der Seite Profitraining/);
+    await training.check();
+    await expect(hinweis).toHaveText(/^Sobald dein Profil freigegeben ist, erscheinst du auf der Seite Profitraining/);
+    await page.getByLabel(/Ich möchte ein öffentliches Profil/).uncheck();
+    await expect(hinweis).toHaveText(/wähle unten ein öffentliches Profil\.$/);
+  });
+
+  test('Training mit freigegebenem Profil: erscheint auf der Seite Profitraining', async ({ page }) => {
+    await redaktion(page, { profil: { ...profil, is_trainer: true } });
+    await page.goto('/intern/profil/');
+    await expect(page.getByLabel('Ich gebe Training (KEEP UP, Workshops)')).toBeChecked();
+    await expect(page.locator('[data-training-hinweis]')).toHaveText(/^Du erscheinst auf der Seite Profitraining als Dozent:in/);
+  });
+
   test('neue Felder, Galerie hochladen und Arbeiten speichern', async ({ page }) => {
     const m = await redaktion(page, { profil });
     await page.goto('/intern/profil/');

@@ -125,11 +125,17 @@ Ein Profil, eine Person, überall gleich (Name, Foto, Profil-Link):
 | `/netzwerk/` und Startseite | Karte bzw. Name mit Foto, Schwerpunkten, Text |
 | `/netzwerk/<adresse>/` | ganze Profilseite mit den nächsten Terminen |
 | Termine | „Mit …“ auf der Terminseite, wenn die Person bei *Mitwirkende* eingetragen ist |
-| `/profitraining/` | Kachel im Dozent:innen-Mosaik (Foto aus dem Profil, ohne Foto ein Platzhalter) |
+| `/profitraining/` | Kachel im Dozent:innen-Mosaik (Foto aus dem Profil, ohne Foto ein Platzhalter) – von selbst bei „Ich gebe Training“ im eigenen Profil ([keep-up.md](keep-up.md)) |
+| `/verein/` (Über uns) | *Vorstand & Team*: Karte mit Porträt (ohne Foto die Initialen auf Lila), Name und Aufgaben für alle mit `vorstand`; dahinter die Karte der Pressestelle |
 
 In der Redaktion stehen freigegebene Mitgliederprofile bei *Mitwirkende* (Termine) und *Person* (Dozent:innen) mit
 zur Auswahl, gekennzeichnet als „(Mitgliederprofil)“. Nimmt jemand ein solches Profil später von der Website, bleibt
 der Termin bzw. das Training stehen, nur ohne Link.
+
+**Pressestelle** (Karte auf Über uns, Redaktion → *Vereinsdaten* → Presse und Partner): Name und Funktion aus
+`press.contact`/`press.role` (die stehen auch auf der Kontaktseite), Porträt aus `press.photo` (Datei in
+`src/assets/personen/`) oder aus dem Profil `press.person`, sonst Initialen; „E-Mail an die Pressestelle“ geht an
+`press.email`, leer an die Kontaktadresse.
 
 ## Wann erscheinen Änderungen?
 

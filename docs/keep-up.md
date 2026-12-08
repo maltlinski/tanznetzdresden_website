@@ -20,8 +20,16 @@ Schwerpunkten, „Mitbringen“ und einem Bild.
    Invite*). In *Mein Profil* trägt sie als **Adresse** genau ihr Kürzel aus `src/content/keep-up/dozentinnen.yaml` ein
    (z. B. `aurora-fradella`), und die Redaktion gibt das Profil frei (*Redaktion → Freigaben*). Die Freigabe ist die
    Sicherung: Nur ein freigegebenes Profil mit dieser Adresse darf die Trainings bearbeiten.
-3. Neue Dozent:innen kommen wie bisher unter *Redaktion → Website-Inhalte → Dozent:innen* dazu (Stil, kurzer Text).
-   Erst dann stehen sie in der Planung zur Auswahl.
+3. Neue Dozent:innen kommen auf zwei Wegen dazu:
+   - **von selbst:** Wer in *Mein Profil* „Ich gebe Training (KEEP UP, Workshops)“ ankreuzt und ein öffentliches,
+     freigegebenes Profil hat, erscheint beim nächsten Neubau der Website (spätestens am nächsten Morgen) im Mosaik auf
+     `/profitraining/` – hinter den Einträgen der Redaktion, nach Namen – und steht in der Planung zur Auswahl.
+     Schwerpunkt = erster Schwerpunkt des Profils (sonst die Tätigkeit), Text = „In einem Satz“ (sonst der Anfang der
+     Kurzbio, gekürzt). Regeln in `src/lib/keep-up-auto.ts`. Unter dem Häkchen sagt *Mein Profil*, ob die Person
+     erscheint oder was noch fehlt. Die Mitgliederliste filtert mit „Training“ alle, die Training geben.
+   - **von der Redaktion:** *Redaktion → Website-Inhalte → Dozent:innen* (Stil, kurzer Text, Platz im Mosaik). Ein
+     Eintrag dort geht immer vor – auch für jemanden, der von selbst erschiene; mit „ausgeblendet“ nimmt die Redaktion
+     eine Person aus dem Mosaik. Personen aus der Personenliste der Redaktion (ohne eigenes Konto) kommen nur so dazu.
 
 Ohne die Migration zeigen Planung und „Meine Trainings“ einen Hinweis, und die Website nimmt weiter den Plan aus
 `src/content/keep-up/wochen.yaml`.

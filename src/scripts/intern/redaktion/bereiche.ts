@@ -418,7 +418,7 @@ export const bereiche: Bereich[] = [
     label: 'Dozent:innen',
     einzahl: 'Dozent:in',
     gruppe: 'Profitraining KEEP UP',
-    beschreibung: 'Die Kacheln im Foto-Mosaik auf /profitraining/. Reihenfolge = Reihenfolge im Mosaik.',
+    beschreibung: 'Die Kacheln im Foto-Mosaik auf /profitraining/. Reihenfolge = Reihenfolge im Mosaik. Mitglieder, die in ihrem Profil „Ich gebe Training“ angekreuzt haben und ein freigegebenes öffentliches Profil haben, erscheinen von selbst dahinter (nach Namen, mit Schwerpunkt und Satz aus dem Profil). Ein Eintrag hier legt für sie eigenen Schwerpunkt, Text und Platz fest – oder blendet sie aus.',
     datei: 'src/content/keep-up/dozentinnen.yaml',
     anlegen: true,
     loeschen: true,
@@ -681,7 +681,7 @@ export const bereiche: Bereich[] = [
     gruppe: 'Startseite & Verein',
     beschreibung: 'Claim, Zahlen, Training, Mitgliedschaft, Presse, Partner, Förderer, Spenden. Rechtliches nur Vorstand.',
     datei: 'src/settings/verein.json',
-    braucht: ['formate'],
+    braucht: ['formate', 'personen'],
     titel: () => 'Vereinsdaten',
     seite: () => 'verein/',
     felder: [
@@ -711,6 +711,9 @@ export const bereiche: Bereich[] = [
       { typ: 'abschnitt', label: 'Presse und Partner' },
       { typ: 'text', key: 'press.contact', label: 'Pressekontakt (Name)', pflicht: true },
       { typ: 'text', key: 'press.role', label: 'Funktion', en: 'en.press.role', pflicht: true },
+      { typ: 'verweis', key: 'press.person', label: 'Pressestelle: Profil der Person', quelle: 'personen', hilfe: 'Optional. Dann kommen Foto und Link zum Profil von dort (Über uns → Vorstand & Team).' },
+      { typ: 'bild', key: 'press.photo', label: 'Pressestelle: Porträt', ordner: 'personen', form: 'name', hilfe: 'Optional, Hochformat. Geht vor dem Foto aus dem Profil. Ohne Foto erscheinen die Initialen.' },
+      { typ: 'email', key: 'press.email', label: 'Pressestelle: E-Mail-Adresse', hilfe: 'Leer = allgemeine Kontaktadresse.' },
       { typ: 'werte', key: 'partners', label: 'Partner auf der Startseite („Gemeinsam mit“)', en: 'en.partners', art: 'text', neu: 'Partner hinzufügen', ausblendbar: true },
       { typ: 'abschnitt', label: 'Förderer' },
       { typ: 'liste', key: 'funders', label: 'Förderer', neu: 'Förderer hinzufügen', titel: (v) => v.name ?? '', felder: [

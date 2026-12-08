@@ -239,6 +239,32 @@ test('hreflang verweist auf beide Sprachfassungen', async ({ request }) => {
   expect(html).toMatch(/hreflang="en" href="[^"]*\/en\/about\/"/);
 });
 
+test('Über uns: Vorstand mit Porträt oder Initialen, dazu die Pressestelle mit eigener E-Mail', async ({ page }) => {
+  const verein = JSON.parse(readFileSync('src/settings/verein.json', 'utf8'));
+  const vorstand = [...readFileSync('src/content/personen.yaml', 'utf8').matchAll(/^  name: "([^"]+)"\n(?:  .*\n)*?  vorstand: /gm)].map((m) => m[1]);
+  expect(vorstand.length).toBeGreaterThan(0);
+  for (const [pfad, label, mail] of [['/verein/', 'Pressestelle', 'E-Mail an die Pressestelle'], ['/en/about/', 'Press office', 'Email the press office']]) {
+    await page.goto(pfad);
+    const karten = page.locator('#vorstand .board__card');
+    await expect(karten, pfad).toHaveCount(vorstand.length + 1);
+    // jede Karte: Porträt oben (oder Initialen auf Lila), darunter Name
+    for (let i = 0; i < vorstand.length; i++) {
+      await expect(karten.nth(i).locator('.pp'), pfad).toHaveCount(1);
+      await expect(karten.nth(i).locator('.board__name'), pfad).toHaveText(vorstand[i]);
+    }
+    const presse = page.locator('[data-presse]');
+    await expect(presse.locator('.pp')).toHaveCount(1);
+    await expect(presse.locator('.board__label')).toHaveText(label);
+    await expect(presse.locator('.board__name')).toHaveText(verein.press.contact);
+    await expect(presse.getByRole('button', { name: mail })).toBeVisible();
+    // Porträt steht über dem Namen
+    const foto = (await presse.locator('.pp').boundingBox())!;
+    const name = (await presse.locator('.board__name').boundingBox())!;
+    if (page.viewportSize()!.width >= 600) expect(foto.y + foto.height).toBeLessThanOrEqual(name.y);
+    else expect(foto.x + foto.width).toBeLessThanOrEqual(name.x);
+  }
+});
+
 test('Förderhinweis steht auf jeder Seite', async ({ page }) => {
   for (const path of ['/', '/en/', '/kontakt/']) {
     await page.goto(path);

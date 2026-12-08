@@ -7,6 +7,7 @@ import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { redaktion, menue } from './redaktion-mock';
 import { montag, plusTage, status, inhalt, bereit, zeitGueltig, zeitNorm, kalenderwoche, type KeepUpTermin } from '../src/lib/keep-up-plan';
+import { automatischeDozentinnen, kuerzen, stilAusProfil, textAusProfil, TEXT_MAX } from '../src/lib/keep-up-auto';
 
 const heute = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
 const mo = montag(heute);
@@ -303,4 +304,30 @@ test('Logik: Status, Veröffentlichen nur mit Titel und Kurzbeschreibung, Zeitan
   expect(montag('2026-11-01')).toBe('2026-10-26');
   expect(kalenderwoche('2026-10-26')).toBe(44);
   expect(kalenderwoche('2027-01-01')).toBe(53);
+});
+
+test('Dozent:innen aus den Profilen: wer „Ich gebe Training“ ankreuzt, erscheint – ein Eintrag der Redaktion geht vor', () => {
+  const p = (id: string, name: string, z: Record<string, unknown> = {}) => ({ id, name, tags: [] as string[], ...z });
+  const profile = [
+    p('zoe-zett', 'Zoë Zett', { gibtTraining: true }),
+    p('aurora-fradella', 'Aurora Fradella', { gibtTraining: true }),
+    p('ohne-training', 'Ohne Training'),
+    p('ada-ahn', 'Ada Ahn', { gibtTraining: true }),
+  ];
+  // aurora-fradella hat einen Eintrag der Redaktion (auch ein ausgeblendeter zählt): nicht doppelt
+  expect(automatischeDozentinnen(profile, new Set(['aurora-fradella'])).map((x) => x.id)).toEqual(['ada-ahn', 'zoe-zett']);
+
+  // Schwerpunkt: erster Schwerpunkt, sonst Tätigkeit (englisch, wenn da)
+  expect(stilAusProfil(p('a', 'A', { tags: ['Floorwork', 'Release'] }), 'de')).toBe('Floorwork');
+  expect(stilAusProfil(p('a', 'A', { profession: 'Tänzerin', profession_en: 'Dancer' }), 'en')).toBe('Dancer');
+  expect(stilAusProfil(p('a', 'A'), 'de')).toBe('');
+
+  // Text: „In einem Satz“, sonst erster Absatz der Bio, gekürzt auf ganze Sätze
+  expect(textAusProfil(p('a', 'A', { pitch: 'Ich tanze: draußen.', bio: 'Bio.' }), 'de')).toBe('Ich tanze: draußen.');
+  expect(textAusProfil(p('a', 'A', { bio: 'Erster Absatz.\n\nZweiter Absatz.' }), 'de')).toBe('Erster Absatz.');
+  const lang = `${'Ein Satz mit vielen Wörtern. '.repeat(15)}Ende`;
+  const kurz = kuerzen(lang);
+  expect(kurz.length).toBeLessThanOrEqual(TEXT_MAX);
+  expect(kurz).toMatch(/Wörtern\.$/);
+  expect(kuerzen(`${'Wort '.repeat(80)}`, 40)).toMatch(/^Wort( Wort)+ …$/);
 });

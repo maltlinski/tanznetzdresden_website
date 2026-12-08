@@ -43,7 +43,16 @@ const schema = z.object({
   }),
   membership: z.object({ fee: z.string(), feeNote: z.string(), applicationPdf: z.string(), statutesPdf: z.string() }),
   map: z.object({ lat: z.number(), lon: z.number(), note: z.string().optional() }),
-  press: z.object({ contact: z.string(), role: z.string() }),
+  press: z.object({
+    contact: z.string(),
+    role: z.string(),
+    /** Profil der Person (Kürzel aus „Personen“ oder freigegebenes Mitgliederprofil): Foto und Link von dort */
+    person: z.string().default(''),
+    /** eigenes Porträt, Dateiname in src/assets/personen/ (geht vor dem Foto aus dem Profil) */
+    photo: z.string().default(''),
+    /** eigene Adresse der Pressestelle (leer = Kontaktadresse) */
+    email: z.union([z.email(), z.literal('')]).default(''),
+  }),
   partners: worte,
   funders: sichtbareListe({
       name: z.string(),

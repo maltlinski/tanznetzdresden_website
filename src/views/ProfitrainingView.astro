@@ -112,7 +112,7 @@ const workshops = Object.entries(days).flatMap(([date, list]) =>
     <Fragment slot="liste">
       <h3 class="ku-list__h">{t.weeks}</h3>
       <ul class="ku-list">
-        {wochen.map(({ w, d }) => <li><strong class="datum">{weekLabel(lang, w)}</strong> · {d.name} · {d.stil}</li>)}
+        {wochen.map(({ w, d }) => <li><strong class="datum">{weekLabel(lang, w)}</strong> · {d.name}{d.stil && ` · ${d.stil}`}</li>)}
       </ul>
       {workshops.length > 0 && (
         <>

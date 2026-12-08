@@ -531,13 +531,16 @@
       },
       "vorstand": {
         "titel": "Vorstand & Team",
-        "auch": [{ "text": "Wer im Vorstand ist", "ziel": "redaktion:personen" }],
+        "auch": [{ "text": "Wer im Vorstand ist", "ziel": "redaktion:personen" }, { "text": "Wer die Pressestelle ist", "ziel": "redaktion:verein" }],
         "texte": {
           "boardKicker": { "wo": "Kleine Zeile über der Überschrift", "de": "Koordinationsteam · gewählt 2026", "en": "Coordination team · elected 2026", "max": 50 },
           "boardH": { "wo": "Überschrift", "de": "Vorstand & Team", "en": "Board & team", "max": 40 },
           "reach": { "wo": "Text vor der E-Mail", "de": "Den Vorstand erreichen", "en": "Contact the board", "max": 40 },
           "boardMail": { "wo": "Knopf, der die E-Mail-Adresse zeigt", "de": "E-Mail an den Vorstand", "en": "Email the board", "max": 40 },
-          "boardSubject": { "wo": "Betreff der vorbereiteten E-Mail", "de": "Anfrage an den Vorstand", "en": "Enquiry to the board", "max": 80 }
+          "boardSubject": { "wo": "Betreff der vorbereiteten E-Mail", "de": "Anfrage an den Vorstand", "en": "Enquiry to the board", "max": 80 },
+          "pressLabel": { "wo": "Kleine Zeile auf der Karte der Pressestelle", "de": "Pressestelle", "en": "Press office", "max": 30 },
+          "pressMail": { "wo": "Knopf auf der Karte der Pressestelle, der die E-Mail-Adresse zeigt", "de": "E-Mail an die Pressestelle", "en": "Email the press office", "max": 40 },
+          "pressSubject": { "wo": "Betreff der vorbereiteten E-Mail an die Pressestelle", "de": "Presseanfrage", "en": "Press enquiry", "max": 80 }
         }
       },
       "ags": {

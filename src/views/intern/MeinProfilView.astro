@@ -135,7 +135,8 @@ const t = tr(lang, {
       </fieldset>
       <fieldset class="i-fieldset">
         <legend class="i-legend">{t.sichtbar}</legend>
-        <label class="i-check"><input type="checkbox" name="is_trainer" />{t.trainer}</label>
+        <label class="i-check"><input type="checkbox" name="is_trainer" aria-describedby="p-training-hinweis" />{t.trainer}</label>
+        <span class="i-hint" id="p-training-hinweis" data-training-hinweis aria-live="polite"></span>
         <label class="i-check"><input type="checkbox" name="show_email" />{t.zeigeMail}</label>
         <label class="i-check"><input type="checkbox" name="show_phone" />{t.zeigeTel}</label>
       </fieldset>
@@ -348,6 +349,33 @@ const t = tr(lang, {
     }
   };
 
+  /** Hinweis unter „Ich gebe Training“: erscheint die Person auf /profitraining/ (src/lib/keep-up-auto.ts)? */
+  const trainingHinweis = document.querySelector<HTMLElement>('[data-training-hinweis]');
+  const trainingZeigen = (verified: boolean) => {
+    if (!trainingHinweis || !form) return;
+    const trainer = !!(form.elements.namedItem('is_trainer') as HTMLInputElement | null)?.checked;
+    const oeffentlich = !!publicToggle?.checked;
+    trainingHinweis.textContent = !trainer
+      ? t(
+          'Mit einem öffentlichen, freigegebenen Profil erscheinst du dann auch auf der Seite Profitraining als Dozent:in.',
+          'With a public, approved profile you then also appear on the professional training page as a teacher.',
+        )
+      : !oeffentlich
+        ? t(
+            'Damit du auf der Seite Profitraining als Dozent:in erscheinst, wähle unten ein öffentliches Profil.',
+            'To appear on the professional training page as a teacher, choose a public profile below.',
+          )
+        : !verified
+          ? t(
+              'Sobald dein Profil freigegeben ist, erscheinst du auf der Seite Profitraining als Dozent:in und der Vorstand kann dich für KEEP UP einplanen.',
+              'Once your profile is approved, you appear on the professional training page as a teacher and the board can schedule you for KEEP UP.',
+            )
+          : t(
+              'Du erscheinst auf der Seite Profitraining als Dozent:in (Änderungen spätestens am nächsten Morgen), mit deinem ersten Schwerpunkt und deinem Satz von oben. Der Vorstand kann dich für KEEP UP einplanen.',
+              'You appear on the professional training page as a teacher (changes by the next morning at the latest), with your first focus and your sentence from above. The board can schedule you for KEEP UP.',
+            );
+  };
+
   if (ctx && form) {
     const p = ctx.profile;
     const hatNeu = !!p && 'gallery' in p;
@@ -410,6 +438,9 @@ const t = tr(lang, {
     }
     showPublic();
     publicToggle?.addEventListener('change', showPublic);
+    trainingZeigen(verified);
+    publicToggle?.addEventListener('change', () => trainingZeigen(verified));
+    feld('is_trainer')?.addEventListener('change', () => trainingZeigen(verified));
 
     /** Kurzinfo hinter den aufklappbaren Bereichen, z. B. „3 Fotos, 1 wartet“ */
     function zusammenfassen() {
@@ -637,6 +668,7 @@ const t = tr(lang, {
       verified = data.verified;
       if (data.gallery) galerie?.setzen(data.gallery);
       showStatus(data.verified, data.public_listing, data.slug);
+      trainingZeigen(data.verified);
       zusammenfassen();
       showMessage(msg, t('Gespeichert.', 'Saved.'), 'ok');
     });

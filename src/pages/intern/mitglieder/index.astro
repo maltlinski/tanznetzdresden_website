@@ -96,9 +96,9 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
     </details>
   </section>
 
-  <!-- Arbeitsgruppen: wer ist in welcher Gruppe (Auswahl unter „Mein Profil“) -->
+  <!-- Gruppen: wer gibt Training, wer ist in welcher Arbeitsgruppe (Auswahl unter „Mein Profil“) -->
   <section class="dir-ags" aria-labelledby="dir-ags-h" data-dir-ags hidden>
-    <h2 class="dir-ags__h" id="dir-ags-h">Arbeitsgruppen</h2>
+    <h2 class="dir-ags__h" id="dir-ags-h">Training und Arbeitsgruppen</h2>
     <div class="dir-ags__wahl" role="group" aria-labelledby="dir-ags-h" data-dir-ag-wahl></div>
     <p class="dir-ags__info" aria-live="polite" data-dir-ag-info></p>
   </section>
@@ -165,8 +165,10 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
   const agWahl = document.querySelector<HTMLElement>('[data-dir-ag-wahl]');
   const agInfo = document.querySelector<HTMLElement>('[data-dir-ag-info]');
   const agReihe = JSON.parse(document.querySelector('[data-ag-namen]')?.textContent ?? '[]') as string[];
-  /** gewählte Arbeitsgruppe (leer: alle) */
+  /** gewählte Arbeitsgruppe (leer: alle; TRAINING: alle mit „Ich gebe Training“) */
   let ag = '';
+  /** Kennung des Filters „Training“ – kein Name einer Arbeitsgruppe beginnt mit # */
+  const TRAINING = '#training';
 
   const link = (href: string, text: string) => {
     const a = document.createElement('a');
@@ -291,6 +293,7 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
         agListe.append(z);
       }
       li.dataset.ags = JSON.stringify(m.ags ?? []);
+      li.dataset.training = String(!!m.is_trainer);
       const links = li.querySelector('.dir__links')!;
       if (m.email) links.append(link(`mailto:${m.email}`, m.email));
       if (m.phone) links.append(link(`tel:${m.phone.replace(/\s/g, '')}`, m.phone));
@@ -342,21 +345,26 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
     const q = (search?.value ?? '').trim().toLowerCase();
     let n = 0;
     cards.forEach((c) => {
-      const inAg = !ag || (JSON.parse(c.dataset.ags ?? '[]') as string[]).includes(ag);
+      const inAg = !ag || (ag === TRAINING ? c.dataset.training === 'true' : (JSON.parse(c.dataset.ags ?? '[]') as string[]).includes(ag));
       c.hidden = !inAg || (!!q && !(c.dataset.search ?? '').includes(q));
       if (!c.hidden) n++;
     });
-    if (agInfo) agInfo.textContent = ag ? `${n} ${n === 1 ? 'Mitglied' : 'Mitglieder'} in „${ag}“` : '';
+    if (agInfo) {
+      agInfo.textContent = !ag ? ''
+        : ag === TRAINING ? `${n} ${n === 1 ? 'Mitglied gibt' : 'Mitglieder geben'} Training. Mit öffentlichem, freigegebenem Profil stehen sie auf der Seite Profitraining.`
+        : `${n} ${n === 1 ? 'Mitglied' : 'Mitglieder'} in „${ag}“`;
+    }
   }
 
-  /** Knöpfe je Arbeitsgruppe mit Anzahl; nur Gruppen, in denen jemand ist */
+  /** „Training“ und Knöpfe je Arbeitsgruppe mit Anzahl; nur Gruppen, in denen jemand ist */
   function agKnoepfe(entries: DirectoryEntry[]) {
     if (!agBox || !agWahl) return;
     const zahl = new Map<string, number>();
     for (const m of entries) for (const a of m.ags ?? []) zahl.set(a, (zahl.get(a) ?? 0) + 1);
     // erst die bekannte Reihenfolge, dann ältere Namen, die es nicht mehr in der Liste gibt
     const namen = [...agReihe.filter((a) => zahl.has(a)), ...[...zahl.keys()].filter((a) => !agReihe.includes(a)).sort()];
-    if (ag && !zahl.has(ag)) ag = '';
+    const training = entries.filter((m) => m.is_trainer).length;
+    if (ag && (ag === TRAINING ? !training : !zahl.has(ag))) ag = '';
     const knopf = (name: string, text: string) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -367,8 +375,12 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
       b.addEventListener('click', () => agWaehlen(name === ag ? '' : name));
       return b;
     };
-    agWahl.replaceChildren(knopf('', 'Alle'), ...namen.map((a) => knopf(a, `${a} ${zahl.get(a)}`)));
-    agBox.hidden = namen.length === 0;
+    agWahl.replaceChildren(
+      knopf('', 'Alle'),
+      ...(training ? [knopf(TRAINING, `Training ${training}`)] : []),
+      ...namen.map((a) => knopf(a, `${a} ${zahl.get(a)}`)),
+    );
+    agBox.hidden = namen.length === 0 && !training;
   }
 
   function agWaehlen(name: string) {

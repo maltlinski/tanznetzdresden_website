@@ -1,5 +1,6 @@
 /**
- * KEEP UP · Profitraining: Trainingswochen, Dozent:innen (keep-up/dozentinnen.yaml + Profile) und Workshops
+ * KEEP UP · Profitraining: Trainingswochen, Dozent:innen (keep-up/dozentinnen.yaml + Profile, dazu Mitglieder mit
+ * „Ich gebe Training“ – src/lib/keep-up-auto.ts) und Workshops
  * werden hier zu Kalendertagen zusammengeführt. Die Trainingstage erscheinen auch im Tanzkalender.
  *
  * Woher die Wochen kommen:
@@ -23,11 +24,13 @@ import { dateLocale, loc, tr, url, type Lang } from './i18n';
 import { texte } from './texte';
 import { monate, type KalenderEintrag, type Tage } from './kalender';
 import { platzhalterFotos } from '../settings/keep-up';
+import { automatischeDozentinnen, stilAusProfil, textAusProfil } from './keep-up-auto';
 
 export interface Dozentin {
   id: string;
   name: string;
   first: string;
+  /** Schwerpunkt im Unterricht (leer, wenn ein Profil ohne Eintrag der Redaktion keinen Schwerpunkt hat) */
   stil: string;
   text: string;
   photo: ImageMetadata | string;
@@ -129,7 +132,7 @@ export async function getKeepUp(lang: Lang) {
 
   // Name, Profil und Foto kommen aus dem Profil der Person (personen.yaml oder selbst gepflegt).
   // Fehlt das Profil (z. B. nicht mehr öffentlich), bleibt das Training mit dem Namen aus dem Kürzel stehen.
-  const dozentinnen: Dozentin[] = eintraege.map(({ id, data }, i) => {
+  const karte = (id: string, stil: string, text: string, i: number): Dozentin => {
     const p = profiles.get(id);
     if (!p) console.warn(`[keep-up] Dozent:in „${id}“ hat kein öffentliches Profil – Name aus dem Kürzel, ohne Foto.`);
     const name = p?.name ?? id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
@@ -140,15 +143,21 @@ export async function getKeepUp(lang: Lang) {
       id,
       name,
       first: name.split(/\s+/)[0],
-      stil: loc(data, 'stil', lang),
-      text: loc(data, 'text', lang),
+      stil,
+      text,
       photo,
       photoFocus: p?.photo ? p.photoFocus : undefined,
       placeholder: !p?.photo,
       profile: p ? url(lang, 'netzwerk', `${id}/`) : '',
       weeks: [],
     };
-  });
+  };
+  const dozentinnen: Dozentin[] = eintraege.map(({ id, data }, i) => karte(id, loc(data, 'stil', lang), loc(data, 'text', lang), i));
+  // Dazu alle mit „Ich gebe Training“ im eigenen Profil, die noch keinen Eintrag der Redaktion haben
+  // (auch ausgeblendete Einträge zählen – so lässt sich jemand gezielt aus dem Mosaik nehmen)
+  for (const p of automatischeDozentinnen([...profiles.values()], new Set(alleEintraege.map((e) => e.id)))) {
+    dozentinnen.push(karte(p.id, stilAusProfil(p, lang), textAusProfil(p, lang), dozentinnen.length));
+  }
   const byId = new Map(dozentinnen.map((d) => [d.id, d]));
 
   const trainings: Training[] = [];
@@ -163,7 +172,7 @@ export async function getKeepUp(lang: Lang) {
     add(date, {
       time,
       title: d.name,
-      sub: `${d.stil} · ${where}`,
+      sub: [d.stil, where].filter(Boolean).join(' · '),
       badge,
       color: art === 'workshop' ? 'magenta' : 'cyan',
       short: art === 'workshop' ? t.workshop : d.first,
@@ -171,7 +180,7 @@ export async function getKeepUp(lang: Lang) {
       label: `${badge} ${t.with} ${d.name}${beschreibung ? `: ${beschreibung.titel}` : ''}`,
       links: [{ href: `#dozentin-${d.id}`, text: t.toCard }],
       ort: where,
-      wer: `${d.name} · ${d.stil}`,
+      wer: [d.name, d.stil].filter(Boolean).join(' · '),
       beschreibung,
     });
   };

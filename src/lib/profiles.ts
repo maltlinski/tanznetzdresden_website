@@ -75,6 +75,8 @@ export interface PublicProfile {
   featured: boolean;
   /** selbst gepflegt im internen Bereich */
   selfManaged: boolean;
+  /** im internen Bereich „Ich gebe Training“ angekreuzt → Dozent:in auf /profitraining/ (src/lib/keep-up-auto.ts) */
+  gibtTraining?: boolean;
 }
 
 interface RemoteProfile {
@@ -178,6 +180,7 @@ export function getProfiles(): Promise<PublicProfile[]> {
         for (const [k, v] of Object.entries(fromRemote)) if (v !== undefined) (existing as unknown as Record<string, unknown>)[k] = v;
         if (r.is_trainer && !existing.roles.includes('trainer')) existing.roles.push('trainer');
         existing.selfManaged = true;
+        existing.gibtTraining = r.is_trainer || undefined;
       } else {
         const p: PublicProfile = {
           id: r.slug,
@@ -191,6 +194,7 @@ export function getProfiles(): Promise<PublicProfile[]> {
           roles: r.is_trainer ? ['mitglied', 'trainer'] : ['mitglied'],
           featured: true,
           selfManaged: true,
+          gibtTraining: r.is_trainer || undefined,
         };
         list.push(p);
         byId.set(p.id, p);

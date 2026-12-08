@@ -3,6 +3,7 @@ import Page from '../layouts/Page.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Tag from '../components/ui/Tag.astro';
 import ProtectedEmail from '../components/ProtectedEmail.astro';
+import ProfilePhoto from '../components/ProfilePhoto.astro';
 import Haltung from '../components/sections/Haltung.astro';
 import { getProfiles } from '../lib/profiles';
 import { getVerein } from '../lib/settings';
@@ -14,6 +15,16 @@ const lang = getLang(Astro);
 const verein = getVerein(lang);
 const profiles = await getProfiles();
 const vorstand = profiles.filter((p) => p.vorstand);
+// Pressestelle (Vereinsdaten → Presse): Name und Funktion von dort, Foto als eigenes Porträt oder aus dem Profil
+const pressePerson = verein.press.person ? profiles.find((p) => p.id === verein.press.person) : undefined;
+const personenFotos = import.meta.glob<{ default: ImageMetadata }>('../assets/personen/*.{jpg,jpeg,png,webp}', { eager: true });
+const presseFoto = verein.press.photo ? personenFotos[`../assets/personen/${verein.press.photo}`]?.default : undefined;
+if (verein.press.photo && !presseFoto) console.warn(`[verein] Porträt der Pressestelle „${verein.press.photo}“ fehlt in src/assets/personen/ – Initialen statt Foto.`);
+const presse = {
+  name: verein.press.contact,
+  photo: presseFoto ?? pressePerson?.photo,
+  photoFocus: presseFoto ? undefined : pressePerson?.photoFocus,
+};
 const kopf = texte(lang, 'verein', 'kopf');
 const [h1, accent] = zeilen(kopf.titel);
 const ags = texte(lang, 'verein', 'ags');
@@ -44,11 +55,29 @@ const t = {
         {vorstand.map((p) => (
           <li>
             <a class="board__card" href={url(lang, 'netzwerk', `${p.id}/`)}>
-              <span class="board__name">{p.name}</span>
-              <span class="board__role">{lang === 'en' ? p.vorstand_en ?? p.vorstand : p.vorstand}</span>
+              <ProfilePhoto profile={p} />
+              <span class="board__text">
+                <span class="board__name">{p.name}</span>
+                <span class="board__role">{lang === 'en' ? p.vorstand_en ?? p.vorstand : p.vorstand}</span>
+              </span>
             </a>
           </li>
         ))}
+        {presse.name && (
+          <li>
+            <div class="board__card board__card--presse" data-presse>
+              <ProfilePhoto profile={presse} />
+              <span class="board__text">
+                <span class="board__label">{t.pressLabel}</span>
+                {pressePerson
+                  ? <a class="board__name board__name--link" href={url(lang, 'netzwerk', `${pressePerson.id}/`)}>{presse.name}</a>
+                  : <span class="board__name">{presse.name}</span>}
+                {verein.press.role && <span class="board__role">{verein.press.role}</span>}
+                <span class="board__mail"><ProtectedEmail email={verein.press.email || verein.emails.kontakt} label={t.pressMail} subject={t.pressSubject} /></span>
+              </span>
+            </div>
+          </li>
+        )}
       </ul>
     </div>
   </section>
@@ -103,10 +132,27 @@ const t = {
 <style>
   .vorstand-mail { display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: var(--purple); }
   .vorstand-mail__label { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-muted); }
-  .board { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 20px; }
-  .board__card { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 24px 22px 28px; background: var(--paper); border: 1px solid var(--rule); border-top: 3px solid var(--magenta); color: var(--purple); transition: background var(--dur-base); }
-  .board__card:hover { background: var(--tint); color: var(--purple); }
-  .board__name { font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 1.05; letter-spacing: -0.025em; }
+  /* Vorstand und Pressestelle: Porträt (oder Initialen) oben, darunter Name und Aufgaben */
+  .board { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 20px; }
+  .board__card { display: flex; flex-direction: column; height: 100%; background: var(--paper); border: 1px solid var(--rule); border-top: 3px solid var(--magenta); color: var(--purple); transition: background var(--dur-base); }
+  a.board__card:hover { background: var(--tint); color: var(--purple); }
+  .board__text { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 20px 20px 26px; }
+  .board__label { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--magenta-2); }
+  .board__name--link { color: var(--purple); }
+  .board__name--link:hover { color: var(--magenta); }
+  .board__mail { margin-top: auto; padding-top: 6px; font-size: 15px; line-height: var(--lh-text); }
+  /* Handy: Porträt links, Text rechts – sonst wären fünf Karten mit Hochformat-Fotos sehr lang */
+  @media (max-width: 599px) {
+    .board { gap: 14px; }
+    .board__card { flex-direction: row; }
+    .board__card > :global(.pp) { flex: 0 0 104px; align-self: flex-start; }
+    .board__card > :global(.pp .pp__initials) { font-size: 40px; }
+    .board__card > :global(.pp .pp__sq) { width: 14px; height: 14px; }
+    .board__text { gap: 6px; padding: 14px 16px 16px; min-width: 0; }
+    .board__name { font-size: 20px; }
+    .board__role { font-size: 14px; }
+  }
+  .board__name { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: 1.05; letter-spacing: -0.025em; }
   .board__role { font-size: 14.5px; line-height: var(--lh-text); color: var(--ink-soft); }
   .ags { background: var(--tint); }
   .ags__intro { max-width: 400px; margin: 0; font-size: 15px; line-height: var(--lh-text); color: var(--ink-soft); }

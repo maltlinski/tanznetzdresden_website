@@ -76,7 +76,10 @@
   },
   "press": {
     "contact": "Thomas Natzschka",
-    "role": "Öffentlichkeitsarbeit"
+    "role": "Öffentlichkeitsarbeit",
+    "person": "",
+    "photo": "",
+    "email": ""
   },
   "funders": [
     {
