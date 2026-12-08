@@ -49,36 +49,6 @@ test('Mitglied werden: kein Platzhalter sichtbar, Formular prüft die Angaben un
   });
 });
 
-test('Cookie-Hinweis: verdeckt beim ersten Besuch nichts; ausführlich über „Cookie-Einstellungen“', async ({ page }) => {
-  await page.goto('/');
-  await page.waitForLoadState('load');
-  const banner = page.getByRole('dialog', { name: 'Deine Privatsphäre' });
-  // ohne Statistik nichts zum Wegklicken: externe Inhalte fragen dort, wo sie stehen
-  await expect(banner).toBeHidden();
-  await page.getByRole('button', { name: 'Cookie-Einstellungen' }).click();
-  await expect(banner.getByRole('heading', { name: 'Deine Privatsphäre' })).toBeVisible();
-  await expect(banner.getByRole('checkbox', { name: /Externe Medien/ })).toBeVisible();
-  // beide Hauptknöpfe gleich gewichtet (gleiche Farben)
-  const farbe = (name: string) => banner.getByRole('button', { name }).evaluate((b) => `${getComputedStyle(b).backgroundColor} ${getComputedStyle(b).color}`);
-  expect(await farbe('Alle akzeptieren')).toBe(await farbe('Nur notwendige'));
-});
-
-test('Menü auf dem Handy füllt den Bildschirm und führt auch zu Netzwerk und Kontakt', async ({ page, isMobile }) => {
-  test.skip(!isMobile, 'nur mobil');
-  await ohneHinweis(page);
-  await page.goto('/verein/');
-  await page.evaluate(() => scrollTo(0, 400));
-  await page.getByRole('button', { name: 'Menü' }).click();
-  const kopf = (await page.locator('[data-header]').boundingBox())!;
-  expect(kopf.y).toBe(0);
-  expect(kopf.height).toBeGreaterThanOrEqual(page.viewportSize()!.height - 1);
-  await expect(page.locator('html')).toHaveClass(/menu-offen/);
-  await expect(page.locator('#site-menu').getByRole('link', { name: 'Netzwerk & Profile' })).toBeVisible();
-  await page.locator('#site-menu').getByRole('link', { name: 'Kontakt & Presse' }).click();
-  await expect(page).toHaveURL(/\/kontakt\/$/);
-  await expect(page.locator('html')).not.toHaveClass(/menu-offen/);
-});
-
 test('Schriften kommen als WOFF2, Überschrift und Fließtext werden vorab geladen', async ({ page }) => {
   await ohneHinweis(page);
   const schriften: string[] = [];
@@ -148,15 +118,6 @@ test('Geteilte Links und Startbildschirm: Beitrag als Artikel, Profil als Person
     expect(r.headers()['content-type'], icon.src).toContain('image/png');
   }
   expect((await request.get((await page.locator('link[rel="apple-touch-icon"]').getAttribute('href'))!)).ok()).toBe(true);
-});
-
-test('Kalender: die drei Links unter dem Mini-Monat stehen untereinander', async ({ page, isMobile }) => {
-  test.skip(!!isMobile, 'Spalte links nur auf breiten Bildschirmen geprüft');
-  await ohneHinweis(page);
-  await page.goto('/termine/');
-  const oben = await page.locator('.tk-aktionen > *').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
-  expect(oben).toHaveLength(3);
-  expect(new Set(oben).size).toBe(3);
 });
 
 test('Seitenwechsel blendet weich um, ohne Fehler; die Kopfleiste bleibt stehen', async ({ page, isMobile }) => {

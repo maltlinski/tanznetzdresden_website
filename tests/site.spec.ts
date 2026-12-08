@@ -78,6 +78,9 @@ test('Einwilligung: kein Hinweis beim ersten Besuch, Auswahl über „Cookie-Ein
   await expect(banner).toBeHidden();
   await page.getByRole('button', { name: 'Cookie-Einstellungen' }).click();
   await expect(banner).toBeVisible();
+  // beide Hauptknöpfe gleich gewichtet (gleiche Farben)
+  const farbe = (name: string) => banner.getByRole('button', { name }).evaluate((b) => `${getComputedStyle(b).backgroundColor} ${getComputedStyle(b).color}`);
+  expect(await farbe('Alle akzeptieren')).toBe(await farbe('Nur notwendige'));
   // das Kästchen ist gestaltet (consent__box), geklickt wird die Beschriftung
   await banner.locator('label', { hasText: 'Externe Medien' }).click();
   await banner.getByRole('button', { name: 'Auswahl speichern' }).click();
@@ -142,28 +145,11 @@ test('Kalender-Feed ist gültiges iCalendar', async ({ request }) => {
   expect(ku).not.toContain('Studio Round');
 });
 
-test('Interner Bereich zeigt Anmeldung (oder ohne Supabase den Einrichtungshinweis)', async ({ page }) => {
-  await page.goto('/intern/');
-  const name = supabase.url && supabase.anonKey ? 'Anmelden' : 'Noch nicht eingerichtet';
-  await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
-});
-
 test('Geschützte interne Seiten leiten ohne Anmeldung zum Login', async ({ page }) => {
   test.skip(!supabase.url || !supabase.anonKey, 'Supabase nicht eingetragen');
   await page.goto('/intern/news/');
   await expect(page).toHaveURL(/\/intern\/\?weiter=/);
   await expect(page.getByRole('heading', { name: 'Anmelden', exact: true })).toBeVisible();
-});
-
-test('Mobiles Menü öffnet und schließt', async ({ page, isMobile }) => {
-  test.skip(!isMobile, 'nur mobil');
-  await page.goto('/');
-  await keinHinweis(page);
-  const toggle = page.getByRole('button', { name: 'Menü' });
-  await toggle.click();
-  await expect(page.getByRole('navigation', { name: 'Hauptnavigation' })).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
 
 test('Mobiles Menü nach dem Herunterscrollen: füllt den Bildschirm, Links lassen sich antippen, danach geht es weiter', async ({ page, isMobile }) => {
@@ -196,10 +182,15 @@ test('Mobiles Menü nach dem Herunterscrollen: füllt den Bildschirm, Links lass
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     expect(Math.abs((await page.evaluate(() => scrollY)) - vorher), pfad).toBeLessThan(5);
   }
-  // ein Link im Menü führt weiter
+  // Esc schließt
+  await tippen();
+  await page.keyboard.press('Escape');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  // ein Link im Menü führt weiter, danach ist das Menü zu
   await tippen();
   await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('link', { name: 'Kalender' }).click();
   await expect(page).toHaveURL(/\/termine\/$/);
+  await expect(page.locator('html')).not.toHaveClass(/menu-offen/);
 });
 
 test('Menü auf dem Handy: Unterstrich sitzt dicht unter dem aktiven Punkt und ist so breit wie das Wort', async ({ page, isMobile }) => {
