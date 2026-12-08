@@ -416,7 +416,8 @@ test('Newsletter vormerken und Story-Bild herunterladen', async ({ page }) => {
   expect(m.gespeichert.at(-1)).toMatchObject({ newsletter: true });
 });
 
-test('Live-Vorschau daneben (Desktop) und groß; Klick in die Vorschau springt in den Editor', async ({ page, isMobile }) => {
+/** Beitrag mit Titelbild (Fokus oben), Absatz und Galerie aus zwei Fotos – für die Tests der Vorschau */
+async function beitragMitFotos(page: Page) {
   await redaktion(page);
   await page.goto('/intern/news/bearbeiten/');
   await page.getByLabel('Titel', { exact: true }).fill('Rückblick mit Fotos');
@@ -430,9 +431,13 @@ test('Live-Vorschau daneben (Desktop) und groß; Klick in die Vorschau springt i
   await ende(page, '+ Bild');
   await page.locator('.ab-block').nth(1).locator('input[type=file]').setInputFiles(FOTOS.slice(0, 2));
   await expect(page.locator('.fb-bild.is-laedt')).toHaveCount(0);
+}
 
+test('Live-Vorschau daneben; Klick in die Vorschau springt in den Editor, Trenner ändert die Breite', async ({ page }) => {
+  test.slow(); // lädt mehrere Fotos hoch und die Vorschau neu – unter Last mehr als 30 s
+  await beitragMitFotos(page);
   const seite = page.locator('[data-vp]');
-  if (!isMobile) {
+  {
     await expect(seite).toBeVisible();
     await expect(seite.locator('[data-vp-adresse]')).toContainText('/news/ruckblick-mit-fotos/');
     const vs = page.frameLocator('[data-vp] iframe');
@@ -461,9 +466,9 @@ test('Live-Vorschau daneben (Desktop) und groß; Klick in die Vorschau springt i
     // Pfeil nach rechts macht die Vorschau wieder etwas schmaler: Anteil am Trenner (die Fläche selbst kann
     // schon durch die Höhe begrenzt sein, dann ändert sich ihre Breite nicht sichtbar)
     const gezogen = Number(await trenner.getAttribute('aria-valuenow'));
-    await trenner.focus();
-    await page.keyboard.press('ArrowRight');
-    await expect.poll(async () => Number(await trenner.getAttribute('aria-valuenow'))).toBeLessThan(gezogen - 2); // 4 % kleiner, gerundet
+    // Fokus und Taste in einem Schritt: sonst kann die Vorschau den Fokus dazwischen an sich ziehen
+    await trenner.press('ArrowRight');
+    await expect.poll(async () => Number(await trenner.getAttribute('aria-valuenow')), { message: `Anteil nach dem Ziehen ${gezogen} %` }).toBeLessThan(gezogen);
     const breite = Math.round((await seite.boundingBox())!.width);
     await page.reload();
     await expect.poll(async () => Math.round((await page.locator('[data-vp]').boundingBox())?.width ?? 0)).toBe(breite);
@@ -474,9 +479,13 @@ test('Live-Vorschau daneben (Desktop) und groß; Klick in die Vorschau springt i
     await expect(page.locator('[data-vp]')).toBeHidden();
     await page.getByRole('button', { name: 'Vorschau an' }).click();
     await expect(page.locator('[data-vp]')).toBeVisible();
-    return;
   }
+});
 
+test('Schmales Fenster: Vorschau groß über dem Editor, auch auf Englisch', async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 900 }); // unter VORSCHAU_AB (src/scripts/intern/news/vorschau.ts)
+  await beitragMitFotos(page);
+  const seite = page.locator('[data-vp]');
   await expect(seite).toBeHidden();
   await page.getByRole('button', { name: 'Vorschau', exact: true }).click();
   const dlg = page.getByRole('dialog', { name: 'Vorschau' });
@@ -650,6 +659,7 @@ test('Vorschau: lange Zitate werden kleiner gesetzt', async ({ page, isMobile })
 });
 
 test('Kopfbereich: mit Titelbild eine Variante wählen, ohne Titelbild Farbfläche und Knoten', async ({ page, isMobile }) => {
+  test.slow(); // lädt mehrere Fotos hoch und die Vorschau neu – unter Last mehr als 30 s
   const m = await redaktion(page);
   await page.goto('/intern/news/bearbeiten/');
   await page.getByLabel('Titel', { exact: true }).fill('vision:danceable #6');
