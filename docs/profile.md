@@ -134,7 +134,7 @@ der Termin bzw. das Training stehen, nur ohne Link.
 
 **Pressestelle** (Karte auf Über uns, Redaktion → *Vereinsdaten* → Presse und Partner): Name und Funktion aus
 `press.contact`/`press.role` (die stehen auch auf der Kontaktseite), Porträt aus `press.photo` (Datei in
-`src/assets/personen/`) oder aus dem Profil `press.person`, sonst Initialen; „E-Mail an die Pressestelle“ geht an
+`src/assets/personen/`) oder aus dem Profil `press.person` (leer: das öffentliche Profil mit demselben Namen), sonst Initialen; „E-Mail an die Pressestelle“ geht an
 `press.email`, leer an die Kontaktadresse.
 
 ## Wann erscheinen Änderungen?

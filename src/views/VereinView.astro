@@ -16,7 +16,11 @@ const verein = getVerein(lang);
 const profiles = await getProfiles();
 const vorstand = profiles.filter((p) => p.vorstand);
 // Pressestelle (Vereinsdaten → Presse): Name und Funktion von dort, Foto als eigenes Porträt oder aus dem Profil
-const pressePerson = verein.press.person ? profiles.find((p) => p.id === verein.press.person) : undefined;
+// Profil: gewählt in den Vereinsdaten, sonst das öffentliche Profil mit demselben Namen (z. B. selbst gepflegt)
+const gleicherName = (a: string, b: string) => a.normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase() === b.normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
+const pressePerson = verein.press.person
+  ? profiles.find((p) => p.id === verein.press.person)
+  : profiles.find((p) => gleicherName(p.name, verein.press.contact));
 const personenFotos = import.meta.glob<{ default: ImageMetadata }>('../assets/personen/*.{jpg,jpeg,png,webp}', { eager: true });
 const presseFoto = verein.press.photo ? personenFotos[`../assets/personen/${verein.press.photo}`]?.default : undefined;
 if (verein.press.photo && !presseFoto) console.warn(`[verein] Porträt der Pressestelle „${verein.press.photo}“ fehlt in src/assets/personen/ – Initialen statt Foto.`);

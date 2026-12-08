@@ -711,7 +711,7 @@ export const bereiche: Bereich[] = [
       { typ: 'abschnitt', label: 'Presse und Partner' },
       { typ: 'text', key: 'press.contact', label: 'Pressekontakt (Name)', pflicht: true },
       { typ: 'text', key: 'press.role', label: 'Funktion', en: 'en.press.role', pflicht: true },
-      { typ: 'verweis', key: 'press.person', label: 'Pressestelle: Profil der Person', quelle: 'personen', hilfe: 'Optional. Dann kommen Foto und Link zum Profil von dort (Über uns → Vorstand & Team).' },
+      { typ: 'verweis', key: 'press.person', label: 'Pressestelle: Profil der Person', quelle: 'personen', hilfe: 'Optional. Leer = das öffentliche Profil mit demselben Namen wie oben, wenn es eins gibt. Von dort kommen Foto und Link zum Profil (Über uns → Vorstand & Team).' },
       { typ: 'bild', key: 'press.photo', label: 'Pressestelle: Porträt', ordner: 'personen', form: 'name', hilfe: 'Optional, Hochformat. Geht vor dem Foto aus dem Profil. Ohne Foto erscheinen die Initialen.' },
       { typ: 'email', key: 'press.email', label: 'Pressestelle: E-Mail-Adresse', hilfe: 'Leer = allgemeine Kontaktadresse.' },
       { typ: 'werte', key: 'partners', label: 'Partner auf der Startseite („Gemeinsam mit“)', en: 'en.partners', art: 'text', neu: 'Partner hinzufügen', ausblendbar: true },

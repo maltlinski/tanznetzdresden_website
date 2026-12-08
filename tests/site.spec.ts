@@ -181,6 +181,9 @@ test('Mobiles Menü nach dem Herunterscrollen: füllt den Bildschirm, Links lass
     if (pfad === '/') await keinHinweis(page);
     await page.evaluate(() => scrollTo(0, 1500));
     await expect.poll(() => page.evaluate(() => scrollY), pfad).toBeGreaterThan(1000);
+    // warten, bis die Seite ruht (Nachladen und weiches Scrollen verschieben sonst die Position)
+    let ruhig = -1;
+    await expect.poll(async () => { const y = await page.evaluate(() => scrollY); const gleich = y === ruhig; ruhig = y; return gleich; }, { intervals: [250] }).toBe(true);
     const vorher = await page.evaluate(() => scrollY);
     await tippen();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');

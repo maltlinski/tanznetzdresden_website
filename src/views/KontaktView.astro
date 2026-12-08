@@ -45,7 +45,7 @@ const t = {
         <Tag>{t.press}</Tag>
         <h2>{t.pressH}</h2>
         <p>{t.pressP}</p>
-        <ProtectedEmail email={verein.emails.kontakt} label={t.pressMail} subject={t.pressSubject} />
+        <ProtectedEmail email={verein.press.email || verein.emails.kontakt} label={t.pressMail} subject={t.pressSubject} />
       </div>
       <div class="contact" id="termin-einreichen">
         <Tag>{t.cal}</Tag>

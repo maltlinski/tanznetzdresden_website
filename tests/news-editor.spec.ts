@@ -458,9 +458,12 @@ test('Live-Vorschau daneben (Desktop) und groß; Klick in die Vorschau springt i
     await page.mouse.up();
     await expect.poll(async () => (await seite.boundingBox())!.width).toBeGreaterThan(vorher + 150);
     await expect(seite.locator('button[data-geraet="computer"]')).toHaveAttribute('aria-pressed', 'true');
+    // Pfeil nach rechts macht die Vorschau wieder etwas schmaler: Anteil am Trenner (die Fläche selbst kann
+    // schon durch die Höhe begrenzt sein, dann ändert sich ihre Breite nicht sichtbar)
+    const gezogen = Number(await trenner.getAttribute('aria-valuenow'));
     await trenner.focus();
     await page.keyboard.press('ArrowRight');
-    await expect.poll(async () => (await seite.boundingBox())!.width).toBeLessThan(vorher + 170);
+    await expect.poll(async () => Number(await trenner.getAttribute('aria-valuenow'))).toBe(gezogen - 4);
     const breite = Math.round((await seite.boundingBox())!.width);
     await page.reload();
     await expect.poll(async () => Math.round((await page.locator('[data-vp]').boundingBox())?.width ?? 0)).toBe(breite);
