@@ -44,6 +44,6 @@ Im Jahr 2013 wurde sie eingeladen, beim Beijing Dance Festival 2013 (China) aufz
 **Ort**: [TanzART Atelier](https://www.tanzart-kirschau.de/), Friesestr. 31, 02681 Schirgiswalde-Kirschau  
 **Tickets**: 35 Euro bzw. 30 Euro für TanzART-Mitglieder I Anmeldung unter [info@tanzart-kirschau.de](mailto:info@tanzart-kirschau.de)
 
-### Weitere Informationen zu allen Terminen sowie zum Jubiläum von TanzART Kirschau gibt es unter: [tanzart-kirschau.de](https://www.tanzart-kirschau.de/)
+**Weitere Informationen zu allen Terminen sowie zum Jubiläum von TanzART Kirschau gibt es unter: [tanzart-kirschau.de](https://www.tanzart-kirschau.de/)**
 
-### +++ Generelle Information zur Anreise nach Kirschau: Von Dresden nach Wilthen kann man bequem mit der Trilex-Bahn anreisen. Hierbei besteht keine Streikgefahr, da diese nicht zur Deutschen Bahn gehört. +++
++++ Generelle Information zur Anreise nach Kirschau: Von Dresden nach Wilthen kann man bequem mit der Trilex-Bahn anreisen. Hierbei besteht keine Streikgefahr, da diese nicht zur Deutschen Bahn gehört. +++

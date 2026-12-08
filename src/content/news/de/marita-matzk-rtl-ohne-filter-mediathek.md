@@ -19,7 +19,7 @@ TNDD-Mitglied Marita Matzk ist vor wenigen Wochen von RTL besucht worden, um im 
 
 Wer spannende Einblicke in das Schaffen von Marita (und psst: TNDD-Mitglied Daniela Lehmann taucht auch noch auf…) sowie der anderen beiden Protagonisten bekommen möchte, der sollte sich die Sendung unbedingt bis zum 8. März 2022 anschauen, denn solange ist sie frei zugänglich unter folgendem Link in der Mediathek von RTL zu sehen:
 
-[https://www.tvnow.de/shows/ohne-filter-16144/2022-03/episode-8-dresden-neustadt-kunst-statt-karriere-4719461](https://www.tvnow.de/shows/ohne-filter-16144/2022-03/episode-8-dresden-neustadt-kunst-statt-karriere-4719461)
+[tvnow.de](https://www.tvnow.de/shows/ohne-filter-16144/2022-03/episode-8-dresden-neustadt-kunst-statt-karriere-4719461)
 
 Mehr über Marita Matzk und ihre anstehenden und laufenden Projekte werden wir übrigens in Kürze berichten, denn da gibt es einiges zu erzählen…
 

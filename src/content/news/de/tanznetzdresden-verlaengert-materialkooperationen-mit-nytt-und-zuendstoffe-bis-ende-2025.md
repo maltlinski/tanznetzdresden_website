@@ -21,13 +21,13 @@ bilder:
 Die „Zündstoffe-Materialvermittlung Dresden“ hat sich dem Grundgedanken der Kreislaufwirtschaft verschrieben und ist Teil des Konglomerat e. V.. Der CoMaking Space und Ort des gemeinsamen Lernens und Handelns, wird seit 2015 ehrenamtlich und kollektiv durch den Verein betrieben. Der Werkbereich „Zündstoffe“ verschreibt sich dem Gedanken, dass Abfall nicht gleich Abfall ist und viele der anfallenden Stoffe wieder- oder weiterverwendet werden, bevor sie auf den Deponien der Stadt landen. Wieder- und Weiterverwendung kann in den unterschiedlichsten Zusammenhängen stattfinden. Leider wissen die Materialgeber:innen in den meisten Fällen nicht von den Materialnehmer:innen. Neben dem Lager im Rosenwerk wurde, im Rahmen der „Zukunftsstadt Dresden“, eine digitale Materialvermittlungsplattform entwickelt. So bietet sich sowohl ein analoger Raum, in dem mit Material experimentiert werden kann, als auch eine digitale Plattform, um die Materialvermittlung innerhalb von Dresden effizienter zu gestalten.
 
 Hier könnt ihr direkt einiges an Material online einsehen:  
-[https://zuendstoffe.materialvermittlung.org](https://zuendstoffe.materialvermittlung.org/)
+[zuendstoffe.materialvermittlung.org](https://zuendstoffe.materialvermittlung.org/)
 
 Unser Ausleihangebot umfasst 15 Ausleihen bis Ende 2025 für die Mitglieder:innen des TanzNetzDresden e.V. vor. Ganz nach dem Prinzip FIRST COME, FIRST SERVE.
 
 Mehr über das Materialdepot ZÜNDSTOFFE gibt es hier:  
 [www.materialvermittlung.org](http://www.materialvermittlung.org/)  
-[www.materialvermittlung.org/angebot/material-abholen](http://www.materialvermittlung.org/angebot/material-abholen)
+[materialvermittlung.org](http://www.materialvermittlung.org/angebot/material-abholen)
 
 ## Wie funktioniert die Ausleihe bei ZÜNDSTOFFE für Mitglieder:innen des TanzNetzDresden?
 
@@ -37,7 +37,7 @@ Mehr über das Materialdepot ZÜNDSTOFFE gibt es hier:
 4.  Nenn ZÜNDSTOFFE und das TanzNetzDresden als Kooperationspartner innerhalb deines Projekts > [Logos findest Du hier](https://drive.google.com/drive/folders/1BYubJx0IaiW72Suvj8NI1yatqgf6W4l_)
 5.  Bring das Material zurück; gegebenenfalls müsst ihr euch hierfür mit ZÜNDSTOFFE absprechen
 
-### Fragen? Melde Dich bei Anna Till unter [kontakt@tanznetzdresden.de](mailto:kontakt@tanznetzdresden.de)
+**Fragen? Melde Dich bei Anna Till unter [kontakt@tanznetzdresden.de](mailto:kontakt@tanznetzdresden.de)**
 
 ::: bilder
 bilder:
@@ -66,4 +66,4 @@ Mehr über das Materialdepot von nytt gibt es hier:
 3.  Leih Dir das Material für Dein Projekt aus; die Lieferung der Requisiten/ Objekte wird von nytt übernommen (eine Hin- und Rückfahrt sind inklusive)
 4.  Nenne nytt und das TanzNetzDresden als Kooperationspartner innerhalb deines Projekts > [Logos findest Du hier](https://drive.google.com/drive/folders/1BYubJx0IaiW72Suvj8NI1yatqgf6W4l_)
 
-### Fragen? Melde Dich bei Magdalena Weniger unter [kontakt@tanznetzdresden.de](mailto:kontakt@tanznetzdresden.de)
+**Fragen? Melde Dich bei Magdalena Weniger unter [kontakt@tanznetzdresden.de](mailto:kontakt@tanznetzdresden.de)**

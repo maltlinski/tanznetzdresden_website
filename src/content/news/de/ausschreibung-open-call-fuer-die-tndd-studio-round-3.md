@@ -21,7 +21,7 @@ Zu beachten ist, dass es ein simples technisches Setting geben wird und möglich
 
 Als Honorar können pro Beitrag und pro Person 250 € gezahlt werden. Für die Künstler:innen von außerhalb wird zudem die An-und Abreise, sowie Unterkunft für maximal eine Nacht übernommen. Der Rest erfolgt nach Absprache.
 
-## Die Deadline für die Einreichungen ist der 5. März 2022.
+**Die Deadline für die Einreichungen ist der 5. März 2022.**
 
 Die Einreichung sollte folgendes beinhalten:
 
@@ -53,7 +53,7 @@ It should be noted that there will be a simple technical setting and should be p
 
 As a fee, 250 € can be paid per contribution and per person. For the artists from outside, the arrival and departure, as well as accommodation for a maximum of one night will be paid. The rest will be paid by arrangement.
 
-## The deadline for submissions is March 5th, 2022.
+**The deadline for submissions is March 5th, 2022.**
 
 The submission should include:
 

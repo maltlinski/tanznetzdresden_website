@@ -55,7 +55,7 @@ Die Ausschreibungen in deutscher und englischer Sprache findet ihr unter den bei
 [tanzhausfrm.limequery.com/633948?lang=en](https://tanzhausfrm.limequery.com/633948?lang=en)
 
 Weitere Informationen gibt es unter:  
-[https://www.idtanzhausfrm.de/de/news/open-calls](https://www.idtanzhausfrm.de/de/news/open-calls)
+[idtanzhausfrm.de](https://www.idtanzhausfrm.de/de/news/open-calls)
 
 Mehr über TNDD studio round gibt es [**hier**](/#formate).
 
@@ -96,7 +96,7 @@ Each performer will receive a fee of 350 Euro. Travel and accommodation costs fo
 - **Saturday, November 29, 2025** at [H15](https://www.cargo-theater.de/h15), Freiburg
 - **Sunday, December 7, 2025** at [Frankfurt LAB](https://frankfurt-lab.com/), Frankfurt am Main
 
-## +++ The deadline for submissions for all of the four upcoming editions von STUDIO ROUND is August 1st, 2025, 11:59 p.m. +++
+**+++ The deadline for submissions for all of the four upcoming editions von STUDIO ROUND is August 1st, 2025, 11:59 p.m. +++**
 
 The jury will consist of members from TanzNetzDresden, Tanznetz Freiburg, ID\_Tanzhaus Frankfurt Rhein-Main, and Tanzzentrale der Region Nürnberg. The jury’s decision will be announced by mid-August. Before the events, there will be a joint online meeting (via Zoom) to go over the schedule and clarify any questions.
 
@@ -106,7 +106,7 @@ You can find the forms for the submissions in German and English under the follo
 [tanzhausfrm.limequery.com/633948?lang=en](https://tanzhausfrm.limequery.com/633948?lang=en)
 
 More information is available under:  
-[https://www.idtanzhausfrm.de/en/news/open-calls/](https://www.idtanzhausfrm.de/en/news/open-calls/)
+[idtanzhausfrm.de](https://www.idtanzhausfrm.de/en/news/open-calls/)
 
 [**Here**](/#formate) you find more about TNDD studio round.
 

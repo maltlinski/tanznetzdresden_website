@@ -39,6 +39,6 @@ Das Wichtigste gleich zu Beginn: sämtliche Termine des TNDD Trainings für die 
 
 ## Ort aller Kurse ist die TENZA Schmiede (Adresse: Pfotenhauerstraße 59, 01307 Dresden)
 
-## WICHTIG: Im Moment gilt in der TENZA Schmiede (wenn Unterricht ohne Maske), dass alle Teilnehmer:innen tagesaktuell getestet sein müssen. Trotz Impfung oder Genesen. Zusätzlich muss ein Check-In über die Corona Warn App vorgenommen werden.
+WICHTIG: Im Moment gilt in der TENZA Schmiede (wenn Unterricht ohne Maske), dass alle Teilnehmer:innen tagesaktuell getestet sein müssen. Trotz Impfung oder Genesen. Zusätzlich muss ein Check-In über die Corona Warn App vorgenommen werden.
 
 Mehr Informationen zum Programm und den Terminen gibt es [**auf der Website der TENZA Schmiede**](https://www.tenza.de/) und **hier**.

@@ -56,8 +56,8 @@ Sie arbeitet weiterhin mit Judith Sanchez Ruiz (JSR Company), Tomáš Danielis &
 
 ### “The craftly uncanniness behind the semblance of things”
 
-*„Ich habe Angst vor diesem schwarzen Ding, das in mir schläft, den ganzen Tag fühle ich seine Sanftheit, seine federleichten Drehungen, seine Bösartigkeit.“  
-*(Sylvia Plath)
+*„Ich habe Angst vor diesem schwarzen Ding, das in mir schläft, den ganzen Tag fühle ich seine Sanftheit, seine federleichten Drehungen, seine Bösartigkeit.“*  
+(Sylvia Plath)
 
 ::: bilder
 darstellung: neben
@@ -71,8 +71,8 @@ Die Dunkelheit löscht alles aus, saugt alles auf: Formen und Feuer, Tiere und m
 Was macht der Körper, wenn er sich musikalisch ausdrückt? Mein Körper stampft, mein Körper krampft, er explodiert, er schneidet, er sticht oder er dehnt, er webt zart. Jede einzelne Bewegung ist durch eine unbewusste Nabelschnur mit einer realen Erfahrung verbunden. Die Phantasie ist ein besonders gutes Gedächtnis für das Reale.«
 
 **Länge:** 16 Minuten  
-**Musik:** Axel Kolb & Caterina de Nicola *„MHX Birthdaymix“*, Meredith Monk *„Cow Song“,* Hildegard Knef *„Hör’ nicht auf mich“  
-***Unterstützt von:** [La Manufacture – Haute école des Arts de la Scène](https://www.manufacture.ch/) & [TANZKOOP](https://www.tanzkoop.com/)  
+**Musik:** Axel Kolb & Caterina de Nicola *„MHX Birthdaymix“*, Meredith Monk *„Cow Song“,* Hildegard Knef *„Hör’ nicht auf mich“*  
+**Unterstützt von:** [La Manufacture – Haute école des Arts de la Scène](https://www.manufacture.ch/) & [TANZKOOP](https://www.tanzkoop.com/)  
 **Fotos:** Gregory Batardon
 
 ::: bilder
@@ -112,9 +112,9 @@ Satellite Art Network (SAN) ist ein Projekt der Initiative *Facing the Dance* un
 
 Unterstützt durch das NATIONALE PERFORMANCE NETZ Impulsförderung Tanz & Theater, gefördert von der Beauftragten der Bundesregierung für Kultur und Medien, sowie den Kultur- und Kunstministerien der Länder und der Landeshauptstadt Dresden, Amt für Kultur und Denkmalschutz.
 
-### Wir freuen uns sehr auf die Beiträge und den anschließenden Austausch und laden alle Interessierten recht herzlich ein, am 8. September 2023 ab 20 Uhr in der  [TENZA Schmiede](http://www.tenza.de/) mit dabei zu sein.
+Wir freuen uns sehr auf die Beiträge und den anschließenden Austausch und laden alle Interessierten recht herzlich ein, am 8. September 2023 ab 20 Uhr in der  [TENZA Schmiede](http://www.tenza.de/) mit dabei zu sein.
 
-### Alle Informationen zu den jeweiligen Stücken des Abends, die im Anschluss selbstverständlich auch wieder besprochen werden können, gibt es [hier](/#formate).
+**Alle Informationen zu den jeweiligen Stücken des Abends, die im Anschluss selbstverständlich auch wieder besprochen werden können, gibt es [hier](/#formate).**
 
 Die TNDD studio round ist ein Projekt von TanzNetzDresden. Gefördert vom Amt für Kultur und Denkmalschutz und der Kulturstiftung des Freistaates Sachsen. Die Maßnahme wird mitfinanziert durch Steuermittel auf Grundlage des vom Sächsischen Landtag beschlossenen Haushalts.
 

@@ -8,7 +8,8 @@
  *   ::: bilder
  *   darstellung: raster   # raster (ein Foto oder Galerie) | neben | paar (2 Fotos) | strecke (3–12, seitlich)
  *   breite: weit          # nur ein Foto: text | weit | randlos
- *   format: quer          # original | quer | hoch | quadrat (alle Darstellungen; Paar/Strecke ohne Angabe: original)
+ *   format: quer          # original | hoch-2-3 | hoch | hoch-4-5 | quadrat | quer-4-3 | quer | breit | panorama
+ *                         # (alle Darstellungen; Paar/Strecke ohne Angabe: original), Seitenverhältnisse: FORMAT_R
  *   spalten: 4            # 2–4, nur Galerie
  *   titel: Der Tag in Bildern   # nur Bildstrecke
  *   text: Bildunterschrift
@@ -18,6 +19,8 @@
  *                                      # ../../../assets/photos/foto.jpg (wie das Titelfoto)
  *       alt: Was zu sehen ist
  *       fokus: 50% 30%                  # Bildausschnitt, wenn zugeschnitten wird
+ *       zoom: 1.4                       # vergrößert (1–4, wie „Fotos formatieren“ unter Website bearbeiten)
+ *       ganz: true                      # ganzes Foto im Format zeigen (Ränder frei) statt die Fläche zu füllen
  *       text: Unterschrift nur für dieses Foto (Bildpaar, Bildstrecke)
  *   :::
  *
@@ -40,10 +43,20 @@
 import { parse, stringify } from 'yaml';
 import { Lexer } from 'marked';
 
-export const FORMATE = ['original', 'quer', 'hoch', 'quadrat'] as const;
+/** Formate der Fotos (gleiche Auswahl wie die Fotorahmen in src/lib/bild-stil.ts, dazu 3 : 4 und Original) */
+export const FORMATE = ['original', 'hoch-2-3', 'hoch', 'hoch-4-5', 'quadrat', 'quer-4-3', 'quer', 'breit', 'panorama'] as const;
 export type Format = (typeof FORMATE)[number];
 /** Seitenverhältnis (Breite/Höhe) der festen Formate, wie in src/styles/artikel.css */
-export const FORMAT_R: Record<Exclude<Format, 'original'>, number> = { quer: 3 / 2, hoch: 3 / 4, quadrat: 1 };
+export const FORMAT_R: Record<Exclude<Format, 'original'>, number> = {
+  'hoch-2-3': 2 / 3, hoch: 3 / 4, 'hoch-4-5': 4 / 5, quadrat: 1, 'quer-4-3': 4 / 3, quer: 3 / 2, breit: 16 / 9, panorama: 21 / 9,
+};
+/** Namen der Formate in der Oberfläche */
+export const FORMAT_NAME: Record<Format, string> = {
+  original: 'Original', 'hoch-2-3': 'Hoch 2 : 3', hoch: 'Hoch 3 : 4', 'hoch-4-5': 'Hoch 4 : 5', quadrat: 'Quadrat 1 : 1',
+  'quer-4-3': 'Quer 4 : 3', quer: 'Quer 3 : 2', breit: 'Breit 16 : 9', panorama: 'Panorama 21 : 9',
+};
+/** Vergrößerung eines Fotos (wie bei „Fotos formatieren“, src/lib/bild-stil.ts) */
+export const ZOOM_MAX = 4;
 /** Breite eines einzelnen Fotos: Textspalte, etwas breiter (Keil-Ecke) oder über die ganze Seite */
 export const BREITEN = ['text', 'weit', 'randlos'] as const;
 export type Breite = (typeof BREITEN)[number];
@@ -61,6 +74,10 @@ export interface Bild {
   alt_en?: string;
   /** „50% 30%“ = Bildmitte für den Zuschnitt */
   fokus?: string;
+  /** vergrößert, 1–ZOOM_MAX (fehlt = 1) */
+  zoom?: number;
+  /** ganzes Foto im Format zeigen statt die Fläche zu füllen */
+  ganz?: boolean;
   /** Unterschrift nur für dieses Foto (Bildpaar, Bildstrecke) */
   text?: string;
   text_en?: string;
@@ -92,6 +109,8 @@ export interface Schritt {
   alt: string;
   alt_en?: string;
   fokus?: string;
+  zoom?: number;
+  ganz?: boolean;
   titel: string;
   titel_en?: string;
   text: string;
@@ -137,13 +156,36 @@ const yamlObjekt = (yaml: string): Record<string, unknown> => {
 const liste = (v: unknown) => (Array.isArray(v) ? v : []).map((b) => (b && typeof b === 'object' ? (b as Record<string, unknown>) : {}));
 const dateiOk = (d: string) => DATEI.test(d) && (!d.includes('..') || ASSET.test(d));
 const fokusVon = (v: unknown) => (FOKUS.test(str(v)) ? str(v) : undefined);
+/** Zoom 1–ZOOM_MAX auf zwei Stellen; 1 = ohne Angabe */
+export const zoomVon = (v: unknown): number | undefined => {
+  const z = typeof v === 'number' ? v : typeof v === 'string' && v.trim() ? Number(v) : NaN;
+  if (!Number.isFinite(z)) return undefined;
+  const r = Math.round(Math.min(ZOOM_MAX, Math.max(1, z)) * 100) / 100;
+  return r > 1 ? r : undefined;
+};
+/**
+ * Ausschnitt, Zoom und „ganz zeigen“ eines Fotos als style-Attribut (Werte geprüft in src/lib/news-bloecke.ts;
+ * gleiche Regeln wie „Fotos formatieren“ in src/lib/bild-stil.ts: vergrößert wird um den Fokuspunkt)
+ */
+export function fotoStil(x: { fokus?: string; zoom?: number; ganz?: boolean }): string {
+  const fokus = x.fokus && FOKUS.test(x.fokus) ? x.fokus : '';
+  const zoom = zoomVon(x.zoom);
+  const regeln = [fokus && `object-position:${fokus}`, zoom && `scale:${zoom}`, zoom && `transform-origin:${fokus || '50% 50%'}`].filter(Boolean);
+  return regeln.length ? ` style="${regeln.join(';')}"` : '';
+}
+
+/** Zoom und „ganz zeigen“ eines Fotos (nur was vom Standard abweicht) */
+const anzeige = (b: Record<string, unknown>) => {
+  const zoom = zoomVon(b.zoom);
+  return { ...(zoom ? { zoom } : {}), ...(b.ganz === true ? { ganz: true } : {}) };
+};
 const optional = <K extends string>(k: K, v: string) => (v ? { [k]: v } : {}) as Partial<Record<K, string>>;
 
 /** Angaben eines Bilder-Blocks (YAML) prüfen und vervollständigen; ungültige Bilder fallen weg */
 export function bilderLesen(yaml: string): Omit<BilderBlock, 'text_en' | 'titel_en'> & { text_en?: string; titel_en?: string } {
   const d = yamlObjekt(yaml);
   const bilder: Bild[] = liste(d.bilder)
-    .map((b) => ({ datei: str(b.datei).trim(), alt: str(b.alt).trim(), fokus: fokusVon(b.fokus), ...optional('text', str(b.text).trim()), ...optional('foto', str(b.foto).trim()) }))
+    .map((b) => ({ datei: str(b.datei).trim(), alt: str(b.alt).trim(), fokus: fokusVon(b.fokus), ...anzeige(b), ...optional('text', str(b.text).trim()), ...optional('foto', str(b.foto).trim()) }))
     .filter((b) => dateiOk(b.datei));
   const sp = Number(d.spalten);
   const darstellung = (DARSTELLUNGEN as readonly string[]).includes(str(d.darstellung)) ? (str(d.darstellung) as Darstellung) : 'raster';
@@ -166,7 +208,7 @@ export function schritteLesen(yaml: string): Omit<SchritteBlock, 'titel_en'> & {
   const schritte: Schritt[] = liste(d.schritte)
     .map((b) => {
       const datei = str(b.datei).trim();
-      return { datei: dateiOk(datei) ? datei : '', alt: str(b.alt).trim(), fokus: fokusVon(b.fokus), titel: str(b.titel).trim(), text: str(b.text).trim(), ...optional('foto', str(b.foto).trim()) };
+      return { datei: dateiOk(datei) ? datei : '', alt: str(b.alt).trim(), fokus: fokusVon(b.fokus), ...anzeige(b), titel: str(b.titel).trim(), text: str(b.text).trim(), ...optional('foto', str(b.foto).trim()) };
     })
     .filter((b) => b.datei || b.titel || b.text);
   return { typ: 'schritte', titel: str(d.titel).trim(), foto: str(d.foto).trim(), schritte };
@@ -298,6 +340,7 @@ export function zuMarkdown(bloecke: Block[], lang: 'de' | 'en' = 'de'): string {
           datei: x.datei,
           ...optional('alt', w(x.alt, x.alt_en)),
           ...(x.fokus && x.fokus !== '50% 50%' ? { fokus: x.fokus } : {}),
+          ...anzeige(x as unknown as Record<string, unknown>),
           ...optional('titel', w(x.titel, x.titel_en)),
           ...optional('text', w(x.text, x.text_en)),
           ...optional('foto', x.foto?.trim() ?? ''),
@@ -333,6 +376,7 @@ export function zuMarkdown(bloecke: Block[], lang: 'de' | 'en' = 'de'): string {
         datei: x.datei,
         alt: w(x.alt, x.alt_en),
         ...(x.fokus && x.fokus !== '50% 50%' ? { fokus: x.fokus } : {}),
+        ...anzeige(x as unknown as Record<string, unknown>),
         ...optional('text', w(x.text, x.text_en)),
         ...optional('foto', x.foto?.trim() ?? ''),
       }));

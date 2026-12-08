@@ -43,7 +43,7 @@ Aurélie Strohmaier arbeitet mit Performance Art und Performance Art Education, 
 - **Ort**: [Objekt klein a](https://objektkleina.com/), Meschwitzstraße 9, 01099 Dresden
 - Der Eintritt ist frei
 - Da die Teilnahme begrenzt ist, muss im Vorfeld eine Anmeldung unter [trauertaenze@gmail.com](mailto:trauertaenze@gmail.com) erfolgen.
-- weitere Informationen gibt es unter [tanznetzdresden.de/pop-up](/#formate)
+- weitere Informationen gibt es unter [POP UP](/formate/#pop-up)
 
 Grafik: Aurélie Strohmeier & Lars Neupert
 

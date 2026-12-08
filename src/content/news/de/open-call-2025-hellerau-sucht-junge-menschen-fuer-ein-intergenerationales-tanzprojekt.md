@@ -15,7 +15,7 @@ Für das neue Projekt in HELLERAU, das Anfang 2025 beginnen wird, werden Jugendl
 
 Für die Teilnahme sind keine Vorkenntnisse nötig. Lediglich Energie und Neugier sollten vorhanden sein.
 
-## Die Kennenlern-Workshops finden an den folgenden Terminen statt:
+**Die Kennenlern-Workshops finden an den folgenden Terminen statt:**
 
 Montag, 09.12.24; 17:30–19:30 Uhr in der [Palucca Hochschule für Tanz Dresden](https://palucca.eu/)
 
@@ -33,9 +33,9 @@ Ab 06.01.2025 finden immer montags von 17 bis 19 Uhr (außer in den Ferien) in d
 
 Am 19.06.2025 wird auf der großen Bühne im Festspielhaus Hellerau die Premiere des erarbeiteten Stücks stattfinden
 
-## Für Fragen zum Projekt sowie für die eigentliche Anmeldung kann die folgende Mail-Adresse genutzt werden: [harazim@hellerau.org](mailto:harazim@hellerau.org) / Charly Harazim (Projektassistenz)
+Für Fragen zum Projekt sowie für die eigentliche Anmeldung kann die folgende Mail-Adresse genutzt werden: [harazim@hellerau.org](mailto:harazim@hellerau.org) / Charly Harazim (Projektassistenz)
 
 Weitere Informationen gibt es unter folgendem Link:  
-[hellerau.org/de/workshop/open-call-intergenerationales-tanzprojekt](https://www.hellerau.org/de/workshop/open-call-intergenerationales-tanzprojekt/)
+[hellerau.org](https://www.hellerau.org/de/workshop/open-call-intergenerationales-tanzprojekt/)
 
 Header-Foto: Klaus Gigga für HELLERAU

@@ -7,6 +7,10 @@
  * Seite Bilder-Abschnitte zeigt). Zitate, nummerierte Listen und Bilder-Abschnitte aus vorhandenen Texten bleiben
  * erhalten; Bilder-Abschnitte stehen als Kasten im Text und werden unverändert zurückgeschrieben.
  *
+ * Auch im News-Editor (Absatz und Hinweiskasten, src/scripts/intern/news/abschnitte.ts): dort mit kleiner Überschrift
+ * (H3), der Link-Suche der Redaktion und Platzhalter. Ändert sich das Textfeld von außen (Vorschau, Rückgängig), löst
+ * man dort „rt-neu“ aus; der Editor lädt den Text dann neu.
+ *
  * Sicherheit gegen Datenverlust: Bevor der Editor ein Feld übernimmt, wird der Text einmal umgewandelt und wieder
  * zurück. Sieht das Ergebnis auf der Website anders aus als vorher (etwas, das der Editor nicht kennt), bleibt das
  * Feld im Textmodus mit den bisherigen Knöpfen.
@@ -193,7 +197,17 @@ export interface RichText {
  * Editor statt des Textfelds `ta`. Schreibt bei jeder Änderung Markdown in `ta` und löst dort „input“ aus.
  * Gibt null zurück, wenn der Text Dinge enthält, die der Editor nicht verlustfrei kann (dann bleibt das Textfeld).
  */
-export function richtext(ta: HTMLTextAreaElement, opt: { label: string; bild?: () => Promise<string | null>; gesperrt?: boolean }): RichText | null {
+export function richtext(ta: HTMLTextAreaElement, opt: {
+  label: string;
+  bild?: () => Promise<string | null>;
+  gesperrt?: boolean;
+  /** Überschrift im Text: 2 (Standard) oder 3 („Kleine Überschrift“, News) */
+  ueberschrift?: 2 | 3;
+  /** eigene Auswahl für Links (Suche auf der Website) statt der Abfrage */
+  link?: (text: string) => Promise<{ href: string; text: string } | null>;
+  /** grauer Text, solange das Feld leer ist */
+  platzhalter?: string;
+}): RichText | null {
   if (!passt(ta.value)) return null;
   const box = document.createElement('div');
   box.className = 'rt';
@@ -211,16 +225,27 @@ export function richtext(ta: HTMLTextAreaElement, opt: { label: string; bild?: (
     content: zuHtml(ta.value),
     editable: !opt.gesperrt,
     editorProps: {
-      attributes: { role: 'textbox', 'aria-multiline': 'true', 'aria-label': opt.label, class: 'rt__eingabe', spellcheck: 'true', lang: ta.lang || 'de' },
+      attributes: {
+        role: 'textbox', 'aria-multiline': 'true', 'aria-label': opt.label, class: 'rt__eingabe', spellcheck: 'true', lang: ta.lang || 'de',
+        ...(opt.platzhalter ? { 'aria-placeholder': opt.platzhalter, 'data-platzhalter': opt.platzhalter } : {}),
+      },
     },
     onUpdate: () => {
       ta.value = zuMarkdown(editor.getJSON());
+      leer();
       ta.dispatchEvent(new Event('input', { bubbles: true }));
     },
     onSelectionUpdate: () => zustand(),
     onTransaction: () => zustand(),
   });
 
+  const leer = () => box.classList.toggle('rt--leer', editor.isEmpty);
+  // von außen geändert (Vorschau, Rückgängig): neu laden, ohne „input“ auszulösen
+  ta.addEventListener('rt-neu', () => {
+    if (zuMarkdown(editor.getJSON()) === ta.value) return;
+    editor.commands.setContent(zuHtml(ta.value), { emitUpdate: false });
+    leer();
+  });
   const knoepfe: { b: HTMLButtonElement; aktiv: () => boolean }[] = [];
   const knopf = (zeichen: string, label: string, tun: () => void, aktiv: () => boolean = () => false, klasse = '') => {
     const b = document.createElement('button');
@@ -238,11 +263,21 @@ export function richtext(ta: HTMLTextAreaElement, opt: { label: string; bild?: (
     knoepfe.push({ b, aktiv });
   };
   const zustand = () => knoepfe.forEach(({ b, aktiv }) => b.setAttribute('aria-pressed', String(aktiv())));
-  knopf('H', 'Zwischenüberschrift', () => editor.chain().focus().toggleHeading({ level: 2 }).run(), () => editor.isActive('heading'));
+  const stufe = opt.ueberschrift ?? 2;
+  if (stufe === 3) knopf('H3', 'Kleine Überschrift', () => editor.chain().focus().toggleHeading({ level: 3 }).run(), () => editor.isActive('heading'));
+  else knopf('H', 'Zwischenüberschrift', () => editor.chain().focus().toggleHeading({ level: 2 }).run(), () => editor.isActive('heading'));
   knopf('B', 'Fett', () => editor.chain().focus().toggleBold().run(), () => editor.isActive('bold'));
   knopf('<em>I</em>', 'Kursiv', () => editor.chain().focus().toggleItalic().run(), () => editor.isActive('italic'));
   knopf('•', 'Liste', () => editor.chain().focus().toggleBulletList().run(), () => editor.isActive('bulletList'));
-  knopf('↗', 'Link', () => {
+  if (opt.link) {
+    const waehlen = opt.link;
+    knopf('↗', 'Link einfügen', async () => {
+      const { from, to } = editor.state.selection;
+      const l = await waehlen(editor.state.doc.textBetween(from, to, ' '));
+      if (!l) return void editor.commands.focus();
+      editor.chain().focus().insertContentAt({ from, to }, { type: 'text', text: l.text, marks: [{ type: 'link', attrs: { href: l.href } }] }).run();
+    }, () => editor.isActive('link'));
+  } else knopf('↗', 'Link', () => {
     const vorher = String(editor.getAttributes('link').href ?? '');
     const url = prompt('Adresse des Links (https://… oder /kontakt/ für eine Seite der Website). Leer lassen entfernt den Link:', vorher || 'https://');
     if (url === null) return;
@@ -265,6 +300,7 @@ export function richtext(ta: HTMLTextAreaElement, opt: { label: string; bild?: (
   // Textfeld (bisheriger Weg) ausblenden, Editor an seine Stelle
   ta.hidden = true;
   ta.insertAdjacentElement('afterend', box);
+  leer();
   zustand();
   return { el: box, fokus: () => editor.commands.focus(), einfuegen };
 }

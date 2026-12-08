@@ -39,7 +39,7 @@ Der Workshop mit Alisa Hecke und Angelika Waniek findet am 12.11.2021 von 10:30 
 
 **Wichtig**: Die Teilnahme an den Workshops ist kostenfrei, die Teilnehmer:innenanzahl allerdings begrenzt. Anmeldungen können noch bis zum **7\. November 2021** unter [workingcommunities@tanznetzdresden.de](mailto:workingcommunities@tanznetzdresden.de) vorgenommen werden.
 
-Details zum Workshop sowie zum vollständigen Programm von WORKING COMMUNITIES gibt es unter [www.tanznetzdresden.de/working-communities](/verein/)
+Details zum Workshop sowie zum vollständigen Programm von WORKING COMMUNITIES gibt es unter [Über uns](/verein/)
 
 Die Aktivitäten von TanzNetzDresden werden ermöglicht durch die institutionelle Förderung der Landeshauptstadt Dresden, die Konzeptförderung der Kulturstiftung des Freistaates Sachsen und #TakeNote des Fonds Darstellende Künste im Rahmen des Programms Neustart Kultur des Bundesministeriums für Kultur und Medien sowie der Bürgerstiftung Dresden.
 

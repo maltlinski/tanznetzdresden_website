@@ -28,7 +28,7 @@ Die Stimmung von »Feel the vibe« fing [Simon Garbe](https://www.simongarbe.com
 - **Datum**: 27. April 2023; 20:00 Uhr
 - **Dauer**: 3 Stunden
 - **Ort**: [Landesbühnen Sachsen](https://www.landesbuehnen-sachsen.de/), Meißner Str. 152, 01445 Radebeul (Ort: Studiobühne)
-- weitere Informationen gibt es unter [tanznetzdresden.de/pop-up](/#formate)
+- weitere Informationen gibt es unter [POP UP](/formate/#pop-up)
 
 Die Aktivitäten von TanzNetzDresden werden gefördert vom Fonds Darstellende Künste aus Mitteln der Beauftragten der Bundesregierung für Kultur und Medien im Rahmen von NEUSTART KULTUR, TANZPAKT in residence (2022–2024), den DACHVERBAND TANZ Deutschland, der Institutionellen Förderung der Landeshauptstadt Dresden, der Projektförderung der Kulturstiftung des Freistaates Sachsen und der Bürgerstiftung Dresden.
 

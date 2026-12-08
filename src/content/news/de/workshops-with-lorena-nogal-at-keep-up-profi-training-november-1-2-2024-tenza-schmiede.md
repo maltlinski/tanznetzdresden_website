@@ -61,12 +61,12 @@ A small showing with the participants of the workshop will take place on Saturda
 
 ### Please reserve early. Spots are limited.
 
-### +++ Registration in advance via [profitraining.tndd@gmail.com](mailto:profitraining.tndd@gmail.com) +++
+**+++ Registration in advance via [profitraining.tndd@gmail.com](mailto:profitraining.tndd@gmail.com) +++**
 
 ## The dates of KEEP UP profi training
 
 Of course, the workshops with Lorena BNogal are only a part of our program. To get a complete overview of all upcoming dates, you should visit the following link regularly:  
-[tanznetzdresden.de/keep-up-profi-training-dresden](/profitraining/)
+[Profitraining KEEP UP](/profitraining/)
 
 **Important**: you can register for all regular dates of the KEEP UP professional training at [profitraining.tndd@gmail.com](mailto:profitraining.tndd@gmail.com). The price for participation is 6 euros for TNDD members and 9 euros for non-members. Payment is made in cash on site.
 

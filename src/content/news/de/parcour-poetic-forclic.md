@@ -53,8 +53,8 @@ Treff: 9:50 Uhr
 Abholung: 12:30 Uhr  
 Treff: Straßenbahnlinie 8 / Haltestelle „Am Hellerrand“
 
-**Tour 4  
-**Route: Junge Heide > Gartenstadt  
+**Tour 4**  
+Route: Junge Heide > Gartenstadt  
 Uhrzeit: 14 bis 16:30 Uhr  
 Treff: 13:50 Uhr  
 Abholung: 16:30 Uhr  

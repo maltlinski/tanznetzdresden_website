@@ -29,7 +29,7 @@ Das breite Kooperationsbündnis von Festivals, Produktionsstätten und Tanzschul
 Derzeitige Kooperationspartner:innen sind: Theater Bremen, Schwankhalle Bremen, tanzbar\_bremen, Schaulust, theaterkontor bremen, theaterSCHLACHTHOF, tanzwerk bremen, etage° Bremen, TANZ Bremen.
 
 - Mehr zum tanz\_netzwerk\_bremen gibt es unter  
-    [https://lafdk-bremen.de//projekte/tanznetzwerk](https://lafdk-bremen.de/projekte/tanznetzwerk?fbclid=IwAR05BU2d4MNQGg0ZZb9040M_NuEobIMM5okDpFmfIGjN9tevFbFtj2OrbfQ)
+    [lafdk-bremen.de](https://lafdk-bremen.de/projekte/tanznetzwerk?fbclid=IwAR05BU2d4MNQGg0ZZb9040M_NuEobIMM5okDpFmfIGjN9tevFbFtj2OrbfQ)
 
 ## »Wer bin ich WO?«
 
@@ -60,7 +60,7 @@ Tanztheaterstück ,,rumräumen” mit fünf Performer:innen für ein junges Publ
 Jahren. Premiere ist am 04. Februar 2023 in der Schaulust Bremen.
 
 - [www.prettyplayfulproductions.com](http://www.prettyplayfulproductions.com/)
-- [www.instagram.com/pretty\_playful\_productions](http://www.instagram.com/pretty_playful_productions)
+- [instagram.com](http://www.instagram.com/pretty_playful_productions)
 
 ## POP UP exchange
 
@@ -77,7 +77,7 @@ Neben dem Tanznetz Freiburg sind bei **POP UP exchange** außerdem mit dabei:
 [Tanznetz Freiburg](https://www.tanznetz-freiburg.de/)
 
 Mehr über **POP UP exchange** gibt es unter  
-[tanznetzdresden.de/pop-up-exchange](/#formate)
+[POP UP](/formate/#pop-up)
 
 **POP UP exchange** ist ein Projekt des TanzNetzDresden im Rahmen der Maßnahme TanzNetzDresden All aRound, gefördert vom Fonds Darstellende Künste aus Mitteln der Beauftragten der Bundesregierung für Kultur und Medien im Rahmen von NEUSTART KULTUR.
 

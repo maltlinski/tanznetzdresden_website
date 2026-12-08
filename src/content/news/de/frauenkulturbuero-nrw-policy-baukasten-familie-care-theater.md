@@ -26,6 +26,6 @@ Der Policy Baukasten ist ein Impuls für evidenz-basierte Entscheidungen in Kult
 
 Er unterstützt als zielgruppenspezifisches Management-Tool Kulturpolitik, -verwaltung, Theaterleitungen und Künstler:innen. Sowohl Bottom-Up als auch Top-Down hilft der Policy Baukasten bei der Standortbestimmung in Hinblick auf Familienvereinbarkeit. Er befördert die Suche nach Lösungen und die Entwicklung von Changeprozessen. Er holt jede nutzende Person da ab, wo sie sich befindet und bündelt Ergebnisse unterschiedlicher wissenschaftlicher Studien um individuelle Konzepte und Maßnahmen zu entwickeln.
 
-## Hier geht es direkt zum Baukasten: *[theaterpolicy.care/policy-baukasten](https://theaterpolicy.care/policy-baukasten/)*
+Hier geht es direkt zum Baukasten: *[theaterpolicy.care/policy-baukasten](https://theaterpolicy.care/policy-baukasten/)*
 
 Header-Fotografik: [Frauenkulturbüros NRW](https://theaterpolicy.care/)

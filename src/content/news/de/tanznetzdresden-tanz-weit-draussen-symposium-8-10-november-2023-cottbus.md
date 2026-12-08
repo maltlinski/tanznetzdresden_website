@@ -30,7 +30,7 @@ Hintergrund der Partizipation des TNDD ist, dass das TanzNetzDresden gerade in K
 
 Danke für den extrem hilfreichen und kollegialen Austausch! Danke für den Mut, über Herausforderungen und politische Verschiebungen zu sprechen. Und auch Danke für das sorgsame Auswählen dieses Programms!
 
-## Ein paar Impressionen des Treffens liefert die Galerie. Viel Spaß beim Durchklicken.
+**Ein paar Impressionen des Treffens liefert die Galerie. Viel Spaß beim Durchklicken.**
 
 ::: bilder
 format: quer
@@ -57,7 +57,7 @@ bilder:
 :::
 
 Mehr über das Symposium, das Programm und den Ansatz dahinter gibt es unter folgendem Link:  
-[aktiontanz.de/tanz-weit-draussen/symposium](https://aktiontanz.de/tanz-weit-draussen/symposium/%20sowie%20unter%20https://aktiontanz.de/tanz-weit-draussen) sowie unter [aktiontanz.de/tanz-weit-draussen](https://aktiontanz.de/tanz-weit-draussen)
+[aktiontanz.de](https://aktiontanz.de/tanz-weit-draussen/symposium/%20sowie%20unter%20https://aktiontanz.de/tanz-weit-draussen) sowie unter [aktiontanz.de/tanz-weit-draussen](https://aktiontanz.de/tanz-weit-draussen)
 
 *tanz weit draußen* wird gefördert von der Beauftragten der Bundesregierung für Kultur und Medien über das Programm „Verbindungen fördern“ des Bundesverbands Freie Darstellende Künste e.V.
 

@@ -48,8 +48,8 @@ Die go plastic company (Dresden / Leipzig) erforscht seit Jahren die Schnittstel
 
 »Wir sind ein künstlerisches Kollektiv, das sich diskursiv und interdisziplinär, mit den Mitteln des zeitgenössischen Tanzes, der Cineastik ausdrückt und visuelle Welten entstehen lässt, deren textile Facetten dem Modedesign entstammen. Wir kollaborieren situativ, produktiv und transparent, um relevante, nachhaltige und inklusive Angebote zu schaffen. Hungrig nach sozialkritischen Diskursen holen wir euch ab von räumen, nicht-orten und von zuhause. Hinein in fantastische, utopische und ästhetische Zukunftsvisionen.«
 
-**Web:** [goplasticcompany.de](https://www.goplasticcompany.de/)**  
-Instagram:** [instagram.com/go\_plastic\_company](https://www.instagram.com/go_plastic_company)
+**Web:** [goplasticcompany.de](https://www.goplasticcompany.de/)  
+**Instagram:** [instagram.com/go\_plastic\_company](https://www.instagram.com/go_plastic_company)
 
 ### Irina Pauls
 
@@ -107,7 +107,7 @@ Sahars Arbeiten wurden international präsentiert, darunter beim Holland Dance F
 **Wichtig**: nur für akkreditiertes Fachpublikum nach Anmeldung (zur Anmeldung geht es [***hier***](https://forms.office.com/pages/responsepage.aspx?id=tkdM6lpGAEeviNs2ylctWVsdG19VPltIkALvFs1UvnNUNDdDNEI1OFA5NEFRTUFTWFRXTzZWRVVOWi4u&route=shorturl))
 
 Weitere Informationen gibt es unter folgendem Link:  
-[tanzplattform2026.de/2025-26/pitching-session-saxony](https://www.tanzplattform2026.de/2025-26/pitching-session-saxony)
+[tanzplattform2026.de](https://www.tanzplattform2026.de/2025-26/pitching-session-saxony)
 
 Die »Pitching Sessions Saxony« sind eine Kooperation zwischen [HELLERAU – Europäisches Zentrum der Künste](https://www.hellerau.org/), [Landesverband der Freien Theater Sachsen](https://www.freie-theater-sachsen.de/), [Societaetstheater Dresden](https://www.societaetstheater.de/), [TanzNetzDresden](/) und villa\\wigman im Rahmen der Tanzplattform Deutschland 2026.
 
@@ -142,7 +142,7 @@ Die aktuelle Festivalbroschüre kann man sich [*hier*](https://www.tanzplattform
 
 Die Tickets für die Tanzplattform Deutschland 2026 kosten je nach Programm und Spielstätte zwischen 8 und 35 Euro und sind online unter [www.tanzplattform2026.de](http://www.tanzplattform2026.de/) erhältlich. Für die beiden Familienstücke gibt es Familientickets.
 
-### Weitere Informationen zum Programm der Tanzplattform 2026 folgen in regelmäßigen Beiträgen auf dem Blog des TanzNetzDresden.
+**Weitere Informationen zum Programm der Tanzplattform 2026 folgen in regelmäßigen Beiträgen auf dem Blog des TanzNetzDresden.**
 
 *Die Tanzplattform Deutschland 2026 wird gefördert durch den Beauftragten der Bundesregierung für Kultur und Medien, das Sächsische Staatsministerium für Wissenschaft, Kultur und Tourismus, die Ostdeutsche Sparkassenstiftung gemeinsam mit der Ostsächsischen Sparkasse Dresden, das NATIONALE PERFORMANCE NETZ, So geht sächsisch und Aktion Mensch mit dem Freundeskreis HELLERAU e.V.*
 

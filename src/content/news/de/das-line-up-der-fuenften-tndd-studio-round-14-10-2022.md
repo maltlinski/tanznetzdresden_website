@@ -80,7 +80,7 @@ Videografie und Schnitt: Maxi Richter
 Kostümentwurf und -gestaltung: Philipp Fritsche  
 Musik: Intro – Awfultune, It’s all over now, Baby Blue – Anohni & Seen – Gia Margaret
 
-### Fotos: Filmstill aus „Baby Blue“; gefilmt auf der Bühne des Landestheaters Eisenach, September 2021.
+**Fotos: Filmstill aus „Baby Blue“; gefilmt auf der Bühne des Landestheaters Eisenach, September 2021.**
 
 ## Therese Bendjus & Daria Belous: Studies of Softening
 

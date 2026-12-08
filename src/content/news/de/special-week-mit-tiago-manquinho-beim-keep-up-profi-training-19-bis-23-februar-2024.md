@@ -48,7 +48,7 @@ Tiago Manquinho bietet in der Zeit vom 19. bis 23. Februar eine an fünf Tagen s
 ## Die Termine des KEEP UP Profi-Trainings
 
 Natürlich ist die Special Week mit Tiago Manquinho nur ein Teil des Angebots des Profi-Trainings. Für einen vollständigen Überblick über alle anstehenden Termine solltet ihr unbedingt regelmäßig unter folgendem Link nachschauen:  
-[tanznetzdresden.de/keep-up-profi-training-dresden](/profitraining/)
+[Profitraining KEEP UP](/profitraining/)
 
 **Wichtig**: für alle Termine des KEEP UP Profi Trainings könnt ihr euch unter profitraining.tndd@gmail.com registrieren. Der Preis für die Teilnahme beträgt für TNDD-Mitglieder:innen 5 Euro für Nicht-Mitglieder:innen 5 Euro. Bezahlt wird in bar vor Ort.
 

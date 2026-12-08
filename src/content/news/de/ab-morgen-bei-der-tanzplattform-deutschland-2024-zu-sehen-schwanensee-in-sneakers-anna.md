@@ -43,8 +43,8 @@ Bisher haben Anna Till und Nora Otte das Stück ausschließlich vor Schulklassen
 
 Wir wünschen Anna Till und Nora Otte daher viel Erfolg und Spaß bei der diesjährigen Tanzplattform Deutschland und möchten allen Interessierten außerdem noch sagen, dass es unter den folgenden Links weitere Informationen zum Stück und seiner Entstehungsgeschichte gibt:
 
-- [tanzplattform2024.de/shows/schwanensee-in-sneakers](https://tanzplattform2024.de/shows/schwanensee-in-sneakers/)
-- [mdr.de/nachrichten/sachsen/dresden/hellerau-tanz-tanzplattform-schwanensee-exploredance-kultur-news-100.html](https://www.mdr.de/nachrichten/sachsen/dresden/hellerau-tanz-tanzplattform-schwanensee-exploredance-kultur-news-100.html) (Beitrag vom 21.02.2024)
-- [tanznetzdresden.de/explore-dance-produktion-schwanensee-in-sneakers-zur-tanzplattform-deutschland-2024-eingeladen](/news/explore-dance-produktion-schwanensee-in-sneakers-zur-tanzplattform-deutschland-2024/)(Beitrag vom 27.10.2023)
+- [tanzplattform2024.de](https://tanzplattform2024.de/shows/schwanensee-in-sneakers/)
+- [mdr.de](https://www.mdr.de/nachrichten/sachsen/dresden/hellerau-tanz-tanzplattform-schwanensee-exploredance-kultur-news-100.html) (Beitrag vom 21.02.2024)
+- [Gratulation! explore dance-Produktion »Schwanensee in Sneakers« zur Tanzplattform Deutschland 2024 eingeladen](/news/explore-dance-produktion-schwanensee-in-sneakers-zur-tanzplattform-deutschland-2024/)(Beitrag vom 27.10.2023)
 
 Titel- & Beitragsfoto: Stephan Floss

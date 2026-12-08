@@ -17,8 +17,8 @@ Dass sich die Ausübung von Tanzarbeit mit Kind ändert kann man sich leicht vor
 
 > Ich möchte zur strukturellen Verbesserung von Tänzerinnen mit Kind beitragen, indem ich die Basis für einen Trainingskatalog schaffe, der Tänzerinnen beim Wiedereinstieg in den Beruf nach der Geburt eines Kindes unterstütze.
 
-## Juliane Bauers Umfrage läuft noch bis zum 30\. September 2021 und es ist ausdrücklich erwünscht, dass so viele Tänzer:innen mit Kind daran teilnehmen und/oder sie an Tänzer:innen mit Kind weiterleiten.
+Juliane Bauers Umfrage läuft noch bis zum 30\. September 2021 und es ist ausdrücklich erwünscht, dass so viele Tänzer:innen mit Kind daran teilnehmen und/oder sie an Tänzer:innen mit Kind weiterleiten.
 
-## [HIER GEHT ES ZUR UMFRAGE](https://www.survio.com/survey/d/U1A5O6L0M8R6Q3N1R)
+**[HIER GEHT ES ZUR UMFRAGE](https://www.survio.com/survey/d/U1A5O6L0M8R6Q3N1R)**
 
 Mehr über Juliane Bauer findet ihr auf ihrer [**Website**](http://www.julianebauer.net/).

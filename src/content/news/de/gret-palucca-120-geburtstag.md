@@ -11,6 +11,6 @@ Im heutigen Beitrag wollen wir auf den am 8. Januar 2022 anstehenden 120. Geburt
 
 Zur Ehrung der Verdienste Gret Paluccas und ihres anstehenden Ehrentages gibt es ab sofort auf der Website der Stadt Dresden einen kleinen Sonderbeitrag von Annemarie Niering aus der Reihe „Archivalien des Monats“, der dieser besonderen Wegbereiterin des modernen Tanzes gewidmet ist. Wir wünschen euch viel Spaß beim Lesen.
 
-## [Klickt hier, um zum Beitrag auf *dresden.de* zu gelangen](https://www.dresden.de/de/rathaus/aemter-und-einrichtungen/unternehmen/stadtarchiv/archivalien-des-monats.php)
+[Klickt hier, um zum Beitrag auf *dresden.de* zu gelangen](https://www.dresden.de/de/rathaus/aemter-und-einrichtungen/unternehmen/stadtarchiv/archivalien-des-monats.php)
 
 Quelle: Stadtarchiv Dresden, 17.6.2.30, Bildarchiv, Günter Ackermann

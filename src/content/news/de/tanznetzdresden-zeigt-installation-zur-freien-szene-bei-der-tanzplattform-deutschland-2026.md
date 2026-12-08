@@ -25,7 +25,7 @@ Für die einzelnen Beiträge der Installation hat das TanzNetzDresden einen Aufr
 **Ort**: H[ELLERAU, Flur Ost](https://www.tanzplattform2026.de/orte/hellerau)
 
 Eintritt frei. Eine Anmeldung ist nicht nötig. Weitere Informationen gibt es unter folgendem Link:  
-[tanzplattform2026.de/2025-26/spotlight-local-scene](https://www.tanzplattform2026.de/2025-26/spotlight-local-scene)
+[tanzplattform2026.de](https://www.tanzplattform2026.de/2025-26/spotlight-local-scene)
 
 Weitere Beiträge des TanzNetzDresden bei der Tanzplattform 2026 findet ihr unserem [***Blog***](/news/).
 
@@ -54,7 +54,7 @@ Die aktuelle Festivalbroschüre kann man sich [*hier*](https://www.tanzplattform
 
 Die Tickets für die Tanzplattform Deutschland 2026 kosten je nach Programm und Spielstätte zwischen 8 und 35 Euro und sind online unter [www.tanzplattform2026.de](http://www.tanzplattform2026.de/) erhältlich. Für die beiden Familienstücke gibt es Familientickets.
 
-## Weitere Informationen zum Programm der Tanzplattform 2026 folgen in regelmäßigen Beiträgen auf dem [Blog](/news/) des TanzNetzDresden.
+**Weitere Informationen zum Programm der Tanzplattform 2026 folgen in regelmäßigen Beiträgen auf dem [Blog](/news/) des TanzNetzDresden.**
 
 *Die Tanzplattform Deutschland 2026 wird gefördert durch den Beauftragten der Bundesregierung für Kultur und Medien, das Sächsische Staatsministerium für Wissenschaft, Kultur und Tourismus, die Ostdeutsche Sparkassenstiftung gemeinsam mit der Ostsächsischen Sparkasse Dresden, das NATIONALE PERFORMANCE NETZ, So geht sächsisch und Aktion Mensch mit dem Freundeskreis HELLERAU e.V.*
 

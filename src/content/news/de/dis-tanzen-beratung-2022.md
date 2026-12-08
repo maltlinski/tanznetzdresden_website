@@ -35,7 +35,7 @@ Ebenfalls wichtig: Auch wer bereits gefördert wurde, kann in dieser fünften Ru
 
 Die formalen Antragskriterien wurden für **Absolvent:innen im Tanzbereich** und für **Tanzschaffende mit Behinderung** leicht angepasst, weshalb verschiedene Antragsformulare unter diesem [**Link**](https://www.dis-tanzen.de/index.php?id=11) zur Verfügung stehen.
 
-## Wenn ihr Beratung in Anspruch nehmen wollt, dann meldet euch gerne bis zum 12. September 2022 bei Wiebke Bickhardt unter [beratung-dis-tanzen@tanznetzdresden.de](mailto:beratung-dis-tanzen@tanznetzdresden.de) oder telefonisch unter 0173 / 80 21 223 (immer Dienstag und Freitag von 9 bis 12 Uhr)
+Wenn ihr Beratung in Anspruch nehmen wollt, dann meldet euch gerne bis zum 12. September 2022 bei Wiebke Bickhardt unter [beratung-dis-tanzen@tanznetzdresden.de](mailto:beratung-dis-tanzen@tanznetzdresden.de) oder telefonisch unter 0173 / 80 21 223 (immer Dienstag und Freitag von 9 bis 12 Uhr)
 
 Die Beratung DIS-TANZEN wird gefördert durch die Beauftragte der Bundesregierung für Kultur und Medien im Programm NEUSTART KULTUR, des Dachverband Tanz Deutschland.
 

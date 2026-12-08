@@ -144,6 +144,6 @@ Wir sind bereit, alles zu geben – für uns selbst, füreinander und für das, 
 **Termin**: Samstag, 29\. März 2025; ab 19:30  
 **Ort**: Staatsoperette Dresden (im Kraftwerk Mitte)
 
-### Die Veranstaltung ist bereits ausverkauft. Wir wünschen allen Besucher:innen einen schönen Abend sowie ein bereicherndes Tanzjahr 2025.
+**Die Veranstaltung ist bereits ausverkauft. Wir wünschen allen Besucher:innen einen schönen Abend sowie ein bereicherndes Tanzjahr 2025.**
 
 **Titelbild**: Anna Till & Romy Schwarzer in »Carousel of Time / Karussell der Zeit« von the guts company; Fotograf: André Wirsig

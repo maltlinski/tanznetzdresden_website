@@ -41,10 +41,10 @@ bilder:
 - Jack Bannerman
 - KOMA&Ko / Magdalena Weniger
 
-### [+++ Entdecken und herunterladen könnt ihr die Broschüre TANZ AUS SACHSEN hier +++](https://fts-vs.e-fork.net/sites/default/files/2026-03/LFTS-BrA5-Tanzaussachsen-Web_2.pdf)
+**[+++ Entdecken und herunterladen könnt ihr die Broschüre TANZ AUS SACHSEN hier +++](https://fts-vs.e-fork.net/sites/default/files/2026-03/LFTS-BrA5-Tanzaussachsen-Web_2.pdf)**
 
 Weitere Informationen gibt es unter folgendem Link:  
-[freie-theater-sachsen.de/projekt/tanz-aus-sachsen](https://www.freie-theater-sachsen.de/projekt/tanz-aus-sachsen)
+[freie-theater-sachsen.de](https://www.freie-theater-sachsen.de/projekt/tanz-aus-sachsen)
 
 *Eine Kooperation zwischen TanzNetzDresden, HELLERAU – Europäisches Zentrum der Künste, Landesverband der Freien Theater Sachsen, Societaetstheater Dresden und Villa Wigman e.V. im Rahmen der Tanzplattform Deutschland 2026.*  
 *Gefördert vom Amt für Kultur und Denkmalschutz. Gefördert von der Kulturstiftung des Freistaates Sachsen. Diese Maßnahme wird mitfinanziert durch Steuermittel auf Grundlage des vom Sächsischen Landtag beschlossenen Haushalts.*

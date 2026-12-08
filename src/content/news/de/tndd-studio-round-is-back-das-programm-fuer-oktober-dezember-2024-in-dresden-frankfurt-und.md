@@ -22,7 +22,7 @@ Die TNDD studio round fungiert hierbei einmal mehr als Präsentations- und Austa
 Explizit hinweisen möchten wir darauf, dass nur einen Tag nach der Edition in Dresden, nämlich am 26.10.2024 in der TENZA das ebenfalls öffentliche Event POP UP exchange stattfindet. Auch diese findet in diesem Jahr in Kooperation mit dem [ID\_Tanzhaus Frankfurt Rhein-Main](https://tanzhausfrm.de/), dem [Tanznetz Freiburg](https://tanznetz-freiburg.de/) sowie zusätzlich mit dem [tanz\_netzwerk\_bremen](https://lafdk-bremen.de/) statt.
 
 Weitere Informationen zu diesem Termin gibt es unter:  
-[https://tanznetzdresden.de/pop-up-exchange](/#formate)
+[tanznetzdresden.de](/#formate)
 
 ## TNDD studio round – die beteiligten Künstler:innen & Stücke
 
@@ -33,7 +33,7 @@ Weitere Informationen zu diesem Termin gibt es unter:
 Der Eintritt ist frei. Alle Interessierten sind herzlich willkommen. Weitere Informationen folgen in Kürze.
 
 Weitere Informationen zur TNDD studio round gibt es unter:  
-[https://tanznetzdresden.de/studio-round](/#formate)
+[Studio Round](/formate/#studio-round)
 
 Ein Projekt von TanzNetzDresden. Gefördert vom Amt für Kultur und Denkmalschutz. Gefördert von der Kulturstiftung des Freistaates Sachsen. Diese Maßnahme wird mitfinanziert durch Steuermittel auf Grundlage des vom Sächsischen Landtag beschlossenen Haushalts.
 

@@ -18,8 +18,8 @@ Weitere Informationen zur Ausschreibung gibt es unter folgendem Link:
 
 Wer mehr über unser Format ROUND TABLE sowie POP UP Exchange wissen möchte, besucht folgende Links:  
 tanznetzdresden.de/round-table  
-[tanznetzdresden.de/pop-up-exchange](/#formate)  
-[tanznetzdresden.de/pop-up-exchange-tanznetzdresden-trifft-das-tanz\_netzwerk\_bremen-professional-18-11-2022](/news/pop-up-exchange-tanznetzdresden-trifft-das-tanz-netzwerk-bremen-professional-18-11-2022/)
+[POP UP](/formate/#pop-up)  
+[POP UP exchange • TanzNetzDresden trifft das tanz\_netzwerk\_bremen PROFESSIONAL • 18.11.2022](/news/pop-up-exchange-tanznetzdresden-trifft-das-tanz-netzwerk-bremen-professional-18-11-2022/)
 
 [Video auf Vimeo ansehen ↗](https://vimeo.com/789247443)
 

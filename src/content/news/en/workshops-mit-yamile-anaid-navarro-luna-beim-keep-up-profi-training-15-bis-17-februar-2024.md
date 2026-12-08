@@ -67,7 +67,7 @@ bilder:
 ## The dates of the KEEP UP professional training program
 
 Of course, the workshops with Yamile Anaid Navarro Luna are only part of the professional training program. To get a complete overview of all upcoming dates, you should therefore check the following link regularly:  
-[tanznetzdresden.de/keep-up-profi-training-dresden](/profitraining/)
+[KEEP UP professional training](/profitraining/)
 
 **Important**: you can register for all dates of the KEEP UP professional training at [profitraining.tndd@gmail.com](mailto:profitraining.tndd@gmail.com). The price for participation is 5 euros for TNDD members and 5 euros for non-members. Payment is made in cash on site.
 

@@ -31,7 +31,7 @@ Konkret sind hierfür der 4. und 5. Juni angesetzt, um an beiden Tagen einmal vo
 Die beiden Termine sind kostenfrei. Um eine Anmeldung im Vorfeld wird jedoch gebeten. Nutzt hierfür bitte die folgenden Mail-Adresse und schreibt direkt TNDD-Vorständin Anna Till an: [kontakt@tanznetzdresden.de](mailto:kontakt@tanznetzdresden.de)
 
 Weitere Informationen gibt es unter:  
-[wir-gestalten-dresden.de/fensterblicke](https://www.wir-gestalten-dresden.de/fensterblicke/) & [tanznetzdresden.de/tanznetzdresden-lafdk-bremen-praes-care-about-your-local-scene-4-5-juni-kreativ-raum-boerse-dresden](/news/tanznetzdresden-lafdk-bremen-praes-care-about-your-local-scene-4-5-juni-kreativ-raum/)
+[wir-gestalten-dresden.de/fensterblicke](https://www.wir-gestalten-dresden.de/fensterblicke/) & [TanzNetzDresden & LAFDK Bremen präs.: CARE ABOUT your local scene • 4. & 5. Juni • Kreativ.Raum.Börse • Dresden](/news/tanznetzdresden-lafdk-bremen-praes-care-about-your-local-scene-4-5-juni-kreativ-raum/)
 
 ### Kreativ.Raum.Börse Dresden
 

@@ -21,7 +21,7 @@ Es werden bis zu 6 vierwöchige Solo-Residenzen als Rechercheformate an sächsis
 Weitere Informationen zum Programm gibt es unter:  
 [villawigman.de/residenzen](https://villawigman.de/residenzen/)
 
-## [+++ HIER GEHT ES DIREKT ZUR AUSSCHREIBUNG +++](https://villawigman.de/wp-content/uploads/2025/12/Ausschreibung-residence-plus.pdf)
+**[+++ HIER GEHT ES DIREKT ZUR AUSSCHREIBUNG +++](https://villawigman.de/wp-content/uploads/2025/12/Ausschreibung-residence-plus.pdf)**
 
 ### residence plus Rahmenbedingungen:
 
@@ -68,9 +68,9 @@ Exposé – in deutscher oder englischer Sprache PDF (max. 2 A4-Seiten) oder Aud
 - Nennung mehrerer möglicher Residenzzeiträume im Gesamtzeitraum 01.01. – 31.10.2026
 - Nicht gefördert werden: Proben für eine Neuproduktion, Wiederaufnahmen und Projekteinreichungen
 
-## [+++ HIER GEHT ES DIREKT ZUR AUSSCHREIBUNG +++](https://villawigman.de/wp-content/uploads/2025/12/Ausschreibung-residence-plus.pdf)
+**[+++ HIER GEHT ES DIREKT ZUR AUSSCHREIBUNG +++](https://villawigman.de/wp-content/uploads/2025/12/Ausschreibung-residence-plus.pdf)**
 
-### Bewerbungsfrist ist der 22. Dezember 2025 Bewerbungen bitte an: [residence@villawigman.de](mailto:residence@villawigman.de) schicken Betreff: „residence plus“
+**Bewerbungsfrist ist der 22. Dezember 2025 Bewerbungen bitte an: [residence@villawigman.de](mailto:residence@villawigman.de) schicken Betreff: „residence plus“**
 
 Eventuelle Fragen bitte an [residence@villawigman.de](mailto:residence@villawigman.de) richten.
 

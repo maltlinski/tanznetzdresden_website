@@ -19,18 +19,18 @@ Konkret gesucht werden für POP UP exchange 2024 jeweils eine Performer:in aus F
 
 Sämtliche informationen zu beiden Ausschreibungen, die alle am 3. September 2024 um 23:59 Uhr enden, findet ihr in den hier verlinkten Beiträgen. **(Nachtrag, 03.09.2024: Die Ausschreibung wurde bis zum 10. September 2024 verlängert.)**
 
-[https://tanznetzdresden.de/ausschreibungen-gestartet-open-calls-started-tndd-studio-round-de-eng/](/news/ausschreibungen-gestartet-open-calls-started-tndd-studio-round-de-eng/)
+[TNDD studio round • Ausschreibungen gestartet / Open calls started • (de & eng)](/news/ausschreibungen-gestartet-open-calls-started-tndd-studio-round-de-eng/)
 
-[https://tanznetzdresden.de/pop-up-exchange-ausschreibung-gestartet-open-call-started-date-26-10-2024-de-eng/](/news/pop-up-exchange-ausschreibung-gestartet-open-call-started-date-26-10-2024-de-eng/)
+[POP UP exchange • Ausschreibung gestartet / Open call started • Date: 26.10.2024 • (de & eng)](/news/pop-up-exchange-ausschreibung-gestartet-open-call-started-date-26-10-2024-de-eng/)
 
-## +++ Wichtig: Die Deadline für die Einreichungen ist der 3\. September 2024 um 23:59 Uhr. (Nachtrag, 03.09.2024: Die Ausschreibung wurde bis zum 10. September 2024 verlängert.) +++
++++ Wichtig: Die Deadline für die Einreichungen ist der 3\. September 2024 um 23:59 Uhr. (Nachtrag, 03.09.2024: Die Ausschreibung wurde bis zum 10. September 2024 verlängert.) +++
 
 Die Ausschreibungen in deutscher und englischer Sprache findet ihr unter den beiden folgenden Links:  
-[https://tanzhausfrm.limequery.com/426436?lang=en](https://tanzhausfrm.limequery.com/426436?lang=en)  
-[https://tanzhausfrm.limequery.com/426436?lang=de](https://tanzhausfrm.limequery.com/426436?lang=de)
+[tanzhausfrm.limequery.com](https://tanzhausfrm.limequery.com/426436?lang=en)  
+[tanzhausfrm.limequery.com](https://tanzhausfrm.limequery.com/426436?lang=de)
 
 Weitere Informationen gibt es unter:  
-[https://www.idtanzhausfrm.de/de/news/open-calls](https://www.idtanzhausfrm.de/de/news/open-calls)
+[idtanzhausfrm.de](https://www.idtanzhausfrm.de/de/news/open-calls)
 
 Mehr zu POP UP exchange gibt es [**hier**](/#formate).  
 Mehr über TNDD studio round gibt es [**hier**](/#formate).
@@ -61,11 +61,11 @@ For POP UP exchange 2024, we are seeking one performer each from Freiburg, Frank
 
 All information on both calls, which all end on September 3, 2024 at 11:59 p.m., can be found in the articles linked here. **(Update, 03.09.2024: The open call has been extended until September 10, 2024).**
 
-[https://tanznetzdresden.de/pop-up-exchange-ausschreibung-gestartet-open-call-started-date-26-10-2024-de-eng/](/news/pop-up-exchange-ausschreibung-gestartet-open-call-started-date-26-10-2024-de-eng/)
+[POP UP exchange • Ausschreibung gestartet / Open call started • Date: 26.10.2024 • (de & eng)](/news/pop-up-exchange-ausschreibung-gestartet-open-call-started-date-26-10-2024-de-eng/)
 
-[https://tanznetzdresden.de/ausschreibungen-gestartet-open-calls-started-tndd-studio-round-de-eng/](/news/ausschreibungen-gestartet-open-calls-started-tndd-studio-round-de-eng/)
+[TNDD studio round • Ausschreibungen gestartet / Open calls started • (de & eng)](/news/ausschreibungen-gestartet-open-calls-started-tndd-studio-round-de-eng/)
 
-## +++ Important: The deadline for submissions is September 3, 2024, 11:59 p.m.  +++ (Update, 03.09.2024: The open call has been extended until September 10, 2024). +++
++++ Important: The deadline for submissions is September 3, 2024, 11:59 p.m.  +++ (Update, 03.09.2024: The open call has been extended until September 10, 2024). +++
 
 The submission should include the following:
 
@@ -77,7 +77,7 @@ The submission should include the following:
 [Here you’ll get to the application form](https://tanzhausfrm.limequery.com/426436?lang=en)
 
 More information is available under:  
-[https://www.idtanzhausfrm.de/en/news/open-calls/](https://www.idtanzhausfrm.de/en/news/open-calls/)
+[idtanzhausfrm.de](https://www.idtanzhausfrm.de/en/news/open-calls/)
 
 [**Here**](/#formate) you find more about POP UP exchange.  
 [**Here**](/#formate) you find more about TNDD studio round.

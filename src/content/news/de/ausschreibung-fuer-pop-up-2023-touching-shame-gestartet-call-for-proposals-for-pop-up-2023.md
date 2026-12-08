@@ -29,10 +29,10 @@ Möglich sind Solo, Duett, max. Trio Konstellationen, die mit Performenden des P
 
 Eine Übersicht über die verfügbaren Bühnenmaterialien, die bei Bedarf genutzt werden können gibt es in der Ausschreibung, die ihr [***hier***](/news/archiv/dateien/2023/details-open-call-touching-shame.pdf) nachlesen und runterladen könnt.
 
-## Reicht eure Bewerbungen (max. 1 A4-Seite) bitte bis spätestens zum 30\. Juni 2023 unter [touchingshame@gmail.com](mailto:touchingshame@gmail.com) ein.
+**Reicht eure Bewerbungen (max. 1 A4-Seite) bitte bis spätestens zum 30\. Juni 2023 unter [touchingshame@gmail.com](mailto:touchingshame@gmail.com) ein.**
 
 - Mehr Information über das POP UP-Format des TanzNetzDresden gibt es unter  
-    [tanznetzdresden.de/pop-up](/#formate)
+    [POP UP](/formate/#pop-up)
 
 ::: bilder
 bilder:
@@ -60,10 +60,10 @@ Possible are Solo, Duet, max. trio constellations that have to be put into pract
 
 An overview of the available stage materials, which can be used if required, can be found in the announcement, which you can read and download [***here***](/news/archiv/dateien/2023/details-open-call-touching-shame.pdf).
 
-## Please submit your applications (max. 1 A4 page) to [touchingshame@gmail.com](mailto:touchingshame@gmail.com) not later than June 30, 2023.
+**Please submit your applications (max. 1 A4 page) to [touchingshame@gmail.com](mailto:touchingshame@gmail.com) not later than June 30, 2023.**
 
 - More information about POP UP can be found under  
-    [tanznetzdresden.de/pop-up](/#formate)
+    [POP UP](/formate/#pop-up)
 
 Ein Projekt von TanzNetzDresden. Gefördert vom Amt für Kultur und Denkmalschutz. Gefördert von der Kulturstiftung des Freistaates Sachsen. Diese Maßnahme wird mitfinanziert durch Steuermittel auf Grundlage des vom Sächsischen Landtag beschlossenen Haushalts.
 

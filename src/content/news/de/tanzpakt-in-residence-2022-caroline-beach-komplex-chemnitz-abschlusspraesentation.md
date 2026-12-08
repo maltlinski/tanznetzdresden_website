@@ -33,8 +33,8 @@ Unter dem Titel „Schiffswracks“ hat sich Caroline Beach im Rahmen ihrer Resi
 - **Ort**: Komplex Chemnitz, Zietenstr. 32 09130 Chemnitz
 - **Dauer**: 30 Minuten
 - Eintritt frei
-- Facebook-Veranstaltung: [https://www.facebook.com/events/5474520005961493](https://www.facebook.com/events/5474520005961493)
-- mehr Infos: [https://villawigman.de/residenz-caroline-beach](https://villawigman.de/residenz-caroline-beach) & [https://www.chemnitzkomplex.de](https://www.chemnitzkomplex.de/)
+- Facebook-Veranstaltung: [facebook.com](https://www.facebook.com/events/5474520005961493)
+- mehr Infos: [villawigman.de](https://villawigman.de/residenz-caroline-beach) & [https://www.chemnitzkomplex.de](https://www.chemnitzkomplex.de/)
 
 ## Über das Komplex Chemnitz und den Taupunkt e.V.
 

@@ -23,7 +23,7 @@ Die Solo-Performance »[Schwanensee in Sneakers](https://www.annatill.de/schwane
 *Premiere:* 07.03.2023 Marie-Curie-Gymnasium Dresden (Schulaufführung)  
 *Dauer:* 35 min
 
-### [+++ Website +++](https://explore-dance.de/en/produktionen/anna-till-schwanensee-in-sneakers/)
+**[+++ Website +++](https://explore-dance.de/en/produktionen/anna-till-schwanensee-in-sneakers/)**
 
 ::: bilder
 bilder:
@@ -46,9 +46,9 @@ bilder:
 
 Wir wünschen Anna Till und Nora Otte viel Erfolg und Spaß bei den kommenden Terminen und möchten allen Interessierten außerdem noch sagen, dass es unter den folgenden Links weitere Informationen zum Stück und seiner Entstehungsgeschichte gibt:
 
-- [tanznetzdresden.de/ab-morgen-bei-der-tanzplattform-deutschland-2024-zu-sehen-schwanensee-in-sneakers-anna-till-nora-otte](/news/ab-morgen-bei-der-tanzplattform-deutschland-2024-zu-sehen-schwanensee-in-sneakers-anna/) (Beitrag vom 21.02.2024)
-- [tanzplattform2024.de/shows/schwanensee-in-sneakers](https://tanzplattform2024.de/shows/schwanensee-in-sneakers/)
-- [mdr.de/nachrichten/sachsen/dresden/hellerau-tanz-tanzplattform-schwanensee-exploredance-kultur-news-100.html](https://www.mdr.de/nachrichten/sachsen/dresden/hellerau-tanz-tanzplattform-schwanensee-exploredance-kultur-news-100.html) (Beitrag vom 21.02.2024)
-- [tanznetzdresden.de/explore-dance-produktion-schwanensee-in-sneakers-zur-tanzplattform-deutschland-2024-eingeladen](/news/explore-dance-produktion-schwanensee-in-sneakers-zur-tanzplattform-deutschland-2024/) (Beitrag vom 27.10.2023)
+- [Ab morgen bei der Tanzplattform Deutschland 2024 zu sehen: »Schwanensee in Sneakers« von Anna Till & Nora Otte](/news/ab-morgen-bei-der-tanzplattform-deutschland-2024-zu-sehen-schwanensee-in-sneakers-anna/) (Beitrag vom 21.02.2024)
+- [tanzplattform2024.de](https://tanzplattform2024.de/shows/schwanensee-in-sneakers/)
+- [mdr.de](https://www.mdr.de/nachrichten/sachsen/dresden/hellerau-tanz-tanzplattform-schwanensee-exploredance-kultur-news-100.html) (Beitrag vom 21.02.2024)
+- [Gratulation! explore dance-Produktion »Schwanensee in Sneakers« zur Tanzplattform Deutschland 2024 eingeladen](/news/explore-dance-produktion-schwanensee-in-sneakers-zur-tanzplattform-deutschland-2024/) (Beitrag vom 27.10.2023)
 
 Titel- & Beitragsfotos: Stephan Floss

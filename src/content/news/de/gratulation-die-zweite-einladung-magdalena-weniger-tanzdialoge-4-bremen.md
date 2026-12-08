@@ -39,7 +39,7 @@ Weitere Informationen zu Young-Won Song gibt es weiter unten.
 - 4.11.23 – Vorstellung in der Schaulust (Bremen)
 - 5.11.23 – Generalprobe und Vorstellung im Theater im Fischereihafen (Bremerhaven)
 
-### Karten für die diesjährigen Tanzdialoge können hier gekauft werden:
+**Karten für die diesjährigen Tanzdialoge können hier gekauft werden:**
 
 - 4.11. Schaulust: [NordWestTicket](https://www.ticketmaster.de/artist/darf-ich-bitten-bremer-und-bremerhavener-tanzdialoge-tickets/1272784)
 - 5.11. Theater im Fischereihafen: Kartentelefon unter 069 / 902 839 86

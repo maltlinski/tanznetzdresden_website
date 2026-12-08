@@ -26,7 +26,7 @@ Um ein möglichst breites Publikum zu erreichen, ist der Zugang zur Ausstellung 
 
 Alle Informationen zum Projekt, zum Programm, zu den Artists und zur interaktiven Karte gibt es auf [www.wgd.ist/kulturschaufenster.](http://www.wgd.ist/kulturschaufenster)
 
-Mehr zum Thementag „Tanz“ der Kulturschaufenster 2021 gibt es auch unter: [www.wir-gestalten-dresden.de/m/thementag-tanznetzdresden-pop-up-store](https://www.wir-gestalten-dresden.de/m/thementag-tanznetzdresden-pop-up-store/)
+Mehr zum Thementag „Tanz“ der Kulturschaufenster 2021 gibt es auch unter: [wir-gestalten-dresden.de](https://www.wir-gestalten-dresden.de/m/thementag-tanznetzdresden-pop-up-store/)
 
 Das Kulturschaufenster ist ein Projekt von WGD und wird als Teil des Kultursommers 2021 „Dresden Open Air“ realisiert. Das Kulturschaufenster wird durch die Beauftrage der Bundesregierung für Kultur und Medien (BKM) mit Mitteln aus NEUSTART KULTUR sowie der Landeshauptstadt Dresden mit Mitteln aus dem Corona-Bewältigungsfonds gefördert. Darüber hinaus wird es aus Fördermitteln der Landesdirektion Sachsen über das Programm „Teilhabe von Menschen mit Behinderungen“ aus Sächsischen Steuermitteln und von „So geht sächsisch“ unterstützt.
 
@@ -55,5 +55,5 @@ Eintritt frei, kostenfreies WLAN, Parkmöglichkeiten vor Ort, Besuch unter Beach
 
 Eintritt frei
 
-**Kontakt und Informationen:Web:** [www.wir-gestalten-dresden.de/kulturschaufenster](https://www.wir-gestalten-dresden.de/kulturschaufenster/) [|](https://www.wir-gestalten-dresden.de/kulturschaufenster/) [fb.me/wirgestaltendresden](http://fb.me/wirgestaltendresden) [|](https://www.wir-gestalten-dresden.de/kulturschaufenster/) [twitter.com/wirgestaltendd](http://twitter.com/wirgestaltendd) [|](https://www.wir-gestalten-dresden.de/kulturschaufenster/) [instagram.com/wirgestaltendresden](http://instagram.com/wirgestaltendresden)  
+**Kontakt und Informationen:Web:** [wir-gestalten-dresden.de](https://www.wir-gestalten-dresden.de/kulturschaufenster/) [|](https://www.wir-gestalten-dresden.de/kulturschaufenster/) [fb.me/wirgestaltendresden](http://fb.me/wirgestaltendresden) [|](https://www.wir-gestalten-dresden.de/kulturschaufenster/) [twitter.com/wirgestaltendd](http://twitter.com/wirgestaltendd) [|](https://www.wir-gestalten-dresden.de/kulturschaufenster/) [instagram.com/wirgestaltendresden](http://instagram.com/wirgestaltendresden)  
 **E-Mail:** [kulturschaufenster@wir-gestalten-dresden.de](mailto:kulturschaufenster@wir-gestalten-dresden.de)

@@ -62,7 +62,7 @@ Mehr zu Claire Levéfre gibt es unter:
 weitere Informationen gibt es unter: [https://zentrum-fuer-kunst.de](https://zentrum-fuer-kunst.de/)
 
 Die Angebote sind kostenfrei. Eine Anmeldung kann unter folgendem Link vorgenommen werden:  
-[lafdk-bremen.de/veranstaltung/care-about--care-and-connect-empowering-the-local-dance-scene-2634](https://lafdk-bremen.de/veranstaltung/care-about--care-and-connect-empowering-the-local-dance-scene-2634)
+[lafdk-bremen.de](https://lafdk-bremen.de/veranstaltung/care-about--care-and-connect-empowering-the-local-dance-scene-2634)
 
 Rückfragen zu den einzelnen Veranstaltungspunkten beantworten wir gerne unter [tanznetzwerk@lafdk-bremen.de](mailto:tanznetzwerk@lafdk-bremen.de) sowie unter [presse@tanznetzdresden.de](mailto:presse@tanznetzdresden.de).
 

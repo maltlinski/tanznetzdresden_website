@@ -72,7 +72,7 @@ The marionette was chosen as the artistic image to portray a person who has lack
 
 **Duration:** 20 minutes
 
-**\***RED HERRING is a term that defines something that distracts attention from something more important. As a matter of fact, there is no such a thing as RED HERRING in the nature; however, this expression became popular to define something that slipped the public attention or something that was deliberately hidden to throw off the scent.
+\*RED HERRING is a term that defines something that distracts attention from something more important. As a matter of fact, there is no such a thing as RED HERRING in the nature; however, this expression became popular to define something that slipped the public attention or something that was deliberately hidden to throw off the scent.
 
 ::: bilder
 bilder:

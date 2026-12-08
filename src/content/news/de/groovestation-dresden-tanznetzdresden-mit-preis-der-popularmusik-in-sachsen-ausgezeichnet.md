@@ -34,7 +34,7 @@ Hierfür fand auch Martin Dulig, Staatsminister für Wirtschaft, Arbeit und Verk
 > »Kultur und Kreativwirtschaft sind für die Zuversicht ein Lebenselixier. Und genau deswegen setzen wir seit Jahren auf dieses Potenzial. Ich gratuliere allen Preisträgerinnen und Preisträgern. Sie sind ein Aushängeschild für Sachsens Musikbranche! Mit ihren Projekten machen sie unser Leben reicher. Sie unterhalten uns, regen zum Nachdenken an und eröffnen neue Perspektiven. Und sie sind Arbeitgeberinnen und Arbeitgeber, locken Gäste in unsere Region und beleben unsere Innenstädte. Für die Zukunft wünsche ich mir, dass wir dieses Potenzial gemeinsam noch weiter heben und Sachsen als wichtigen Standort für Popularmusik stärken.«
 
 Einen umfassenden Rückblick zur Preisverleihung gibt es unter folgendem Link:  
-[kreatives-sachsen.de/2024/06/13/rueckblick-preisverleihung-wettbewerb-popmusik](https://www.kreatives-sachsen.de/2024/06/13/rueckblick-preisverleihung-wettbewerb-popmusik/)
+[kreatives-sachsen.de](https://www.kreatives-sachsen.de/2024/06/13/rueckblick-preisverleihung-wettbewerb-popmusik/)
 
 Wir freuen uns sehr über die Auszeichnung und nehmen sowohl das Preisgeld, aber vor allem die Energie und die Motivation in alles Kommende, was wir im Rahmen von »femme avant!« umsetzen.
 

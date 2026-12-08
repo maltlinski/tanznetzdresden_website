@@ -30,13 +30,13 @@ Magdalena Weniger ist Performance-Schaffende zwischen Freiburg und Dresden. Nach
 ### Informationen
 
 **Titel:** Moosweiblein Reloaded  
-**Künstlerin:** Magdalena Weniger**  
-Zeiträume der Residenz**: Mai & August 2024  
+**Künstlerin:** Magdalena Weniger  
+**Zeiträume der Residenz**: Mai & August 2024  
 **Showing**: 13. August 2024, 16 Uhr  
 **Ort**: [villa/wigman](https://villawigman.de/), Bautzner Str. 107, 01099 Dresden
 
 Mehr über Magdalena Weniger und ihre Residenz gibt es unter den folgenden Links:  
-[villawigman.de/residenz-magdalena-weniger](https://villawigman.de/residenz-magdalena-weniger/)  
+[villawigman.de](https://villawigman.de/residenz-magdalena-weniger/)  
 [Website](https://komaundko.com/)  
 [Instagram](https://instagram.com/komaundko/)
 

@@ -83,6 +83,6 @@ bilder:
 
 **Instagram**: [@malte.herz](https://www.instagram.com/malte.herz/)
 
-### Wir freuen uns auf die kommende Zusammenarbeit, begrüßen den neuen Vorstand des TanzNetzDresden noch einmal ganz herzlich und wünschen alles Gute und viel Gelingen für die Zukunft.
+Wir freuen uns auf die kommende Zusammenarbeit, begrüßen den neuen Vorstand des TanzNetzDresden noch einmal ganz herzlich und wünschen alles Gute und viel Gelingen für die Zukunft.
 
 Fotos: Zuarbeiten von Justine Rouquart, Rika Yotsumoto, Alina Lucifero und Malte Herz /// Header: Adobe Express

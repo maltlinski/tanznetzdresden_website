@@ -52,7 +52,7 @@ const SKIZZEN: Record<'vollbild' | 'hochkant' | 'split' | 'typo', Teil[]> = {
 const KOEPFE = [['auto', 'Automatisch'], ['vollbild', 'Vollbild'], ['hochkant', 'Hochkant'], ['split', 'Split'], ['typo', 'Typo']] as const;
 const FLAECHEN = [['purple', 'Lila', 'var(--purple)'], ['cyan', 'Cyan', 'var(--cyan)'], ['tint', 'Hell', 'var(--tint)']] as const;
 ---
-<Redaktion title="Beitrag" current="beitraege" voll>
+<Redaktion title="Beitrag" current="beitraege" voll leisteZu>
   <div class="ne-top">
     <a class="ne-top__zurueck" href={href('intern/news/')}>← Beiträge</a>
     <span class="ne-top__trenner" aria-hidden="true"></span>
@@ -278,6 +278,8 @@ const FLAECHEN = [['purple', 'Lila', 'var(--purple)'], ['cyan', 'Cyan', 'var(--c
       </div>
     </div>
 
+    <!-- Grenze zwischen Formular und Vorschau: ziehen oder Pfeiltasten (Breite gemerkt) -->
+    <div class="ne-trenner" data-vp-trenner role="separator" aria-orientation="vertical" aria-label="Breite der Vorschau" tabindex="0" title="Ziehen ändert die Breite der Vorschau" hidden></div>
     <!-- Live-Vorschau neben dem Editor (große Bildschirme) -->
     <aside class="ne-vp" data-vp data-geraet="computer" aria-label="Live-Vorschau" hidden>
       <div class="ne-vp__bar">
@@ -858,6 +860,7 @@ const FLAECHEN = [['purple', 'Lila', 'var(--purple)'], ['cyan', 'Cyan', 'var(--c
         else if (m.art === 'breite') editor.breiteSetzen(m.i, m.wert);
         else if (m.art === 'groesse') editor.groesseSetzen(m.i, m.wert);
         else if (m.art === 'format') editor.formatSetzen(m.i, m.wert);
+        else if (m.art === 'fotostil') editor.fotoSetzen(m.i, m.j, { fokus: m.fokus, zoom: m.zoom, ganz: m.ganz });
         else if (m.art === 'foto') editor.fotoTauschen(m.i);
         else if (m.art === 'ausschnitt') editor.ausschnitt(m.i);
         else if (m.art === 'zuruecksetzen') editor.zuruecksetzen(m.i);

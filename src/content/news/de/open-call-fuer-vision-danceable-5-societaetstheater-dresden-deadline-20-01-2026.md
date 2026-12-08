@@ -35,7 +35,7 @@ Die technischen Möglichkeiten des Societaetstheaters können genutzt werden; di
 Die Jury wird aus Mitgliedern des **TanzNetzDresden** bestehen.
 
 Weitere Informationen zu vision:danceable gibt es unter:  
-[tanznetzdresden.de/vision-danceable](/#formate)
+[vision:danceable](/formate/#vision-danceable)
 
 [Video auf YouTube ansehen ↗](https://www.youtube.com/watch?v=z2yd_IjHDAA)
 

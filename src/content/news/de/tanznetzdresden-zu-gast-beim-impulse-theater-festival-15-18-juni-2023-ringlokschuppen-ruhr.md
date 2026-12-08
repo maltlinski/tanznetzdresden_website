@@ -16,7 +16,7 @@ Mit CHEERS FOR FEARS ist 2013 eine Initiative an den Start gegangen, deren Ziel 
 [Video auf Vimeo ansehen ↗](https://vimeo.com/733976937)
 
 Weitere Informationen gibt es unter  
-[cheersforfears.de/was-ist-cheers-for-fears](https://cheersforfears.de/was-ist-cheers-for-fears/)
+[cheersforfears.de](https://cheersforfears.de/was-ist-cheers-for-fears/)
 
 ## Akademie im Rahmen des Impulse Theater Festivals 2023 (15.–18. Juni 2023)
 

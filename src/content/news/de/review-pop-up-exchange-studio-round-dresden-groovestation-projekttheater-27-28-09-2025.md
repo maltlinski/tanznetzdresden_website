@@ -60,7 +60,7 @@ Alle Termine der STUDIO ROUND in 2025 sind die Folgenden:
 - **Sonntag, 7. Dezember 2025** im [Frankfurt LAB](https://frankfurt-lab.com/), Frankfurt am Main
 
 Weitere Informationen zu den einzelnen Produktionen gibt es unter den folgenden Links:  
-[tanznetzdresden.de/studio-round](/#formate) & [tanznetzdresden.de/studio-round-das-programm-fuer-den-27-09-2025-tenza-dresden](/news/studio-round-das-programm-fuer-den-27-09-2025-tenza-dresden/)
+[Studio Round](/formate/#studio-round) & [STUDIO ROUND • das Programm für den 27.09.2025 in Dresden • TENZA Schmiede](/news/studio-round-das-programm-fuer-den-27-09-2025-tenza-dresden/)
 
 ## POP UP exchange – der Rückblick
 
@@ -112,7 +112,7 @@ Für die POP UP exchange Performances wurden auch in diesem Jahr drei Dresdner:i
 Der Eintritt war frei. Alle Interessierten war herzlich willkommen.
 
 Weitere Informationen zu POP UP exchange gibt es unter:  
-[tanznetzdresden.de/pop-up-exchange](/#formate) & [tanznetzdresden.de/die-kuenstlerinnen-der-pop-up-exchange-in-dresden-28-09-2025](/news/die-kuenstlerinnen-der-pop-up-exchange-in-dresden-28-09-2025/)
+[POP UP](/formate/#pop-up) & [Die Künstler:innen der POP UP exchange in Dresden • GrooveStation & projekttheater • 28.09.2025](/news/die-kuenstlerinnen-der-pop-up-exchange-in-dresden-28-09-2025/)
 
 POP UP exchange und STUDIO ROUND sind Projekte im Rahmen der Maßnahme ROUNDABOUT von TanzNetzDresden, ID\_Tanzhaus Frankfurt Rhein-Main, Tanznetz Freiburg, tanz\_netzwerk\_bremen und der Tanzzentrale der Region Nürnberg.  
 Gefördert durch das NATIONALE PERFORMANCE NETZ – Impulsförderung Tanz & Theater – gefördert von der Beauftragten der Bundesregierung für Kultur und Medien sowie den Kultur- und Kunstministerien der Länder.

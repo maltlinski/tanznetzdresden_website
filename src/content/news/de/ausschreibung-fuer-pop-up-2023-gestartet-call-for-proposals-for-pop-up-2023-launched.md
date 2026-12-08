@@ -26,7 +26,7 @@ p.s.: Dieses Jahr gibt es das Angebot, dass eine POP UP-Veranstaltung am 27.04.2
 Alle weiteren Informationen zur Ausschreibung und zum POP UP-Format als PDF findet ihr in gebündelter Form **[hier](/news/archiv/dateien/2023/ausschreibung-pop-up-2023.pdf)** und **[hier](/news/archiv/dateien/2023/uebersicht-pop-up-formate-2023.pdf)**.
 
 - Mehr Information über POP UP gibt es außerdem unter  
-    [tanznetzdresden.de/pop-up](/#formate)
+    [POP UP](/formate/#pop-up)
 
 ## Informations for the POP UP proposals (englisch)
 
@@ -45,7 +45,7 @@ p.s.: This year there is the offer that a POP UP event will take place on 27.04.
 You can find all further information about the call for proposals and for the POP UP format as a PDF in bundled form **[here](/news/archiv/dateien/2023/popupenglisch2023.pdf).**
 
 - More information about POP UP can be also found under  
-    [tanznetzdresden.de/pop-up](/#formate)
+    [POP UP](/formate/#pop-up)
 
 Ein Projekt von TanzNetzDresden. Gefördert vom Amt für Kultur und Denkmalschutz. Gefördert von der Kulturstiftung des Freistaates Sachsen. Diese Maßnahme wird mitfinanziert durch Steuermittel auf Grundlage des vom Sächsischen Landtag beschlossenen Haushalts.
 

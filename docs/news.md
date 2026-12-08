@@ -65,8 +65,11 @@ eine Bildbeschreibung fehlt oder die für den Newsletter vorgemerkt sind.
   News-Bausteine*, `src/settings/news-bausteine.json`).
   - „Block hinzufügen“ steht unten. „+ Hier einfügen“ zwischen zwei Blöcken fügt an dieser Stelle ein.
   - Verschieben geht durch **Ziehen am Griff ⠿** oder mit ↑ ↓.
-  - **Absatz:** Die Knöpfe setzen Fett, Kursiv, Aufzählung, kleine Überschrift (H3) und **Link einfügen (↗)**:
-    Personen, Termine, News und Seiten der Website suchen oder eine andere Website eintragen.
+  - **Absatz** und **Hinweiskasten** schreibt man wie in einem Textprogramm: fett, kursiv, Aufzählung, kleine
+    Überschrift (H3) und Links sieht man direkt, keine Markdown-Zeichen (TipTap, `src/scripts/intern/redaktion/richtext.ts`,
+    wie unter Website-Inhalte). **Link einfügen (↗)** sucht Personen, Termine, News und Seiten der Website oder nimmt
+    eine andere Website. Gespeichert wird weiter Markdown; kann der Editor einen Text nicht verlustfrei zeigen, bleibt
+    das bisherige Textfeld mit den Knöpfen. Die **Größe** (Schriftstufe) steht rechts in der Leiste.
   - **Personenkarten** (z. B. Resident:innen, Vorstand): eine Aufzählung, deren Punkte mit einem fetten Namen beginnen.
   - **Bild:** Ein leerer Bild-Block nimmt Fotos per Ziehen, aus der **Mediathek** oder per **Hochladen**.
     - Ein Foto zeigt Fokuspunkt, Bildbeschreibung, Bildunterschrift und Fotonachweis direkt. Darunter die
@@ -75,8 +78,12 @@ eine Bildbeschreibung fehlt oder die für den Newsletter vorgemerkt sind.
     - **„+ Weitere Fotos“** macht daraus eine **Galerie**. In der Galerie öffnet ein Klick auf ein Foto dessen
       Angaben (Fokus, Beschreibung, Drehen, Reihenfolge, Entfernen), „Fertig“ schließt sie. Reihenfolge auch durch
       Ziehen.
-    - **Darstellung** (eingeklappt): Format (Original, Quer 3 : 2, Hoch 3 : 4, Quadrat) und Fotos pro Reihe (2–4,
-      auf dem Handy höchstens zwei).
+    - **Darstellung** (eingeklappt): Format (Original, Hoch 2 : 3, Hoch 3 : 4, Hoch 4 : 5, Quadrat, Quer 4 : 3,
+      Quer 3 : 2, Breit 16 : 9, Panorama 21 : 9 – dieselbe Auswahl wie bei „Fotos formatieren“) und Fotos pro Reihe
+      (2–4, auf dem Handy höchstens zwei).
+    - **Zoom** und **Ganzes Foto zeigen** je Foto (wie „Fotos formatieren“ unter Website bearbeiten): vergrößert wird
+      um den Fokuspunkt (1–4×); „ganz zeigen“ (nur wenn das Format zuschneidet) lässt die Ränder frei. Gilt auch für
+      Bildpaar, Bildstrecke und Bild & Text; gespeichert als `zoom:` / `ganz: true` beim Foto.
   - **Bildpaar** und **Bildstrecke** haben ein Feld **Format**: Original (jedes Foto in seinem Format) oder alle
     Fotos gleich als Quer 3 : 2, Hoch 3 : 4 oder Quadrat (`format:` im Abschnitt, ohne Angabe Original).
   - **Bildpaar:** genau zwei Fotos, auf der Website gleich hoch (auch Hoch- neben Querformat). Jedes Foto hat
@@ -88,9 +95,15 @@ eine Bildbeschreibung fehlt oder die für den Newsletter vorgemerkt sind.
   - **Englisch** steht bei jedem Block zum Aufklappen.
 - **Englische Fassung** (auch die Angabe am Knoten) und **Weitere Angaben** (Text von, Datum, Titelthema,
   Adresse, Vorschau-Link, Löschen) sind eingeklappt.
-- **Live-Vorschau** rechts (ab etwa 1180 px Breite): zeigt den Beitrag beim Schreiben genau wie auf der Website,
+- **Live-Vorschau** rechts (ab 1000 px Breite): zeigt den Beitrag beim Schreiben genau wie auf der Website,
   Desktop oder Mobil, Deutsch oder Englisch. Ein Klick in die Vorschau springt zum Block, beim Schreiben scrollt sie
   mit und markiert die Stelle. Auf kleinen Bildschirmen öffnet „Vorschau“ sie groß.
+  - Im Editor ist die Seitenleiste des internen Bereichs von selbst eingeklappt (der Pfeil oben links klappt sie auf;
+    die Wahl merkt sich der Browser nur für den Editor, `leisteZu` in `src/layouts/Intern.astro`).
+  - Die **Grenze zwischen Formular und Vorschau** lässt sich ziehen (oder mit den Pfeiltasten verschieben,
+    Doppelklick = halb und halb); die Breite merkt sich der Browser.
+  - Solange niemand Desktop oder Mobil wählt, zeigt die Vorschau bei wenig Platz (unter 720 px) das **Handy**, sonst
+    wäre die Desktop-Ansicht zu klein zum Lesen.
 - **Auf der Seite bearbeiten** (Knopf oben im Editor, in der Vorschau „Vollbild“; auf schmalen Bildschirmen
   „Vorschau“): die Vorschau im echten Vollbild des Browsers, Desktop in voller Breite, mit Speicherstand,
   Rückgängig und „Veröffentlichen“ in der Leiste. Von der Website aus: „Seite bearbeiten“ unten links (nur für
@@ -104,9 +117,12 @@ eine Bildbeschreibung fehlt oder die für den Newsletter vorgemerkt sind.
   - **Leiste über dem Block** (erscheint beim Darüberfahren oder Klicken): Fett, Kursiv, Link, Aufzählung an/aus,
     Formatierung entfernen; **Schriftgröße** Klein · Standard · Groß · Sehr groß (feste Stufen, nur Absatz und
     Zwischentitel); beim Foto **Breite** (Neben dem Text, Textbreite, Weit, Randlos), **Format** (Original, 3 : 2, 3 : 4,
-    1 : 1), Foto tauschen, Ausschnitt; **↺ Zurücksetzen** auf den Standard des Designs (Größe Standard, Foto Textbreite
+    1 : 1 … als Auswahl mit allen Formaten), Foto tauschen, Ausschnitt, **Zoom − / +** und **Ganz** (ganzes Foto zeigen);
+    **↺ Zurücksetzen** auf den Standard des Designs (Größe Standard, Foto Textbreite
     im Original, Galerie im Querformat); ↑ ↓ verschieben, ⧉ verdoppeln, ✕ löschen, **+** neuer Block dahinter (Absatz,
     Zwischentitel, Bild, Zitat, Hinweiskasten) und „Formular“ (springt zum Block im Editor).
+  - **Fotos formatieren:** Foto ziehen verschiebt den Ausschnitt, Strg + Mausrad (oder zwei Finger) zoomt – wie
+    „Fotos formatieren“ unter Website bearbeiten. Das Ergebnis steht sofort im Formular.
   - **Fotos ziehen:** Ein einzelnes Foto hat Griffe links und rechts; Ziehen macht es breiter oder schmaler, es rastet
     in den Stufen ein. Frei wählbare Größen gibt es bewusst nicht (Designsystem, Handy).
   - **Rückgängig/Wiederholen:** „↶ Zurück“ und „↷ Vor“ in beiden Leisten, Strg+Z / Strg+Umschalt+Z (in der Vorschau
@@ -286,6 +302,25 @@ bleiben. Nach einem neuen Import noch einmal laufen lassen (ohne `--schreiben` n
 
 ```bash
 node scripts/wordpress-import/typografie.mjs --schreiben --bericht bericht.md
+```
+
+**Formatierung aufgeräumt** (Dezember 2026, `scripts/wordpress-import/aufraeumen.mjs`, danach noch einmal
+`typografie.mjs` für die Ebenen der Zwischentitel):
+
+- **Sätze als Zwischentitel** (in WordPress oft nur zum Hervorheben): Überschriften mit Link, mit mehr als
+  120 Zeichen oder ganze Sätze ab acht Wörtern mit . ! oder : am Ende werden fette Absätze (sehr lange einfache
+  Absätze). Fragen bleiben Zwischentitel (Interviews).
+- **Adressen als Linktext**: Links auf eigene Beiträge zeigen deren Titel, auf Seiten der Website deren Namen, auf
+  alte Format-Seiten (`tanznetzdresden.de/studio-round`) das Kapitel auf `/formate/`, lange fremde Adressen nur den
+  Namen der Website.
+- **Fett und Kursiv über einen Zeilenumbruch** (`*Text:  ⏎*[Link]`) und `**Name:**Text` ohne Leerzeichen, die auf
+  der Seite als Sternchen erschienen.
+
+Geprüft von `tests/site.spec.ts` („übernommene Beiträge …“). Nach einem neuen Import beide Skripte laufen lassen:
+
+```bash
+node scripts/wordpress-import/aufraeumen.mjs --schreiben --bericht aufraeumen.md
+node scripts/wordpress-import/typografie.mjs --schreiben
 ```
 
 **Vorspann:** Bei vielen alten Beiträgen ist der Teaser der Anfang des Textes. Dann steht er nicht noch einmal über

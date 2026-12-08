@@ -27,7 +27,7 @@ Dieser POP UP Salon ist ein Projekt von TanzNetzDresden und findet in Kooperatio
 - **Ort**: [TENZA Schmiede](https://www.tenza.de/), Pfotenhauerstraße 59, 01307 Dresden
 - Aufgrund begrenzter Teilnehmer:innenzahl muss im Vorfeld eine Anmeldung unter [info@somaticslab.org](mailto:info@somaticslab.org) erfolgen.
 - Der Eintritt ist frei
-- weitere Informationen gibt es unter [tanznetzdresden.de/pop-up](/#formate)
+- weitere Informationen gibt es unter [POP UP](/formate/#pop-up)
 
 ## Über SomaticsLab
 

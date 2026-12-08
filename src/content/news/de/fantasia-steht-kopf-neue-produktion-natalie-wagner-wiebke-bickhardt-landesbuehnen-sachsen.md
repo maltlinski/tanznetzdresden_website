@@ -48,7 +48,7 @@ bilder:
 
 ## Informationen
 
-## »[Fantasia steht Kopf](https://www.landesbuehnen-sachsen.de/spielzeit/fantasia-steht-kopf/)«
+**»[Fantasia steht Kopf](https://www.landesbuehnen-sachsen.de/spielzeit/fantasia-steht-kopf/)«**
 
 **Premiere**: 10. Mai, 17 Uhr  
 **weitere Aufführungen**: 13. Mai (11 Uhr), 14. Mai (11 Uhr) & 25. Mai (15 Uhr)  
@@ -57,10 +57,10 @@ bilder:
 **Altersempfehlung**: ab 8 Jahren
 
 Mehr Informationen zum Stück sowie Tickets gibt es unter folgendem Link:  
-[landesbuehnen-sachsen.de/spielzeit/fantasia-steht-kopf](https://www.landesbuehnen-sachsen.de/spielzeit/fantasia-steht-kopf/)
+[landesbuehnen-sachsen.de](https://www.landesbuehnen-sachsen.de/spielzeit/fantasia-steht-kopf/)
 
 Weitere Informationen zu Natalia Wagner und ihrer Position als Chefchoreografin an den Landesbühnen Sachsen findet ihr hier:  
-[tanznetzdresden.de/natalie-wagner-landesbuehne-sachsen-gespraech](/news/natalie-wagner-landesbuehne-sachsen-gespraech/)  
-[tanznetzdresden.de/natalie-wagner-landesbuehnen-sachsen-2022](/news/natalie-wagner-landesbuehnen-sachsen-2022/)
+[»Jede Besonderheit birgt meiner Meinung nach Potenziale.«](/news/natalie-wagner-landesbuehne-sachsen-gespraech/)  
+[»Jetzt macht endlich alles Sinn«](/news/natalie-wagner-landesbuehnen-sachsen-2022/)
 
 Fotos: Landesbühnen Sachsen

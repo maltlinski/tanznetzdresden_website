@@ -16,4 +16,4 @@ On November 11, 2021, artist Fang Yun Lo gave a short birthday speech at the TEN
 > I think you should really be thankful that you have many mothers and fathers who take care and carry you so far, also some aunts and uncles like me, Fang, who is not so often with you – but we all love you. In Essen, where I came from 3 years ago, there is another dance network child growing, who is looking up to you, you are like a big sister to her. I feel so bad that I don’t even know when your birthday is, but let’s just say it is today. As a present I don’t bring an art piece or a dance but just a funny mixtape for a classic *Kindergeburtstag*.  
 > So, let’s celebrate together in many languages – Happy birthday, TanzNetzDresden!
 
-## Thank you so  much, Fang Yun Lo for lovely words. It means a lot to us.
+**Thank you so  much, Fang Yun Lo for lovely words. It means a lot to us.**

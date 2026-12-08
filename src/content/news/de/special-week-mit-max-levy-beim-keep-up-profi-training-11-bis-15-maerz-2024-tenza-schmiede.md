@@ -47,7 +47,7 @@ Max' Training ist eine Mischung aus mentaler Vorbereitung, geführter Improvisat
 ## Die Termine des KEEP UP Profi-Trainings
 
 Natürlich ist die Special Week mit Max Levy nur ein Teil unseres Programms. Um einen vollständigen Überblick über alle anstehenden Termine zu erhalten, solltet ihr am besten regelmäßig den folgenden Link besuchen:  
-[tanznetzdresden.de/keep-up-profi-training-dresden](/profitraining/)
+[Profitraining KEEP UP](/profitraining/)
 
 **Wichtig**: für alle regulären Termine des KEEP UP Profi Trainings könnt ihr euch unter profitraining.tndd@gmail.com registrieren. Der Preis für die Teilnahme beträgt für TNDD-Mitglieder:innen 5 Euro für Nicht-Mitglieder:innen 5 Euro. Bezahlt wird in bar vor Ort.
 

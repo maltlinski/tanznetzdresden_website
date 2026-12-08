@@ -7,7 +7,7 @@ The line up of the upcoming and meanwhile seventh TNDD studio round edition, whi
 
 More than ever, visitors to the upcoming TNDD studio round can expect three exciting contributions from very different artists and collectives, which will be presented and discussed with the guests of the evening in our special studio atmosphere. As always, the format is free of charge. New is that one contribution will be shown in cooperation with the [Satellite Art Network](https://linktr.ee/satellite_art_network) (SAN). More about this, however, also in the article.
 
-## The participants of the upcoming seventh edition are:
+**The participants of the upcoming seventh edition are:**
 
 - **Daniela Lehmann** (Dresden): “LEFT OVER” – a dance performance based on historical sound recordings”
 - **Meggie Blankschyn** (Cremingen): “The craftly uncanniness behind the semblance of things”
@@ -64,8 +64,8 @@ My body is the vessel that holds this fluid in place, it is the battlefield that
 What does the body do when it expresses itself musically? My body stomps, my body clenches, it explodes, it cuts, it pricks or it stretches, it weaves delicately. Every single movement is connected to a real experience through an unconscious umbilical cord. Imagination is a particularly good memory for the real.«
 
 **Length:** 16 minutes  
-**Music:** Axel Kolb & Caterina de Nicola „*MHX Birthdaymix“*, Meredith Monk „*Cow Song“,* Hildegard Knef „*Hör’ nicht auf mich“  
-***Supported by:** [La Manufacture – Haute école des Arts de la Scène](https://www.manufacture.ch/) & [TANZKOOP](https://www.tanzkoop.com/)
+**Music:** Axel Kolb & Caterina de Nicola „*MHX Birthdaymix“*, Meredith Monk „*Cow Song“,* Hildegard Knef *„Hör’ nicht auf mich“*  
+**Supported by:** [La Manufacture – Haute école des Arts de la Scène](https://www.manufacture.ch/) & [TANZKOOP](https://www.tanzkoop.com/)
 
 **Fotos:** Gregory Batardon
 
@@ -106,9 +106,9 @@ Satellite Art Network (SAN) is a project of the initiative *Facing the Dance* an
 
 Supported by the NATIONAL PERFORMANCE NETWORK Impulsförderung Tanz & Theater, funded by the Federal Government Commissioner for Culture and the Media, as well as the Ministries of Culture and the Arts of the federal states and the City of Dresden, Office for Culture and Monument Protection.
 
-### We are very much looking forward to the contributions and the subsequent exchange and cordially invite all interested parties to join us on September 8, 2023 from 8 p.m. at the [TENZA Schmiede](https://www.tenza.de/).
+We are very much looking forward to the contributions and the subsequent exchange and cordially invite all interested parties to join us on September 8, 2023 from 8 p.m. at the [TENZA Schmiede](https://www.tenza.de/).
 
-### All information on the respective pieces of the evening, which can of course be discussed again afterwards, can be found [*here*](/#formate).
+All information on the respective pieces of the evening, which can of course be discussed again afterwards, can be found [*here*](/#formate).
 
 TNDD studio round is a project by TanzNetzDresden. Funded by the Office for Culture and Monument Protection and the Cultural Foundation of the Free State of Saxony. The measure is co-financed by tax funds on the basis of the budget passed by the Saxon State Parliament.
 

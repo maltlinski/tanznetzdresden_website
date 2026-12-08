@@ -37,7 +37,7 @@ Weitere Informationen zur Fotografin Judith Ziegenthaler findet ihr unter folgen
 
 - **Web**: [judithziegenthaler.de](https://judithziegenthaler.de/)
 - **Instagram**: [@judithziegenthalerfotografie](http://instagram.com/judithziegenthalerfotografie)
-- **LinkedIn**: [linkedin.com/in/judith-ziegenthaler-fotografie](https://www.linkedin.com/in/judith-ziegenthaler-fotografie/)
+- **LinkedIn**: [linkedin.com](https://www.linkedin.com/in/judith-ziegenthaler-fotografie/)
 
 Weitere Informationen zur Ausgabe von undsonstso mit dem TanzNetzDresden gibt es unter folgendem Link:  
 tanznetzdresden.de/tanznetzdresden-undsonstso-143-05-02-206-tenza
@@ -76,4 +76,4 @@ p.s. wer ganz haptisch entdecken möchte, was undsonstso seit 2009 alles so getr
 **Wo?** TENZA  
 Alle Interessierten waren herzlich willkommen.
 
-**Sämtliche Fotos**: Judith Ziegenthaler I **Web**: [judithziegenthaler.de](https://judithziegenthaler.de/) I **Instagram**: [@judithziegenthalerfotografie](http://instagram.com/judithziegenthalerfotografie) I **LinkedIn**: [linkedin.com/in/judith-ziegenthaler-fotografie](https://www.linkedin.com/in/judith-ziegenthaler-fotografie/)
+**Sämtliche Fotos**: Judith Ziegenthaler I **Web**: [judithziegenthaler.de](https://judithziegenthaler.de/) I **Instagram**: [@judithziegenthalerfotografie](http://instagram.com/judithziegenthalerfotografie) I **LinkedIn**: [linkedin.com](https://www.linkedin.com/in/judith-ziegenthaler-fotografie/)

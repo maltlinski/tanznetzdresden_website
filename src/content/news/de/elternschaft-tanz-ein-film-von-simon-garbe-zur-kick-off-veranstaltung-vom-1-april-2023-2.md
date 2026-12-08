@@ -27,10 +27,10 @@ Die Stimmung jenes Termins fing [Simon Garbe](https://www.simongarbe.com/) mit d
 
 Wer Informationen zu vergangenen Veranstaltungen der Veranstaltungsreihe „Elternschaft & Kunstbetrieb“ aus 2021 & 2022 sucht, findet diese unter den folgenden Links:
 
-[werkst.art/elternschaft](https://www.werkst.art/elternschaft) & [tanznetzdresden.de/elternschaft-und-kunstbetrieb](/news/elternschaft-und-kunstbetrieb/)
+[werkst.art/elternschaft](https://www.werkst.art/elternschaft) & [Elternschaft und Kunstbetrieb – Wege und Lösungen](/news/elternschaft-und-kunstbetrieb/)
 
 Informationen zu dieser Kick Off-Veranstaltung des TanzNetzDresden gibt es unter folgendem Link:  
-[tanznetzdresden.de/elternschaft-und-tanz-kick-off-1-april-2023-tenza-schmiede](/news/elternschaft-und-tanz-kick-off-1-april-2023-tenza-schmiede/)
+[Elternschaft und Tanz • Kick Off am 1. April 2023 in der TENZA Schmiede](/news/elternschaft-und-tanz-kick-off-1-april-2023-tenza-schmiede/)
 
 ::: hinweis
 Die Aktivitäten von TanzNetzDresden werden gefördert vom Fonds Darstellende Künste aus Mitteln der Beauftragten der Bundesregierung für Kultur und Medien im Rahmen von NEUSTART KULTUR, TANZPAKT in residence (2022–2024), den DACHVERBAND TANZ Deutschland, der Institutionellen Förderung der Landeshauptstadt Dresden, der Projektförderung der Kulturstiftung des Freistaates Sachsen und der Bürgerstiftung Dresden.

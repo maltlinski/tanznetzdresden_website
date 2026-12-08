@@ -37,6 +37,6 @@ Außerdem wird es während der Veranstaltungstage fotografische Impressionen aus
 +++ Tickets gibt es unter [https://hellerau.reservix.de/events](https://hellerau.reservix.de/events) +++
 
 Weitere Informationen sowie das gesamte Programm des Festivals mit allen Zeiten und Orten findet ihr unter  
-[https://www.goplasticcompany.de/time-and-s\_pace-festival](https://www.goplasticcompany.de/time-and-s_pace-festival) & [https://www.hellerau.org/de/festival/time-space](https://www.hellerau.org/de/festival/time-space)
+[goplasticcompany.de](https://www.goplasticcompany.de/time-and-s_pace-festival) & [hellerau.org](https://www.hellerau.org/de/festival/time-space)
 
 Festivalgrafik: Lea Schweinfurth

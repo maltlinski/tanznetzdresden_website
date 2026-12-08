@@ -94,7 +94,7 @@ bilder:
 
 Beim Soft Space am 12. März 2026 in HELLERAU ging es vor allem um Entschleunigung, Ankommen, miteinander Zeit verbringen. Ein entspannendes Angebot mit Katharina Christl, Rektorin der Palucca Hochschule für Tanz Dresden, die für ihre Gäste Grünen Tee kochte, während sich Simone Schulte-Aladağ vom Tanzbüro München gemeinsam mit den TanzNetzDresden-Vorständinnen Susan Schubert und Daniela Lehman dem Thema Elternschaft im Tanz widmete.
 
-## Weitere Informationen über die Tanzplattform 2026 entstanden in regelmäßigen Beiträgen auf dem [Blog](/news/) des TanzNetzDresden.
+**Weitere Informationen über die Tanzplattform 2026 entstanden in regelmäßigen Beiträgen auf dem [Blog](/news/) des TanzNetzDresden.**
 
 *Die Tanzplattform Deutschland 2026 wird gefördert durch den Beauftragten der Bundesregierung für Kultur und Medien, das Sächsische Staatsministerium für Wissenschaft, Kultur und Tourismus, die Ostdeutsche Sparkassenstiftung gemeinsam mit der Ostsächsischen Sparkasse Dresden, das NATIONALE PERFORMANCE NETZ, So geht sächsisch und Aktion Mensch mit dem Freundeskreis HELLERAU e.V.*
 

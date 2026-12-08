@@ -103,7 +103,7 @@ Neben dem Tanznetz Freiburg sind bei **POP UP exchange** außerdem mit dabei:
 [Tanznetz Freiburg](https://www.tanznetz-freiburg.de/)
 
 Mehr über **POP UP exchange** gibt es unter  
-[tanznetzdresden.de/pop-up-exchange](/#formate)
+[POP UP](/formate/#pop-up)
 
 **POP UP exchange** ist ein Projekt des TanzNetzDresden im Rahmen der Maßnahme TanzNetzDresden All aRound, gefördert vom Fonds Darstellende Künste aus Mitteln der Beauftragten der Bundesregierung für Kultur und Medien im Rahmen von NEUSTART KULTUR.
 

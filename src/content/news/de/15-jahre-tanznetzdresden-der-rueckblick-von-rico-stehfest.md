@@ -66,8 +66,8 @@ Als relativ junges Mitglied von TanzNetzDresden gestaltete Diana Gill mit ihrem 
 Vielen Dank an Rico Stehfest für den Beitrag und an yamanalu für die Fotos.
 
 Weitere Informationen zum Programm unseres Jubiläums gibt es nach wie vor unter folgenden Links:  
-[tanznetzdresden.de/15-jahre-tanznetzdresden-jubilaeums-event-29-04-2025-dresden](/news/15-jahre-tanznetzdresden-jubilaeums-event-29-04-2025-dresden/)  
-[tanznetzdresden.de/15-jahre-tanznetzdresden-die-performances-zum-jubilaeum-29-04-2025-dresden](/news/15-jahre-tanznetzdresden-die-performances-zum-jubilaeum-29-04-2025-dresden/)
+[15 Jahre TanzNetzDresden • das Jubiläums-Event zum Welttanztag • 29.04.2025 • Dresden](/news/15-jahre-tanznetzdresden-jubilaeums-event-29-04-2025-dresden/)  
+[15 Jahre TanzNetzDresden • die Performances zum Jubiläum • 29.04.2025 • Dresden](/news/15-jahre-tanznetzdresden-die-performances-zum-jubilaeum-29-04-2025-dresden/)
 
 *Die Veranstaltung zum Jubiläum des TanzNetzDresden war Teil des bundesweiten Vorhabens Tanzallianzen gefördert vom Fonds Darstellende Künste aus Mitteln der Beauftragten der Bundesregierung für Kultur und Medien. Die Projektpartner:innen werden kofinanziert durch die jeweiligen Kommunen und Länder.*
 

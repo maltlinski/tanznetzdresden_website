@@ -28,14 +28,14 @@ Mit dem Treffen am 1. April 2023 will das TanzNetzDresden hierbei folgende Inhal
 
 ### Fakten
 
-**Titel:** Elternschaft & Tanz (Kick Off-Treffen)**  
-Termin**: 1. April 2023  
+**Titel:** Elternschaft & Tanz (Kick Off-Treffen)  
+**Termin**: 1. April 2023  
 **Timetable**: 10:30 Uhr bis 15:00 Uhr (ab 9:30 Uhr Ankommen); ein gemeinsames Mittagessen ist geplant  
 **Ort**: [TENZA Schmiede](https://www.tenza.de/), Pfotenhauerstr. 59 HH, 01307 Dresden  
 **Eintritt freiWichtig**: eine Anmeldung für eine Kinderbetreuung muss im Vorfeld unter [fraueumann@posteo.de](mailto:fraueumann@posteo.de) oder 0176/24929782 vorgenommen werden
 
 Wer Informationen zu vergangenen Veranstaltungen der Veranstaltungsreihe „Elternschaft & Kunstbetrieb“ aus 2021 & 2022 sucht, findet diese unter den folgenden Links:  
-[werkst.art/elternschaft](https://www.werkst.art/elternschaft) & [tanznetzdresden.de/elternschaft-und-kunstbetrieb](/news/elternschaft-und-kunstbetrieb/)
+[werkst.art/elternschaft](https://www.werkst.art/elternschaft) & [Elternschaft und Kunstbetrieb – Wege und Lösungen](/news/elternschaft-und-kunstbetrieb/)
 
 ## Elternschaft & Kunst – Die Publikation zur Online-Umfrage aus 2022
 
@@ -46,7 +46,7 @@ In der Veröffentlichung werden auf knapp 40 Seiten einerseits die Ergebnisse de
 Auf diese Weise gibt die Publikation Innensichten in die Arbeitsrealitäten von Eltern in den Freien Künsten und gewährt Einblicke deren Herausforderungen. Die Teilnehmer:innen haben nicht nur Missstände benannt, sondern auch umfangreiche Verbesserungsvorschläge gesammelt. Die Umfrage fand nur in deutscher Sprache statt. Sie richtete sich an Künstler:innen bzw. generell Kulturschaffende, die Elternteil sind. Sie wurde spartenübergreifend konzipiert.
 
 Weitere Informationen zur Studie gibt es unter folgendem Link:  
-[servicestellefreieszene.de/umfrageauswertungen](https://www.servicestellefreieszene.de/umfrageauswertungen/)
+[servicestellefreieszene.de](https://www.servicestellefreieszene.de/umfrageauswertungen/)
 
 Die Aktivitäten von TanzNetzDresden werden gefördert vom Fonds Darstellende Künste aus Mitteln der Beauftragten der Bundesregierung für Kultur und Medien im Rahmen von NEUSTART KULTUR, TANZPAKT in residence (2022–2024), den DACHVERBAND TANZ Deutschland, der Institutionellen Förderung der Landeshauptstadt Dresden, der Projektförderung der Kulturstiftung des Freistaates Sachsen und der Bürgerstiftung Dresden. Die Veranstaltung „Elternschaft & Tanz“ wird außerdem im Rahmen einer Förderung der Sächsischen Aufbaubank (SAB) organisiert.
 

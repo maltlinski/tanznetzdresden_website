@@ -29,6 +29,6 @@ In diesem Sinne: Meldet euch zahlreich, streut den Aufruf – und tragt so oder 
 **Location**: [HELLERAU – Zentrum für europäische Künste](https://www.hellerau.org/), Karl-Liebknecht-Straße 56, 01109 Dresden  
 **Informationen**: [hellerau.org/de/event/kulturgefluester](https://www.hellerau.org/de/event/kulturgefluester)
 
-**Der Eintritt ist frei. Um Anmeldung unter **[kulturgefluester@hellerau.org](mailto:kulturgefluester@hellerau.org) **wird gebeten.Für Rückfragen darf und sollte ebenfalls die gleiche Mail-Adresse genutzt werden. Der Ansprechpartner in Fragen zum Kulturgeflüster ist Christopher Utpadel.**
+**Der Eintritt ist frei. Um Anmeldung unter [kulturgefluester@hellerau.org](mailto:kulturgefluester@hellerau.org) wird gebeten.** Für Rückfragen darf und sollte ebenfalls die gleiche Mail-Adresse genutzt werden. Der Ansprechpartner in Fragen zum Kulturgeflüster ist Christopher Utpadel.
 
 Grafik: HELLERAU – Zentrum für europäische Künste

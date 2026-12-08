@@ -27,8 +27,10 @@ interface Props {
   voll?: boolean;
   /** breite Arbeitsfläche (Formular mit Vorschau daneben) */
   breit?: boolean;
+  /** Seitenleiste hier von selbst eingeklappt (News-Editor: Platz für die Vorschau); Wahl getrennt gemerkt */
+  leisteZu?: boolean;
 }
-const { title, current, loginPage = false, voll = false, breit = false } = Astro.props;
+const { title, current, loginPage = false, voll = false, breit = false, leisteZu = false } = Astro.props;
 const lang = getLang(Astro);
 // Seiten des internen Bereichs ohne Basis-Pfad; englisch nur, wo es sie gibt (lib/intern-sprache.ts)
 const ziel = (pfad: string) => href(internPfad(lang, pfad));
@@ -82,17 +84,21 @@ const sprachen = anders
   ? (['de', 'en'] as const).map((l) => ({ l, kurz: l.toUpperCase(), name: l === 'de' ? 'Deutsch' : 'English', href: l === lang ? Astro.url.pathname : anders.pfad }))
   : [];
 const weiche = anders ? { key: SPRACHE_KEY, hier: lang, dort: anders.pfad } : null;
-// eingeklappte Seitenleiste (mehr Platz für Formular und Vorschau), im Browser gemerkt
-const LEISTE_KEY = 'tndd-intern-leiste';
+// eingeklappte Seitenleiste (mehr Platz für Formular und Vorschau), im Browser gemerkt; mit leisteZu eigener
+// Schlüssel und Standard „zu“ (Auf- oder Zuklappen dort gilt nur für diese Seiten)
+const LEISTE_KEY = leisteZu ? 'tndd-editor-leiste' : 'tndd-intern-leiste';
+const LEISTE_STANDARD = leisteZu ? 'zu' : 'auf';
 ---
 <Base title={`${title} · Intern`} noindex>
-  <script is:inline slot="head" define:vars={{ weiche, LEISTE_KEY }}>
+  <script is:inline slot="head" define:vars={{ weiche, LEISTE_KEY, LEISTE_STANDARD }}>
     // In der Seitenleiste von „Website bearbeiten“ (?eingebettet=1): ohne Rahmen, vor dem ersten Zeichnen
     if (new URLSearchParams(location.search).has('eingebettet')) document.documentElement.setAttribute('data-eingebettet', '');
     // Seitenleiste eingeklappt? Vor dem ersten Zeichnen setzen, damit nichts springt
     try {
-      if (localStorage.getItem(LEISTE_KEY) === 'zu') document.documentElement.classList.add('leiste-zu');
-    } catch {}
+      if ((localStorage.getItem(LEISTE_KEY) ?? LEISTE_STANDARD) === 'zu') document.documentElement.classList.add('leiste-zu');
+    } catch {
+      if (LEISTE_STANDARD === 'zu') document.documentElement.classList.add('leiste-zu');
+    }
     // Gemerkte Sprache (Umschalter in der Leiste): gleich zur Seite in dieser Sprache
     let weiter = false;
     try {
@@ -113,7 +119,7 @@ const LEISTE_KEY = 'tndd-intern-leiste';
 
   <div class="intern rd surface-tint" data-intern data-state="loading">
     <aside class="rd-side" id="rd-side" data-side>
-      <button type="button" class="rd-side__klapp" data-leiste-klapp aria-controls="rd-side" aria-expanded="true"
+      <button type="button" class="rd-side__klapp" data-leiste-klapp data-schluessel={LEISTE_KEY} aria-controls="rd-side" aria-expanded="true"
         data-zu={t.leisteZu} data-auf={t.leisteAuf} aria-label={t.leisteZu} title={t.leisteZu}>
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" /></svg>
       </button>
@@ -219,7 +225,7 @@ const LEISTE_KEY = 'tndd-intern-leiste';
   klapp?.addEventListener('click', () => {
     const zu = document.documentElement.classList.toggle('leiste-zu');
     try {
-      localStorage.setItem('tndd-intern-leiste', zu ? 'zu' : 'auf');
+      localStorage.setItem(klapp.dataset.schluessel ?? 'tndd-intern-leiste', zu ? 'zu' : 'auf');
     } catch {}
     leisteZeigen();
   });

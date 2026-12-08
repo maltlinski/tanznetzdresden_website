@@ -40,7 +40,7 @@ Please register via mail at [info@lafdk-bremen.de](mailto:info@lafdk-bremen.de) 
 - More about Guy Cools and his workshops can be found here:  
     [guycools.com](https://guycools.com/) & [guycools.com/workshops](https://guycools.com/workshops)
 - More about his workshop at tanz\_netzwerk\_bremen CONNECTION is available here:  
-    [lafdk-bremen.de/veranstaltung/workshop-mit-guy-cools-who-needs-a-dramaturg-tanznetzwerkbremen-connection-2277](https://lafdk-bremen.de/veranstaltung/workshop-mit-guy-cools-who-needs-a-dramaturg-tanznetzwerkbremen-connection-2277)
+    [lafdk-bremen.de](https://lafdk-bremen.de/veranstaltung/workshop-mit-guy-cools-who-needs-a-dramaturg-tanznetzwerkbremen-connection-2277)
 
 *Supported by Fonds Darstellende Künste with funds from the Federal Government Commissioner for Culture and Media within the program NEUSTART KULTUR and by the Senator for Culture of the Free Hanseatic City of Bremen.*
 

@@ -71,7 +71,7 @@ Residenzort und eine Werkstattpräsentation zum Abschluss der Residenzzeit.
 - [Villa Wigman](http://villawigman.de/tanzpakt-in-residence/) (Dresden) / ganzjährig 2023
 - [TanzNetzDresden](/) / [TENZA](https://www.tenza.de/) (Dresden) Februar, April, Juli-August, Oktober 2023
 
-## +++ Die Ausschreibung des TANZPAKT in residence-Programms läuft noch bis zum 30. September 2022. Daher sind alle Interessierten aufgerufen, sich bis zu diesem Datum für eine der Residenzen zu bewerben. +++
++++ Die Ausschreibung des TANZPAKT in residence-Programms läuft noch bis zum 30. September 2022. Daher sind alle Interessierten aufgerufen, sich bis zu diesem Datum für eine der Residenzen zu bewerben. +++
 
 Weitere Informationen u TANZPAKT in residence gibt es unter:  
 [villawigman.de/tanzpakt-in-residence](https://villawigman.de/tanzpakt-in-residence/)

@@ -18,7 +18,7 @@ bilder:
 
 Wir unterstützen ausdrücklich die vom [Netzwerk Kultur Dresden](https://netzwerk-kultur-dresden.de/) eingereichte und aktuell laufende Petition mit dem Slogan „[Dresden streicht, wovon es lebt](https://www.dresden.de/de/leben/gesellschaft/buergebeteiligung/epetition.php?extForwardUrl=https%3A//apps.dresden.de/ords/f%3Fp%3D1610%3A3%3A%3A%3ANO%3A%3AP3_P_ID%3A24766)“, um auf die Auswirkungen drohender Kürzungen aufmerksam zu machen und dem Stadtrat ein deutliches Signal zu senden: Dresden darf nicht an seiner Kultur sparen.
 
-## Damit unsere Stimmen gehört werden, brauchen wir viel Unterstützung! Auch eure!
+**Damit unsere Stimmen gehört werden, brauchen wir viel Unterstützung! Auch eure!**
 
 ## Was könnt ihr tun?
 
@@ -45,16 +45,16 @@ Die angekündigten Kürzungen würden nicht nur einzelne Projekte oder freie und
 
 Mit der Petition setzen wir ein gemeinsames Zeichen für den Erhalt einer vielfältigen, lebendigen und solidarischen Kulturlandschaft in Dresden. Gemeinsam können wir den Druck erhöhen, Öffentlichkeit schaffen und deutlich machen, wie zentral Kultur für das Leben und die Zukunft unserer Stadt ist.
 
-## [+++ HIER GEHT ES ZUR PETITION +++](https://loom.ly/L005boA)
+**[+++ HIER GEHT ES ZUR PETITION +++](https://loom.ly/L005boA)**
 
-## Vielen Dank für euer Unterstützung und euer Engagement!
+**Vielen Dank für euer Unterstützung und euer Engagement!**
 
 Als Rückblick zu den Ereignissen in dieser Woche könnt ihr gern unseren Beitrag zu unserer Protestaktion vom 25. November 2025 unter folgendem Link nachlesen:  
-[tanznetzdresden.de/antreten-oder-abtanzen-tanznetzdresden-protestiert-gegen-die-drohende-streichung-der-institutionellen-foerdernung-25-11-2025-vor-dem-rathaus-dresden](/news/antreten-oder-abtanzen-tanznetzdresden-protestiert-gegen-die-drohende-streichung-der/)
+[Antreten oder Abtanzen?! • TanzNetzDresden protestiert gegen die drohende Streichung der institutionellen Fördernung • 25.11.2025 • vor dem Rathaus Dresden](/news/antreten-oder-abtanzen-tanznetzdresden-protestiert-gegen-die-drohende-streichung-der/)
 
 Weitere Informationen zur Petition gibt es außerdem auf der Website vom Netzwerk Kultur Dresden unter:  
 [netzwerk-kultur-dresden.de](https://netzwerk-kultur-dresden.de/)
 
-## Weitere aktuelle Informationen findet ihr regelmäßig auf dem Instagram-Kanal des TanzNetzDresden unter: [instagram.com/tanznetzdresden](https://www.instagram.com/tanznetzdresden/)
+**Weitere aktuelle Informationen findet ihr regelmäßig auf dem Instagram-Kanal des TanzNetzDresden unter: [instagram.com/tanznetzdresden](https://www.instagram.com/tanznetzdresden/)**
 
 Titelbild: Marco Prill

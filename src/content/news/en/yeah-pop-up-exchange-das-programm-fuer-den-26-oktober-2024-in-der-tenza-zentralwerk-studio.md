@@ -16,7 +16,7 @@ For the POP UP exchange performances, three Dresdeners will each be brought toge
 We would also like to explicitly point out that the public format TNDD studio round will take place at TENZA just one day before (25.10.2024). This year’s TNDD studio round will also take place in cooperation with [ID\_Tanzhaus Frankfurt Rhein-Main](https://tanzhausfrm.de/) and [Tanznetz Freiburg](https://tanznetz-freiburg.de/).
 
 Further information on this date is available at:  
-[https://tanznetzdresden.de/studio-round](/#formate)
+[Studio Round](/en/formats/#studio-round)
 
 ## Program & schedule POP UP exchange (26.10.2024)
 
@@ -37,7 +37,7 @@ Further information on this date is available at:
 Admission is free. All interested parties are welcome.
 
 Further information on POP UP exchange is available at:  
-[https://tanznetzdresden.de/pop-up-exchange](/#formate)
+[tanznetzdresden.de](/#formate)
 
 A project by TanzNetzDresden. Funded by the Office for Culture and Monument Protection. Funded by the Cultural Foundation of the Free State of Saxony. This measure is co-financed by tax funds on the basis of the budget approved by the Saxon State Parliament.
 

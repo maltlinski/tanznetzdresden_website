@@ -50,7 +50,7 @@ Der Ort wird nach Anmeldung bekanntgegeben.
 Eine Anmeldung kann E-Mail unter [alina.walter@posteo.de](mailto:alina.walter@posteo.de) vorgenommen werden.
 
 Mehr über die Residenz von Alina Walter gibt es unter folgendem Link:  
-[villawigman.de/residenz-alina-walter-2022](https://villawigman.de/residenz-alina-walter-2022/)
+[villawigman.de](https://villawigman.de/residenz-alina-walter-2022/)
 
 ## TanzART Kirschau
 

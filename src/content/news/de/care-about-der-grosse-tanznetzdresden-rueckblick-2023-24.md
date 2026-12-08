@@ -17,7 +17,7 @@ Im Nachgang ist eine Video-Dokumentation entstanden, die [Simon Garbe](https://c
 
 [Video auf YouTube ansehen ↗](https://www.youtube.com/watch?v=zUoRiSjhqF0)
 
-### Für Einblicke in die einzelnen Aktivitäten im Rahmen von »CARE ABOUT« haben wir nun einen eigenen Blog-Beitrag erstellt und wünschen viel Spaß beim Durchlesen und Entdecken der einzelnen Beiträge.
+Für Einblicke in die einzelnen Aktivitäten im Rahmen von »CARE ABOUT« haben wir nun einen eigenen Blog-Beitrag erstellt und wünschen viel Spaß beim Durchlesen und Entdecken der einzelnen Beiträge.
 
 ## CARE ABOUT your local scene (April & Juni 2024)
 
@@ -55,8 +55,8 @@ bilder:
     alt: ""
 :::
 
-*Weitere Informationen zu den beiden Terminen von »CARE ABOUT Empowering the local scene« in Bremen sowie alle detaillierten Informationen zum Programm gibt es unter:  
-*[tanznetzdresden.de/tanz\_netzwerk\_bremen-tndd-care-connect-empowering-local-dance-scene-11-12-april-bremen](/news/tanz-netzwerk-bremen-tndd-care-connect-empowering-local-dance-scene-11-12-april-bremen/)
+*Weitere Informationen zu den beiden Terminen von »CARE ABOUT Empowering the local scene« in Bremen sowie alle detaillierten Informationen zum Programm gibt es unter:*  
+[tanz\_netzwerk\_bremen & TNDD präs.: CARE & CONNECT: Empowering the local dance scene • 11. & 12. April • Bremen](/news/tanz-netzwerk-bremen-tndd-care-connect-empowering-local-dance-scene-11-12-april-bremen/)
 
 ### 04\. & 05.06.2024, Dresden
 
@@ -71,19 +71,19 @@ Im Rahmen der Diskussions- und Impulsrunden waren für den 4. und 5. Juni 2024 f
 Die beiden Termine waren kostenfrei. Eine Anmeldung war nicht nötig.
 
 *Weitere Informationen zu den beiden Terminen von »CARE ABOUT your local scene« in Dresden gibt es unter:*  
-[tanznetzdresden.de/tanznetzdresden-lafdk-bremen-praes-care-about-your-local-scene-4-5-juni-kreativ-raum-boerse-dresden](/news/tanznetzdresden-lafdk-bremen-praes-care-about-your-local-scene-4-5-juni-kreativ-raum/)  
-[tanznetzdresden.de/das-programm-im-detail-von-care-about-your-local-scene-4-5-juni-kreativ-raum-boerse-dresden](/news/das-programm-im-detail-von-care-about-your-local-scene-4-5-juni-kreativ-raum-boerse/)
+[TanzNetzDresden & LAFDK Bremen präs.: CARE ABOUT your local scene • 4. & 5. Juni • Kreativ.Raum.Börse • Dresden](/news/tanznetzdresden-lafdk-bremen-praes-care-about-your-local-scene-4-5-juni-kreativ-raum/)  
+[Das Programm im Detail von »CARE ABOUT your local scene« • 4. & 5. Juni • Kreativ.Raum.Börse • Dresden](/news/das-programm-im-detail-von-care-about-your-local-scene-4-5-juni-kreativ-raum-boerse/)
 
 Elternschaft & Selbstständigkeit (11/2023 & 03/2024)
 
-### 16.11.2023, [Kreativ.Raum.Börse](https://www.wir-gestalten-dresden.de/kreativraum/) auf der Wilsdruffer Straße 16 in Dresden
+**16.11.2023, [Kreativ.Raum.Börse](https://www.wir-gestalten-dresden.de/kreativraum/) auf der Wilsdruffer Straße 16 in Dresden**
 
 Die Vereinbarkeit von Familie und Beruf – vor allem im Kunstbetrieb und eben auch im Bereich des Tanzes – stellt nach wie vor eine große Herausforderung und ein zentrales Anliegen des gesamten Projekts »CARE ABOUT« dar. Nicht nur die Beratungsangebote, die das TanzNetzDresden unter dem Titel »[Elternschaft & Tanz](/news/elternschaft-tanz-ein-film-von-simon-garbe-zur-kick-off-veranstaltung-vom-1-april-2023-2/)« in der Vergangenheit anbot spiegelten hierzu den Bedarf nach Angeboten wider. Wir freuen uns daher umso mehr, dass wir gemeinsam mit [Kreatives Sachsen](https://www.kreatives-sachsen.de/) unter Trägerschaft des [Landesverband der Kultur- und Kreativwirtschaft Sachsen e. V.](https://www.lvkkwsachsen.de/) im Rahmen von »CARE ABOUT« am 16. November 2023 in Dresden zu einem kostenfreien Termin auf die Wilsdruffer Straße 16 einladen konnten, bei dem es genau um jene Fragen von Elternschaft und Selbstständigkeit ging. Das kostenfreie Angebot wurde von TNDD-Vorständin Daniela Lehman betreut, umgesetzt und sehr gut angenommen. Um eine Anmeldung im Vorfeld wurde gebeten.
 
 Zusätzlich eingeladen wurden für den 16. November 2023 das [STUDIO URBANISTAN](https://www.studiourbanistan.de/) aus Leipzig. Ein Label für performative Zwischenfälle im urbanen Raum, das zu diesem Termin mit ihrer so genannten *Care-Maschine* vorgefahren kam. Zwei Care-Arbeiterinnen nahmen sich der Sorgen und der freudvollen Momente des Familienlebens in unserer Gesellschaft an. Fragen konnten gestellt werden.
 
 *Mehr zu diesem Termin gibt es unter:*  
-[tanznetzdresden.de/kreatives-sachsen-16-november-elternschaft-selbststaendigkeit-wilsdruffer-strasse](/news/kreatives-sachsen-16-november-elternschaft-selbststaendigkeit-wilsdruffer-strasse/)
+[Kreatives Sachsen lädt ein: »Elternschaft & Selbstständigkeit« • 16. November • Wilsdruffer Straße • Dresden](/news/kreatives-sachsen-16-november-elternschaft-selbststaendigkeit-wilsdruffer-strasse/)
 
 ### 06.03.2024, Info-Zoom zum Thema »Kids and Caregivers Rider für Veranstalter:innen«
 
@@ -93,7 +93,7 @@ Den „Kids and Caregivers-Rider“ gibt es hier einzusehen: [tanz-und-elternsch
 Als Info- und Austauschformat initiiert bot der Termin am 6. März nach entsprechender Anmeldung eine Gelegenheit, ins Gespräch zu kommen und eine weitere Umsetzung familien- und elternfreundlicher Veranstaltungsformate insbesondere im Tanzbereich weiter voranzubringen.
 
 *Mehr zu diesem Termin gibt es unter:*  
-[tanznetzdresden.de/tndd-und-die-ag-tanz-und-elternschaft-aus-berlin-laden-zum-info-zoom-6-maerz-2024-11-13-uhr](/news/tndd-und-die-ag-tanz-und-elternschaft-aus-berlin-laden-zum-info-zoom-6-maerz-2024-11-13/)
+[TNDD und die AG Tanz und Elternschaft aus Berlin laden zum Info-Zoom • 6. März 2024 • 11–13 Uhr](/news/tndd-und-die-ag-tanz-und-elternschaft-aus-berlin-laden-zum-info-zoom-6-maerz-2024-11-13/)
 
 ## Welttanztag & Launch des Tanzkalender Dresden (29.04.2024)
 
@@ -134,17 +134,17 @@ bilder:
 :::
 
 *Mehr zu diesem Termin sowie zum Tanzkalender gibt es unter:*  
-[tanznetzdresden.de/tanzkalender](/termine/)  
-[tanznetzdresden.de/tanznetzdresden-praesentiert-zum-welttanztag-den-tanzkalender-savethedate-29-04-2024](/news/tanznetzdresden-praesentiert-zum-welttanztag-den-tanzkalender-savethedate-29-04-2024/)  
-[tanznetzdresden.de/susan-schubert-annekatrin-klepsch-tanzkalender-dresden-savethedate-29-04-2024](/news/susan-schubert-annekatrin-klepsch-tanzkalender-dresden-savethedate-29-04-2024/)  
-[tanznetzdresden.de/erfolgreicher-launch-des-tanzkalender-dresden-am-29-april-rueckschau-fotos](/news/erfolgreicher-launch-des-tanzkalender-dresden-am-29-april-rueckschau-fotos/)
+[Tanzkalender](/termine/)  
+[TanzNetzDresden präsentiert zum Welttanztag den Tanzkalender • #savethedate: 29.04.2024](/news/tanznetzdresden-praesentiert-zum-welttanztag-den-tanzkalender-savethedate-29-04-2024/)  
+[Susan Schubert und Annekatrin Klepsch über den #Tanzkalender Dresden • #savethedate: 29.04.2024](/news/susan-schubert-annekatrin-klepsch-tanzkalender-dresden-savethedate-29-04-2024/)  
+[Erfolgreicher Launch des #Tanzkalender Dresden am 29. April • Rückschau & Fotos im heutigen Beitrag](/news/erfolgreicher-launch-des-tanzkalender-dresden-am-29-april-rueckschau-fotos/)
 
 Teilnahme an der internationalen tanzmesse nrw (28. bis 31. August 2024)
 
 Das TanzNetzDresden war im Rahmen von »CARE ABOUT« auch bei der [internationalen tanzmesse nrw](https://www.tanzmesse.com/de/) (28. bis 31. August 2024) in Düsseldorf zu Gast. In Kooperation mit dem [Landesverband der Freien Theater Sachsen e.V.](https://www.freie-theater-sachsen.de/) konnten wir hierbei die eigene Netzwerkarbeit und das CARE ABOUT-Projekt vor Ort an einem gemeinsamen Stand sichtbar machen.
 
 Einen Rückblick unseres Besuchs in Düsseldorf mit Beiträgen von Charles Washington sowie Statements von Josephine Bock sowie Sarah Biering vom Landesverband der Freien Theater in Sachsen e.V. gibt es unter:  
-[tanznetzdresden.de/internationale-tanzmesse-2024-review-von-tndd-und-lfts](/news/internationale-tanzmesse-2024-review-von-tndd-und-lfts/)
+[internationale tanzmesse 2024 • Rückblicke, Eindrücke, O-Töne und Fotos vom TNDD und dem LFTS](/news/internationale-tanzmesse-2024-review-von-tndd-und-lfts/)
 
 Eine kleine Galerie mit Eindrücken jener Tage möchten wir hier ebenfalls zeigen und uns herzlich für die Bereitstellung der Bilder beim Landesverband der Freien Theater in Sachsen e.V. bedanken.
 

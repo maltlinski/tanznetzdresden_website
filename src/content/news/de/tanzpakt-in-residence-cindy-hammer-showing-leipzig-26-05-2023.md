@@ -18,7 +18,7 @@ Als aktuelle Residentin am [LOFFT – DAS THEATER Leipzig](https://www.lofft.de/
 
 Weitere Infos gibt es in Kürze auf der Website von LOFFT – DAS THEATER Leipzig.
 
-### Mehr zum anstehenden Showing von und mit Cindy Hammer gibt es [hier](https://villawigman.de/residenz-cindy-hammer/).
+**Mehr zum anstehenden Showing von und mit Cindy Hammer gibt es [hier](https://villawigman.de/residenz-cindy-hammer/).**
 
 ## Über Cindy Hammer
 
@@ -60,9 +60,9 @@ Für die Zeit von Januar bis Dezember 2024 können sich interessierte Bewerber:i
 Zum Arbeitsaufenthalt gehört die Durchführung eines oder mehrerer Trainings bzw. Workshops am  
 Residenzort und eine Werkstattpräsentation zum Abschluss der Residenzzeit.
 
-### Bewerbungsfrist für den Open Call 2024 ist der 19\. Juni 2023 Bewerbungen bitte an: [residence@villa-wigman.de](mailto:residence@villa-wigman.de) schicken Betreff: „Bewerbung TANZPAKT in residence #2024“
+Bewerbungsfrist für den Open Call 2024 ist der 19\. Juni 2023 Bewerbungen bitte an: [residence@villa-wigman.de](mailto:residence@villa-wigman.de) schicken Betreff: „Bewerbung TANZPAKT in residence #2024“
 
-### [Mehr zum aktuell laufenden Open Call für 2024 gibt es hier.](/news/tanzpakt-in-residence-2022-24-open-call-bis-19-juni-2023/)
+**[Mehr zum aktuell laufenden Open Call für 2024 gibt es hier.](/news/tanzpakt-in-residence-2022-24-open-call-bis-19-juni-2023/)**
 
 »TANZPAKT in residence« wird gefördert von TANZPAKT Stadt-Land-Bund aus Mitteln der Beauftragten der Bundesregierung für Kultur und Medien, sowie kofinanziert durch das Staatsministerium für Wissenschaft, Kultur und Tourismus und der Landeshauptstadt Dresden, Amt für Kultur und Denkmalschutz.  Diese Maßnahme wird mitfinanziert durch Steuermittel auf der Grundlage des vom Sächsischen Landtag beschlossenen Haushaltes.
 

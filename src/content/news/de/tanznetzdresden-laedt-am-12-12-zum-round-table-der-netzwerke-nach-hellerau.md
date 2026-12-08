@@ -26,18 +26,18 @@ Zahlreiche Netzwerke hatten sich jedoch erfolgreich im Vorfeld bis zum 11. Novem
 
 Moderiert wird die Veranstaltung von Nicole Aurich. Die Produktionsleitung obliegt Iris Meusemann.
 
-**HardfactsTitel:** ROUND TABLE der Netzwerke**  
-Termin**: 12.12.2022; 10:00–16:00 Uhr  
+**HardfactsTitel:** ROUND TABLE der Netzwerke  
+**Termin**: 12.12.2022; 10:00–16:00 Uhr  
 **Ort**: HELLERAU – Europäisches Zentrum der Künste Dresden, Nancy-Spero-Saal
 
 Weitere Informationen gibt es unter:  
 tanznetzdresden.de/round-table &  
-[hellerau.org/de/event/tanznetzdresden-round-table-der-netzwerke](https://www.hellerau.org/de/event/tanznetzdresden-round-table-der-netzwerke/)
+[hellerau.org](https://www.hellerau.org/de/event/tanznetzdresden-round-table-der-netzwerke/)
 
 ## ROUND TABLE – elementarer Teil von All aRound
 
 Der ROUND TABLE der Netzwerke ist zugleich Teil des „All aRound“ Konzeptes des TanzNetzDresden, das durch die zusätzliche und umfassende [#TakeHeart](https://www.fonds-daku.de/takeheart/) Netzwerk- und Strukturförderung des [Fonds Darstellende Künste](https://www.fonds-daku.de/) aus Mitteln der Beauftragten der Bundesregierung für Kultur und Medien im Rahmen von [NEUSTART KULTUR](https://soziokultur.neustartkultur.de/) ermöglicht wurde. Ziel von All aRound ist die Fortführung und Intensivierung der 11-jährigen Arbeit des TanzNetzDresden. Im Vordergrund stehen hierbei das Arbeiten im Miteinander sowie das „peer-to-peer-learning“, die Vernetzung verschiedenster Akteur:innen aus dem Bereich Tanz und deren regelmäßiger Austausch auf administrativer, inhaltlicher und künstlerischer Ebene. Was sich alles genau hinter „All aRound“ verbirgt, kann sehr gern unter folgendem Link nachgelesen werden:  
-[tanznetzdresden.de/all-a-round-take-heart-foerderung-2022](/news/all-a-round-take-heart-foerderung-2022/)
+[TNDD „All aRound“ – Austausch auf allen Ebenen](/news/all-a-round-take-heart-foerderung-2022/)
 
 Titelbild: Lars Neupert; ROUND TABLE-Logo: [Anna Maria Münzner](https://annamariamuenzner.de/)
 

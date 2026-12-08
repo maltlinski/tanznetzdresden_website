@@ -274,6 +274,13 @@ html:not(.js) .ak__knoten { opacity: 1; left: auto; top: auto; right: var(--gutt
 .nb--quer .nb__item img { aspect-ratio: 3 / 2; object-fit: cover; }
 .nb--hoch .nb__item img { aspect-ratio: 3 / 4; object-fit: cover; }
 .nb--quadrat .nb__item img { aspect-ratio: 1; object-fit: cover; }
+.nb--hoch-2-3 .nb__item img { aspect-ratio: 2 / 3; object-fit: cover; }
+.nb--hoch-4-5 .nb__item img { aspect-ratio: 4 / 5; object-fit: cover; }
+.nb--quer-4-3 .nb__item img { aspect-ratio: 4 / 3; object-fit: cover; }
+.nb--breit .nb__item img { aspect-ratio: 16 / 9; object-fit: cover; }
+.nb--panorama .nb__item img { aspect-ratio: 21 / 9; object-fit: cover; }
+/* ganzes Foto im Format (Ränder in der Farbe der Fläche), vergrößert = scale (src/lib/markdown.ts, fotoStil) */
+.nb .nb__item--ganz img, .ns__bild--ganz { object-fit: contain !important; }
 .nb--galerie .nb__item:hover img { transform: scale(1.03); }
 .nb__item:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 /* Einzelnes Foto: weit mit Keil-Ecke, randlos über die ganze Seite (Unterschrift bleibt im Raster) */

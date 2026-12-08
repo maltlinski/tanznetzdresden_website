@@ -49,9 +49,9 @@ Das Pitching sollte mit geringer technischer Ausstattung durchführbar sein. Der
 Die Bewerbung ist bis zum 20.11.2025 unter Angabe des vollständigen Kontakts (Name, Anschrift, Telefonnummer, E-Mail-Adresse) an [projektkoordination@freie-theater-sachsen.de](mailto:projektkoordination@freie-theater-sachsen.de) zu senden (Betreff: Bewerbung PITCHING – TPD 2026).
 
 Weitere Informationen gibt es unter:  
-[freie-theater-sachsen.de/pitching-im-rahmen-der-tanzplattform-deutschland-2026](https://www.freie-theater-sachsen.de/pitching-im-rahmen-der-tanzplattform-deutschland-2026)
+[freie-theater-sachsen.de](https://www.freie-theater-sachsen.de/pitching-im-rahmen-der-tanzplattform-deutschland-2026)
 
-## [+++ Hier geht es zu den vollständigen Ausschreibungsunterlagen in deutscher Sprache +++](https://fts-vs.e-fork.net/sites/default/files/2025-10/2025-10-17_Ausschreibung%20PITCHING.pdf)
+**[+++ Hier geht es zu den vollständigen Ausschreibungsunterlagen in deutscher Sprache +++](https://fts-vs.e-fork.net/sites/default/files/2025-10/2025-10-17_Ausschreibung%20PITCHING.pdf)**
 
 ## Auswahl
 

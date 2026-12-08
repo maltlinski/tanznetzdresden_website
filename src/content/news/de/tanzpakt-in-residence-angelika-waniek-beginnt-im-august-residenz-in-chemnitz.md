@@ -19,7 +19,7 @@ Angelika Waniek ist Performerin und lebt in Leipzig. Sie arbeitet transdisziplin
 
 Von 1980 bis 1986 und darüber hinaus lebten Familien u. a. aus Plauen vorübergehend im fast 7000 Kilometer entfernten Tansania. Die Textilarbeiter:innen waren im Textilkombinat Mbeya angestellt, ihre Angehörigen begleiteten sie. Im August wird die Leipziger Performance-Künstlerin Angelika Waniek im Rahmen des Programms „TANZPAKT in residence“ in Chemnitz an ihrem aktuellen „Mitreisende Ehefrau“ Projekt arbeiten, unterstützt vom Taupunkt e.V. an der Off-Bühne Komplex. Sie bechäftigt sich dabei mit dem Nachhall der deutschen Kolonialzeit (1884-1918) in der sächsischen Textilindustrie. Über Aktenrecherche und Befragungen will sie sich dem Thema nähern. „Wie das Joint Venture der DDR mit Tansania zeigt, existierten Verbindungen noch nach Jahrzehnten“, so Waniek. „Die Verflechtungen sind Grundlage meiner Recherche zu den Themen weibliche Arbeitskraft, Dekolonialismus, Industriekultur, Archiv und Gegennarrative.“
 
-### AUFRUF! Wer Infos und/oder Fotos vom Austausch mit Tansania hat, kann sich unter [kontakt@taupunkt-chemnitz.de](mailto:%20kontakt@taupunkt-chemnitz.de) oder per Post an Taupunkt e.V., Zietenstraße 32 in 09130 Chemnitz melden. Die Gespräche finden ab sofort statt.
+AUFRUF! Wer Infos und/oder Fotos vom Austausch mit Tansania hat, kann sich unter [kontakt@taupunkt-chemnitz.de](mailto:%20kontakt@taupunkt-chemnitz.de) oder per Post an Taupunkt e.V., Zietenstraße 32 in 09130 Chemnitz melden. Die Gespräche finden ab sofort statt.
 
 ## Workshop: „Im Archiv – Anleitungen für Morgen“ • 10. August, 14 bis 17 Uhr
 

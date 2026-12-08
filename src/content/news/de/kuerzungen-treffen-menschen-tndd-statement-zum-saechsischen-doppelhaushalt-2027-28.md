@@ -19,7 +19,7 @@ bilder:
     alt: ""
 :::
 
-## Lebendigkeit durch Fairness und zuverlässige Förderung. Der Standpunkt der Freien Szene in Dresden.
+**Lebendigkeit durch Fairness und zuverlässige Förderung. Der Standpunkt der Freien Szene in Dresden.**
 
 Als TanzNetzDresden vertreten wir seit 2010 die Interessen der freien Tanzschaffenden in Dresden. Wir sprechen für eine Szene, die überwiegend nicht über feste Stellen, institutionelle Budgets oder langfristige Absicherung verfügt. Die von uns repräsentierten Tänzer:innen, Choreograf:innen und Performer:innen arbeiten soloselbstständig, projektbezogen und häufig mit wechselnden Kooperpartionspartner:innen und Institutionen.
 
@@ -59,6 +59,6 @@ Daniela Lehmann** (Choreografin)**Natalie Wagner** (Choreografin)**Anna Till** (
 **Rika Yotsumoto** (Tänzerin / Choreografin)  
 **Fang Yun Lo** (Choreografin / Artistic Director ) / Polymer DMT**Justine Rouquart** (Tänzerin / Choreografin / Tanzpädagogin)**Magdalena Weniger** (Tanzschaffende / Performerin)**Antje Gruner** (Tanzpädagogin)**Joao Pedro de Paula** (Choreograf / Tänzer)**Vivian Loridana Walter** (Tänzerin)**Valeria Bobke** (Tänzerin)**Heike Zadow** (Kulturschaffende)
 
-### [Eine PDF Version unseres Statement gibt es hier zum Download.](/news/archiv/dateien/2026/2026-09-29-statement-tanznetzdresden-e-v.pdf)
+**[Eine PDF Version unseres Statement gibt es hier zum Download.](/news/archiv/dateien/2026/2026-09-29-statement-tanznetzdresden-e-v.pdf)**
 
-### Wir möchten an dieser Stelle außerdem betonen, dass wir uns dem kürzlich veröffentlichten [Statements der freien Produktionshäuser und Spielstätten für die Darstellenden Künste in Sachsen](/news/archiv/dateien/2026/2026-09-16-protestnote-kuerzung-kdfs-final.pdf) sowie des [Deutschen Bühnenvereins, Landesverband Sachsen](https://www.buehnenverein-sachsen.de/media/filer_public/52/9b/529b3a79-a809-4c13-8b03-80b395dd482a/statement_lv_dbv_zum_regierungsentwurf_doppelhaushalt_2027_28.pdf) ausdrücklich anschließen und darin aufgeführten Positionen ausdrücklich unterstützen.
+Wir möchten an dieser Stelle außerdem betonen, dass wir uns dem kürzlich veröffentlichten [Statements der freien Produktionshäuser und Spielstätten für die Darstellenden Künste in Sachsen](/news/archiv/dateien/2026/2026-09-16-protestnote-kuerzung-kdfs-final.pdf) sowie des [Deutschen Bühnenvereins, Landesverband Sachsen](https://www.buehnenverein-sachsen.de/media/filer_public/52/9b/529b3a79-a809-4c13-8b03-80b395dd482a/statement_lv_dbv_zum_regierungsentwurf_doppelhaushalt_2027_28.pdf) ausdrücklich anschließen und darin aufgeführten Positionen ausdrücklich unterstützen.

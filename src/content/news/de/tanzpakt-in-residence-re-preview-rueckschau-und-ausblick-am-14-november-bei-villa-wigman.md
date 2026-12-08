@@ -20,7 +20,7 @@ Weitere Informationen gibt es unter:
 
 ### Informationen
 
-### [TANZPAKT in residence.re-preview](https://villawigman.de/tanzpakt-re-preview/) Termin: 14. November 2024; 10 bis 16 Uhr Ort: [villa/wigman](https://villawigman.de/), Bautzner Str. 107, 01099 Dresden +++ für Fachpublikum +++
+**[TANZPAKT in residence.re-preview](https://villawigman.de/tanzpakt-re-preview/) Termin: 14. November 2024; 10 bis 16 Uhr Ort: [villa/wigman](https://villawigman.de/), Bautzner Str. 107, 01099 Dresden +++ für Fachpublikum +++**
 
 ## Über villa/wigman Dresden
 

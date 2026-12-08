@@ -29,7 +29,7 @@ Der Eintritt ist frei.
 
 Bereits jetzt schon sei angekündigt, dass es am 5. November die zweite Auflage dieses neuen Formates in der TENZA Schmiede geben wird. Weitere Informationen hierzu gibt es [**hier**](/#formate).
 
-## WICHTIG: Aufgrund der beschränkten Kapazitäten und der aktuellen Auflagen wird um eine Anmeldung per Mail unter [kontakt@tanznetzdresden.de](mailto:kontakt@tanznetzdresden.de) ausdrücklich gebeten.
+**WICHTIG: Aufgrund der beschränkten Kapazitäten und der aktuellen Auflagen wird um eine Anmeldung per Mail unter [kontakt@tanznetzdresden.de](mailto:kontakt@tanznetzdresden.de) ausdrücklich gebeten.**
 
 Ein Projekt von TanzNetzDresden. Gefördert vom Amt für Kultur und Denkmalschutz. Gefördert von der Kulturstiftung des Freistaates Sachsen. Diese Maßnahme wird mitfinanziert durch Steuermittel auf Grundlage des vom Sächsischen Landtag beschlossenen Haushalts.
 

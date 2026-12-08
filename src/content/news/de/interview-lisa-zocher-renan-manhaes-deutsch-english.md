@@ -11,7 +11,7 @@ Heute gibt es ein Interview mit Lisa Zocher und Renan Manhaes von der FORWARD DA
 
 Today we have an interview with Lisa Zocher and Renan Manhaes from FORWARD DANCE COMPANY from Leipzig. Both are guests at WORKING COMMUNITIES on Saturday, November 13, 2021 with their workshop »Domain of Expansion Randomness« and give some insights into their work in conversation.
 
-## Interview mit/with Lisa Zocher und/and Renan Manhaes with german translations below every question and answer.
+**Interview mit/with Lisa Zocher und/and Renan Manhaes with german translations below every question and answer.**
 
 **The content of your workshop is surely to be found deep in your personal or professional experience. Do you want to tell a little about certain cornerstones from your biographies that have become “triggers”Der Inhalt eures Workshops ist sicher tief in eurer persönlichen bzw. beruflichen Erfahrung zu suchen. Wollt ihr ein wenig erzählen, ob es bestimmte Eckpunkte in euren Biografien gab, die “Auslöser” eurer heutigen Arbeitsmethoden sind?**
 
@@ -35,8 +35,8 @@ Beide: *»Wir hoffen, dass sich die Teilnehmerinnen und Teilnehmer das Funkeln i
 
 **What else can be expected from you and the FORWARD DANCE COMPANY in the future?Was ist in Zukunft noch alles so von euch und der FORWARD DANCE COMPANY zu erwarten?**
 
-Both: *»Still good dance, interesting art, dedicated research…«  
-*Beide: *»Weiterhin guter Tanz, interessante Kunst, engagierte Recherchen…«*
+Both: *»Still good dance, interesting art, dedicated research…«*  
+Beide: *»Weiterhin guter Tanz, interessante Kunst, engagierte Recherchen…«*
 
 **Do you have a few more things you’d like to share?Habt ihr noch ein paar Dinge, die ihr gern mitteilen möchtet?**
 

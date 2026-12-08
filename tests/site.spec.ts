@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { marked } from 'marked';
 import AxeBuilder from '@axe-core/playwright';
 import { giroCodeSvg, isValidIban } from '../src/lib/girocode';
 import { text } from './texte';
@@ -393,6 +394,29 @@ test('News: Förderhinweis als Kasten, E-Mail-Adressen geschützt, Video als Lin
   await page.goto(`/news/${video.id}/`);
   await expect(page.getByRole('link', { name: /^Video auf (YouTube|Vimeo) ansehen ↗$/ }).first()).toHaveAttribute('target', '_blank');
   expect(external).toEqual([]);
+});
+
+test('News: übernommene Beiträge ohne Sternchen auf der Seite, Adressen als Linktext und Sätze als Zwischentitel', () => {
+  // aufgeräumt mit scripts/wordpress-import/aufraeumen.mjs; Sternchen, die zum Text gehören (Geburtsjahr, Fußnote,
+  // Gendern, Namen), stehen einzeln – doppelte nie
+  const fehler: string[] = [];
+  for (const lang of ['de', 'en'] as const) {
+    for (const p of newsDateien(lang)) {
+      const md = p.body.replace(/^::: ?\w+[\s\S]*?\n:::[ \t]*$/gm, '');
+      const text = (marked.parse(md) as string).replace(/<br\s*\/?>|<\/(p|li|h\d)>/g, '\n').replace(/<[^>]+>/g, '');
+      for (const z of text.split('\n')) if (/\*\*/.test(z)) fehler.push(`${lang}/${p.id}: Sternchen „${z.trim().slice(0, 80)}“`);
+      for (const [, t, ziel] of md.matchAll(/(?<!!)\[([^\]\n]+)\]\(([^)\s]+)\)/g)) {
+        const roh = t.replace(/\\(.)/g, '$1');
+        if (/^(https?:\/\/|www\.)?tanznetzdresden\.de\//.test(roh) && ziel.startsWith('/')) fehler.push(`${lang}/${p.id}: Adresse als Linktext „${roh}“`);
+        else if (/^(https?:\/\/|www\.)\S{40,}$/.test(roh)) fehler.push(`${lang}/${p.id}: lange Adresse als Linktext „${roh.slice(0, 60)}“`);
+      }
+      for (const [, h] of md.matchAll(/^#{2,6} (.+)$/gm)) {
+        const t = h.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_\\]/g, '');
+        if (/\]\(/.test(h) || (t.length > 120 && !t.endsWith('?'))) fehler.push(`${lang}/${p.id}: Satz als Zwischentitel „${t.slice(0, 60)}“`);
+      }
+    }
+  }
+  expect(fehler).toEqual([]);
 });
 
 test('Alte Adressen der WordPress-Website leiten auf die neuen weiter', async ({ page, request }) => {

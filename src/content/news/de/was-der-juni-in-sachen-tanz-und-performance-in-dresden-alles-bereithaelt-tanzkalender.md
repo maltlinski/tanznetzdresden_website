@@ -14,7 +14,7 @@ teaser: Der Tanzkalender Dresden befindet sich bereits in der nächsten Runde, d
 Manche:r hat die Plakate im Dresdner Stadtgebiet vielleicht schon gesehen, aber auch online wollten wir nicht versäumen, darauf hinzuweisen, dass der Tanzkalender Dresden für den Monat Juni bereits längst erschienen ist.
 
 **Die online Juni-Ausgabe des Tanzkalenders gibt es hier:**  
-[tanznetzdresden.de/tanzkalender](/termine/)
+[Tanzkalender](/termine/)
 
 Zur Information: Der Tanzkalender Dresden erscheint monatlich im Großraum Dresden in gedruckter und online aufbereiteter Form und präsentiert das Angebot der beteiligten kulturellen Spielstätten sowie der Freien Szene. Aktuell sind am Tanzkalender Dresden die folgenden Institutionen beteiligt:
 
@@ -31,15 +31,15 @@ Zur Information: Der Tanzkalender Dresden erscheint monatlich im Großraum Dresd
 
 Darüber hinaus gibt es im Tanzkalender jeden Monat natürlich auch Platz für die Präsentation von Tanz und Performance im öffentlichen Raum von Dresden und Umgebung.
 
-### Ihr habt Termine für die kommenden Monate ab August 2024 aus den Bereichen Tanz oder Performance? Dann meldet euch einfach bei unserem Pressesprecher Thomas Natzschka unter [presse@tanznetzdresden.de](mailto:presse@tanznetzdresden.de).
+Ihr habt Termine für die kommenden Monate ab August 2024 aus den Bereichen Tanz oder Performance? Dann meldet euch einfach bei unserem Pressesprecher Thomas Natzschka unter [presse@tanznetzdresden.de](mailto:presse@tanznetzdresden.de).
 
 **Weitere Beiträge zum Tanzkalender in unserem Blog gibt es unter folgenden Links:**  
-[tanznetzdresden.de/erfolgreicher-launch-des-tanzkalender-dresden-am-29-april-rueckschau-fotos](/news/erfolgreicher-launch-des-tanzkalender-dresden-am-29-april-rueckschau-fotos/)  
-[tanznetzdresden.de/tanznetzdresden-praesentiert-zum-welttanztag-den-tanzkalender-savethedate-29-04-2024](/news/tanznetzdresden-praesentiert-zum-welttanztag-den-tanzkalender-savethedate-29-04-2024/)  
-[tanznetzdresden.de/susan-schubert-annekatrin-klepsch-tanzkalender-dresden-savethedate-29-04-2024](/news/susan-schubert-annekatrin-klepsch-tanzkalender-dresden-savethedate-29-04-2024/)
+[Erfolgreicher Launch des #Tanzkalender Dresden am 29. April • Rückschau & Fotos im heutigen Beitrag](/news/erfolgreicher-launch-des-tanzkalender-dresden-am-29-april-rueckschau-fotos/)  
+[TanzNetzDresden präsentiert zum Welttanztag den Tanzkalender • #savethedate: 29.04.2024](/news/tanznetzdresden-praesentiert-zum-welttanztag-den-tanzkalender-savethedate-29-04-2024/)  
+[Susan Schubert und Annekatrin Klepsch über den #Tanzkalender Dresden • #savethedate: 29.04.2024](/news/susan-schubert-annekatrin-klepsch-tanzkalender-dresden-savethedate-29-04-2024/)
 
 **Die aktuelle Online-Version des Tanzkalenders gibt es stets hier:**  
-[tanznetzdresden.de/tanzkalender](/termine/)
+[Tanzkalender](/termine/)
 
 Nachfragen zum Tanzkalender können gern an unseren Pressesprecher Thomas Natzschka unter der Mail-Adresse [presse@tanznetzdresden.de](mailto:presse@tanznetzdresden.de) gerichtet werden.
 

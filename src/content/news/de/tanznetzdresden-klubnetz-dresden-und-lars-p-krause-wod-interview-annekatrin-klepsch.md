@@ -45,16 +45,16 @@ Die Banner von TanzNetzDresden, KLUBNETZ Dresden und Lars P. Krause sind am Jorg
 
 Begleitend ist zu unserer Teilnahme heute noch ein Beitrag auf [www.cybersax.de](http://www.cybersax.de/) sowie Dresden am Wochenende (DAWO) erschienen. Beide Artikel kann man unter folgenden Links nachlesen:
 
-### [https://www.cybersax.de/stadtgespraech/details/article/welt-offen-gedenken](https://www.cybersax.de/stadtgespraech/details/article/welt-offen-gedenken)
+**[cybersax.de](https://www.cybersax.de/stadtgespraech/details/article/welt-offen-gedenken)**
 
-[https://dawo-dresden.de/2022/02/09/19-kultureinrichtungen-erinnern-an-zerstoerung-dresdens/](https://dawo-dresden.de/2022/02/09/19-kultureinrichtungen-erinnern-an-zerstoerung-dresdens/)
+[dawo-dresden.de](https://dawo-dresden.de/2022/02/09/19-kultureinrichtungen-erinnern-an-zerstoerung-dresdens/)
 
 Alles Wissenswerte zum KLUBNETZ Dresden, Lars P. Krause und dem WOD gibt es unter folgenden Links:
 
-### [www.klubnetzdresden.de](https://klubnetzdresden.de/)
+**[www.klubnetzdresden.de](https://klubnetzdresden.de/)**
 
-### [www.douze.de](http://www.douze.de/)
+**[www.douze.de](http://www.douze.de/)**
 
-### [www.weltoffenesdresden.com/de](https://www.weltoffenesdresden.com/de/)
+**[www.weltoffenesdresden.com/de](https://www.weltoffenesdresden.com/de/)**
 
 **Fotos**: [Stephan Böhlig](http://www.livemoment.de/)

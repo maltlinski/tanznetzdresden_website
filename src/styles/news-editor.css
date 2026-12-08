@@ -33,7 +33,7 @@
 }
 
 /* ---------- Fläche: Editor links, Vorschau rechts ---------- */
-.ne-layout { display: flex; flex-wrap: wrap; align-items: flex-start; }
+.ne-layout { --vp-breite: 48%; display: flex; flex-wrap: wrap; align-items: flex-start; }
 .ne-layout[hidden] { display: none; }
 .ne-haupt { flex: 1 1 460px; min-width: 0; padding: clamp(24px, 3.4vw, 44px) clamp(18px, 3vw, 40px) 140px; }
 .ne-spalte { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
@@ -154,6 +154,13 @@
 .ne-kopf__frist { color: var(--purple) !important; }
 
 /* Breite eines einzelnen Fotos */
+/* Zoom und „ganz zeigen“ eines Fotos */
+.fb-anzeige { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.fb-anzeige__k { font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); }
+.fb-anzeige input[type='range'] { flex: 1 1 100px; min-width: 80px; max-width: 200px; accent-color: var(--magenta); }
+.fb-anzeige__wert { min-width: 3.2em; font-family: var(--font-datum); font-size: 12px; color: var(--ink-soft); }
+.fb-anzeige__ganz { font-size: 13px; }
+.fm-kachel .fb-anzeige { margin-top: 4px; }
 .fb-breite { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 10px; border-top: 1px solid var(--rule); }
 .fb-breite__k { margin-right: 4px; font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); }
 .fb-breite__b {
@@ -281,6 +288,28 @@
   font-family: var(--font-body); font-size: 16.5px; line-height: 1.65; color: var(--ink); background: transparent;
 }
 .ab-ta--en { padding: 10px 12px; background: var(--cyan-tint); font-size: 15.5px; }
+/* Text-Editor (TipTap, src/scripts/intern/redaktion/richtext.ts) im Absatz und Hinweiskasten: sieht aus wie vorher das
+   Textfeld, zeigt aber fett, kursiv, Listen und Links statt Markdown-Zeichen */
+.ab-block .rt { border: 0; background: transparent; }
+.ab-block .rt__tools { display: flex; flex-wrap: wrap; gap: 2px; margin: 0 -6px 4px; padding: 0; border: 0; background: transparent; }
+.ab-block .rt__tools button {
+  min-width: 32px; height: 30px; padding: 0 8px; border: 0; border-radius: 0; background: transparent; cursor: pointer;
+  color: var(--ink-soft); font-family: var(--font-display); font-weight: 800; font-size: 14px;
+}
+.ab-block .rt__tools button:hover { background: var(--tint); color: var(--magenta-2); }
+.ab-block .rt__tools button[aria-pressed='true'] { background: var(--purple); color: #fff; }
+.ab-block .rt__eingabe { min-height: 76px; padding: 0; outline: none; font-family: var(--font-body); font-size: 16.5px; line-height: var(--lh-text); color: var(--ink); }
+.ab-block--hinweis .rt__eingabe { min-height: 60px; }
+.ab-block .ab-en .rt__eingabe { min-height: 60px; padding: 10px 12px; background: var(--cyan-tint); font-size: 15.5px; }
+.ab-block .rt__eingabe > :first-child { margin-top: 0; }
+.ab-block .rt__eingabe > :last-child { margin-bottom: 0; }
+.ab-block .rt__eingabe p { margin: 0 0 0.8em; }
+.ab-block .rt__eingabe h3 { margin: 1em 0 0.3em; font-family: var(--font-display); font-weight: 800; font-size: 18px; color: var(--purple); }
+.ab-block .rt__eingabe a { color: var(--purple); text-decoration: underline; text-decoration-color: var(--magenta); text-underline-offset: 3px; }
+.ab-block .rt__eingabe ul, .ab-block .rt__eingabe ol { margin: 0 0 0.8em; padding-left: 22px; }
+.ab-block .rt__eingabe blockquote { margin: 0 0 0.8em; padding-left: 14px; border-left: 3px solid var(--magenta); color: var(--purple); }
+.ab-block .rt__tools .ab-groesse { margin: 0 0 0 auto; }
+.ab-block .rt--leer .rt__eingabe::before { content: attr(data-platzhalter); float: left; height: 0; color: var(--ink-muted); pointer-events: none; }
 .ab-zt {
   width: 100%; border: 0; background: transparent; padding: 0; outline: none; font-family: var(--font-display); font-weight: 800;
   font-size: 24px; letter-spacing: -0.02em; color: var(--purple);
@@ -339,8 +368,7 @@
 .fb-einzel__bild.is-laedt img { opacity: 0.45; }
 .fb-einzel__seite { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .fb-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.fb-texte { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px 16px; }
-.fb-einzel .fb-texte { grid-template-columns: minmax(0, 1fr); }
+.fb-texte { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 16px; }
 .fb-en { background: var(--cyan-tint) !important; }
 .fb-galerie { display: flex; flex-direction: column; gap: 14px; }
 .fb-raster { display: grid; grid-template-columns: repeat(var(--sp, 1), minmax(0, 1fr)); gap: 8px; align-items: start; }
@@ -350,6 +378,11 @@
 .fb--quer .fb-bild img { aspect-ratio: 3 / 2; object-fit: cover; }
 .fb--hoch .fb-bild img { aspect-ratio: 3 / 4; object-fit: cover; }
 .fb--quadrat .fb-bild img { aspect-ratio: 1; object-fit: cover; }
+.fb--hoch-2-3 .fb-bild img { aspect-ratio: 2 / 3; object-fit: cover; }
+.fb--hoch-4-5 .fb-bild img { aspect-ratio: 4 / 5; object-fit: cover; }
+.fb--quer-4-3 .fb-bild img { aspect-ratio: 4 / 3; object-fit: cover; }
+.fb--breit .fb-bild img { aspect-ratio: 16 / 9; object-fit: cover; }
+.fb--panorama .fb-bild img { aspect-ratio: 21 / 9; object-fit: cover; }
 .fb-bild.is-sel { outline: 3px solid var(--magenta); outline-offset: 2px; }
 .fb-bild.is-laedt img { opacity: 0.45; }
 .fb-bild.is-gezogen { opacity: 0.4; }
@@ -386,6 +419,20 @@
   background: var(--tint); border-left: 1px solid var(--rule);
 }
 .ne-vp[hidden] { display: none; }
+/* mit Vorschau: Breite der Vorschau über den Trenner (--vp-breite, gemerkt), Formular nimmt den Rest */
+.ne-layout.mit-vorschau { flex-wrap: nowrap; }
+.ne-layout.mit-vorschau .ne-haupt { flex: 1 1 0; }
+.ne-layout.mit-vorschau .ne-vp { flex: 0 0 var(--vp-breite); border-left: 0; }
+.ne-trenner {
+  flex: 0 0 10px; position: sticky; top: 64px; height: calc(100vh - 64px); align-self: flex-start; cursor: col-resize; touch-action: none;
+  background: var(--tint); border-left: 1px solid var(--rule);
+}
+.ne-trenner[hidden] { display: none; }
+.ne-trenner::after { content: ''; position: absolute; top: 50%; left: 3px; width: 4px; height: 44px; margin-top: -22px; background: var(--rule); }
+.ne-trenner:hover::after, .ne-trenner:focus-visible::after, .ne-trenner.is-zieht::after { background: var(--magenta); }
+.ne-trenner:focus-visible { outline: 2px solid var(--magenta); outline-offset: -2px; }
+.ne-layout.is-zieht { cursor: col-resize; user-select: none; }
+.ne-layout.is-zieht iframe { pointer-events: none; }
 .ne-vp__bar .tag { --tag-color: var(--magenta-2); }
 .ne-vp__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .ne-vp__gruppen { display: flex; flex-wrap: wrap; gap: 8px; }

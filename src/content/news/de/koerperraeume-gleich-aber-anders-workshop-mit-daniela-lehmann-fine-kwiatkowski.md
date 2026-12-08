@@ -13,7 +13,7 @@ teaser: "Am 24. März 2024 werden TNDD-Mitglied Daniela Lehmann und Künstlerin 
 
 Daniela Lehmann und Fine Kwiatkowski haben sich seit vielen Jahren der Improvisation im Tanz verschrieben. Im Zusammenhang mit dem Film von Barbara Lubich »IM UMBRUCH: Go. Stay. Dance« (mehr hierzu gibt es in einem früheren Beitrag, den ihr [**hier**](/news/premiere-dokumentarfilm-im-umbruch-barbara-lubich-fine-kwiatkowski-daniela-lehmann-cindy/) findet) schauten sie erstmals näher auf sich selbst und gestalteten mehrere kurze Workshops, den Film begleitend, die ihre Verbundenheit im Tanz zeigen, aber auch ihre unterschiedlichen Arbeitsweisen. Beispielhaft lässt Daniela Lehmann ihre Workshop-Teilnehmer:innen nur mit dem kleinen Finger führend den Raum erkunden. Kwiatkowski bittet die Teilnehmer:innen, sich viele Augen an ihrem Körper vorzustellen durch die sie ins Tanzen kommen. Zwei Ansätze, die uns unserer Wahrnehmung und den eigenen Körper näherbringen, leicht und unbeschwert, und die zeigen, wie schön es ist, in Schwingung zu geraten.
 
-## +++ Wichtig: die Workshop-Gebühr beträgt 25 Euro und wird vor Ort bezahlt. Der Workshop selbst ist für maximal zwölf Teilnehmer:innen konzipiert. Bitte meldet euch für den Workshop im Vorfeld über [danielalehmann@gmx.info](mailto:danielalehmann@gmx.info) an +++
++++ Wichtig: die Workshop-Gebühr beträgt 25 Euro und wird vor Ort bezahlt. Der Workshop selbst ist für maximal zwölf Teilnehmer:innen konzipiert. Bitte meldet euch für den Workshop im Vorfeld über [danielalehmann@gmx.info](mailto:danielalehmann@gmx.info) an +++
 
 **Fine Kwiatkowski** entwickelt seit 1980 eine eigene, auf ihren Körper abgestimmte Bewegungssprache. Sie benutzt das Mittel der Improvisation, um Gedanken- und Gefühlsprozesse über Körperbilder nach außen zu transportieren. Dabei arbeitet sie eng mit Musikern der Improvisierten und zeitgenössischen Musik sowie mit bildenden Künstlern und Filmemachern zusammen. Im Mittelpunkt ihrer Workshop-Arbeit steht der individuelle Körper. Über das Mittel der Improvisation erhalten beteiligte Akteur:innen die Möglichkeit, ihren Körper in seiner Einmaligkeit zu erkennen, ihn und damit sich zu akzeptieren.
 
@@ -34,10 +34,10 @@ bilder:
 Im Anschluss an den Workshop, 17 Uhr, wird der Film »[IM UMBRUCH: Go. Stay. Dance](https://www.hechtfilm.de/projekte/im-umbruch/)« im Foyer des Societaetstheater gezeigt. Es folgt ein Filmgespräch mit der Regisseurin Barbara Lubich, Fine Kwiatkowski und Daniela Lehmann. Die Filmvorführung sowie die Teilnahme am Gespräch sind kostenfrei.
 
 Wer schon jetzt mehr über »IM UMBRUCH: Go. Stay. Dance« erfahren möchte, kann sehr gern unter folgendem Link unseren entsprechenden Beitrag nachlesen:  
-[tanznetzdresden.de/premiere-dokumentarfilm-im-umbruch-barbara-lubich-fine-kwiatkowski-daniela-lehmann-cindy-hammer](/news/premiere-dokumentarfilm-im-umbruch-barbara-lubich-fine-kwiatkowski-daniela-lehmann-cindy/)
+[Woher weiß man, wann ein neuer Akt beginnt?](/news/premiere-dokumentarfilm-im-umbruch-barbara-lubich-fine-kwiatkowski-daniela-lehmann-cindy/)
 
 Mehr über die Veranstaltung am 24. März findet ihr unter folgendem Link:  
-[societaetstheater.de/veranstaltung/koerperraeume](https://www.societaetstheater.de/veranstaltung/koerperraeume/)
+[societaetstheater.de](https://www.societaetstheater.de/veranstaltung/koerperraeume/)
 
 ## Informationen zum Workshop
 

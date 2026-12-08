@@ -75,7 +75,7 @@ The working residency includes the implementation of one or more trainings or wo
 - organizational (no technical) support
 - help with organizing childcare
 
-## Possible residencies with possible months / periods :
+**Possible residencies with possible months / periods :**
 
 [tanzART Kirschau](https://www.tanzart-kirschau.de/) / February 2023 / July-August 2023  
 [Mondstaubtheater Zwickau](https://www.mondstaubtheater.de/) / August, September 2023  

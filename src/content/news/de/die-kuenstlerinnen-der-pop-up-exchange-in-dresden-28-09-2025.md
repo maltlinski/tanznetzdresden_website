@@ -18,7 +18,7 @@ Für die POP UP exchange Performances werden hierbei drei Dresdner:innen jeweils
 Explizit hinweisen möchten wir außerdem darauf, dass nur einen Tag vorher (27.09.2025) in der TENZA das öffentliche Format [STUDIO ROUND](/#formate) stattfindet. Auch die TNDD studio round findet in diesem Jahr in Kooperation mit dem ID\_Tanzhaus Frankfurt Rhein-Main und dem Tanznetz Freiburg sowie der [Tanzzentrale der Region Nürnberg](https://tanzzentrale.de/) statt.
 
 Weitere Informationen zu diesem Termin gibt unter:  
-[https://tanznetzdresden.de/studio-round](/#formate)
+[Studio Round](/formate/#studio-round)
 
 [Video auf YouTube ansehen ↗](https://www.youtube.com/watch?v=IF7QMesD3j4)
 
@@ -40,7 +40,7 @@ Weitere Informationen zu diesem Termin gibt unter:
 Der Eintritt ist frei. Alle Interessierten sind herzlich willkommen.
 
 Weitere Informationen zu POP UP exchange gibt es unter:  
-[tanznetzdresden.de/pop-up-exchange](/#formate)
+[POP UP](/formate/#pop-up)
 
 POP UP exchange ist ein Projekt im Rahmen der Maßnahme ROUNDABOUT von TanzNetzDresden, ID\_Tanzhaus Frankfurt Rhein-Main, Tanznetz Freiburg, tanz\_netzwerk\_bremen und der Tanzzentrale der Region Nürnberg.  
 Gefördert durch das NATIONALE PERFORMANCE NETZ – Impulsförderung Tanz & Theater – gefördert von der Beauftragten der Bundesregierung für Kultur und Medien sowie den Kultur- und Kunstministerien der Länder.

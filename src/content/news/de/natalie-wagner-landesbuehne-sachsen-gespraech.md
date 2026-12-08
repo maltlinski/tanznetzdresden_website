@@ -25,9 +25,9 @@ Die Gespräche können sowohl physisch vor Ort in den Landesbühnen Sachsen als 
 Bei Interesse an einem Gespräch einfach eine Mail an [schnee@landesbuehnen-sachsen.de](mailto:schnee@landesbuehnen-sachsen.de) schicken oder die Telefonnummer der Dramaturgie wählen: 0351 89 54 317
 
 Weitere Informationen zu der geplanten Aktion gibt es unter:  
-[https://www.landesbuehnen-sachsen.de/2022-03/interviews-tanz](https://www.landesbuehnen-sachsen.de/2022-03/interviews-tanz)
+[landesbuehnen-sachsen.de](https://www.landesbuehnen-sachsen.de/2022-03/interviews-tanz)
 
 Mehr über Natalie Wagner und ihre neue Stelle bei den Landesbühnen Sachsen gibt es außerdem hier:  
-[https://tanznetzdresden.de/natalie-wagner-landesbuehnen-sachsen-2022](/news/natalie-wagner-landesbuehnen-sachsen-2022/)
+[»Jetzt macht endlich alles Sinn«](/news/natalie-wagner-landesbuehnen-sachsen-2022/)
 
 Foto: Klaus Gigga

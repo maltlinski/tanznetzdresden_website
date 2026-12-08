@@ -27,7 +27,7 @@ Das Event wird dokumentiert und danach den Beteiligten zur Verfügung gestellt.
 
 Als Honorar können pro Beitrag und pro Person 350 Euro gezahlt werden. Für die Künstler:innen von außerhalb wird zudem die An-und Abreise sowie Unterkunft für 1-2 Nächte übernommen.  Alles Weitere nach Absprache.
 
-## +++ Wichtig: Die Deadline für die Einreichungen ist der 3\. September 2024 um 23:59 Uhr. / Nachtrag, 03.09.2024: Die Ausschreibung wurde bis zum 10. September 2024 verlängert. +++
++++ Wichtig: Die Deadline für die Einreichungen ist der 3\. September 2024 um 23:59 Uhr. / Nachtrag, 03.09.2024: Die Ausschreibung wurde bis zum 10. September 2024 verlängert. +++
 
 Eure Bewerbung sollte folgende Informationen beinhalten:
 
@@ -36,11 +36,11 @@ Eure Bewerbung sollte folgende Informationen beinhalten:
 - Referenzen in Form von Bild / und Videomaterial (bitte nur Links, **keine Downloads)**
 
 Die Ausschreibungen in deutscher und englischer Sprache findet ihr unter den beiden folgenden Links:  
-[https://tanzhausfrm.limequery.com/426436?lang=en](https://tanzhausfrm.limequery.com/426436?lang=en)  
-[https://tanzhausfrm.limequery.com/426436?lang=de](https://tanzhausfrm.limequery.com/426436?lang=de)
+[tanzhausfrm.limequery.com](https://tanzhausfrm.limequery.com/426436?lang=en)  
+[tanzhausfrm.limequery.com](https://tanzhausfrm.limequery.com/426436?lang=de)
 
 Weitere Informationen gibt es unter:  
-[https://www.idtanzhausfrm.de/de/news/open-calls](https://www.idtanzhausfrm.de/de/news/open-calls)
+[idtanzhausfrm.de](https://www.idtanzhausfrm.de/de/news/open-calls)
 
 Mehr zu POP UP exchange gibt es [**hier**](/#formate).
 
@@ -74,7 +74,7 @@ October 25 is arrival day, we will get together for dinner and a getting to know
 
 The event will be documented and made available to the participants afterward. An honorarium of 350 EUR per contribution per person will be paid. For artists from outside Dresden, travel and accommodation for 1-2 nights will also be covered. Further details will be discussed individually.
 
-## +++ Important: The deadline for submissions is September 3, 2024, 11:59 p.m. I (Update, 03.09.2024: The open call has been extended until September 10, 2024). +++
++++ Important: The deadline for submissions is September 3, 2024, 11:59 p.m. I (Update, 03.09.2024: The open call has been extended until September 10, 2024). +++
 
 The submission should include the following:
 
@@ -86,7 +86,7 @@ The submission should include the following:
 [Here you’ll get to the application form](https://tanzhausfrm.limequery.com/426436?lang=en)
 
 More information is available under:  
-[https://www.idtanzhausfrm.de/en/news/open-calls/](https://www.idtanzhausfrm.de/en/news/open-calls/)
+[idtanzhausfrm.de](https://www.idtanzhausfrm.de/en/news/open-calls/)
 
 [**Here**](/#formate) you find more about POP UP exchange.
 

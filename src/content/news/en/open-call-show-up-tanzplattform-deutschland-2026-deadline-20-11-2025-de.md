@@ -34,9 +34,9 @@ Individual artists or duos are eligible to apply. A comprehensive application sh
 Applications must be sent to [projektkoordination@freie-theater-sachsen.de](mailto:projektkoordination@freie-theater-sachsen.de) by **November 20, 2025**, stating your full contact details (name, address, telephone number, email address). Please state ‘Application SHOW UP! – TPD 2026’ in the subject line.
 
 You can find more information for the open call under:  
-[freie-theater-sachsen.de/en/show-part-tanzplattform-deutschland-2026](https://www.freie-theater-sachsen.de/en/show-part-tanzplattform-deutschland-2026)
+[freie-theater-sachsen.de](https://www.freie-theater-sachsen.de/en/show-part-tanzplattform-deutschland-2026)
 
-## [+++ Here you’ll find all relevant information for the open call +++](https://fts-vs.e-fork.net/sites/default/files/2025-10/2025-10-17_OpenCall%20SHOW%20UP_eng.pdf)
+**[+++ Here you’ll find all relevant information for the open call +++](https://fts-vs.e-fork.net/sites/default/files/2025-10/2025-10-17_OpenCall%20SHOW%20UP_eng.pdf)**
 
 ## Selection
 
@@ -61,4 +61,4 @@ An open round for information, networking, and questions. We look forward to the
 **Registration**:  
 If you are interested, please register by November 22 at this email address: [kontakt@tanznetzdresden.de](mailto:kontakt@tanznetzdresden.de)
 
-## [This is the zoom-Link to the event](https://us06web.zoom.us/j/81483505923?pwd=IS5NebP7dzc1kPfVEjmpgGv8gQhbgm.1)
+**[This is the zoom-Link to the event](https://us06web.zoom.us/j/81483505923?pwd=IS5NebP7dzc1kPfVEjmpgGv8gQhbgm.1)**

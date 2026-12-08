@@ -47,7 +47,7 @@ Alle genannte Künstler:innen waren Mitwirkende der Intermedia I. Doch der Film 
 [hechtfilm.de/projekte/im-umbruch/](https://hechtfilm.de/projekte/im-umbruch/)
 
 **In einem früheren und ausführlichen Beitrag auf unserem Blog haben wir unter folgendem Link berichtet:**  
-[tanznetzdresden.de/premiere-dokumentarfilm-im-umbruch-barbara-lubich-fine-kwiatkowski-daniela-lehmann-cindy-hammer/](/news/premiere-dokumentarfilm-im-umbruch-barbara-lubich-fine-kwiatkowski-daniela-lehmann-cindy/)
+[Woher weiß man, wann ein neuer Akt beginnt?](/news/premiere-dokumentarfilm-im-umbruch-barbara-lubich-fine-kwiatkowski-daniela-lehmann-cindy/)
 
 ## IM UMBRUCH zu Gast beim INTER HOCH 3 Festival im Zentralwerk
 

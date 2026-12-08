@@ -44,6 +44,6 @@ Die Existenz freier Künstler:innen und Kulturschaffender ist von den massiven K
 
 **Kulturabbau gefährdet gesellschaftlichen Zusammenhalt. Die drastischen Sparmaßnahmen bei den freien Kunst- und Kulturschaffenden und den Kulturinstitutionen führen zu einer irreparablen Schädigung der Kulturstadt Dresden. Ihre kulturelle Vielfalt und Weltoffenheit sind für die diversen Stadtgesellschaften und touristischen Besucher:innen das Qualitätsmerkmal einer modernen, international ausstrahlenden Kulturstadt.**
 
-## Unterstützt uns und unterschreibt den Brief, um gemeinsam die Vielfalt und Lebendigkeit der Dresdner Kultur bewahren.
+**Unterstützt uns und unterschreibt den Brief, um gemeinsam die Vielfalt und Lebendigkeit der Dresdner Kultur bewahren.**
 
-## Hier findet ihr den Link zum offenen Brief: [https://openletter.earth/de/gemeinsam-fur-kultur-dd-f47d81e6](https://openletter.earth/de/gemeinsam-fur-kultur-dd-f47d81e6)
+**Hier findet ihr den Link zum offenen Brief: [openletter.earth](https://openletter.earth/de/gemeinsam-fur-kultur-dd-f47d81e6)**

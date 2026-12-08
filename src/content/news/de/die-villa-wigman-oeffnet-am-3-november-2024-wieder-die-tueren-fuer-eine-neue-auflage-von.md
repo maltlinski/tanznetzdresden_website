@@ -18,7 +18,7 @@ Jedes Kurzstück ist an diesem Tag mehrmals zu sehen. Kommen und Gehen können B
 *Weitere Informationen gibt es unter:*  
 [villawigman.de/solo-hoch-zwei-2024](https://villawigman.de/solo-hoch-zwei-2024/)
 
-### Konkret werden die folgenden Künstler:innen bei SOLO2  auftreten:
+**Konkret werden die folgenden Künstler:innen bei SOLO2  auftreten:**
 
 **Odbayar Batsuuri, Caroline Beach, Julia Böhme, Marie Bretschneider, Marc Dietze, Svea Duwe, Kathleen Gaube, Carina Hajek, Sophie Hauenherm, Joao Pedro de Paula, Wiete Sommer, Charles Washington**
 
@@ -29,9 +29,9 @@ Jedes Kurzstück ist an diesem Tag mehrmals zu sehen. Kommen und Gehen können B
 **Tickets**: 10 Euro / erm. 8 Euro  
 Kinder bis 12 Jahre freier Eintritt
 
-## [+++ Online können Tickets hier gekauft werden. +++](https://www.saxticket.de/index.php?id_product=6904&controller=product)
+**[+++ Online können Tickets hier gekauft werden. +++](https://www.saxticket.de/index.php?id_product=6904&controller=product)**
 
-### Reservierungen für Tickets für SOLO2 können außerdem unter folgender Email-Adresse vorgenommen werden: [reservierung@villawigman.de](mailto:reservierung@villawigman.de)
+**Reservierungen für Tickets für SOLO2 können außerdem unter folgender Email-Adresse vorgenommen werden: [reservierung@villawigman.de](mailto:reservierung@villawigman.de)**
 
 ## Über villa/wigman Dresden
 

@@ -27,7 +27,7 @@ Als Künstler:innen, Akteur:innen und Unterstützer:innen der Kunst- und Kulturs
 
 Investieren Sie in die Zukunft! Fördern Sie den Ausbau der freien Kulturlandschaft, als Innovationstreiberin und als Garant für einen lebendigen gesellschaftlichen Zusammenhalt in herausfordernden Zeiten.“
 
-## [+++ Hier geht es zur Petition +++](https://www.change.org/p/an-der-freien-kunst-zu-sparen-kostet-zu-viel)
+**[+++ Hier geht es zur Petition +++](https://www.change.org/p/an-der-freien-kunst-zu-sparen-kostet-zu-viel)**
 
 ## TanzNetzDresden unterstützt Petition
 
@@ -44,6 +44,6 @@ Mit Einstellung der Förderung würden zudem die sieben im Bündnis internationa
 Erwähnte Quelle: [https://produktionshaeuser.de/aktuelles](https://produktionshaeuser.de/aktuelles) /// Das vollständige Statement des Bündnisses IP kann [**hier**](https://produktionshaeuser.de/wp-content/uploads/2024/07/240719_Stellungnahme_Buendnis_Entwurf_Bundeshaushalt.pdf) nachgelesen werden.
 
 Zum gestrigen Beitrag des TanzNetzDresden zum betreffenden Thema geht es unter folgendem Link:  
-[tanznetzdresden.de/haushaltsentwurf-2025-der-bundesregierung-bedroht-foerderung-von-tanz-in-deutschland](/news/haushaltsentwurf-2025-der-bundesregierung-bedroht-foerderung-von-tanz-in-deutschland/)
+[Haushaltsentwurf 2025 der Bundesregierung bedroht Förderung von Tanz in Deutschland](/news/haushaltsentwurf-2025-der-bundesregierung-bedroht-foerderung-von-tanz-in-deutschland/)
 
 Titelfoto: TNDD studio round II am 05.11.2021; fotografiert von Stephan Tautz

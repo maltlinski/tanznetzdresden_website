@@ -70,7 +70,7 @@ Die Protagonistin der Geschichte ist eine Schauspielerin, eine Marionette, die v
 
 **Stückdauer:** 20 Minuten
 
-**\***RED HERRING bzw. Roter Hering ist ein Begriff, der etwas definiert, das die Aufmerksamkeit von etwas Wichtigerem ablenkt. Tatsächlich gibt es in der Natur keinen Roten Hering, aber dieser Ausdruck wurde populär, um etwas zu definieren, das der öffentlichen Aufmerksamkeit entgangen ist oder das absichtlich versteckt wurde, um von der Spur abzulenken.
+\*RED HERRING bzw. Roter Hering ist ein Begriff, der etwas definiert, das die Aufmerksamkeit von etwas Wichtigerem ablenkt. Tatsächlich gibt es in der Natur keinen Roten Hering, aber dieser Ausdruck wurde populär, um etwas zu definieren, das der öffentlichen Aufmerksamkeit entgangen ist oder das absichtlich versteckt wurde, um von der Spur abzulenken.
 
 ::: bilder
 bilder:

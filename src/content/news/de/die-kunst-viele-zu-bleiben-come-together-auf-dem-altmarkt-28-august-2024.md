@@ -32,7 +32,7 @@ Unterbrochen wird das nur durch die spektakulären Aufführungen auf dem Altmark
 - **Ort**: Truck auf dem Altmarkt
 - **Oder**: Live von Zuhause über [Twitch](https://www.multitwitch.tv/fachbetriebritagrechen/unserwunderschoenes/sachsensachsen).
 - **Anmeldung**: Wer mitfahren möchte, wird um Anmeldung unter [workshop@hellerau.org](mailto:workshop@hellerau.org) gebeten
-- **Trailer:** [https://www.youtube.com/watch?v=O8RSG9j0ors](https://www.youtube.com/watch?v=O8RSG9j0ors)
+- **Trailer:** [youtube.com](https://www.youtube.com/watch?v=O8RSG9j0ors)
 
 ### 10:00 Uhr  
 ### Truck Time
@@ -109,7 +109,7 @@ Für das leibliche Wohl sorgt von 11 bis 21 Uhr die Dresdner Pizzabäcker-Truppe
 Ein Link zum Live-Stream „Unser wunderschönes Sachsen“ wird zeitnah zur Veranstaltung bekanntgegeben.
 
 Das ausführliche Programm ist auf der Homepage des Fonds unter folgendem Link zu finden:  
-[fonds-daku.de/events-und-diskurs/die-kunst-viele-zu-bleiben/dresden](https://www.fonds-daku.de/events-und-diskurs/die-kunst-viele-zu-bleiben/dresden/)
+[fonds-daku.de](https://www.fonds-daku.de/events-und-diskurs/die-kunst-viele-zu-bleiben/dresden/)
 
 ::: bilder
 text: Screenshot
@@ -122,7 +122,7 @@ bilder:
 
 An dieser Stelle sei nochmals auf die noch laufende Petition verwiesen, die sich gegen die geplanten Kürzungen im Kulturbereich für das kommende Jahr richtet und die unter folgendem Button erreicht und unterschrieben werden kann:
 
-## [+++ Hier geht es zur Petition +++](https://www.change.org/p/an-der-freien-kunst-zu-sparen-kostet-zu-viel)
+**[+++ Hier geht es zur Petition +++](https://www.change.org/p/an-der-freien-kunst-zu-sparen-kostet-zu-viel)**
 
 Wir schließen uns als TanzNetzDresden entschieden der Petition und ihrer Forderungen an und richten zugleich an alle Kunst- & und Kulturschaffenden in unsrem Netzwerk den dringenden Appell, die Petition mitzuzeichnen und aktiv zu verbreiten, da bei einer Umsetzung der geplanten Kürzungen mit massiven Einschnitten in unser aller künstlerischer und wirtschaftlicher Existenz zu rechnen ist.
 
@@ -131,8 +131,8 @@ Wir schließen uns als TanzNetzDresden entschieden der Petition und ihrer Forder
 Erwähnte Quelle: [https://produktionshaeuser.de/aktuelles](https://produktionshaeuser.de/aktuelles) /// Das vollständige Statement des Bündnisses IP kann [**hier**](https://produktionshaeuser.de/wp-content/uploads/2024/07/240719_Stellungnahme_Buendnis_Entwurf_Bundeshaushalt.pdf) nachgelesen werden.
 
 Frühere Beiträge des TanzNetzDresden zum betreffenden Thema gibt es unter den folgenden beiden Links:  
-[tanznetzdresden.de/haushaltsentwurf-2025-der-bundesregierung-bedroht-foerderung-von-tanz-in-deutschland](/news/haushaltsentwurf-2025-der-bundesregierung-bedroht-foerderung-von-tanz-in-deutschland/)  
-[tanznetzdresden.de/tanznetzdresden-unterstuetzt-gestartete-petition-gegen-die-halbierung-der-bundeskulturfonds-2025](/news/tanznetzdresden-unterstuetzt-gestartete-petition-gegen-die-halbierung-der/)
+[Haushaltsentwurf 2025 der Bundesregierung bedroht Förderung von Tanz in Deutschland](/news/haushaltsentwurf-2025-der-bundesregierung-bedroht-foerderung-von-tanz-in-deutschland/)  
+[TanzNetzDresden unterstützt gestartete Petition gegen die Halbierung der Bundeskulturfonds 2025](/news/tanznetzdresden-unterstuetzt-gestartete-petition-gegen-die-halbierung-der/)
 
 ::: hinweis
 **Titelgrafik**: Fonds Darstellende Künste

@@ -31,7 +31,7 @@ Den Schnitt und das Arrangement des Sound für den Film hat Pia Müller von [Hec
 
 Auch während der Zeit der internationalen tanzmesse nrw wird es regelmäßig Updates von Anna Till geben, die wir über den [Instagram](https://www.instagram.com/tanznetzdresden)\- und [Facebook-Kanal](https://www.facebook.com/tanznetzdresden/) des TanzNetzDresden teilen werden. Seid gespannt!
 
-Alle weiteren Informationen zum Programm der Tanzmesse nrw sowie zur Akkreditierung gibt es unter [www.tanzmesse.com](https://www.tanzmesse.com/de) und [www.tanzmesse.com/de/tanzmesse/2022/visitors](http://www.tanzmesse.com/de/tanzmesse/2022/visitors)
+Alle weiteren Informationen zum Programm der Tanzmesse nrw sowie zur Akkreditierung gibt es unter [www.tanzmesse.com](https://www.tanzmesse.com/de) und [tanzmesse.com](http://www.tanzmesse.com/de/tanzmesse/2022/visitors)
 
 Eine vollständige Liste aller Aussteller:innen gibt es [**hier**](https://www.tanzmesse.com/de/tanzmesse/2022/exhibitors/list/).
 

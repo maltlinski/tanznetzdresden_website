@@ -24,7 +24,7 @@ Die Bewerbung sollte maximal eine A4-Seite (als PDF) umfassen und folgende Infor
 - Beabsichtigte Förderhöhe
 - Anzahl der an der Residenz beteiligten Personen
 - Kontaktdaten
-- Bestätigung der Kenntnisnahme der Förderbedingungen des Fonds Darstellende Künste: [https://www.fonds-daku.de/foerderung/foerderprogramme/residenzfoerderung/residenzfoerderung-2/](https://www.fonds-daku.de/foerderung/foerderprogramme/residenzfoerderung/residenzfoerderung-2/)
+- Bestätigung der Kenntnisnahme der Förderbedingungen des Fonds Darstellende Künste: [fonds-daku.de](https://www.fonds-daku.de/foerderung/foerderprogramme/residenzfoerderung/residenzfoerderung-2/)
 
 ## Bewerbungsfrist
 

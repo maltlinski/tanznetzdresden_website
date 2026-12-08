@@ -38,10 +38,10 @@ In der nun beginnenden Spielzeit der Semperoper erwartet die Besucher:innen im O
 „Wonderful World“ wird am 17. Oktober (Premiere) sowie am 18. und 19 Oktober 2024 aufgeführt. Weitere Termine sind für die Monate Dezember, Januar, April und Mai 2025 angesetzt.
 
 Alle Termine aus den Bereichen Tanz & Performance in Dresden gibt es natürlich auch im Tanzkalender Dresden des TanzNetzDresden unter:  
-[tanznetzdresden.de/tanzkalender](/termine/)
+[Tanzkalender](/termine/)
 
 Weitere Informationen zu „Wonderful World“ gibt es unter:  
 [semperoper.de/spielplan/wonderful-world](https://www.semperoper.de/spielplan/stuecke/stid/wonderful-world/62467.html)
 
-**Verwendete Quelle:** Pressemitteilung der Semperoper Dresden vom 22. März 2023**  
-Foto-Credits**: Theater St. Gallen & Semperoper Dresden
+**Verwendete Quelle:** Pressemitteilung der Semperoper Dresden vom 22. März 2023  
+**Foto-Credits**: Theater St. Gallen & Semperoper Dresden

@@ -30,7 +30,7 @@ Auch das TanzNetzDresden kooperiert erneut mit dem wundervollen Wir gestalten Dr
 
 ## Hier geht’s zum Open Call:
 
-## [https://www.wir-gestalten-dresden.de/projekt/musikvideos/](https://www.wir-gestalten-dresden.de/projekt/musikvideos/)
+**[wir-gestalten-dresden.de](https://www.wir-gestalten-dresden.de/projekt/musikvideos/)**
 
 **Header-Grafik**: [Wir gestalten Dresden](https://www.wir-gestalten-dresden.de/)  
 **Foto**: 2023er Jury von »LAUT MUSIKVIDEOS GUCKEN« / Foto: [Crispin-Iven Mokry](https://crispinmokry.de/)

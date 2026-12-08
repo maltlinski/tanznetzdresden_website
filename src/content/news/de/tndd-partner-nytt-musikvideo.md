@@ -33,6 +33,6 @@ Aber jetzt erst einmal Klappe und Action für »Fieber« von futurebae & Schorl3
 
 Und wer sehen möchte, was das TanzNetzDresden noch alles in Sachen Nachhaltigkeit unternimmt, sollte einmal in diesen Beitrag reinschauen:
 
-[https://tanznetzdresden.de/tanznetzdresden-unterzeichnet-dresdens-nachhaltigkeitscharta/](/news/tanznetzdresden-unterzeichnet-dresdens-nachhaltigkeitscharta/)
+[TanzNetzDresden unterzeichnet Dresdens Nachhaltigkeitscharta](/news/tanznetzdresden-unterzeichnet-dresdens-nachhaltigkeitscharta/)
 
 Foto: Filmstill aus dem Musikvideo »Fieber« von futurebae & Schorl3; Quelle: YouTube

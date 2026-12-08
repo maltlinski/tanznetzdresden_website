@@ -34,7 +34,7 @@ Die Stimmung von »touching shame« fing erneut [Simon Garbe](https://www.simong
 - **After-Show**: Im direkten Anschluss an die Pop Up Veranstaltung wurde die Halle für einen gemeinsamen Austausch geöffnet. Ab 22 Uhr fand eine Party mit musikalischen Beiträgen vom Techno-Duo *[fllood](https://linktr.ee/fllood)*, bestehend aus Leon Damm und Ión Lopez Leal sowie der *DJane [Alphonsine Koh](https://linktr.ee/alphonsinekoh)* statt.
 
 Mehr zu POP UP gibt es unter folgendem Link:  
-[tanznetzdresden.de/pop-up](/#formate)
+[POP UP](/formate/#pop-up)
 
 Die Aktivitäten von TanzNetzDresden werden gefördert vom Fonds Darstellende Künste aus Mitteln der Beauftragten der Bundesregierung für Kultur und Medien im Rahmen von NEUSTART KULTUR, TANZPAKT in residence (2022–2024), den DACHVERBAND TANZ Deutschland, der Institutionellen Förderung der Landeshauptstadt Dresden, der Projektförderung der Kulturstiftung des Freistaates Sachsen und der Bürgerstiftung Dresden.
 

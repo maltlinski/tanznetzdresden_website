@@ -12,7 +12,7 @@
  * Bildunterschriften, Großansicht und die Bildnachweise am Ende des Beitrags (src/lib/news-artikel.ts).
  */
 import { Marked, type Tokens } from 'marked';
-import { bilderLesen, FORMAT_R, schritteLesen, type Bild, type Schritt } from './news-bloecke';
+import { bilderLesen, FORMAT_R, fotoStil, schritteLesen, type Bild, type Schritt } from './news-bloecke';
 import { escapeHtml as escape } from './news-format';
 import { SUPABASE_URL } from './supabase-config';
 import { texte } from './texte';
@@ -29,6 +29,7 @@ export interface MarkdownOptionen {
 }
 
 const pad = (n: number) => String(n).padStart(2, '0');
+
 
 /** Adresse eines Bildes aus einem Bilder-Abschnitt */
 export function newsBildUrl(datei: string, base = '/'): string {
@@ -60,10 +61,10 @@ export function renderMarkdown(src: string, base = '/', opt: MarkdownOptionen = 
   /** `r`: festes Format (Bildpaar, Bildstrecke), sonst setzt der Build bzw. die Seite das Format des Fotos */
   const foto = (x: Bild, k: string, cap: string, wer: string, sizes: string, r?: number) => {
     const url = escape(bildUrl(x.datei));
-    const pos = x.fokus ? ` style="object-position:${x.fokus}"` : '';
+    const pos = fotoStil(x);
     const name = x.alt.trim() ? '' : ` aria-label="${vergroessern}"`;
     const fest = r ? ` style="--r:${r.toFixed(4)}"` : '';
-    return `<a class="nb__item" href="${url}" data-lightbox data-bild="${escape(x.datei)}" data-k="${escape(k)}" data-cap="${escape(cap)}" data-credit="${escape(wer)}"${name}${fest}><img src="${url}" alt="${escape(x.alt)}" loading="lazy" decoding="async" sizes="${sizes}"${pos}></a>`;
+    return `<a class="nb__item${x.ganz ? ' nb__item--ganz' : ''}" href="${url}" data-lightbox data-bild="${escape(x.datei)}" data-k="${escape(k)}" data-cap="${escape(cap)}" data-credit="${escape(wer)}"${name}${fest}><img src="${url}" alt="${escape(x.alt)}" loading="lazy" decoding="async" sizes="${sizes}"${pos}></a>`;
   };
 
   function bilder(inhalt: string) {
@@ -134,8 +135,8 @@ export function renderMarkdown(src: string, base = '/', opt: MarkdownOptionen = 
       .map((x: Schritt, i) => {
         if (!x.datei) return '';
         const url = escape(bildUrl(x.datei));
-        const pos = x.fokus ? ` style="object-position:${x.fokus}"` : '';
-        return `<img class="ns__bild" src="${url}" alt="${escape(x.alt)}" loading="lazy" decoding="async" sizes="(min-width: 900px) 760px, 100vw" data-schritt-bild="${i}" data-k="${escape(nummer())}" data-credit="${escape(x.foto || b.foto)}"${pos}>`;
+        const pos = fotoStil(x);
+        return `<img class="ns__bild${x.ganz ? ' ns__bild--ganz' : ''}" src="${url}" alt="${escape(x.alt)}" loading="lazy" decoding="async" sizes="(min-width: 900px) 760px, 100vw" data-schritt-bild="${i}" data-k="${escape(nummer())}" data-credit="${escape(x.foto || b.foto)}"${pos}>`;
       })
       .join('');
     const teile = b.schritte

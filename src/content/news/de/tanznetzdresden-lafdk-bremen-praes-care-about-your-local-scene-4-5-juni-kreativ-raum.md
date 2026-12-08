@@ -35,7 +35,7 @@ Die beiden Termine sind kostenfrei. Eine Anmeldung ist nicht nötig.
 Die Termine finden in Kooperation mit der Projekt »Fensterblicke«, ein Projekt von Seraphine Detscher und Wiebke Bickhardt, statt. Im Rahmen des Projekts wird vom 1. Juni bis 5. Juli ein vielseitiges Angebot aus den Bereichen Tanz, Performance und Musik in der Kreativ.Raum.Börse präsentieren.
 
 Mehr hierzu findet ihr unter unserem Blog-Beitrag unter:  
-[tanznetzdresden.de/4roomscompany-bringt-tanz-performance-und-musik-in-die-dresdner-innenstadt-juni-kreativ-raum-boerse](/news/4roomscompany-bringt-tanz-performance-und-musik-in-die-dresdner-innenstadt-juni-kreativ/) sowie unter [wir-gestalten-dresden.de/fensterblicke](https://www.wir-gestalten-dresden.de/fensterblicke/)
+[4roomsCompany bringt Tanz, Performance und Musik in die Dresdner Innenstadt • 1. Juni bis 5. Juli • Kreativ.Raum.Börse](/news/4roomscompany-bringt-tanz-performance-und-musik-in-die-dresdner-innenstadt-juni-kreativ/) sowie unter [wir-gestalten-dresden.de/fensterblicke](https://www.wir-gestalten-dresden.de/fensterblicke/)
 
 »CARE ABOUT« ist ein Projekt von TanzNetzDresden in Kooperation mit tanz\_netzwerk\_Bremen (LAFDK Bremen) und wird gefördert von Fonds Darstellende Künste, Kulturstiftung des Freistaates Sachsen, Landeshauptstadt Dresden.
 

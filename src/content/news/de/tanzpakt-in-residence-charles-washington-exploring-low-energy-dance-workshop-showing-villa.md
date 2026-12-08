@@ -33,7 +33,7 @@ Die Teilnahmegebühr für den Workshop beträgt 25 Euro.
 **Ort**: [LOFFT – DAS THEATER](https://www.lofft.de/), Spinnereistraße 7/Halle 7, 04179 Leipzig
 
 Weitere Informationen gibt es unter folgendem Link:  
-[villawigman.de/residenz-charles-washington](https://villawigman.de/residenz-charles-washington/)
+[villawigman.de](https://villawigman.de/residenz-charles-washington/)
 
 ## Über Charles Washington
 

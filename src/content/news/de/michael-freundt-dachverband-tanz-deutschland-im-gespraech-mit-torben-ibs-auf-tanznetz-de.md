@@ -33,7 +33,7 @@ Der Bund steht da leider gar nicht im Dialog mit den Ländern. Auf Bundesebene h
 
 Mit der Petition setzen wir ein gemeinsames Zeichen für den Erhalt einer vielfältigen, lebendigen und solidarischen Kulturlandschaft in Dresden. Gemeinsam können wir den Druck erhöhen, Öffentlichkeit schaffen und deutlich machen, wie zentral Kultur für das Leben und die Zukunft unserer Stadt ist.«
 
-### Den vollständigen Beitrag gibt es unter folgendem Link zu lesen: [tanznetz.de/de/article/2025/michael-freundt-im-gespraech-ueber-die-herben-rueckschlaege-fuer-den-tanz](https://www.tanznetz.de/de/article/2025/michael-freundt-im-gespraech-ueber-die-herben-rueckschlaege-fuer-den-tanz-bei-der)
+Den vollständigen Beitrag gibt es unter folgendem Link zu lesen: [tanznetz.de](https://www.tanznetz.de/de/article/2025/michael-freundt-im-gespraech-ueber-die-herben-rueckschlaege-fuer-den-tanz-bei-der)
 
 ::: bilder
 text: Screenshot
@@ -46,16 +46,16 @@ bilder:
 
 Wir unterstützen ausdrücklich die vom [Netzwerk Kultur Dresden](https://netzwerk-kultur-dresden.de/) eingereichte und aktuell laufende Petition mit dem Slogan „[Dresden streicht, wovon es lebt](https://www.dresden.de/de/leben/gesellschaft/buergebeteiligung/epetition.php?extForwardUrl=https%3A//apps.dresden.de/ords/f%3Fp%3D1610%3A3%3A%3A%3ANO%3A%3AP3_P_ID%3A24766)„, um auf die Auswirkungen drohender Kürzungen aufmerksam zu machen und dem Stadtrat ein deutliches Signal zu senden: Dresden darf nicht an seiner Kultur sparen.
 
-### [+++ HIER GEHT ES ZUR PETITION +++](https://loom.ly/L005boA)
+**[+++ HIER GEHT ES ZUR PETITION +++](https://loom.ly/L005boA)**
 
-### Vielen Dank für euer Unterstützung und euer Engagement!
+**Vielen Dank für euer Unterstützung und euer Engagement!**
 
 Als Rückblick zu den Ereignissen in dieser Woche könnt ihr gern unseren Beitrag zu unserer Protestaktion vom 25. November 2025 unter folgendem Link nachlesen:  
-[tanznetzdresden.de/antreten-oder-abtanzen-tanznetzdresden-protestiert-gegen-die-drohende-streichung-der-institutionellen-foerdernung-25-11-2025-vor-dem-rathaus-dresden](/news/antreten-oder-abtanzen-tanznetzdresden-protestiert-gegen-die-drohende-streichung-der/)
+[Antreten oder Abtanzen?! • TanzNetzDresden protestiert gegen die drohende Streichung der institutionellen Fördernung • 25.11.2025 • vor dem Rathaus Dresden](/news/antreten-oder-abtanzen-tanznetzdresden-protestiert-gegen-die-drohende-streichung-der/)
 
 Weitere Informationen zur Petition gibt es außerdem auf der Website vom Netzwerk Kultur Dresden unter:  
-[netzwerk-kultur-dresden.de](https://netzwerk-kultur-dresden.de/) & [tanznetzdresden.de/e-petition-netzwerk-kultur-dresden-tanznetzdresden](/news/e-petition-netzwerk-kultur-dresden-tanznetzdresden/)
+[netzwerk-kultur-dresden.de](https://netzwerk-kultur-dresden.de/) & [Dresden streicht, wovon es lebt • TanzNetzDresden unterstützt die Petition von Netzwerk Kultur](/news/e-petition-netzwerk-kultur-dresden-tanznetzdresden/)
 
-### Weitere aktuelle Informationen findet ihr regelmäßig auf dem Instagram-Kanal des TanzNetzDresden unter: [instagram.com/tanznetzdresden](https://www.instagram.com/tanznetzdresden/)
+**Weitere aktuelle Informationen findet ihr regelmäßig auf dem Instagram-Kanal des TanzNetzDresden unter: [instagram.com/tanznetzdresden](https://www.instagram.com/tanznetzdresden/)**
 
 Titelbild: Eva Radünzel

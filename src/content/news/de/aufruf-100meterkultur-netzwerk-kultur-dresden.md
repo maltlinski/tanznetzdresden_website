@@ -13,7 +13,7 @@ Das TanzNetzDresden ist Mitglied des Netzwerk Kultur Dresden und unterstützt an
 
 Im September wird der neue Doppelhaushalt 2023/24 in den Dresdner Stadtrat eingebracht, im Dezember soll er von diesem beschlossen werden. Oberbürgermeister Dirk Hilbert hat dabei die Schwerpunkte festgelegt. Wichtige [Themenfelder](https://www.dresden.de/de/rathaus/aktuelles/pressemitteilungen/2022/07/pm_042.php) sind hierbei u. a. Investitionen in den Bildungsbereich, Ausbau der Sozialarbeit, Klimagerechtigkeit und die Digitalisierung der Verwaltung. Ein Themenbereich, welcher faktisch hinter allem steht, aber nicht genannt wurde, ist Kultur im Allgemeinen und die Freie Szene im Besonderen. Und dies trotz eines prognostizierten Anstiegs des städtischen Etats: „Noch nie waren im städtischen Haushalt so viele Mittel geplant, wie für die kommenden Jahre.“ (Dirk Hilbert, 13.07.2022) Diese Aussage kann und möchte das Netzwerk Kultur Dresden so nicht stehen lassen und hat daher die Aktion **[#100MeterKultur](https://www.dresden.de/de/leben/gesellschaft/buergebeteiligung/epetition.php?extForwardUrl=https%3A//apps.dresden.de/ords/f%3Fp%3D1610%3A3%3A%3A%3ANO%3A%3AP3_P_ID%3A16992)** ins Leben gerufen.
 
-## [Petition #100MeterKultur bis zum 13. Oktoeber 2022 mitzeichnen](https://www.dresden.de/de/leben/gesellschaft/buergebeteiligung/epetition.php?extForwardUrl=https%3A//apps.dresden.de/ords/f%3Fp%3D1610%3A3%3A%3A%3ANO%3A%3AP3_P_ID%3A16992)
+**[Petition #100MeterKultur bis zum 13. Oktoeber 2022 mitzeichnen](https://www.dresden.de/de/leben/gesellschaft/buergebeteiligung/epetition.php?extForwardUrl=https%3A//apps.dresden.de/ords/f%3Fp%3D1610%3A3%3A%3A%3ANO%3A%3AP3_P_ID%3A16992)**
 
 ## Grundsanierung der Freien Szene
 
@@ -42,11 +42,11 @@ Man kann einerseits bis zum 13. Oktober 2022 die Online-Petition unterzeichnen. 
 Darüber hinaus können Unterstützende Teil und Gesicht der Social Media-Kampagne des Netzwerk Kultur Dresden werden. Dazu einfach eine E-Mail ans Team schreiben. Entweder an [Maren Marzilger](mailto:%20dresden@saloon-network.org) und/oder [Anne Gaschütz](mailto:%20gaschuetz@filmfest-dresden.de).
 
 Informationen zum aktuellen Stand der Petition:  
-[https://netzwerk-kultur-dresden.de/fuer-eine-verantwortungsvolle-kulturpolitik](https://netzwerk-kultur-dresden.de/fuer-eine-verantwortungsvolle-kulturpolitik) (VÖ: 15.09.2022)
+[netzwerk-kultur-dresden.de](https://netzwerk-kultur-dresden.de/fuer-eine-verantwortungsvolle-kulturpolitik) (VÖ: 15.09.2022)
 
 Weitere Informationen zum Aufruf wie auch zum Netzwerk Kultur Dresden gibt es unter:  
 [https://netzwerk-kultur-dresden.de](https://netzwerk-kultur-dresden.de/)  
-[https://netzwerk-kultur-dresden.de/100meterkultur](https://netzwerk-kultur-dresden.de/100meterkultur)
+[netzwerk-kultur-dresden.de](https://netzwerk-kultur-dresden.de/100meterkultur)
 
-Quelle des Beitrags: [https://netzwerk-kultur-dresden.de/100meterkultur](https://netzwerk-kultur-dresden.de/100meterkultur)  
+Quelle des Beitrags: [netzwerk-kultur-dresden.de](https://netzwerk-kultur-dresden.de/100meterkultur)  
 Header-Grafik: [Netzwerk Kultur Dresden](https://netzwerk-kultur-dresden.de/)

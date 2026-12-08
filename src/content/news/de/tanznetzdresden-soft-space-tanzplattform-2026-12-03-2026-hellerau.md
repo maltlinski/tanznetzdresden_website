@@ -45,13 +45,13 @@ Weitere Informationen gibt es unter folgendem Link:
 
 Und wer entdecken möchte, wo sich das TanzNetzDresden bereits in der Vergangenheit mit dem Thema »Elternschaft & Tanz« beschäftigt hat, kann sehr gern folgende Beitrage anschauen:
 
-- [tanznetzdresden.de/tndd-und-die-ag-tanz-und-elternschaft-aus-berlin-laden-zum-info-zoom-6-maerz-2024-11-13-uhr](/news/tndd-und-die-ag-tanz-und-elternschaft-aus-berlin-laden-zum-info-zoom-6-maerz-2024-11-13/) (04.03.2024)
-- [tanznetzdresden.de/kreatives-sachsen-16-november-elternschaft-selbststaendigkeit-wilsdruffer-strasse (07.11.2023)](/news/kreatives-sachsen-16-november-elternschaft-selbststaendigkeit-wilsdruffer-strasse/)
-- [tanznetzdresden.de/elternschaft-tanz-beratung-austausch-daniela-lehmann-forschungsauftrag-wir-gestalten-dresden (29.08.2023)](/news/elternschaft-tanz-beratung-austausch-daniela-lehmann-forschungsauftrag-wir-gestalten/)
-- [tanznetzdresden.de/elternschaft-tanz-ein-film-von-simon-garbe-zur-kick-off-veranstaltung-vom-1-april-2023-2 (15.08.2023)](/news/elternschaft-tanz-ein-film-von-simon-garbe-zur-kick-off-veranstaltung-vom-1-april-2023-2/)
-- [tanznetzdresden.de/elternschaft-und-kunstbetrieb](/news/elternschaft-und-kunstbetrieb/) (25.05.2022)
-- [tanznetzdresden.de/elternschaft-und-tanz-kick-off-1-april-2023-tenza-schmiede](/news/elternschaft-und-tanz-kick-off-1-april-2023-tenza-schmiede/) (17.02.2023)
-- [tanznetzdresden.de/care-about-der-grosse-tanznetzdresden-rueckblick-2023-24](/news/care-about-der-grosse-tanznetzdresden-rueckblick-2023-24/) (23.10.2024)
+- [TNDD und die AG Tanz und Elternschaft aus Berlin laden zum Info-Zoom • 6. März 2024 • 11–13 Uhr](/news/tndd-und-die-ag-tanz-und-elternschaft-aus-berlin-laden-zum-info-zoom-6-maerz-2024-11-13/) (04.03.2024)
+- [Kreatives Sachsen lädt ein: »Elternschaft & Selbstständigkeit« • 16. November • Wilsdruffer Straße • Dresden (07.11.2023)](/news/kreatives-sachsen-16-november-elternschaft-selbststaendigkeit-wilsdruffer-strasse/)
+- [»Elternschaft & Tanz« • Beratung und Austausch mit Daniela Lehmann • Forschungsauftrag von Wir gestalten Dresden (29.08.2023)](/news/elternschaft-tanz-beratung-austausch-daniela-lehmann-forschungsauftrag-wir-gestalten/)
+- [»Elternschaft & Tanz« • ein Film von Simon Garbe zur Kick Off-Veranstaltung vom 1. April 2023 (15.08.2023)](/news/elternschaft-tanz-ein-film-von-simon-garbe-zur-kick-off-veranstaltung-vom-1-april-2023-2/)
+- [Elternschaft und Kunstbetrieb – Wege und Lösungen](/news/elternschaft-und-kunstbetrieb/) (25.05.2022)
+- [Elternschaft und Tanz • Kick Off am 1. April 2023 in der TENZA Schmiede](/news/elternschaft-und-tanz-kick-off-1-april-2023-tenza-schmiede/) (17.02.2023)
+- [»CARE ABOUT« • Der große TanzNetzDresden-Rückblick • 2023/24](/news/care-about-der-grosse-tanznetzdresden-rueckblick-2023-24/) (23.10.2024)
 
 ## Tanzplattform 2026
 
@@ -84,7 +84,7 @@ Die aktuelle Festivalbroschüre kann man sich [*hier*](https://www.tanzplattform
 
 Die Tickets für die Tanzplattform Deutschland 2026 kosten je nach Programm und Spielstätte zwischen 8 und 35 Euro und sind online unter [www.tanzplattform2026.de](http://www.tanzplattform2026.de/) erhältlich. Für die beiden Familienstücke gibt es Familientickets.
 
-### Weitere Informationen zum Programm der Tanzplattform 2026 folgen in regelmäßigen Beiträgen auf dem [Blog](/news/) des TanzNetzDresden.
+**Weitere Informationen zum Programm der Tanzplattform 2026 folgen in regelmäßigen Beiträgen auf dem [Blog](/news/) des TanzNetzDresden.**
 
 *Die Tanzplattform Deutschland 2026 wird gefördert durch den Beauftragten der Bundesregierung für Kultur und Medien, das Sächsische Staatsministerium für Wissenschaft, Kultur und Tourismus, die Ostdeutsche Sparkassenstiftung gemeinsam mit der Ostsächsischen Sparkasse Dresden, das NATIONALE PERFORMANCE NETZ, So geht sächsisch und Aktion Mensch mit dem Freundeskreis HELLERAU e.V.*
 

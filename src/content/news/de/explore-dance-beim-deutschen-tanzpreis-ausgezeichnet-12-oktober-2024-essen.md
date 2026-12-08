@@ -35,12 +35,12 @@ bilder:
     alt: ""
 :::
 
-Im Falle der Partnerstadt Dresden würdigt die sächsische Staatsministerin für Kultur und Tourismus Barbara Klepsch die Initiative explore dance mit folgenden Worten**:**
+Im Falle der Partnerstadt Dresden würdigt die sächsische Staatsministerin für Kultur und Tourismus Barbara Klepsch die Initiative explore dance mit folgenden Worten:
 
 > »explore dance holt Kinder und Jugendliche mit frischen Ideen und neuen Perspektiven abseits der großen sächsischen Bühnen ab und eröffnet ihnen die vielfältige Welt des Tanzes mit Themen, die sie bewegen. Das Programm ist zudem eine Entwicklungsmöglichkeit für sächsische Künstlerinnen und Künstler, eröffnet ihnen durch das Netzwerk auch den Weg über die Grenzen Sachsens hinaus, und bereichert das Angebot für die Zielgruppe der Kinder und Jugendlichen auf hohem künstlerischem Niveau.«
 
 Mehr zur Ehrung von explore dance beim Deutschen Tanzpreis 2024 gibt es unter folgendem Link:  
-[deutschertanzpreis.de/preistraegerinnen/preistraegerinnen-2024](https://www.deutschertanzpreis.de/preistraegerinnen/preistraegerinnen-2024#c395)
+[deutschertanzpreis.de](https://www.deutschertanzpreis.de/preistraegerinnen/preistraegerinnen-2024#c395)
 
 ::: bilder
 text: "Anna Till; Tänzerin, Choreografin und TanzNetzDresden-Vorständin; Quelle: www.annatill.de"
@@ -56,7 +56,7 @@ Im Rahmen von explore dance und gemeinsam mit Nora Otte, Konstanze Grotkopp und 
 Und auch von der [go plastic company](https://www.goplasticcompany.de/) sowie von [Caroline Beach](https://www.carolinebeach.com/) - beide aus Dresden – wird es bereits im November – einerseits mit dem Projekt »[Fight For Your Fairytale](https://www.goplasticcompany.de/fight-for-your-fairytale/)« andererseits mit der Produktion »Was geht, Erdling?« – die nächsten Premieren im Rahmen von explore dance in Dresden geben.
 
 Mehr Informationen gibt es unter den folgenden Links:  
-[goplasticcompany.de/fight-for-your-fairytale](https://www.goplasticcompany.de/fight-for-your-fairytale/)  
+[goplasticcompany.de](https://www.goplasticcompany.de/fight-for-your-fairytale/)  
 [annatill.de/schwanensee-in-sneakers](https://www.annatill.de/schwanensee-in-sneakers/)  
 [carolinebeach.com](https://www.carolinebeach.com/)
 
@@ -85,7 +85,7 @@ Mehr über den Deutschen Tanzpreis 2024 gibt es unter folgendem Link:
 [deutschertanzpreis.de](https://www.deutschertanzpreis.de/)
 
 Einen umfassenden Rückblick zur Preisverleihung findet ihr hier:  
-[https://explore-dance.de/news-presse/deutscher-tanzpreis-2024-2](https://explore-dance.de/news-presse/deutscher-tanzpreis-2024-2/)
+[explore-dance.de](https://explore-dance.de/news-presse/deutscher-tanzpreis-2024-2/)
 
 Fazit: Das TanzNetzDresden freut sich ebenfalls sehr über die Ehrung von explore dance, wünscht allen beteiligten Künstler:innen, Spielstätten und Kulturschaffenden nur das Beste und hofft, dass den motivierten Worten von Claudia Roth eine Entsprechung in der Förderung der Darstellenden Künste in den kommenden Jahren folgt.
 

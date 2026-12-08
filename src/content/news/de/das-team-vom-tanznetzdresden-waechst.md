@@ -40,7 +40,7 @@ Mit Thomas Natzschka haben wir ebenfalls jemanden mit jahrelanger Erfahrung im J
 
 > »Ich heiße Thomas Natzschka und bin ab Juni 2021 beim TanzNetzDresden für die PR-Betreuung der Aktivitäten des Vereins zuständig. Ich freue mich sehr auf die Arbeit mit dem Team und habe mir zum Ziel gesetzt, das hohe Maß an Motivation des Vereins ungefiltert und gebündelt in die Medienwelt zu tragen, um dort für Echo zu sorgen.«
 
-## Willkommen und Iris und Thomas! Wir freuen uns auf die kommende Zusammenarbeit mit euch beiden!
+**Willkommen und Iris und Thomas! Wir freuen uns auf die kommende Zusammenarbeit mit euch beiden!**
 
 **Thomas Natzschka** ist für Presseanfragen unter der Mail-Adresse [presse@tanznetzdresden.de](mailto:presse@tanznetzdresden.de) zu erreichen.
 

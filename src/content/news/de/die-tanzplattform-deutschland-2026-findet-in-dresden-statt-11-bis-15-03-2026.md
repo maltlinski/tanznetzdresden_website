@@ -13,7 +13,7 @@ teaser: Wir freuen uns sehr, dass die nächste Tanzplattform Deutschland im Jahr
 
 In diesem Zusammenhang weisen wir deutlich daraufhin, dass sich auch alle Künstler:innen, Gruppen und Companys der regionalen Tanz- und Performance-Szene bewerben können.
 
-## +++ Nutzt hier bitte den folgenden Link, den ihr [HIER](https://forms.office.com/Pages/ResponsePage.aspx?id=tkdM6lpGAEeviNs2ylctWfSXuCyQ6TRDgstJfmNQkPRUMkFVSVI0WjJTQjZTWUpNMlQwMzYxTUE5RC4u%20) findet. +++
+**+++ Nutzt hier bitte den folgenden Link, den ihr [HIER](https://forms.office.com/Pages/ResponsePage.aspx?id=tkdM6lpGAEeviNs2ylctWfSXuCyQ6TRDgstJfmNQkPRUMkFVSVI0WjJTQjZTWUpNMlQwMzYxTUE5RC4u%20) findet. +++**
 
 ## Jury der Tanzplattform Deutschland 2026
 
@@ -31,7 +31,7 @@ HELLERAU – Europäisches Zentrum der Künste hat als Veranstalter eine Stimme,
 - Christoph Bovermann (Künstlerische Projektleitung | EDN – European Dance Development Network, Berlin)
 
 Weitere Informationen zur Tanzplattform Deutschland 20026 findet ihr auf der Website von HELLERAU unter folgendem Link:  
-[hellerau.org/de/festival/tanzplattform2026](https://www.hellerau.org/de/festival/tanzplattform2026/)
+[hellerau.org](https://www.hellerau.org/de/festival/tanzplattform2026/)
 
 ## Tanzplattform Deutschland
 

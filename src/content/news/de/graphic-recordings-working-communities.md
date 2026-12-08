@@ -31,4 +31,4 @@ Die entstanden Graphic Recordings können nun unter den folgenden Links angescha
 
 [Video auf YouTube ansehen ↗](https://youtu.be/_oWm5iCGfw0)
 
-## Viel Spaß und nochmals vielen Dank an Henrike Terheyden, deren Website [www.kendike.de](https://www.kendike.de/) natürlich auch unbedingt auch besucht werden sollte.
+**Viel Spaß und nochmals vielen Dank an Henrike Terheyden, deren Website [www.kendike.de](https://www.kendike.de/) natürlich auch unbedingt auch besucht werden sollte.**

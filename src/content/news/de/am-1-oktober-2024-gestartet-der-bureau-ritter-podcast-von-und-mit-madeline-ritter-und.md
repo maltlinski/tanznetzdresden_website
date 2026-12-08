@@ -15,7 +15,7 @@ Doch wie kam Madeline Ritter auf die Idee, den Podcast zu gründen? Die Antwort 
 
 > »Tanz ist so vielfältig wie das Leben selbst. Madeline Ritter, Gründerin der gemeinnützigen Kulturorganisation Bureau Ritter, trifft jede Woche Expert:innen aus Politik, Tanz und Kulturförderung. Gemeinsam diskutieren sie über die Zukunft des Tanzes: Was brauchen Tanzschaffende, um optimal gefördert zu werden? Welche Strukturen sind notwendig, um Tanz in der Gesellschaft stärker zu verankern? Wie können Politiker:innen diese Entwicklung gezielt voranbringen? Warum ist Tanzförderung gerade jetzt so wichtig?«
 
-## Unter folgendem Link könnt ihr euch nun die ersten vier Folgen von „Tanz trifft Politik“ anhören: *[tanz-trifft-politik.podigee.io](https://tanz-trifft-politik.podigee.io/)*
+Unter folgendem Link könnt ihr euch nun die ersten vier Folgen von „Tanz trifft Politik“ anhören: *[tanz-trifft-politik.podigee.io](https://tanz-trifft-politik.podigee.io/)*
 
 Folgende Personen sind übrigens für die ersten Ausgaben eingeladen:
 

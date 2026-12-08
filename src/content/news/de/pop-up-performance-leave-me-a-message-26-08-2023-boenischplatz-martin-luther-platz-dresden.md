@@ -35,7 +35,7 @@ Seraphine Detscher von der 4roomsCompany: „Für das Prokekt „leave me a mess
 - **Datum**: 26. August 2023; 17:00 & 19:30 Uhr
 - **Ort**: Bönischplatz (17:00 Uhr) sowie am Martin-Luther-Platz vor dem Eingang der Martin Luther Kirche (19:30 Uhr)
 - **Eintritt**: der Eintritt ist frei
-- weitere Informationen gibt es unter [tanznetzdresden.de/pop-up](/#formate)
+- weitere Informationen gibt es unter [POP UP](/formate/#pop-up)
 
 ::: hinweis
 POP UP ist ein Projekt von TanzNetzDresden. Gefördert vom Amt für Kultur und Denkmalschutz und der Kulturstiftung des Freistaates Sachsen. Die Maßnahme wird mitfinanziert durch Steuermittel auf Grundlage des vom Sächsischen Landtag beschlossenen Haushalts.

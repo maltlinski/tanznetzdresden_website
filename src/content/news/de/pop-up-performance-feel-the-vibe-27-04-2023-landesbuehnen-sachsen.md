@@ -26,7 +26,7 @@ Bei »Feel the vibe« handelt es sich um eine immersive Performance, die das Pub
 - **Dauer**: 3 Stunden
 - **Ort**: [Landesbühnen Sachsen](https://www.landesbuehnen-sachsen.de/), Meißner Str. 152, 01445 Radebeul (Ort. Studiobühne)
 - **Eintritt**: 17 Euro / 14 Euro (erm.) / 8 Euro (Kinder & Schüler); [VVK-Link](https://indiv.themisweb.fr/0412/fChoixSeance.aspx?idstructure=0412&EventId=2213&request=QcE+w0WHSuDmIZcqVRb62t0chFZ2HaSGPSxCOYddG5GXY8qplXudvso7RayTIy3AYTJXQjwM4EI=&idsession=7178&yymm=20230427&title=Feel%20the%20Vibe)
-- weitere Informationen gibt es unter [tanznetzdresden.de/pop-up](/#formate)
+- weitere Informationen gibt es unter [POP UP](/formate/#pop-up)
 
 ::: hinweis
 POP UP ist ein Projekt von TanzNetzDresden. Gefördert vom Amt für Kultur und Denkmalschutz und der Kulturstiftung des Freistaates Sachsen. Die Maßnahme wird mitfinanziert durch Steuermittel auf Grundlage des vom Sächsischen Landtag beschlossenen Haushalts.

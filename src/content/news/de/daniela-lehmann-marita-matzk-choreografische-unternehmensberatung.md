@@ -25,7 +25,7 @@ Nach Aussage von Daniela und Marita ist das gemeinsame Angebot für Unternehmen 
 
 > Unser Projekt heißt [*Choreografische Unternehmensberatung*](http://tanzkoerpertraining.de/choreografische-unternehmensberatung). Ein paar Firmen sind interessiert und wir sind gerade dabei, über die Fördermöglichkeiten zu informieren. Tatsächlich ist es für einige ungewohnt, dass ein Coaching für ihre Mitarbeiter:innen gefördert wird. Aber viele finden das Angebot sehr interessant, weil sie ahnen, dass Menschen, die sich insgesamt wohl mit sich und ihren Kolleg:innen fühlen, einfach engagierter arbeiten. Also, wenn noch weitere Unternehmen an einer Bezuschussung durch Wir gestalten Dresden interessiert sind, dann können sie sich noch bis zum 19. Juni 2022 [**hier**](https://www.wir-gestalten-dresden.de/uhu/) bewerben oder [**direkt mit uns Kontakt aufnehmen**](http://tanzkoerpertraining.de/choreografische-unternehmensberatung), sodass wir die Anfrage an WGD weiterleiten und vorab informieren können. Die Kontaktdaten sowie der Link zu unserer Website stehen nochmals unter dem Beitrag.
 
-### Die konkrete Umsetzung der Aufträge von Daniela und Marita hängt von den Absprachen mit dem Auftraggebern ab. Infrage kommen wöchentliche Sessions in Kleingruppen, die sich über mehrere Monate strecken. Sofern Räume in der Firma zur Verfügung stehen kann aber auch vor Ort gearbeitet werden. Daniela führt die Vorgehensweise wie folgt weiter aus:
+Die konkrete Umsetzung der Aufträge von Daniela und Marita hängt von den Absprachen mit dem Auftraggebern ab. Infrage kommen wöchentliche Sessions in Kleingruppen, die sich über mehrere Monate strecken. Sofern Räume in der Firma zur Verfügung stehen kann aber auch vor Ort gearbeitet werden. Daniela führt die Vorgehensweise wie folgt weiter aus:
 
 > Wenn du bei uns Mäuschen spielen würdest, siehst du an einem Tag Menschen auf Bürostühlen oder Yogamatten, die dabei sind, ihre Rückenbeschwerden durch ganzheitliche Bewegung zu lindern. Am nächsten Tag reden sie in einem sicheren Raum über ihre Herausforderungen im Joballtag und wenden dann die persönlichen Erkenntnisse an.
 
@@ -45,12 +45,12 @@ Wir wünschen an dieser Stelle daher ganz viel Erfolg für das gemeinsame Projek
 
 **Alle Informationen sowie die Anmeldung für die choreografische Unternehmensberatung gibt es ab sofort unter folgender Website:**
 
-### [tanzkoerpertraining.de/choreografische-unternehmensberatung](http://tanzkoerpertraining.de/choreografische-unternehmensberatung)
+**[tanzkoerpertraining.de](http://tanzkoerpertraining.de/choreografische-unternehmensberatung)**
 
 Eine Vermittlung an [Wir gestalten Dresden](https://www.wir-gestalten-dresden.de/) bezüglich der Fördermöglichkeiten der Coachings kann über Daniela Lehmann und Marita Matzk ebenfalls erfolgen. Bitte hierfür die Kontaktmöglichkeiten auf der Website nutzen.
 
 Wer außerdem Informationen zum Förderprogramm „Unternehmen helfen Unternehmen“ sucht, der wird hier fündig:
 
-[https://www.wir-gestalten-dresden.de/uhu/](https://www.wir-gestalten-dresden.de/uhu/)
+[wir-gestalten-dresden.de](https://www.wir-gestalten-dresden.de/uhu/)
 
 Beitragsbild: Daniela Lehmann & Marita Matzk

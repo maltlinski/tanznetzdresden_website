@@ -10,7 +10,8 @@ import { h } from './dom';
 import { fokusFlaeche } from './medien';
 import { RAHMEN_NEWS_BLOECKE } from '../../../lib/bild-zuschnitt';
 import { newsBildUrl } from '../../../lib/markdown';
-import { FORMATE, GROESSEN, type Groesse, type Bild, type BilderBlock, type Block, type Breite, type Format, type Schritt, type SchritteBlock, type TextBlock } from '../../../lib/news-bloecke';
+import { richtext } from '../redaktion/richtext';
+import { FORMATE, FORMAT_NAME, GROESSEN, ZOOM_MAX, type Groesse, type Bild, type BilderBlock, type Block, type Breite, type Format, type Schritt, type SchritteBlock, type TextBlock } from '../../../lib/news-bloecke';
 
 export { h };
 
@@ -64,9 +65,11 @@ export interface AbschnittOptionen {
 export const TYP_LABEL: Record<Typ, string> = { text: 'Absatz', zwischentitel: 'Zwischentitel', zitat: 'Zitat', bilder: 'Bild', schritte: 'Bild & Text', hinweis: 'Hinweiskasten' };
 const ART_LABEL: Record<Art, string> = { text: 'Absatz', zwischentitel: 'Zwischentitel', zitat: 'Zitat', bild: 'Bild', paar: 'Bildpaar', strecke: 'Bildstrecke', schritte: 'Bild & Text', hinweis: 'Hinweiskasten' };
 const BREITE_LABEL: [Breite | 'neben', string][] = [['text', 'Textbreite'], ['weit', 'Weit'], ['randlos', 'Randlos'], ['neben', 'Neben dem Text']];
-const FORMAT_LABEL: Record<Format, string> = { original: 'Original (nicht zuschneiden)', quer: 'Querformat 3 : 2', hoch: 'Hochformat 3 : 4', quadrat: 'Quadrat' };
+const FORMAT_LABEL: Record<Format, string> = { ...FORMAT_NAME, original: 'Original (nicht zuschneiden)' };
 export const GROESSE_LABEL: Record<Groesse, string> = { klein: 'Klein', standard: 'Standard', gross: 'Groß', 'sehr-gross': 'Sehr groß' };
-const FORMAT_KURZ: Record<Format, string> = { original: 'Original', quer: 'Querformat', hoch: 'Hochformat', quadrat: 'Quadrat' };
+const FORMAT_KURZ: Record<Format, string> = FORMAT_NAME;
+/** Zoom als Text („1,4×“) */
+export const zoomText = (z = 1) => `${String(Math.round(z * 10) / 10).replace('.', ',')}×`;
 const WERKZEUGE = [
   { cmd: 'b', label: 'Fett', icon: 'B' },
   { cmd: 'i', label: 'Kursiv', icon: 'I' },
@@ -257,18 +260,40 @@ export function abschnittEditor(root: HTMLElement, opt: AbschnittOptionen) {
       const en = wachsend(h('textarea', { class: 'ab-ta ab-ta--en', rows: 2, value: b.en, lang: 'en', 'aria-label': `${label}: Englisch`, 'data-key': `${i}-en`, placeholder: 'Quote in English (optional)', oninput: setze('en') }) as HTMLTextAreaElement, 56);
       return [de, wer, englisch(b, [en], () => !!b.en.trim())];
     }
+    const platzhalter = b.platzhalter ?? (b.typ === 'hinweis' ? 'z. B. Förderhinweis: »…« wurde gefördert von …' : 'Text schreiben …');
     const ta = wachsend(h('textarea', {
-      id: neueId(), class: 'ab-ta', rows: 3, value: b.de, 'aria-label': label, 'data-key': `${i}-de`,
-      placeholder: b.platzhalter ?? (b.typ === 'hinweis' ? 'z. B. Förderhinweis: »…« wurde gefördert von …' : 'Text schreiben …'),
-      oninput: setze('de'),
+      id: neueId(), class: 'ab-ta', rows: 3, value: b.de, 'aria-label': label, 'data-key': `${i}-de`, placeholder: platzhalter, oninput: setze('de'),
     }) as HTMLTextAreaElement, b.typ === 'hinweis' ? 60 : 76);
     const taEn = wachsend(h('textarea', {
       class: 'ab-ta ab-ta--en', rows: 3, value: b.en, lang: 'en', 'aria-label': `${label}: Englisch`, 'data-key': `${i}-en`,
       placeholder: 'English version (optional). Leer = deutscher Text.', oninput: setze('en'),
     }) as HTMLTextAreaElement, 60);
-    const en = englisch(b, [werkzeuge(taEn, `${label} Englisch`, opt.linkWaehlen), taEn], () => !!b.en.trim());
+    const gr = b.typ === 'text' ? groesse() : null;
+    const text = textfeld(ta, label, platzhalter, gr);
+    const textEn = textfeld(taEn, `${label}: Englisch`, 'English version (optional). Leer = deutscher Text.', null);
+    const en = englisch(b, [textEn], () => !!b.en.trim());
     en.addEventListener('toggle', () => en.open && taEn.dispatchEvent(new Event('groesse')));
-    return [werkzeuge(ta, label, opt.linkWaehlen), ta, b.typ === 'text' ? groesse() : null, en];
+    return [text, en];
+  }
+
+  /**
+   * Text mit sichtbarer Formatierung (fett, kursiv, Liste, kleine Überschrift, Link) statt Markdown-Zeichen
+   * (src/scripts/intern/redaktion/richtext.ts). Gespeichert wird weiter Markdown im versteckten Textfeld. Kann der
+   * Editor einen Text nicht verlustfrei zeigen (z. B. Personenkarten), bleibt das Textfeld mit den Knöpfen.
+   * Die Schriftgröße (nur Absatz) steht rechts in der Leiste.
+   */
+  function textfeld(ta: HTMLTextAreaElement, label: string, platzhalter: string, extra: HTMLElement | null) {
+    const huelle = h('div', { class: 'ab-text' }, ta);
+    const rt = richtext(ta, { label, platzhalter, ueberschrift: 3, link: opt.linkWaehlen });
+    if (!rt) {
+      huelle.prepend(werkzeuge(ta, label, opt.linkWaehlen));
+      if (extra) huelle.append(extra);
+      return huelle;
+    }
+    // das versteckte Textfeld trägt nur noch den Text zum Speichern
+    ta.setAttribute('aria-label', `${label} (gespeicherter Text)`);
+    if (extra) rt.el.querySelector('.rt__tools')?.append(extra);
+    return huelle;
   }
 
   // ---------- Bilder ----------
@@ -293,6 +318,46 @@ export function abschnittEditor(root: HTMLElement, opt: AbschnittOptionen) {
     const [altId, alt] = eingabe(`${key}-alt`, x.alt, (v) => (x.alt = v), { maxLength: 300, placeholder: 'Was ist zu sehen?' });
     return feld(altId, 'Bildbeschreibung (optional)', alt, 'Hilft Menschen, die das Foto nicht sehen können. Gilt überall, wo das Foto steht.');
   }
+
+  /**
+   * Zoom und „ganzes Foto zeigen“ eines Fotos (wie „Fotos formatieren“ unter Website bearbeiten). `fest`: das Foto
+   * wird in ein Format zugeschnitten (sonst gibt es nichts „ganz“ zu zeigen). Ändert nur den Wert, die Vorschau zeigt es.
+   */
+  function anzeigeFelder(x: { zoom?: number; ganz?: boolean }, fest: boolean, name: string) {
+    const zId = neueId();
+    const wert = h('output', { for: zId, class: 'fb-anzeige__wert', text: zoomText(x.zoom) });
+    const regler = h('input', {
+      id: zId, type: 'range', min: '1', max: String(ZOOM_MAX), step: '0.05', value: String(x.zoom ?? 1), 'aria-valuetext': zoomText(x.zoom),
+      oninput: (e: Event) => {
+        const el = e.target as HTMLInputElement;
+        const z = Math.round(Number(el.value) * 100) / 100;
+        if (z > 1) x.zoom = z;
+        else delete x.zoom;
+        wert.textContent = zoomText(z);
+        el.setAttribute('aria-valuetext', zoomText(z));
+        geaendert();
+      },
+    }) as HTMLInputElement;
+    const ganz = fest
+      ? h('label', { class: 'i-check fb-anzeige__ganz' },
+          h('input', { type: 'checkbox', checked: !!x.ganz, 'aria-label': `${name}: ganzes Foto zeigen`, onchange: (e: Event) => {
+            if ((e.target as HTMLInputElement).checked) x.ganz = true;
+            else delete x.ganz;
+            geaendert();
+          } }),
+          h('span', { text: 'Ganzes Foto zeigen' }))
+      : null;
+    return h('div', { class: 'fb-anzeige' },
+      h('label', { for: zId, class: 'fb-anzeige__k', text: 'Zoom' }), regler, wert, ganz,
+      h('button', { type: 'button', class: 'md-leise', text: 'Zurücksetzen', 'aria-label': `${name}: Zoom und Ganz zeigen zurücksetzen`, disabled: !x.zoom && !x.ganz, onclick: () => {
+        delete x.zoom;
+        delete x.ganz;
+        zeichnen();
+        geaendert();
+      } }));
+  }
+  /** wird das Foto in diesem Block zugeschnitten? */
+  const zugeschnitten = (b: EBilder) => b.format !== 'original' || (b.bilder.length === 1 && b.darstellung === 'raster' && b.breite === 'randlos');
 
   /** Breite eines einzelnen Fotos: Textbreite, weit, randlos oder neben dem Text */
   function breite(b: EBilder) {
@@ -381,6 +446,7 @@ export function abschnittEditor(root: HTMLElement, opt: AbschnittOptionen) {
         bild,
         h('div', { class: 'fb-einzel__seite' },
           fotoAngaben(x, `${i}-0`),
+          anzeigeFelder(x, zugeschnitten(b), 'Foto'),
           unterschrift(b, i),
           h('div', { class: 'fb-knoepfe' },
             mediathek(false, 'Bild ändern'),
@@ -485,6 +551,7 @@ export function abschnittEditor(root: HTMLElement, opt: AbschnittOptionen) {
           h('p', { class: 'i-hint', text: 'Klick ins Foto setzt den Ausschnitt: Diese Stelle bleibt sichtbar, wenn das Foto zugeschnitten wird.' }),
           fotoAngaben(x, `${i}-${sel}`),
           feld(enId, 'Bildbeschreibung (Englisch)', en),
+          anzeigeFelder(x, zugeschnitten(b), `Foto ${sel + 1}`),
           h('div', { class: 'fb-knoepfe' },
             knopf('↻ Drehen', `Foto ${sel + 1} drehen`, () => void fotoDrehen(x), !!x.laedt || !imBucket(x.datei)),
             knopf('← Nach vorn', `Foto ${sel + 1} nach vorn`, () => fotoSchieben(b, sel, -1), sel === 0),
@@ -603,7 +670,8 @@ export function abschnittEditor(root: HTMLElement, opt: AbschnittOptionen) {
         h('span', { class: 'fm-kachel__nr', text: String(j + 1).padStart(2, '0'), 'aria-hidden': 'true' }),
         h('button', { type: 'button', class: 'fm-kachel__weg', text: '×', 'aria-label': `Foto ${j + 1} entfernen`, onclick: () => fotoEntfernen(b, j) })),
       h('label', { class: 'visually-hidden', for: altId, text: `Foto ${j + 1}: Bildbeschreibung` }), alt,
-      h('label', { class: 'visually-hidden', for: capId, text: `Foto ${j + 1}: Bildunterschrift` }), cap);
+      h('label', { class: 'visually-hidden', for: capId, text: `Foto ${j + 1}: Bildunterschrift` }), cap,
+      x.datei && !x.laedt ? anzeigeFelder(x, zugeschnitten(b), `Foto ${j + 1}`) : null);
     // Reihenfolge per Ziehen
     karte.addEventListener('dragstart', (e) => {
       gezogen = { art: 'bild', b, j };
@@ -787,7 +855,8 @@ export function abschnittEditor(root: HTMLElement, opt: AbschnittOptionen) {
           h('label', { class: 'visually-hidden', for: tId, text: `Schritt ${j + 1}: Titel` }), titel,
           text,
           st.datei ? h('label', { class: 'visually-hidden', for: aId, text: `Schritt ${j + 1}: Bildbeschreibung` }) : null,
-          st.datei ? alt : null)));
+          st.datei ? alt : null,
+          st.datei && !st.laedt ? anzeigeFelder(st, true, `Schritt ${j + 1}`) : null)));
     });
     const enFelder: HTMLElement[] = [];
     {
@@ -887,7 +956,8 @@ export function abschnittEditor(root: HTMLElement, opt: AbschnittOptionen) {
     const karte = root.querySelectorAll<HTMLElement>('.ab-block')[i];
     if (!karte) return;
     karte.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    (karte.querySelector<HTMLElement>('.ab-ta:not(.ab-ta--en), .ab-zt:not(.ab-zt--en), .ab-zitat, .fb input[data-key], .fb button, .fs input[data-key]') ?? karte).focus({ preventScroll: true });
+    const ziel = karte.querySelector<HTMLElement>(':scope > .ab-text .rt__eingabe, :scope > .ab-text .ab-ta:not([hidden]), .ab-zt:not(.ab-zt--en), .ab-zitat, .fb input[data-key], .fb button, .fs input[data-key]');
+    (ziel ?? karte).focus({ preventScroll: true });
     karte.classList.remove('is-markiert');
     void karte.offsetWidth;
     karte.classList.add('is-markiert');
@@ -920,7 +990,7 @@ export function abschnittEditor(root: HTMLElement, opt: AbschnittOptionen) {
     bloecke(): Block[] {
       return bloecke.map(({ platzhalter: _p, ...b }) =>
         b.typ === 'bilder'
-          ? { ...b, bilder: b.bilder.filter((x) => x.datei && !x.laedt).map(({ datei, alt, alt_en, fokus, text, text_en }) => ({ datei, alt, alt_en, fokus, text, text_en })) }
+          ? { ...b, bilder: b.bilder.filter((x) => x.datei && !x.laedt).map(({ datei, alt, alt_en, fokus, zoom, ganz, text, text_en }) => ({ datei, alt, alt_en, fokus, zoom, ganz, text, text_en })) }
           : b.typ === 'schritte'
             ? { ...b, schritte: b.schritte.map(({ lokal: _l, laedt, ...x }) => ({ ...x, datei: laedt ? '' : x.datei })) }
             : { ...b },
@@ -937,6 +1007,7 @@ export function abschnittEditor(root: HTMLElement, opt: AbschnittOptionen) {
       if (el) {
         el.value = wert;
         el.dispatchEvent(new Event('groesse'));
+        el.dispatchEvent(new Event('rt-neu'));
       }
       geaendert();
     },
@@ -962,6 +1033,23 @@ export function abschnittEditor(root: HTMLElement, opt: AbschnittOptionen) {
       const b = bloecke[i];
       if (b?.typ !== 'bilder') return;
       b.format = f;
+      zeichnen();
+      geaendert();
+    },
+    /** Direkt bearbeiten: Ausschnitt, Zoom oder „ganz zeigen“ eines Fotos (j = Foto bzw. Schritt) */
+    fotoSetzen(i: number, j: number, w: { fokus?: string; zoom?: number; ganz?: boolean }) {
+      const b = bloecke[i];
+      const x = b?.typ === 'bilder' ? b.bilder[j] : b?.typ === 'schritte' ? b.schritte[j] : undefined;
+      if (!x) return;
+      if (w.fokus !== undefined) x.fokus = w.fokus === '50% 50%' ? undefined : w.fokus;
+      if (w.zoom !== undefined) {
+        if (w.zoom > 1) x.zoom = Math.round(Math.min(ZOOM_MAX, w.zoom) * 100) / 100;
+        else delete x.zoom;
+      }
+      if (w.ganz !== undefined) {
+        if (w.ganz) x.ganz = true;
+        else delete x.ganz;
+      }
       zeichnen();
       geaendert();
     },
@@ -998,6 +1086,7 @@ export function abschnittEditor(root: HTMLElement, opt: AbschnittOptionen) {
         // wie beim Anlegen: ein Foto Textbreite im Original, Galerie im Querformat, Bildpaar/-strecke im Original
         const galerie = b.darstellung === 'raster' && b.bilder.length > 1;
         Object.assign(b, { darstellung: b.darstellung === 'neben' ? 'raster' : b.darstellung, breite: 'text', format: galerie ? 'quer' : 'original' });
+        b.bilder.forEach((x) => (delete x.zoom, delete x.ganz));
       }
       else return;
       zeichnen();

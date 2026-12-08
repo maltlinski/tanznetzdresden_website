@@ -52,6 +52,6 @@ Hier geht es zur Ausschreibung:
 [PDF zum Download](https://euro-scene.de/wp-content/uploads/2022/09/Ausschreibung-Profitrainings-Workshops_euro-scene_Leipzig_4fT-2.pdf)
 
 Weitere Informationen gibt es unter:  
-[www.4fuertanz.de](http://www.4fuertanz.de/) & [https://euro-scene.de/2022/09/28/stipendium-profitraing-workshops](http://www.4fuertanz.de/)
+[www.4fuertanz.de](http://www.4fuertanz.de/) & [euro-scene.de](http://www.4fuertanz.de/)
 
 Headerfoto: euro-scene Leipzig

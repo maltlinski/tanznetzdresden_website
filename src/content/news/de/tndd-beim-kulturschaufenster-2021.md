@@ -52,5 +52,5 @@ Eintritt frei, kostenfreies WLAN, Parkmöglichkeiten vor Ort, Besuch unter Beach
 
 Eintritt frei
 
-**Kontakt und Informationen:Web:** [www.wir-gestalten-dresden.de/kulturschaufenster](https://www.wir-gestalten-dresden.de/kulturschaufenster/) [|](https://www.wir-gestalten-dresden.de/kulturschaufenster/) [fb.me/wirgestaltendresden](http://fb.me/wirgestaltendresden) [|](https://www.wir-gestalten-dresden.de/kulturschaufenster/) [twitter.com/wirgestaltendd](http://twitter.com/wirgestaltendd) [|](https://www.wir-gestalten-dresden.de/kulturschaufenster/) [instagram.com/wirgestaltendresden](http://instagram.com/wirgestaltendresden)  
+**Kontakt und Informationen:Web:** [wir-gestalten-dresden.de](https://www.wir-gestalten-dresden.de/kulturschaufenster/) [|](https://www.wir-gestalten-dresden.de/kulturschaufenster/) [fb.me/wirgestaltendresden](http://fb.me/wirgestaltendresden) [|](https://www.wir-gestalten-dresden.de/kulturschaufenster/) [twitter.com/wirgestaltendd](http://twitter.com/wirgestaltendd) [|](https://www.wir-gestalten-dresden.de/kulturschaufenster/) [instagram.com/wirgestaltendresden](http://instagram.com/wirgestaltendresden)  
 **E-Mail:** [kulturschaufenster@wir-gestalten-dresden.de](mailto:kulturschaufenster@wir-gestalten-dresden.de)

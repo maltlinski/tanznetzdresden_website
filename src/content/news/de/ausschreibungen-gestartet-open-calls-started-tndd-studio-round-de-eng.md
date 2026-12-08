@@ -40,14 +40,14 @@ Das Event wird dokumentiert und danach den Beteiligten zur Verfügung gestellt. 
 - **7\. Dezember 2024**, [Südufer](https://suedufer-freiburg.de/), Freiburg
 - **13\. Dezember 2024**, [Z-Zentrum für Proben und Forschung](https://kultur-frankfurt.de/portal/de/Buehne/Proberaeume/1920/2456/0/0/4.aspx), Frankfurt am Main
 
-## +++ Die Deadline für die Einreichungen (ACHTUNG: für alle drei Editionen) ist der 3. September 2024 um 23:59 Uhr. I Nachtrag, 03.09.2024: Die Ausschreibung wurde bis zum 10.09.2024 verlängert +++
++++ Die Deadline für die Einreichungen (ACHTUNG: für alle drei Editionen) ist der 3. September 2024 um 23:59 Uhr. I Nachtrag, 03.09.2024: Die Ausschreibung wurde bis zum 10.09.2024 verlängert +++
 
 Die Ausschreibungen in deutscher und englischer Sprache findet ihr unter den beiden folgenden Links:  
-[https://tanzhausfrm.limequery.com/385836?lang=en](https://tanzhausfrm.limequery.com/385836?lang=en)  
-[https://tanzhausfrm.limequery.com/385836?lang=de](https://tanzhausfrm.limequery.com/385836?lang=de)
+[tanzhausfrm.limequery.com](https://tanzhausfrm.limequery.com/385836?lang=en)  
+[tanzhausfrm.limequery.com](https://tanzhausfrm.limequery.com/385836?lang=de)
 
 Weitere Informationen gibt es unter:  
-[https://www.idtanzhausfrm.de/de/news/open-calls](https://www.idtanzhausfrm.de/de/news/open-calls)
+[idtanzhausfrm.de](https://www.idtanzhausfrm.de/de/news/open-calls)
 
 Mehr über TNDD studio round gibt es [**hier**](/#formate).
 
@@ -81,14 +81,14 @@ The event will be documented and made available to the participants afterward. A
 - **December 7, 2024 –** [Südufer](https://suedufer-freiburg.de/), Freiburg
 - **Dezember 13, 2024 –** [Z-Zentrum für Proben und Forschung](https://kultur-frankfurt.de/portal/de/Buehne/Proberaeume/1920/2456/0/0/4.aspx), Frankfurt am Main
 
-## +++ The deadline for submissions for all of the three upcoming editions von studio round is September 3rd, 2024, 11:59 p.m. I (Update, 03.09.2024: The open call has been extended until September 10, 2024). +++
++++ The deadline for submissions for all of the three upcoming editions von studio round is September 3rd, 2024, 11:59 p.m. I (Update, 03.09.2024: The open call has been extended until September 10, 2024). +++
 
 You can find the forms for the submissions in German and English under the following two links:  
-[https://tanzhausfrm.limequery.com/385836?lang=en](https://tanzhausfrm.limequery.com/385836?lang=en)  
-[https://tanzhausfrm.limequery.com/385836?lang=de](https://tanzhausfrm.limequery.com/385836?lang=de)
+[tanzhausfrm.limequery.com](https://tanzhausfrm.limequery.com/385836?lang=en)  
+[tanzhausfrm.limequery.com](https://tanzhausfrm.limequery.com/385836?lang=de)
 
 More information is available under:  
-[https://www.idtanzhausfrm.de/en/news/open-calls/](https://www.idtanzhausfrm.de/en/news/open-calls/)
+[idtanzhausfrm.de](https://www.idtanzhausfrm.de/en/news/open-calls/)
 
 [**Here**](/#formate) you find more about TNDD studio round.
 

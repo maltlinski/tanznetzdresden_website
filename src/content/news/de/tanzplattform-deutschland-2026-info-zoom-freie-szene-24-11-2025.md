@@ -32,6 +32,6 @@ Bitte meldet Euch bei Interesse bis 22.11. unter dieser Email-Adresse an: [konta
 
 Unabhängig von der Anmeldung gibt es hier den Zoom-Link für die Teilnahme:
 
-## [*+++ Zoom-Link zur Veranstaltung +++*](https://us06web.zoom.us/j/81483505923?pwd=IS5NebP7dzc1kPfVEjmpgGv8gQhbgm.1)
+[*+++ Zoom-Link zur Veranstaltung +++*](https://us06web.zoom.us/j/81483505923?pwd=IS5NebP7dzc1kPfVEjmpgGv8gQhbgm.1)
 
 Header-Foto: HELLERAU – Europäisches Zentrum der Künste Dresden (Credit: Anja Schneider)

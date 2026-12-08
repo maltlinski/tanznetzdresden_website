@@ -16,7 +16,7 @@ Up to six four-week solo residencies will be awarded as research formats at Saxo
 More informationen is available here:  
 [villawigman.de/en/residencies](https://villawigman.de/en/residencies/)
 
-## [+++ CLICK HERE FOT THE OPEN CALL +++](https://villawigman.de/wp-content/uploads/2025/12/Ausschreibung-residence-plus_engl.pdf)
+**[+++ CLICK HERE FOT THE OPEN CALL +++](https://villawigman.de/wp-content/uploads/2025/12/Ausschreibung-residence-plus_engl.pdf)**
 
 ### residence plus framework conditions:
 
@@ -62,9 +62,9 @@ Exposé – in German or English PDF (max. 2 A4 pages) or audio or video file (m
 - Listing of several possible periods of residence within the overall period from January 1 to October 31, 2026
 - **The following are not eligible for funding: rehearsals for new productions, revivals and project submissions**
 
-## [+++ CLICK HERE FOT THE OPEN CALL +++](https://villawigman.de/wp-content/uploads/2025/12/Ausschreibung-residence-plus_engl.pdf)
+**[+++ CLICK HERE FOT THE OPEN CALL +++](https://villawigman.de/wp-content/uploads/2025/12/Ausschreibung-residence-plus_engl.pdf)**
 
-### Application deadline: December 22, 2025 (1 p.m.) Submissions and questions by email: [residence@villawigman.de](mailto:residence@villawigman.de) Subject line: “residence plus”
+**Application deadline: December 22, 2025 (1 p.m.) Submissions and questions by email: [residence@villawigman.de](mailto:residence@villawigman.de) Subject line: “residence plus”**
 
 Please send questions to [residence@villawigman.de](mailto:residence@villawigman.de).
 

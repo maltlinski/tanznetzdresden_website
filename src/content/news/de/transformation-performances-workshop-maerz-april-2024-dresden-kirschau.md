@@ -62,7 +62,7 @@ bilder:
 **Ort**: [Galerie Flox](https://www.tanzart-kirschau.de/), Friesestr. 31, 02681 Schirgiswalde-Kirschau  
 **Tickets**: 15 Euro (ermäßigt 12 Euro); zu bestellen via Mail unter [tickets@tanzart-kirschau.de](mailto:tickets@tanzart-kirschau.de)
 
-### +++ Generelle Information zur Anreise nach Kirschau: Von Dresden nach Wilthen kann man bequem mit der Trilex-Bahn anreisen. Hierbei besteht keine Streikgefahr, da diese nicht zur Deutschen Bahn gehört. Von Wilthen wird es einen Shuttle-Service nach Kirschau geben. +++
++++ Generelle Information zur Anreise nach Kirschau: Von Dresden nach Wilthen kann man bequem mit der Trilex-Bahn anreisen. Hierbei besteht keine Streikgefahr, da diese nicht zur Deutschen Bahn gehört. Von Wilthen wird es einen Shuttle-Service nach Kirschau geben. +++
 
 **Weitere Informationen zu allen Terminen sowie zum Jubiläum von TanzART Kirschau gibt es unter:**  
 [tanzart-kirschau.de](https://www.tanzart-kirschau.de/)

@@ -39,8 +39,8 @@ Das Feiern als kulturelle Praxis ist aufgrund pandemiebedingter Einschränkungen
 
 CLUB UNIQUE ist eine Ode an den Moment, an der Gäste und Gastgeber gleichermaßen beteiligt sind. Weiß man vorher, wie wild die Party wird? Meist nicht. Es heißt aber, sie wird so bunt wie ihre Gäste.
 
-**Konzept und Kuration:  
-**Dagmar Ottmann, Kevin Albancando Tuntaquimba, Loreto Valenzuela u. Miriam Cheema, in Zusammenarbeit mit dem Tanznetz-Team
+**Konzept und Kuration:**  
+Dagmar Ottmann, Kevin Albancando Tuntaquimba, Loreto Valenzuela u. Miriam Cheema, in Zusammenarbeit mit dem Tanznetz-Team
 
 **Lichtdesign:**  
 Natalie Stark
@@ -48,8 +48,8 @@ Natalie Stark
 **Performances**:  
 Emi Miyoshi, Ewelina Kotwa, Fiona Combosch, Janik Seib, Karolin Stächele, Kevin Albancando Tuntaquimba, Laura Heinecke, Mike Planz, Miriam Cheema, Zina Vaessen u. a.
 
-**DJs:  
-**[Sui](https://soundcloud.com/sui_so) (Weimar) & [Moses Joses](https://soundcloud.com/mosesjoses) (Offenbach/M.)
+**DJs:**  
+[Sui](https://soundcloud.com/sui_so) (Weimar) & [Moses Joses](https://soundcloud.com/mosesjoses) (Offenbach/M.)
 
 Gefördert von TANZPAKT Stadt-Land-Bund aus Mitteln der Beauftragten der Bundesregierung für Kultur und Medien, des Ministeriums für Wissenschaft, Forschung und Kunst Baden-Württemberg und der Stadt Freiburg. CLUB UNIQUE wir unterstützt durch das TanzNetzDresden.
 
@@ -75,7 +75,7 @@ Neben dem Tanznetz Freiburg sind bei **POP UP exchange** außerdem mit dabei:
 [**IG Tanz Essen**](https://www.igtanzessen.com/)
 
 Mehr über **POP UP exchange** gibt es unter  
-[tanznetzdresden.de/pop-up-exchange](/#formate)
+[POP UP](/formate/#pop-up)
 
 **POP UP exchange** ist ein Projekt des TanzNetzDresden im Rahmen der Maßnahme TanzNetzDresden All aRound, gefördert vom Fonds Darstellende Künste aus Mitteln der Beauftragten der Bundesregierung für Kultur und Medien im Rahmen von NEUSTART KULTUR.
 

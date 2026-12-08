@@ -17,7 +17,7 @@ Der Geschäftsführer des Deutschen Kulturrates, Olaf Zimmermann, sagte hierzu:
 
 > Der Bund wird in der Zukunft die Leistungen von freiberuflich arbeitenden Künstlerinnen und Künstler besser honorieren. Das ist ein sehr wichtiges Signal, denn bislang liegt ihr Durchschnittseinkommen unter 20.000 Euro brutto im Jahr. Die Zeiten, in der die schwierige wirtschaftlichen Lage der selbstständigen Kulturschaffenden nur bedauert wurde, geht glücklicherweise zu Ende. Jetzt werden tatsächlich Verbesserungen auf den Weg gebracht. Die Basishonorare oder Honoraruntergrenzen für freiberuflich arbeitende Künstlerinnen und Künstler sind ein besonders wichtiger Baustein zur Verbesserung der wirtschaftlichen Lage von Künstlerinnen und Künstlern. Wir freuen uns, dass Kulturstaatsministerin Claudia Roth für die vom Bund geförderten Kultureinrichtungen die Einführung von Basishonoraren im kommenden Jahr zugesagt hat.
 
-(Quelle: [kulturrat.de/presse/pressemitteilung/bund-will-kuenstlerinnen-und-kuenstler-besser-vergueten](https://www.kulturrat.de/presse/pressemitteilung/bund-will-kuenstlerinnen-und-kuenstler-besser-vergueten/))
+(Quelle: [kulturrat.de](https://www.kulturrat.de/presse/pressemitteilung/bund-will-kuenstlerinnen-und-kuenstler-besser-vergueten/))
 
 ## BFDK-Studie unterstreicht Dringlichkeit
 
@@ -28,10 +28,10 @@ Die Studie, die der BFDK zusammen mit dem Institut für interdisziplinäre Arbei
 Keine Überraschung, aber dennoch eine wichtige Erkenntnis, die nun auf einem wissenschaftlich erarbeiteten Fundament steht und in Kombination mit der eingangs beschriebenen Ankündigung durch Kulturstaatsministerin Claudia Roth offenbar auch Wirkung zeigt.
 
 Die vollständige Studie des BFDK ist unter folgendem Link einsehbar:  
-[darstellende-kuenste.de/sites/default/files/2022-06/220204\_TD2\_Das\_Schlechteste\_aus\_zwei\_Welten\_Systemcheck.pdf](https://darstellende-kuenste.de/sites/default/files/2022-06/220204_TD2_Das_Schlechteste_aus_zwei_Welten_Systemcheck.pdf)
+[darstellende-kuenste.de](https://darstellende-kuenste.de/sites/default/files/2022-06/220204_TD2_Das_Schlechteste_aus_zwei_Welten_Systemcheck.pdf)
 
 Eine gute Zusammenfassung der Studie hat Torben Ibs für tanznetz.de unter folgendem Link geschrieben:  
-[tanznetz.de/de/article/2023/das-schlechteste-zweier-welten](https://www.tanznetz.de/de/article/2023/das-schlechteste-zweier-welten)
+[tanznetz.de](https://www.tanznetz.de/de/article/2023/das-schlechteste-zweier-welten)
 
 weitere relevante Studien des Deutschen Kulturrates zu diesem Thema gibt es unter folgendem Link:  
 [kulturrat.de/publikationen/studien](https://www.kulturrat.de/publikationen/studien/)

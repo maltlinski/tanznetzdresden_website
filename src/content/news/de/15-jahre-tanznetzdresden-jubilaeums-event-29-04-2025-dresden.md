@@ -27,7 +27,7 @@ Ganz konkret möchten wir euch am 29. April 2025 in der Zeit ab 15:30 bis in die
 
 - \> 15:30 Uhr – **Get Together & Reden** von **Heiki Ikkola (Societaetstheater), André Schallenberg (HELLERAU), Josefine Wosahlo (villa/wigman – Raum für Darstellende Künste), Drinks & Performance**, Ort: Garten des [Societaetstheater](https://www.societaetstheater.de/)
 - im Anschluss: **DANCE TOGETHER** auf dem Jorge Gomondai-Platz; **Performance** auf dem Albertplatz; **DANCE TOGETHER & Performance** auf dem Scheunevorplatz; **Performance** in der Kunsthofpassage
-- \> 18:15 Uhr – **Performance, DANCE TOGETHER & Facing The Dance** (in Kooperation mit Studio56) mit qrauer** (DJ Set)** auf dem Alaunplatz (Ende gegen 20 Uhr)
+- \> 18:15 Uhr – **Performance, DANCE TOGETHER & Facing The Dance** (in Kooperation mit Studio56) mit **qrauer** (DJ Set) auf dem Alaunplatz (Ende gegen 20 Uhr)
 
 Für die kurzen Performances sind Künstler:innen des TNDD Netzwerks und unsere Partner verantwortlich. Wir freuen uns hierbei besonders über die Performances von Valerie Bobke, Sara Koulchova, Daniela Lehmann, Diana Gill. Darüber hinaus begrüßen wir im Rahmen der Initiative Tanzallianzen (mehr Informationen weiter unten) auch Gäst:innen der [Tanzinitiative Brandenburg](https://www.tanz-in-brandenburg.de/). Namentlich wird Laura Gary von der Tanzinitiative Brandenburg eine Performance im Rahmen unserer Veranstaltung präsentieren, worüber wir uns ebenfalls sehr freuen.
 

@@ -5,7 +5,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readdirSync } from 'node:fs';
-import { abschnitte, medienAnwenden, zuMarkdown } from '../src/lib/news-bloecke';
+import { abschnitte, fotoStil, medienAnwenden, zuMarkdown } from '../src/lib/news-bloecke';
 import { supabase } from '../src/settings/supabase';
 import { redaktion, FOTOS } from './redaktion-mock';
 
@@ -41,7 +41,7 @@ test('Beitrag mit Zwischentitel, Galerie, Zitat und Baustein veröffentlichen', 
   expect(m.hochgeladen).toHaveLength(3);
   await expect(typen(page).nth(2)).toHaveText('Galerie · 3 Fotos');
   await expect(detail(page)).toHaveCount(0);
-  await expect(page.locator('.fb-mehr summary')).toContainText('Querformat · 3 pro Reihe');
+  await expect(page.locator('.fb-mehr summary')).toContainText('Quer 3 : 2 · 3 pro Reihe');
 
   // Bildbeschreibung ist freiwillig – hier für zwei Fotos
   for (const [i, alt] of [[0, 'Tänzerin in Blau'], [2, 'Duo in Rot']] as const) {
@@ -64,7 +64,7 @@ test('Beitrag mit Zwischentitel, Galerie, Zitat und Baustein veröffentlichen', 
   await page.getByLabel('Zitat, Block 4', { exact: true }).fill('Wir wollen sehen, woran andere gerade arbeiten.');
   await page.getByLabel('Zitat, Block 4: Wer sagt das?').fill('Alina Lucifero · Projektleitung');
   await page.locator('.ab-ende').getByRole('button', { name: 'Förderhinweis TANZPAKT in residence' }).click();
-  await expect(page.getByLabel('Hinweiskasten, Block 5', { exact: true })).toHaveValue(/TANZPAKT Stadt-Land-Bund/);
+  await expect(page.getByLabel('Hinweiskasten, Block 5', { exact: true })).toContainText('TANZPAKT Stadt-Land-Bund');
 
   await panelOeffnen(page);
   await expect(panel(page).getByRole('heading', { level: 2 })).toHaveText('3 Jahre TANZPAKT in residence • Resümee und Rückschau');
@@ -165,7 +165,7 @@ test('Vorhandener Beitrag: Blöcke mit Englisch, unverändert veröffentlicht bl
   await expect(page.locator('[data-vorlagen]')).toBeHidden();
   await expect(page.locator('[data-sicher]')).toContainText('Gespeichert');
   await page.locator('.ab-block').first().locator('.ab-en summary').click();
-  await expect(page.getByLabel('Absatz, Block 1: Englisch')).toHaveValue('Introduction.');
+  await expect(page.locator('[data-key="0-en"]')).toHaveValue('Introduction.');
   await expect(page.getByLabel('Zitat, Block 3: Wer sagt das?')).toHaveValue('Rika · KEEP UP');
   await page.getByRole('button', { name: /^Foto 2 bearbeiten/ }).click();
   await expect(detail(page).getByLabel('Bildbeschreibung (Englisch)')).toHaveValue('Tour');
@@ -212,15 +212,62 @@ test('Blöcke verschieben (auch ziehen), einfügen und löschen', async ({ page,
 test('Link einfügen: Person aus dem Netzwerk suchen', async ({ page }) => {
   await redaktion(page);
   await page.goto('/intern/news/bearbeiten/');
-  const ta = page.getByLabel('Absatz, Block 1', { exact: true });
-  await ta.fill('Mit Rika im Studio.');
-  await ta.evaluate((el: HTMLTextAreaElement) => el.setSelectionRange(4, 8));
+  const text = page.getByLabel('Absatz, Block 1', { exact: true });
+  await text.fill('Mit Rika im Studio.');
+  // „Rika“ auswählen
+  await text.evaluate((el) => {
+    const t = el.querySelector('p')!.firstChild!;
+    const r = document.createRange();
+    r.setStart(t, 4);
+    r.setEnd(t, 8);
+    getSelection()!.removeAllRanges();
+    getSelection()!.addRange(r);
+  });
   await page.locator('.ab-block').first().getByRole('button', { name: 'Link einfügen' }).first().click();
   const dlg = page.getByRole('dialog', { name: 'Link einfügen' });
   await expect(dlg.getByLabel('Text des Links')).toHaveValue('Rika');
   await dlg.getByLabel(/^Auf der Website suchen/).fill('yotsumoto');
   await dlg.getByRole('button', { name: /Person\s*Rika Yotsumoto/ }).click();
-  await expect(ta).toHaveValue('Mit [Rika](/netzwerk/rika-yotsumoto/) im Studio.');
+  await expect(page.locator('[data-key="0-de"]')).toHaveValue('Mit [Rika](/netzwerk/rika-yotsumoto/) im Studio.');
+  // im Text steht der Link, keine Markdown-Zeichen
+  await expect(text.locator('a')).toHaveText('Rika');
+  await expect(text).not.toContainText('](');
+});
+
+test('Texteditor: fett, kursiv, Liste und kleine Überschrift ohne Markdown-Zeichen', async ({ page }) => {
+  const m = await redaktion(page);
+  await page.goto('/intern/news/bearbeiten/');
+  await page.getByLabel('Titel', { exact: true }).fill('Texteditor');
+  const text = page.getByLabel('Absatz, Block 1', { exact: true });
+  await text.click();
+  await page.keyboard.type('Ein ');
+  const leiste = page.locator('.ab-block').first().getByRole('toolbar', { name: 'Absatz, Block 1: Formatierung' });
+  await leiste.getByRole('button', { name: 'Fett' }).click();
+  await page.keyboard.type('fetter');
+  await leiste.getByRole('button', { name: 'Fett' }).click();
+  await page.keyboard.type(' Satz.');
+  await page.keyboard.press('Enter');
+  await leiste.getByRole('button', { name: 'Kleine Überschrift' }).click();
+  await page.keyboard.type('Programm');
+  await page.keyboard.press('Enter');
+  await leiste.getByRole('button', { name: 'Liste' }).click();
+  await page.keyboard.type('Eins');
+  await expect(text.locator('strong')).toHaveText('fetter');
+  await expect(text).not.toContainText('**');
+  await expect(page.locator('[data-key="0-de"]')).toHaveValue('Ein **fetter** Satz.\n\n### Programm\n\n- Eins');
+  // Schriftgröße steht in der Leiste
+  await expect(leiste.getByLabel('Absatz, Block 1: Schriftgröße')).toBeVisible();
+  await expect.poll(() => String(m.gespeichert.at(-1)?.body ?? '')).toContain('### Programm');
+});
+
+test('Texteditor: ein vorhandener Text (Links, Personenkarten, Zeilenumbruch) bleibt beim Öffnen und Speichern gleich', async ({ page }) => {
+  const body = 'Mit [Rika](/netzwerk/rika-yotsumoto/) und *kursiv* im Studio.  \nNeue Zeile.\n\n- **Anna Muster** – Tanz\n- **Ben Beispiel** – Licht\n\n### Kleine Überschrift\n\n1. Erstens\n2. Zweitens';
+  const m = await redaktion(page, { zeile: { ...online, status: 'entwurf', body } });
+  await page.goto('/intern/news/bearbeiten/?id=n1');
+  await expect(page.getByLabel('Absatz, Block 1', { exact: true })).toContainText('Anna Muster');
+  await page.getByLabel('Titel', { exact: true }).fill('Schon online, neu');
+  await expect.poll(() => m.gespeichert.at(-1)?.title).toBe('Schon online, neu');
+  expect(m.gespeichert.at(-1)?.body).toBe(body);
 });
 
 test('Vorlage „Rückblick“ legt Aufbau und Rubrik an', async ({ page }) => {
@@ -229,7 +276,7 @@ test('Vorlage „Rückblick“ legt Aufbau und Rubrik an', async ({ page }) => {
   await page.getByRole('button', { name: /^Rückblick/ }).click();
   await expect(page.getByRole('radio', { name: 'Rückblick' })).toBeChecked();
   await expect(typen(page)).toHaveText(['Absatz', 'Bild', 'Zwischentitel', 'Absatz', 'Bild', 'Hinweiskasten']);
-  await expect(page.getByLabel('Absatz, Block 1', { exact: true })).toHaveAttribute('placeholder', /Einleitung/);
+  await expect(page.getByLabel('Absatz, Block 1', { exact: true })).toHaveAttribute('aria-placeholder', /Einleitung/);
   await expect(page.locator('[data-vorlagen]')).toBeHidden();
 });
 
@@ -398,6 +445,25 @@ test('Live-Vorschau daneben (Desktop) und groß; Klick in die Vorschau springt i
     await expect(page.getByLabel('Absatz, Block 1', { exact: true })).toBeFocused();
     await vs.locator('.ak__titel').click();
     await expect(page.getByLabel('Titel', { exact: true })).toBeFocused();
+    // im Editor ist die Seitenleiste von selbst eingeklappt (Platz für die Vorschau)
+    await expect(page.locator('html')).toHaveClass(/leiste-zu/);
+    // wenig Platz: Handy-Ansicht von selbst; der Trenner macht die Vorschau breiter (gemerkt) → Desktop
+    await expect(seite.locator('button[data-geraet="handy"]')).toHaveAttribute('aria-pressed', 'true');
+    const trenner = page.locator('[data-vp-trenner]');
+    const vorher = (await seite.boundingBox())!.width;
+    const tb = (await trenner.boundingBox())!;
+    await page.mouse.move(tb.x + 5, tb.y + tb.height / 2);
+    await page.mouse.down();
+    for (let x = 1; x <= 8; x++) await page.mouse.move(tb.x + 5 - x * 30, tb.y + tb.height / 2);
+    await page.mouse.up();
+    await expect.poll(async () => (await seite.boundingBox())!.width).toBeGreaterThan(vorher + 150);
+    await expect(seite.locator('button[data-geraet="computer"]')).toHaveAttribute('aria-pressed', 'true');
+    await trenner.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(async () => (await seite.boundingBox())!.width).toBeLessThan(vorher + 170);
+    const breite = Math.round((await seite.boundingBox())!.width);
+    await page.reload();
+    await expect.poll(async () => Math.round((await page.locator('[data-vp]').boundingBox())?.width ?? 0)).toBe(breite);
     // ausblenden bleibt gemerkt
     await page.getByRole('button', { name: 'Vorschau aus' }).click();
     await expect(seite).toBeHidden();
@@ -427,7 +493,11 @@ test('Direkt bearbeiten: Titel, Absätze und Fotobreite in der Vorschau ändern'
   await redaktion(page);
   await page.goto('/intern/news/bearbeiten/');
   await page.getByLabel('Titel', { exact: true }).fill('Rückblick');
-  await page.getByLabel('Absatz, Block 1', { exact: true }).fill('Erster Absatz mit **fett**.');
+  await page.locator('[data-key="0-de"]').evaluate((ta: HTMLTextAreaElement) => {
+    ta.value = 'Erster Absatz mit **fett**.';
+    ta.dispatchEvent(new Event('input', { bubbles: true }));
+    ta.dispatchEvent(new Event('rt-neu'));
+  });
   await ende(page, '+ Zwischentitel');
   await page.getByLabel('Zwischentitel, Block 2', { exact: true }).fill('Die Residenzen');
   await ende(page, '+ Bild');
@@ -435,6 +505,9 @@ test('Direkt bearbeiten: Titel, Absätze und Fotobreite in der Vorschau ändern'
   await expect(page.locator('.fb-bild.is-laedt')).toHaveCount(0);
   const vs = page.frameLocator('[data-vp] iframe');
   await expect(page.locator('[data-vp]').getByRole('button', { name: 'Direkt bearbeiten' })).toHaveAttribute('aria-pressed', 'true');
+  // wenig Platz: die Vorschau zeigt von selbst das Handy; „Neben dem Text“ gibt es nur auf dem Desktop
+  await expect(page.locator('[data-vp] button[data-geraet="handy"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('[data-vp] button[data-geraet="computer"]').click();
 
   await expect(vs.locator('[data-abschnitt="2"] figure')).toBeVisible();
   // Titel auf der Seite tippen → steht im Formular
@@ -452,7 +525,8 @@ test('Direkt bearbeiten: Titel, Absätze und Fotobreite in der Vorschau ändern'
   await page.keyboard.type(' Mehr.');
   await page.keyboard.press('Enter');
   await page.keyboard.type('Zweiter Absatz.');
-  await expect(page.getByLabel('Absatz, Block 1', { exact: true })).toHaveValue('Erster Absatz mit **fett**. Mehr.\n\nZweiter Absatz.');
+  await expect(page.locator('[data-key="0-de"]')).toHaveValue('Erster Absatz mit **fett**. Mehr.\n\nZweiter Absatz.');
+  await expect(page.getByLabel('Absatz, Block 1', { exact: true }).locator('strong')).toHaveText('fett');
 
   // Zwischentitel
   await vs.locator('[data-abschnitt="1"] h2').click();
@@ -772,6 +846,92 @@ test('Format: Bildpaar und Bildstrecke ohne Angabe im Format der Fotos, sonst al
   expect(hoch).toMatchObject({ format: 'hoch' });
   expect(zuMarkdown([hoch])).toContain('format: hoch');
   expect(zuMarkdown(abschnitte(zuMarkdown([hoch])).bloecke)).toBe(zuMarkdown([hoch]));
+});
+
+test('Format: Zoom, „ganz zeigen“ und alle Formate der Fotos bleiben beim Hin und Her gleich und erscheinen auf der Seite', () => {
+  const md = `::: bilder\nformat: breit\nspalten: 2\nbilder:\n  - datei: 2026/a.jpg\n    alt: A\n    fokus: 30% 20%\n    zoom: 1.6\n  - datei: 2026/b.jpg\n    alt: B\n    ganz: true\n:::\n\n::: schritte\nschritte:\n  - datei: 2026/c.jpg\n    alt: C\n    zoom: 9\n    titel: T\n    text: X\n:::`;
+  const { bloecke } = abschnitte(md);
+  const [g, st] = bloecke;
+  if (g.typ !== 'bilder' || st.typ !== 'schritte') throw new Error('Bilder und Schritte erwartet');
+  expect(g.format).toBe('breit');
+  expect(g.bilder.map((b) => [b.zoom, b.ganz])).toEqual([[1.6, undefined], [undefined, true]]);
+  // Zoom höchstens 4
+  expect(st.schritte[0].zoom).toBe(4);
+  expect(zuMarkdown(abschnitte(zuMarkdown(bloecke)).bloecke)).toBe(zuMarkdown(bloecke));
+  // unbekannte Werte fallen weg
+  const [kaputt] = abschnitte('::: bilder\nformat: riesig\nbilder:\n  - datei: 2026/a.jpg\n    alt: A\n    zoom: "x; color: red"\n    ganz: ja\n:::').bloecke;
+  if (kaputt.typ !== 'bilder') throw new Error('Bilder erwartet');
+  expect(kaputt.format).toBe('original');
+  expect(kaputt.bilder[0]).not.toHaveProperty('zoom');
+  expect(kaputt.bilder[0]).not.toHaveProperty('ganz');
+  // so steht es an den Fotos der Seite (src/lib/markdown.ts); die Darstellung prüft der nächste Test in der Vorschau
+  expect(fotoStil(g.bilder[0])).toBe(' style="object-position:30% 20%;scale:1.6;transform-origin:30% 20%"');
+  expect(fotoStil({ zoom: 7 })).toBe(' style="scale:4;transform-origin:50% 50%"');
+  expect(fotoStil({ fokus: '1%; color: red' })).toBe('');
+});
+
+test('Fotos formatieren im Editor: Zoom, ganz zeigen, Format; direkt in der Vorschau verschieben und zoomen', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Vorschau neben dem Formular nur auf breiten Bildschirmen');
+  const m = await redaktion(page);
+  await page.goto('/intern/news/bearbeiten/');
+  await page.getByLabel('Titel', { exact: true }).fill('Fotos formatieren');
+  await page.getByLabel('Teaser', { exact: true }).fill('Kurz.');
+  await ende(page, '+ Bild');
+  await page.locator('.ab-block').nth(1).locator('input[type=file]').setInputFiles(FOTOS[0]);
+  await expect(page.locator('.fb-bild.is-laedt, .md-fokus.is-laedt')).toHaveCount(0);
+  const block = page.locator('.ab-block').nth(1);
+  // im Original gibt es nichts „ganz“ zu zeigen
+  await expect(block.getByRole('checkbox', { name: 'Foto: ganzes Foto zeigen' })).toHaveCount(0);
+  await block.locator('.fb-mehr summary').click();
+  await block.getByLabel('Format', { exact: true }).selectOption('quadrat');
+  await expect(block.locator('.fb-mehr summary')).toContainText('Quadrat 1 : 1');
+  await block.getByLabel('Zoom', { exact: true }).fill('1.5');
+  await expect(block.locator('.fb-anzeige__wert')).toHaveText('1,5×');
+  await block.getByRole('checkbox', { name: 'Foto: ganzes Foto zeigen' }).check();
+
+  const vs = page.frameLocator('[data-vp] iframe');
+  await page.locator('[data-vp] button[data-geraet="computer"]').click();
+  const img = vs.locator('[data-abschnitt="1"] .nb__item img');
+  await expect(vs.locator('[data-abschnitt="1"] figure')).toHaveClass(/nb--quadrat/);
+  await expect(img).toHaveAttribute('style', /scale: ?1\.5/);
+  await expect(vs.locator('[data-abschnitt="1"] .nb__item')).toHaveClass(/nb__item--ganz/);
+
+  // in der Vorschau: Leiste mit Format-Auswahl, Zoom und „Ganz“
+  await img.hover();
+  const leiste = vs.locator('.vs-block');
+  await expect(leiste).toHaveAttribute('aria-label', 'Block 2: Bild');
+  await leiste.getByRole('button', { name: 'Foto: ganzes Foto zeigen' }).click();
+  await expect(block.getByRole('checkbox', { name: 'Foto: ganzes Foto zeigen' })).not.toBeChecked();
+  await vs.locator('[data-abschnitt="1"] .nb__item img').hover();
+  await leiste.getByRole('button', { name: /^Foto vergrößern/ }).click();
+  await expect(block.locator('.fb-anzeige__wert')).toHaveText('1,7×');
+  await leiste.getByRole('combobox', { name: 'Format' }).selectOption('breit');
+  await expect(vs.locator('[data-abschnitt="1"] figure')).toHaveClass(/nb--breit/);
+
+  // Foto ziehen verschiebt den Ausschnitt: nach rechts ziehen zeigt mehr vom linken Rand
+  const bild = vs.locator('[data-abschnitt="1"] .nb__item img');
+  const b = (await bild.boundingBox())!;
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+  await page.mouse.down();
+  for (let x = 1; x <= 6; x++) await page.mouse.move(b.x + b.width / 2 + x * 15, b.y + b.height / 2 + x * 5);
+  await page.mouse.up();
+  await expect.poll(() => {
+    const body = String(m.gespeichert.at(-1)?.body ?? '');
+    const f = /fokus: (\d+)% (\d+)%/.exec(body);
+    return f ? Number(f[1]) < 50 && Number(f[2]) < 50 : false;
+  }).toBe(true);
+  // Strg + Mausrad zoomt
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+  await page.keyboard.down('Control');
+  await page.mouse.wheel(0, -100);
+  await page.keyboard.up('Control');
+  await expect.poll(() => {
+    const z = /zoom: ([\d.]+)/.exec(String(m.gespeichert.at(-1)?.body ?? ''));
+    return z ? Number(z[1]) : 0;
+  }).toBeGreaterThan(1.8);
+  // Zurücksetzen im Formular
+  await block.getByRole('button', { name: 'Foto: Zoom und Ganz zeigen zurücksetzen' }).click();
+  await expect(block.locator('.fb-anzeige__wert')).toHaveText('1×');
 });
 
 test('Format: Bildpaar, Bildstrecke und Bild & Text mit Englisch bleiben beim Hin und Her gleich', () => {

@@ -29,8 +29,8 @@ Wahrnehmung beginnt jedoch immer auch mit Sichtbarkeit. Daher rufen wir abermals
 
 Frei nach dem Motto: Mit Dir antreten oder abtanzen?!
 
-## Protest gegen die drohende Streichung der institutionellen Förderung des TanzNetzDresden Wann? 25. November 2025; ab 16 Uhr Wo? vor dem Rathaus Dresden
+**Protest gegen die drohende Streichung der institutionellen Förderung des TanzNetzDresden Wann? 25. November 2025; ab 16 Uhr Wo? vor dem Rathaus Dresden**
 
-### Weitere Informationen findet ihr auf dem Instagram-Kanal des TanzNetzDresden unter: [instagram.com/tanznetzdresden](https://www.instagram.com/tanznetzdresden/)
+**Weitere Informationen findet ihr auf dem Instagram-Kanal des TanzNetzDresden unter: [instagram.com/tanznetzdresden](https://www.instagram.com/tanznetzdresden/)**
 
 Titelbild: Marco Prill

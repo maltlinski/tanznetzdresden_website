@@ -26,7 +26,7 @@ Die Beteiligten unserer zweiten studio round sind:
 
 Der Eintritt ist frei.
 
-## WICHTIG: Aufgrund der beschränkten Kapazitäten und der aktuellen Auflagen wird um eine Anmeldung per Mail unter [kontakt@tanznetzdresden.de](mailto:kontakt@tanznetzdresden.de) ausdrücklich gebeten.
+**WICHTIG: Aufgrund der beschränkten Kapazitäten und der aktuellen Auflagen wird um eine Anmeldung per Mail unter [kontakt@tanznetzdresden.de](mailto:kontakt@tanznetzdresden.de) ausdrücklich gebeten.**
 
 ::: hinweis
 Ein Projekt von TanzNetzDresden. Gefördert vom Amt für Kultur und Denkmalschutz. Gefördert von der Kulturstiftung des Freistaates Sachsen. Diese Maßnahme wird mitfinanziert durch Steuermittel auf Grundlage des vom Sächsischen Landtag beschlossenen Haushalts.

@@ -24,7 +24,7 @@ Zur Motivation und Zielsetzung des Workshops sagt sie Folgendes:
 **Eintritt freiWichtig:** eine Online-Anmeldung im Vorfeld ist notwendig. Wenn ihr aus Dresden kommt, so gebt dies bitte auch an.
 
 Weitere Informationen sowie das Online-Formular zur Anmeldung für den Workshop gibt es unter folgendem Link:  
-[lafdk-bremen.de/veranstaltung/workshop-mit-jessica-buchholz-performing-self-promotion-tanznetzwerkbremen-connection-2276](https://lafdk-bremen.de/veranstaltung/workshop-mit-jessica-buchholz-performing-self-promotion-tanznetzwerkbremen-connection-2276)
+[lafdk-bremen.de](https://lafdk-bremen.de/veranstaltung/workshop-mit-jessica-buchholz-performing-self-promotion-tanznetzwerkbremen-connection-2276)
 
 *Gefördert vom Fonds Darstellende Künste aus Mitteln der Beauftragten der Bundesregierung für Kultur und Medien im Rahmen von NEUSTART KULTUR und vom Senator für Kultur der Freien Hansestadt Bremen.*
 

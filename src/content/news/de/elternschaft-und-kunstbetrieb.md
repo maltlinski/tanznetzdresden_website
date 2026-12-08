@@ -25,7 +25,7 @@ Alle Informationen zum Programm von »Elternschaft und Kunstbetrieb #2« gibt es
 
 Begleitend zur digitalen Konferenz wurde am 16. Mai außerdem eine Umfrage zur Lebenswirklichkeit von Eltern initiiert, die in den Freien Künsten arbeiten. An der Online-Umfrage sollte unbedingt zahlreich teilgenommen werden, denn je mehr Personen mitmachen, desto repräsentativer werden die Ergebnisse und umso effektiver können später die Positionen von Künstler:innen-Eltern vertreten und konkrete Handlungsempfehlungen verfasst werden. Die Ergebnisse werden von den Veranstalter:innen dokumentiert und gebündelt.
 
-### [\>> Hier geht es direkt zur Umfrage <<](https://app.umfrageonline.com/s/fpejmtn)
+**[\>> Hier geht es direkt zur Umfrage <<](https://app.umfrageonline.com/s/fpejmtn)**
 
 Die Anmeldung zur Veranstaltung, weitere Informationen wie auch das Programm und Informationen zu den Referent:innen gibt es unter: [www.werkst.art/elternschaft](http://www.werkst.art/elternschaft).
 

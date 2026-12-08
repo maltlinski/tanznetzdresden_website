@@ -111,9 +111,9 @@ Wir akzeptieren die Abhängigkeit. Bewegen uns in unserer Ohnmacht, Macht und de
 **Dauer**: 20 Minuten  
 **Performerinnen**: Sophie Sengle & Franziska Ullrich
 
-### Wir freuen uns sehr auf die Beiträge und den anschließenden Austausch und laden alle Interessierten recht herzlich ein, am 15. Dezember 2023 ab 20 Uhr in der  [TENZA Schmiede](http://www.tenza.de/) mit dabei zu sein.
+Wir freuen uns sehr auf die Beiträge und den anschließenden Austausch und laden alle Interessierten recht herzlich ein, am 15. Dezember 2023 ab 20 Uhr in der  [TENZA Schmiede](http://www.tenza.de/) mit dabei zu sein.
 
-### Alle Informationen zu den jeweiligen Stücken des Abends, die im Anschluss selbstverständlich auch wieder besprochen werden können, gibt es [hier](/#formate).
+**Alle Informationen zu den jeweiligen Stücken des Abends, die im Anschluss selbstverständlich auch wieder besprochen werden können, gibt es [hier](/#formate).**
 
 Die TNDD studio round ist ein Projekt von TanzNetzDresden. Gefördert vom Amt für Kultur und Denkmalschutz und der Kulturstiftung des Freistaates Sachsen. Die Maßnahme wird mitfinanziert durch Steuermittel auf Grundlage des vom Sächsischen Landtag beschlossenen Haushalts.
 

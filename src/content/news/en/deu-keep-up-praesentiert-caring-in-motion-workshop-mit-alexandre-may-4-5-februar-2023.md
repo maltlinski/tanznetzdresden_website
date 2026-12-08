@@ -27,7 +27,7 @@ More about the workshop, the idea behind and about Alexandre May can be found [*
 **Registration**: Workshop spots are limited and registration via email to [training@tanznetzdresden.de](mailto:training@tanznetzdresden.de) is required.
 
 More informationen about KEEP UP can be found here:  
-[tanznetzdresden.de/keep-up-profi-training-dresden](/profitraining/)
+[KEEP UP professional training](/profitraining/)
 
 ## Alexandre May about himself
 

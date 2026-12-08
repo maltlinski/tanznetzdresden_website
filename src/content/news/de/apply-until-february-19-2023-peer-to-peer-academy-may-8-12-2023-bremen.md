@@ -17,7 +17,7 @@ The Peer to Peer-Academy takes place at the [Zentrum für Kunst at the Tabakquar
 The exchange involves each participant organizing the procedure of one day and benefiting from the expertise of the other participants on the other four days. In each group, multi-perspective working approaches from the field of dance will be brought together. Participation is possible in full time or in part time.
 
 You’ll find more information by folliwing this link:  
-[lafdk-bremen.de/en/projects/tanznetzwerkbremen-connection/peer-to-peer-academy](https://lafdk-bremen.de/en/projects/tanznetzwerkbremen-connection/peer-to-peer-academy)
+[lafdk-bremen.de](https://lafdk-bremen.de/en/projects/tanznetzwerkbremen-connection/peer-to-peer-academy)
 
 As a conclusion of the Peer to Peer-Academy, [tanz\_netzwerk\_bremen CONNECTION](https://lafdk-bremen.de//projekte/tanznetzwerkbremen-connection) in cooperation with TanzNetzDresden and [TanzXchange Münster](https://tanzxchange-muenster.de/) will additionally organize an open symposium in Bremen. There will be expert contributions and the results of the Peer to Peer-Academy will be compiled.
 
@@ -26,7 +26,7 @@ As a conclusion of the Peer to Peer-Academy, [tanz\_netzwerk\_bremen CONNECTION]
 There will be contributions from Susanna Curtis and Godlive Lawani, among others.  
 Registration for the symposium will be available soon. Please use the following link:
 
-[lafdk-bremen.de/projekte/tanznetzwerkbremen-connection/symposium](https://lafdk-bremen.de/projekte/tanznetzwerkbremen-connection/symposium)
+[lafdk-bremen.de](https://lafdk-bremen.de/projekte/tanznetzwerkbremen-connection/symposium)
 
 ### Procedure Peer to Peer-Academy
 
@@ -49,7 +49,7 @@ Registration for the symposium will be available soon. Please use the following 
 ### Application
 
 If you fulfil these requirements and are interested in an intensive and productive exchange, you can apply until February 19, 2023 at 23:59 via the following application form by using this link:  
-[https://lafdk-bremen.de/en/projects/tanznetzwerkbremen-connection/peer-to-peer-academy](https://lafdk-bremen.de/en/projects/tanznetzwerkbremen-connection/peer-to-peer-academy)
+[lafdk-bremen.de](https://lafdk-bremen.de/en/projects/tanznetzwerkbremen-connection/peer-to-peer-academy)
 
 We will be happy to answer any queries at: [tanznetzwerk@lafdk-bremen.de](mailto:tanznetzwerk@lafdk-bremen.de) or by phone on 0421 69680431.
 

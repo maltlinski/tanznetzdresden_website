@@ -13,9 +13,9 @@ Am 1. und 2. November fand im Dresdner Societaetstheater die dritte Auflage des 
 
 In Ausgabe #3 brachte das ABOUT BLANK Collective und die 4rooms Company unter dem Titel »contemporary dance shots« erneut aktuelle künstlerische Positionen der lokalen freien Tanzszene auf die Bühne. In kurzen Formaten und frei von thematischen Vorgaben teilten sie die Vielfalt des zeitgenössischen Tanzes. Der lokalen Szene bot sich erneut eine Plattform für Austausch und Vernetzung. Alle Tanzbegeisterten und Neugierigen waren abermals herzlich eingeladen!
 
-## Im November 2024 bei VISION DANCEABLE #3 mit dabei:
+**Im November 2024 bei VISION DANCEABLE #3 mit dabei:**
 
-### Sara Koluchová, Jack Bannermann, Christian Senatore, the guts company, Diana Gill, Katja Erfurth, ABOUT BLANK Collective, Makhina Dzhuraeva, Brian Scalini & Seraphine Detscher, Catherine Rinehart Beer & Martin Balabán & Max Levy
+Sara Koluchová, Jack Bannermann, Christian Senatore, the guts company, Diana Gill, Katja Erfurth, ABOUT BLANK Collective, Makhina Dzhuraeva, Brian Scalini & Seraphine Detscher, Catherine Rinehart Beer & Martin Balabán & Max Levy
 
 Die einzelnen Programmpunkte der Abends gibt es in detaillierter Form auf der ***[Website des Societaetstheaters](https://www.societaetstheater.de/veranstaltung/visiondanceable-3/)***.
 

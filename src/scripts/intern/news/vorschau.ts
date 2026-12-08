@@ -4,6 +4,8 @@
  * Vollbild („Auf der Seite bearbeiten“): echtes Vollbild des Browsers, Desktop in voller Breite (ab 1280 px
  * unverkleinert), damit die Seite so groß erscheint wie auf der Website.
  * Klick in der Vorschau springt im Editor an die Stelle; beim Schreiben scrollt die Vorschau mit.
+ * Daneben ab VORSCHAU_AB px: Breite über den Trenner (ziehen oder Pfeiltasten, gemerkt); solange niemand
+ * Desktop/Mobil gewählt hat, zeigt sie bei wenig Platz die Handy-Ansicht (lesbar statt stark verkleinert).
  * „Direkt bearbeiten“ (Knopf in beiden Leisten, Standard an, gemerkt): Texte und Fotos in der Vorschau ändern;
  * die Änderungen kommen als `news-direkt` zurück (src/scripts/intern/news/direkt.ts).
  */
@@ -24,6 +26,13 @@ export interface Vorschau {
 /** Breite, in der „Computer“ dargestellt und dann verkleinert wird */
 const COMPUTER = 1280;
 const HANDY = 390;
+/** ab dieser Fensterbreite steht die Vorschau neben dem Formular */
+export const VORSCHAU_AB = 1000;
+/** schmaler als das (Platz in der Vorschau) zeigt sie von selbst die Handy-Ansicht */
+const AUTO_HANDY = 720;
+/** Formular und Vorschau mindestens so breit */
+const MIN_FORMULAR = 420;
+const MIN_VORSCHAU = 360;
 
 export function vorschau(opt: {
   url: string;
@@ -57,12 +66,12 @@ export function vorschau(opt: {
       rahmen.forEach(senden);
     });
   });
-  const rahmen: { frame: HTMLIFrameElement; buehne: HTMLElement; geraet: Geraet; sprache: Sprache; geladen: boolean; sichtbar: () => boolean; voll: boolean }[] = [];
+  const rahmen: { frame: HTMLIFrameElement; buehne: HTMLElement; root: HTMLElement; geraet: Geraet; gewaehlt: boolean; sprache: Sprache; geladen: boolean; sichtbar: () => boolean; voll: boolean }[] = [];
 
   function einrichten(root: HTMLElement, sichtbar: () => boolean) {
     const frame = root.querySelector<HTMLIFrameElement>('iframe')!;
     const buehne = frame.parentElement as HTMLElement;
-    const r = { frame, buehne, geraet: (root.dataset.geraet as Geraet) ?? 'computer', sprache: 'de' as Sprache, geladen: false, sichtbar, voll: root.tagName === 'DIALOG' };
+    const r = { frame, buehne, root, geraet: (root.dataset.geraet as Geraet) ?? 'computer', gewaehlt: false, sprache: 'de' as Sprache, geladen: false, sichtbar, voll: root.tagName === 'DIALOG' };
     rahmen.push(r);
     frame.addEventListener('load', () => {
       r.geladen = true;
@@ -70,10 +79,8 @@ export function vorschau(opt: {
     });
     root.querySelectorAll<HTMLButtonElement>('[data-geraet]').forEach((b) =>
       b.addEventListener('click', () => {
-        root.querySelectorAll('[data-geraet]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-        r.geraet = b.dataset.geraet === 'handy' ? 'handy' : 'computer';
-        buehne.dataset.geraet = r.geraet;
-        groesse(r);
+        r.gewaehlt = true;
+        geraetSetzen(r, b.dataset.geraet === 'handy' ? 'handy' : 'computer');
       }),
     );
     root.querySelectorAll<HTMLButtonElement>('[data-sprache]').forEach((b) =>
@@ -87,8 +94,20 @@ export function vorschau(opt: {
     return r;
   }
 
+  function geraetSetzen(r: (typeof rahmen)[number], g: Geraet) {
+    r.root.querySelectorAll<HTMLElement>('button[data-geraet]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.geraet === g)));
+    r.geraet = g;
+    r.buehne.dataset.geraet = g;
+    groesse(r);
+  }
+
   /** Rahmen in Computer- oder Handybreite darstellen und auf den Platz verkleinern */
   function groesse(r: (typeof rahmen)[number]) {
+    // daneben, solange nichts gewählt ist: wenig Platz → Handy-Ansicht (Abstand gegen Hin und Her beim Umschalten)
+    if (!r.voll && !r.gewaehlt && r.buehne.clientWidth > 0) {
+      const auto: Geraet = r.buehne.clientWidth < AUTO_HANDY - (r.geraet === 'handy' ? 24 : 0) ? 'handy' : 'computer';
+      if (auto !== r.geraet) return geraetSetzen(r, auto);
+    }
     const platz = r.buehne.clientWidth - (r.geraet === 'handy' ? 24 : 0);
     // im Vollbild so breit wie der Bildschirm (mindestens Desktop-Breite, schmaler wird verkleinert)
     const breite = r.geraet === 'handy' ? HANDY : r.voll ? Math.max(COMPUTER, platz) : COMPUTER;
@@ -112,7 +131,7 @@ export function vorschau(opt: {
   // neben dem Editor
   const seite = panel ? einrichten(panel, () => !panel.hidden && getComputedStyle(panel).display !== 'none') : null;
   if (panel && seite) {
-    const mq = matchMedia('(min-width: 1180px)');
+    const mq = matchMedia(`(min-width: ${VORSCHAU_AB}px)`);
     const an = () => {
       try {
         return localStorage.getItem('tndd-news-vorschau') !== 'aus';
@@ -122,10 +141,13 @@ export function vorschau(opt: {
     };
     const layout = document.querySelector<HTMLElement>('[data-layout]');
     const schalter = document.querySelector<HTMLButtonElement>('[data-vp-schalter]');
+    const trenner = document.querySelector<HTMLElement>('[data-vp-trenner]');
+    if (layout && trenner) trennerEinrichten(layout, trenner);
     const anwenden = () => {
       const zeigen = mq.matches && an();
       layout?.classList.toggle('mit-vorschau', zeigen);
       panel.hidden = !zeigen;
+      if (trenner) trenner.hidden = !zeigen;
       if (schalter) {
         // schmal: der Knopf öffnet die Vorschau groß
         schalter.textContent = !mq.matches ? 'Vorschau' : zeigen ? 'Vorschau aus' : 'Vorschau an';
@@ -148,6 +170,64 @@ export function vorschau(opt: {
     });
     mq.addEventListener('change', anwenden);
     anwenden();
+  }
+
+  /** Trenner zwischen Formular und Vorschau: Breite der Vorschau ziehen (oder Pfeiltasten), im Browser gemerkt */
+  function trennerEinrichten(layout: HTMLElement, trenner: HTMLElement) {
+    const KEY = 'tndd-news-vorschau-breite';
+    // gemerkt als Anteil an der Fläche, damit es auch nach dem Ändern der Fenstergröße passt
+    let anteil = (() => {
+      try {
+        const v = Number(localStorage.getItem(KEY));
+        return v > 0.15 && v < 0.85 ? v : 0.5;
+      } catch {
+        return 0.5;
+      }
+    })();
+    const setzen = (a: number, merken = false) => {
+      const gesamt = layout.clientWidth || innerWidth;
+      const px = Math.min(gesamt - MIN_FORMULAR, Math.max(MIN_VORSCHAU, a * gesamt));
+      anteil = px / gesamt;
+      layout.style.setProperty('--vp-breite', `${Math.round(px)}px`);
+      trenner.setAttribute('aria-valuenow', String(Math.round(anteil * 100)));
+      if (merken) {
+        try {
+          localStorage.setItem(KEY, anteil.toFixed(3));
+        } catch {
+          /* nur für diese Sitzung */
+        }
+      }
+    };
+    trenner.setAttribute('aria-valuemin', '15');
+    trenner.setAttribute('aria-valuemax', '85');
+    setzen(anteil);
+    new ResizeObserver(() => setzen(anteil)).observe(layout);
+    trenner.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      trenner.setPointerCapture(e.pointerId);
+      layout.classList.add('is-zieht');
+      trenner.classList.add('is-zieht');
+      const rechts = layout.getBoundingClientRect().right;
+      const zieh = (ev: PointerEvent) => setzen((rechts - ev.clientX) / layout.clientWidth);
+      const los = () => {
+        trenner.removeEventListener('pointermove', zieh);
+        layout.classList.remove('is-zieht');
+        trenner.classList.remove('is-zieht');
+        setzen(anteil, true);
+      };
+      trenner.addEventListener('pointermove', zieh);
+      trenner.addEventListener('pointerup', los, { once: true });
+      trenner.addEventListener('pointercancel', los, { once: true });
+    });
+    trenner.addEventListener('dblclick', () => setzen(0.5, true));
+    trenner.addEventListener('keydown', (e) => {
+      const schritt = e.key === 'ArrowLeft' ? 0.04 : e.key === 'ArrowRight' ? -0.04 : 0;
+      if (e.key === 'Home') setzen(0.85, true);
+      else if (e.key === 'End') setzen(0.15, true);
+      else if (schritt) setzen(anteil + schritt, true);
+      else return;
+      e.preventDefault();
+    });
   }
 
   // Vollbild

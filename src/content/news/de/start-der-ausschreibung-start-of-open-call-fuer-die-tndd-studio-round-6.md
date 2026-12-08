@@ -21,7 +21,7 @@ Zu beachten ist, dass es ein simples technisches Setting geben wird und möglich
 
 Als Honorar können pro Beitrag und pro Person 300 Euro gezahlt werden. Für die Künstler:innen von außerhalb wird zudem die An-und Abreise, sowie Unterkunft für maximal eine Nacht übernommen. Der Rest erfolgt nach Absprache.
 
-### Die Deadline für die Einreichungen ist der 27. Februar 2023.
+**Die Deadline für die Einreichungen ist der 27. Februar 2023.**
 
 Die Einreichung sollte Folgendes beinhalten:
 
@@ -55,7 +55,7 @@ It should be noted that there will be a simple technical setting and should be p
 
 As a fee, 300 Euro can be paid per contribution and per person. For the artists from outside, the arrival and departure, as well as accommodation for a maximum of one night will be paid. The rest will be paid by arrangement.
 
-### The deadline for submissions is February 27th, 2023.
+**The deadline for submissions is February 27th, 2023.**
 
 The submission should include:
 

@@ -10,7 +10,7 @@ teaser: Das TanzNetzDresden feiert am 29. April 2025 sein 15jähriges Bestehen. 
 *Das TanzNetzDresden feiert am 29. April 2025 sein 15jähriges Bestehen. Da dürfen natürlich auch Performances nicht fehlen. Ganze fünf Stück wird es daher am Tag des Jubiläums geben. Mit dabei: Laura Gary, Diana Gill, Valeria Bobke, Daniela Lehmann und Sara Koulchova. Mehr zu den einzelnen Beiträgen und den Künstler:innen dahinter gibt es im heutigen Beitrag.*
 
 Die folgenden Abschnitte geben Informationen zu den einzelnen Performances, die am 29. April 2025 im Rahmen des 15 Jahre TanzNetzDresden Jubiläums von und durch die Künstler:innen Laura Gary, Diana Gill, Valeria Bobke, Daniela Lehmann und Sara Koulchova gezeigt werden. Details zum vollständigen Programm sowie zu allen Zeiten und Orten für den 29. April gibt es am Ende des Beitrags. Weitere Informationen zum Programm für unser Jubiläum gibt es außerdem unter:  
-[tanznetzdresden.de/15-jahre-tanznetzdresden-jubilaeums-event-29-04-2025-dresden](/news/15-jahre-tanznetzdresden-jubilaeums-event-29-04-2025-dresden/)
+[15 Jahre TanzNetzDresden • das Jubiläums-Event zum Welttanztag • 29.04.2025 • Dresden](/news/15-jahre-tanznetzdresden-jubilaeums-event-29-04-2025-dresden/)
 
 ## Laura Gary
 
@@ -125,7 +125,7 @@ Konkret möchten wir euch am 29. April 2025 in der Zeit ab 15:30 bis in die Aben
 
 - \> 15:30 Uhr – **Get Together & Reden** von **Heiki Ikkola (Societaetstheater), André Schallenberg (HELLERAU), Josefine Wosahlo (villa/wigman – Raum für Darstellende Künste), Drinks & Performance**, Ort: Garten des [Societaetstheater](https://www.societaetstheater.de/)
 - im Anschluss: **DANCE TOGETHER** auf dem Jorge Gomondai-Platz; **Performance** auf dem Albertplatz; **DANCE TOGETHER & Performance** auf dem Scheunevorplatz; **Performance** in der Kunsthofpassage
-- \> 18:15 Uhr – **Performance, DANCE TOGETHER & Facing The Dance** (in Kooperation mit Studio56) mit qrauer** (DJ Set)** auf dem Alaunplatz (Ende gegen 20 Uhr)
+- \> 18:15 Uhr – **Performance, DANCE TOGETHER & Facing The Dance** (in Kooperation mit Studio56) mit **qrauer** (DJ Set) auf dem Alaunplatz (Ende gegen 20 Uhr)
 
 Die Performances werden von den oben aufgeführten Künstler:innen performt. Die Programmpunkte DANCE TOGETHER werden hingegen von Schüler:innen folgender Dresdner Tanzschulen initiiert:
 
@@ -140,7 +140,7 @@ Die Performances werden von den oben aufgeführten Künstler:innen performt. Die
 Die Programmpunkte DANCE TOGETHER sind explizit zum Mittanzen gedacht.
 
 Weitere Informationen zum Programm für unser Jubiläum gibt es außerdem unter:  
-[tanznetzdresden.de/15-jahre-tanznetzdresden-jubilaeums-event-29-04-2025-dresden](/news/15-jahre-tanznetzdresden-jubilaeums-event-29-04-2025-dresden/)
+[15 Jahre TanzNetzDresden • das Jubiläums-Event zum Welttanztag • 29.04.2025 • Dresden](/news/15-jahre-tanznetzdresden-jubilaeums-event-29-04-2025-dresden/)
 
 *Die Veranstaltung ist Teil des bundesweiten Vorhabens Tanzallianzen gefördert vom Fonds Darstellende Künste aus Mitteln der Beauftragten der Bundesregierung für Kultur und Medien. Die Projektpartner:innen werden kofinanziert durch die jeweiligen Kommunen und Länder.*
 

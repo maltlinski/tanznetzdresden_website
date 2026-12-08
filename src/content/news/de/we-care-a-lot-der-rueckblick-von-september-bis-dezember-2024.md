@@ -15,7 +15,7 @@ Das Projekt „we CARE a lot“ vom TNDD förderte einmal mehr die Freie Szene d
 
 KEEP UP erweiterte hierbei das hiesige Trainingsangebot in Dresden, während STUDIO ROUND regionale Künstler:innen in verschiedenen Städten präsentierte. POP UP exchange brachte hingegen Künstler:innen aus Dresden, Freiburg, Bremen und Frankfurt am Main an ungewöhnlichen Orten zusammen. Das Format VISION DANCEABLE bot darüber hinaus eine weitere Plattform für lokale und überregionale Künstler im Dresdner Societaetstheater. Der positive Zuspruch aller Formate hat uns sehr gefreut und bestätigte erneut die Relevanz von Initiativen wie „we CARE a lot“.
 
-### Für Einblicke in die einzelnen Aktivitäten im Rahmen von »we CARE a lot« haben wir einen eigenen Blog-Beitrag erstellt und wünschen viel Spaß beim Durchlesen und Entdecken der einzelnen Beiträge, Fotos und Videos.
+Für Einblicke in die einzelnen Aktivitäten im Rahmen von »we CARE a lot« haben wir einen eigenen Blog-Beitrag erstellt und wünschen viel Spaß beim Durchlesen und Entdecken der einzelnen Beiträge, Fotos und Videos.
 
 ## KEEP UP Profi Training (September bis Dezember 2024)
 
@@ -24,7 +24,7 @@ Im Rahmen von »we CARE a lot« konnte das KEEP UP Profi Training um viele hochw
 [Video auf YouTube ansehen ↗](https://www.youtube.com/watch?v=uvmzrdqFlUU&feature=youtu.be)
 
 Weitere Informationen zu den Terminen von »we CARE a lot« gibt es unter:  
-[tanznetzdresden.de/keep-up-profi-training-dresden](/profitraining/)
+[Profitraining KEEP UP](/profitraining/)
 
 TNDD studio round 2024 (25.10.2024)
 
@@ -74,7 +74,7 @@ Bilder: Jennifer Rohrbacher, Baumann Fotografie
 Bei allen Terminen fungiert das Format »TNDD studio round« einmal mehr als Präsentations- und Austauschformat, das lokale Künstler:innen in diesem Fall zusätzlich mit Künstler:innen aus den jeweils anderen Städten im Rahmen von »CARE ABOUT« in Kontakt brachte sowie Produktionen aus dem zeitgenössischen Tanz- und Performance-Bereich vor interessiertem Publikum kostenfrei präsentierte.
 
 Weitere Informationen zur TNDD studio round gibt es unter:  
-[https://tanznetzdresden.de/studio-round](/#formate)
+[Studio Round](/formate/#studio-round)
 
 ::: bilder
 bilder:
@@ -97,7 +97,7 @@ Ebenfalls in Kooperation mit [ID\_Tanzhaus Frankfurt Rhein-Main](https://tanzhau
 Der Eintritt war frei. Alle Interessierten waren herzlich willkommen.
 
 Weitere Informationen zu POP UP exchange gibt es unter:  
-[tanznetzdresden.de/pop-up-exchange](/#formate)
+[POP UP](/formate/#pop-up)
 
 [Video auf YouTube ansehen ↗](https://youtu.be/z2yd_IjHDAA)
 
@@ -114,7 +114,7 @@ Sara Koluchová, Jack Bannermann, Christian Senatore, the guts company, Diana Gi
 Die einzelnen Programmpunkte der Abends gibt es in detaillierter Form auf der ***[Website des Societaetstheaters](https://www.societaetstheater.de/veranstaltung/visiondanceable-3/)***.
 
 Mehr zu VISION DANCEABLE gibt es unter:  
-[tanznetzdresden.de/vision-danceable](/#formate) sowie unter [tanznetzdresden.de/vision-danceable-3-societaetstheater-dresden-1-2-november-2024](/news/vision-danceable-3-societaetstheater-dresden-1-2-november-2024/)
+[vision:danceable](/formate/#vision-danceable) sowie unter [VISION DANCEABLE #3 • Societaetstheater Dresden • 1. & 2. November 2024](/news/vision-danceable-3-societaetstheater-dresden-1-2-november-2024/)
 
 **Video:** Simon Garbe
 

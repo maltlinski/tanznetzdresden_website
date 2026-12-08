@@ -30,7 +30,7 @@ Mehr zu Wir gestalten Dresden gibt es unter
 [instagram.com/wirgestaltendresden](https://www.instagram.com/wirgestaltendresden/) & [wir-gestalten-dresden.de](https://www.wir-gestalten-dresden.de/)
 
 Wer mehr über das Projekt Cross Innovation erfahren möchte, schaut unter diesen Links nach:  
-[wir-gestalten-dresden.de/cross-innovation](https://www.wir-gestalten-dresden.de/cross-innovation/) & [crossinnovationsaxony.de](https://crossinnovationsaxony.de/)
+[wir-gestalten-dresden.de](https://www.wir-gestalten-dresden.de/cross-innovation/) & [crossinnovationsaxony.de](https://crossinnovationsaxony.de/)
 
 Diese Veranstaltung fand im Rahmen des Projektes CROSS INNOVATION MADE IN SAXONY statt und wurde mitfinanziert mit Steuermitteln auf Grundlage des vom Sächsischen Landtag beschlossenen Haushaltes.
 

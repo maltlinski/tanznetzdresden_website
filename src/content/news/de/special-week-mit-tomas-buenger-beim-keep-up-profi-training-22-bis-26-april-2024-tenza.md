@@ -38,7 +38,7 @@ Das Training von Tomas Bünger basiert auf seinen jahrelangen Erfahrungen als Pe
 ## Die Termine des KEEP UP Profi-Trainings
 
 Natürlich ist die Special Week mit Tomas Bünger nur ein Teil unseres Programms. Um einen vollständigen Überblick über alle anstehenden Termine zu erhalten, solltet ihr am besten regelmäßig den folgenden Link besuchen:  
-[tanznetzdresden.de/keep-up-profi-training-dresden](/profitraining/)
+[Profitraining KEEP UP](/profitraining/)
 
 **Wichtig**: für alle regulären Termine des KEEP UP Profi Trainings könnt ihr euch unter [profitraining.tndd@gmail.com](mailto:profitraining.tndd@gmail.com) registrieren. Der Preis für die Teilnahme beträgt für TNDD-Mitglieder:innen 6 Euro für Nicht-Mitglieder:innen 9 Euro. Bezahlt wird in bar vor Ort.
 

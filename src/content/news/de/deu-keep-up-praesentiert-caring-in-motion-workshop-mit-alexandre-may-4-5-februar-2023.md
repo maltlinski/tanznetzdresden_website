@@ -29,7 +29,7 @@ Mehr über den Workshop, das Konzept dahinter sowie zu Alexandre May gibt es [**
 **Anmeldung**: Die Teilnehmerzahl ist begrenzt; eine Anmeldung muss daher per Mail an [training@tanznetzdresden.de](mailto:training@tanznetzdresden.de) erfolgen.
 
 Weitere Informationen zum Programm von KEEP UP gibt es unter:  
-[tanznetzdresden.de/keep-up-profi-training-dresden](/profitraining/)
+[Profitraining KEEP UP](/profitraining/)
 
 ## Alexandre May über sich
 

@@ -167,7 +167,7 @@ Die aktuelle Festivalbroschüre kann man sich [*hier*](https://www.tanzplattform
 
 Die Tickets für die Tanzplattform Deutschland 2026 kosten je nach Programm und Spielstätte zwischen 8 und 35 Euro und sind online unter [www.tanzplattform2026.de](http://www.tanzplattform2026.de/) erhältlich. Für die beiden Familienstücke gibt es Familientickets.
 
-### Weitere Informationen zum Programm der Tanzplattform 2026 folgen in regelmäßigen Beiträgen auf dem [Blog](/news/) des TanzNetzDresden.
+**Weitere Informationen zum Programm der Tanzplattform 2026 folgen in regelmäßigen Beiträgen auf dem [Blog](/news/) des TanzNetzDresden.**
 
 *Die Tanzplattform Deutschland 2026 wird gefördert durch den Beauftragten der Bundesregierung für Kultur und Medien, das Sächsische Staatsministerium für Wissenschaft, Kultur und Tourismus, die Ostdeutsche Sparkassenstiftung gemeinsam mit der Ostsächsischen Sparkasse Dresden, das NATIONALE PERFORMANCE NETZ, So geht sächsisch und Aktion Mensch mit dem Freundeskreis HELLERAU e.V.*
 

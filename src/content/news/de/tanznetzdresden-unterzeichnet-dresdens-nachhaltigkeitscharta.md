@@ -43,6 +43,6 @@ Mehr Informationen zur Nachhaltigkeitscharta der Stadt Dresden gibt es außerdem
 
 Wer außerdem sehen möchte, was das TanzNetzDresden in Sachen Nachhaltigkeit bereits unternimmt, sollte in diesen Beitrag reinschauen:
 
-[https://tanznetzdresden.de/tndd-partner-nytt-musikvideo/](/news/tndd-partner-nytt-musikvideo/)
+[TNDD-Materialkooperationspartner Nytt stattet Musikvideo aus](/news/tndd-partner-nytt-musikvideo/)
 
 Foto: René Zieger

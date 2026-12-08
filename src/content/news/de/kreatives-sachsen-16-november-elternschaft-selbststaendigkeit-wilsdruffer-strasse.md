@@ -27,13 +27,13 @@ In diesem Sinne: Kotzt euch aus. Teilt euch mit. Wir kehren euren Dreck weg! Und
 **Wo?** [Wir gestalten Dresden](https://www.wir-gestalten-dresden.de/) – [Spot](https://www.wir-gestalten-dresden.de/kreativraum/) auf der Wilsdruffer Straße 16, 01067 Dresden  
 **Wer?** [STUDIO URBANISTAN](https://www.studiourbanistan.de/) aus Leipzig und ihr  
 **Wie viel kostet das?** Die Teilnahme ist kostenlos. Um eine Anmeldung im Vorfeld wird jedoch gebeten. Nutzt hierfür bitte folgenden Link:  
-[kreatives-sachsen.de/2023/11/02/elternschaft-selbststaendigkeit](https://www.kreatives-sachsen.de/2023/11/02/elternschaft-selbststaendigkeit/)
+[kreatives-sachsen.de](https://www.kreatives-sachsen.de/2023/11/02/elternschaft-selbststaendigkeit/)
 
 Wer Informationen zu vergangenen Veranstaltungen der Veranstaltungsreihe „Elternschaft & Kunstbetrieb“ aus 2021 & 2022 findet ihr unter den folgenden Links:
 
-[werkst.art/elternschaft](https://www.werkst.art/elternschaft) & [tanznetzdresden.de/elternschaft-und-kunstbetrieb](/news/elternschaft-und-kunstbetrieb/)
+[werkst.art/elternschaft](https://www.werkst.art/elternschaft) & [Elternschaft und Kunstbetrieb – Wege und Lösungen](/news/elternschaft-und-kunstbetrieb/)
 
 Informationen zur »Elternschaft & Tanz«-Kick Off-Veranstaltung des TanzNetzDresden aus April 2023 gibt es unter folgendem Link:  
-[tanznetzdresden.de/elternschaft-und-tanz-kick-off-1-april-2023-tenza-schmiede](/news/elternschaft-und-tanz-kick-off-1-april-2023-tenza-schmiede/)
+[Elternschaft und Tanz • Kick Off am 1. April 2023 in der TENZA Schmiede](/news/elternschaft-und-tanz-kick-off-1-april-2023-tenza-schmiede/)
 
 Header-Grafik:[Kreatives Sachsen](https://www.kreatives-sachsen.de/)

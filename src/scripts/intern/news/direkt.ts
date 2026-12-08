@@ -6,6 +6,8 @@
  *    Schriftgröße in festen Stufen, Foto (Breite, Format, tauschen, Ausschnitt), Zurücksetzen auf den Standard des
  *    Designs, Verschieben, Verdoppeln, Löschen und „+“ zum Einfügen eines neuen Blocks dahinter
  *  - ein einzelnes Foto zieht man an den Griffen breiter oder schmaler; es rastet in den Stufen des Designs ein
+ *  - Fotos formatieren wie unter „Website bearbeiten“: Foto ziehen verschiebt den Ausschnitt, Strg + Mausrad (oder
+ *    zwei Finger) zoomt, in der Leiste Zoom − / + und „Ganz zeigen“; Format als Auswahl (alle Formate)
  *  - Strg+Z / Strg+Umschalt+Z: Rückgängig und Wiederholen (der Verlauf liegt im Editor)
  *
  * Läuft im Rahmen (src/pages/intern/news/vorschau/) und schickt jede Änderung per postMessage an den Editor
@@ -16,13 +18,12 @@
  * Seite ergibt (Personenkarten, verschachtelte Listen u. Ä. nicht). Dann bleiben Leiste und „Im Formular“.
  */
 import { renderMarkdown } from '../../../lib/markdown';
-import type { Format, Groesse } from '../../../lib/news-bloecke';
+import { FORMATE as ALLE_FORMATE, FORMAT_NAME, ZOOM_MAX, type Format, type Groesse } from '../../../lib/news-bloecke';
 
 export type Stufe = 'neben' | 'text' | 'weit' | 'randlos';
 /** schmal → breit (Reihenfolge zählt beim Ziehen) */
 export const STUFEN: [Stufe, string][] = [['neben', 'Neben dem Text'], ['text', 'Textbreite'], ['weit', 'Weit'], ['randlos', 'Randlos']];
 const GROESSEN: [Groesse, string][] = [['klein', 'Klein'], ['standard', 'Standard'], ['gross', 'Groß'], ['sehr-gross', 'Sehr groß']];
-const FORMATE: [Format, string][] = [['original', 'Original'], ['quer', '3 : 2'], ['hoch', '3 : 4'], ['quadrat', '1 : 1']];
 export type NeuerBlock = 'text' | 'zwischentitel' | 'zitat' | 'bild' | 'hinweis';
 const NEU: [NeuerBlock, string][] = [['text', 'Absatz'], ['zwischentitel', 'Zwischentitel'], ['bild', 'Bild'], ['zitat', 'Zitat'], ['hinweis', 'Hinweiskasten']];
 const NAME: Record<string, string> = { text: 'Absatz', zwischentitel: 'Zwischentitel', zitat: 'Zitat', hinweis: 'Hinweiskasten', schritte: 'Bild & Text', raster: 'Bild', neben: 'Bild', paar: 'Bildpaar', strecke: 'Bildstrecke' };
@@ -34,6 +35,7 @@ type Inhalt =
   | { art: 'breite'; i: number; wert: Stufe }
   | { art: 'groesse'; i: number; wert: Groesse }
   | { art: 'format'; i: number; wert: Format }
+  | { art: 'fotostil'; i: number; j: number; fokus?: string; zoom?: number; ganz?: boolean }
   | { art: 'foto' | 'ausschnitt' | 'verdoppeln' | 'loeschen' | 'zuruecksetzen' | 'formular'; i: number }
   | { art: 'schieben'; i: number; d: -1 | 1 }
   | { art: 'einfuegen'; i: number; neu: NeuerBlock }
@@ -149,6 +151,22 @@ function stufeZeigen(fig: Element, s: Stufe) {
   fig.classList.add(...(s === 'neben' ? ['nb--neben'] : ['nb--einzel', `nb--${s}`]));
 }
 
+/** Fotos eines Blocks in der Reihenfolge der Daten (Bild & Text: data-schritt-bild) */
+const fotosVon = (teil: Element) => [...teil.querySelectorAll<HTMLImageElement>('.nb__item img, img.ns__bild')];
+const fotoNr = (img: HTMLImageElement, teil: Element) => (img.dataset.schrittBild !== undefined ? Number(img.dataset.schrittBild) : fotosVon(teil).indexOf(img));
+const begrenzt = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+/** Ausschnitt und Zoom eines Fotos, wie src/lib/markdown.ts (fotoStil) sie setzt */
+function stilVon(img: HTMLImageElement) {
+  const [x, y] = (img.style.objectPosition || '50% 50%').split(' ').map((v) => parseFloat(v));
+  return { x: Number.isFinite(x) ? x : 50, y: Number.isFinite(y) ? y : 50, zoom: parseFloat(img.style.scale) || 1, ganz: !!img.closest('.nb__item--ganz') || img.classList.contains('ns__bild--ganz') };
+}
+function stilZeigen(img: HTMLImageElement, x: number, y: number, zoom: number) {
+  img.style.objectPosition = `${Math.round(x)}% ${Math.round(y)}%`;
+  img.style.scale = zoom > 1 ? String(zoom) : '';
+  img.style.transformOrigin = zoom > 1 ? img.style.objectPosition : '';
+}
+const zoomText = (z: number) => `${String(Math.round(z * 10) / 10).replace('.', ',')}×`;
+
 export interface Direkt {
   /** nach jedem Neuzeichnen der Vorschau: bearbeitbare Stellen und Leiste einrichten */
   einrichten(stand: DirektStand): void;
@@ -173,6 +191,8 @@ export function direkt(article: HTMLElement, senden: (m: DirektNachricht) => voi
   /** Block, zu dem die Leiste gehört; nach Einfügen: Block, der den Cursor bekommt */
   let aktiv: number | null = null;
   let fokusNach: number | null = null;
+  /** zuletzt angefasstes Foto im aktiven Block (für Zoom und „Ganz zeigen“ in der Leiste) */
+  let fotoWahl = 0;
   const anfragen = new Map<number, (d: unknown) => void>();
   let anfrageNr = 0;
 
@@ -318,13 +338,29 @@ export function direkt(article: HTMLElement, senden: (m: DirektNachricht) => voi
       }
       if (darstellung === 'raster' || darstellung === 'neben' || darstellung === 'paar' || darstellung === 'strecke') {
         const f = (stand.formate[i] || 'original') as Format;
-        leiste.append(gruppe('Format', ...FORMATE.map(([x, l]) => knopf(l, `Format: ${x === 'original' ? 'Original' : l}`, () => x !== f && umbauen({ art: 'format', i, wert: x }), x === f))));
+        const wahl = el('select', 'vs-wahl');
+        wahl.setAttribute('aria-label', 'Format');
+        wahl.title = 'Format';
+        wahl.append(...ALLE_FORMATE.map((x) => {
+          const o = el('option', '', FORMAT_NAME[x]);
+          o.value = x;
+          o.selected = x === f;
+          return o;
+        }));
+        wahl.addEventListener('change', () => umbauen({ art: 'format', i, wert: wahl.value as Format }));
+        leiste.append(gruppe('Format', wahl));
       }
+      const fotos = fotosVon(teil);
+      if (fotos.length) leiste.append(fotoGruppe(i, fotos, (f) => f !== 'original' || stufeVon(teil.querySelector('figure.nb') ?? teil) === 'randlos'));
       if (anzahl === '1' || anzahl === '0') {
         leiste.append(gruppe('Foto',
           knopf(anzahl === '0' ? 'Foto wählen' : 'Foto tauschen', 'Foto aus der Mediathek wählen', () => umbauen({ art: 'foto', i })),
           ...(anzahl === '1' ? [knopf('Ausschnitt', 'Ausschnitt des Fotos wählen', () => schicken({ art: 'ausschnitt', i }))] : [])));
       }
+    }
+    if (typ === 'schritte') {
+      const fotos = fotosVon(teil);
+      if (fotos.length) leiste.append(fotoGruppe(i, fotos, () => true));
     }
     if (typ === 'text' || typ === 'zwischentitel' || typ === 'bilder') {
       leiste.append(knopf('↺', 'Zurücksetzen: Größe, Breite und Format wie im Design', () => umbauen({ art: 'zuruecksetzen', i })));
@@ -354,9 +390,121 @@ export function direkt(article: HTMLElement, senden: (m: DirektNachricht) => voi
     })));
   }
 
+  /** Zoom − / + und „Ganz zeigen“ für das gewählte Foto des Blocks */
+  function fotoGruppe(i: number, fotos: HTMLImageElement[], zugeschnitten: (f: Format) => boolean) {
+    const j = Math.min(fotoWahl, fotos.length - 1);
+    const img = fotos[j];
+    const s = stilVon(img);
+    const nr = fotos.length > 1 ? ` ${j + 1}` : '';
+    const zoom = (z: number) => {
+      const neu = Math.round(begrenzt(z, 1, ZOOM_MAX) * 10) / 10;
+      stilZeigen(img, s.x, s.y, neu);
+      schicken({ art: 'fotostil', i, j: fotoNr(img, teilVon(i)!), zoom: neu });
+    };
+    const wert = el('span', 'vs-wert', zoomText(s.zoom));
+    const kinder: HTMLElement[] = [
+      knopf('−', `Foto${nr} verkleinern`, () => zoom(s.zoom - 0.2)),
+      wert,
+      knopf('+', `Foto${nr} vergrößern (auch Strg + Mausrad)`, () => zoom(s.zoom + 0.2)),
+    ];
+    if (zugeschnitten((stand.formate[i] || 'original') as Format)) {
+      kinder.push(knopf('Ganz', `Foto${nr}: ganzes Foto zeigen`, () => umbauen({ art: 'fotostil', i, j: fotoNr(img, teilVon(i)!), ganz: !s.ganz }), s.ganz));
+    }
+    return gruppe(`Foto${nr}`, ...kinder);
+  }
+
+  /** Fotos eines Blocks: ziehen verschiebt den Ausschnitt, Strg + Mausrad oder zwei Finger zoomen */
+  function fotos(teil: HTMLElement, i: number) {
+    const art = stand.arten[i] ?? '';
+    if (!art.startsWith('bilder') && art !== 'schritte') return;
+    for (const img of fotosVon(teil)) {
+      img.classList.add('vs-foto');
+      img.draggable = false;
+      img.title = 'Ziehen: Ausschnitt verschieben · Strg + Mausrad: zoomen';
+      const melden = () => {
+        const s = stilVon(img);
+        schicken({ art: 'fotostil', i, j: fotoNr(img, teil), fokus: `${Math.round(s.x)}% ${Math.round(s.y)}%`, zoom: s.zoom });
+      };
+      const finger = new Map<number, { x: number; y: number }>();
+      let zug: { x: number; y: number; s: ReturnType<typeof stilVon>; w: number; h: number; bewegt: boolean } | null = null;
+      let kneifen: { d: number; z: number } | null = null;
+      const abstand = () => {
+        const [a, b] = [...finger.values()];
+        return Math.hypot(a.x - b.x, a.y - b.y);
+      };
+      img.addEventListener('pointerdown', (e) => {
+        if (!stand.an || e.button > 0) return;
+        e.preventDefault();
+        img.setPointerCapture(e.pointerId);
+        finger.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (fotoWahl !== fotoNr(img, teil) || aktiv !== i) {
+          fotoWahl = fotoNr(img, teil);
+          aktiv = null;
+          waehlen(i);
+        }
+        if (finger.size === 2) {
+          zug = null;
+          kneifen = { d: abstand(), z: stilVon(img).zoom };
+          return;
+        }
+        const r = img.getBoundingClientRect();
+        zug = { x: e.clientX, y: e.clientY, s: stilVon(img), w: r.width, h: r.height, bewegt: false };
+        ziehen = true;
+      });
+      img.addEventListener('pointermove', (e) => {
+        if (finger.has(e.pointerId)) finger.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (kneifen && finger.size === 2) {
+          const s = stilVon(img);
+          stilZeigen(img, s.x, s.y, begrenzt(kneifen.z * (abstand() / kneifen.d), 1, ZOOM_MAX));
+          return;
+        }
+        if (!zug) return;
+        const dx = e.clientX - zug.x;
+        const dy = e.clientY - zug.y;
+        if (!zug.bewegt && Math.hypot(dx, dy) < 4) return;
+        zug.bewegt = true;
+        // Foto folgt dem Zeiger: nach rechts ziehen zeigt mehr vom linken Rand
+        stilZeigen(img, begrenzt(zug.s.x - (dx / zug.w) * 100 / zug.s.zoom, 0, 100), begrenzt(zug.s.y - (dy / zug.h) * 100 / zug.s.zoom, 0, 100), zug.s.zoom);
+      });
+      const los = (e: PointerEvent) => {
+        finger.delete(e.pointerId);
+        if (kneifen) {
+          if (finger.size < 2) {
+            kneifen = null;
+            ziehen = false;
+            melden();
+          }
+          return;
+        }
+        if (!zug) return;
+        const bewegt = zug.bewegt;
+        zug = null;
+        ziehen = false;
+        if (bewegt) melden();
+        else spaeter();
+      };
+      img.addEventListener('pointerup', los);
+      img.addEventListener('pointercancel', los);
+      let radFertig = 0;
+      img.addEventListener('wheel', (e) => {
+        if (!stand.an || !e.ctrlKey) return;
+        e.preventDefault();
+        const s = stilVon(img);
+        stilZeigen(img, s.x, s.y, begrenzt(s.zoom * Math.exp(-e.deltaY * 0.01), 1, ZOOM_MAX));
+        ziehen = true;
+        window.clearTimeout(radFertig);
+        radFertig = window.setTimeout(() => {
+          ziehen = false;
+          melden();
+        }, 350);
+      }, { passive: false });
+    }
+  }
+
   function waehlen(i: number | null) {
     if (i === aktiv && !leiste.hidden) return platzieren();
     article.querySelectorAll('.vs-aktiv').forEach((x) => x.classList.remove('vs-aktiv'));
+    if (i !== aktiv && aktiv !== null) fotoWahl = 0;
     aktiv = i;
     if (i !== null) teilVon(i)?.classList.add('vs-aktiv');
     leisteBauen();
@@ -605,6 +753,7 @@ export function direkt(article: HTMLElement, senden: (m: DirektNachricht) => voi
         texte(teil, i);
         unterschrift(teil, i);
         griffe(teil, i);
+        fotos(teil, i);
       });
       if (aktiv !== null && aktiv >= s.arten.length) aktiv = s.arten.length ? s.arten.length - 1 : null;
       const a = aktiv;

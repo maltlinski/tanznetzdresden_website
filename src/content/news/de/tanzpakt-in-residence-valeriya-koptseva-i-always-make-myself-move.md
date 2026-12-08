@@ -20,7 +20,7 @@ bilder:
 Valeriya Koptseva ist eine ukrainische Tänzerin, Choreografin und Tanzlehrerin. Ihre Lehrtätigkeit hat sie 2011 begonnen. Es begann alles mit dem Gedanken: »Wie tanzt mein Körper, obwohl ihm das Tanzen beigebracht wurde«. Valeriya Koptseva hat Stunden, Tage und Wochen damit verbracht, ihre Bewegungen zu entdecken, sich Aufgaben und neuen Herausforderungen zu stellen. All diese Prozesse führten sie zu ihrem eigenen Stil. Dann zog sie in die ukrainische Hauptstadt und begann ihre professionelle Karriere als Tänzerin. Shootings, Musikvideos für ukrainischen Künstler:innen, Auftritte und Aufträge für Bühnen-Choreographien folgten. Vor sechs Jahren hat sie mit Kolleg:innen das Atmosphere Dance Camp gegründet – eine große internationale Veranstaltung für Tänzer:innen aus der ganzen Welt, die in der Ukraine stattfindet.
 
 - Mehr über Valeriya Koptseva und ihre Residenz gibt es unter:  
-    [instagram.com/lerakoptseva](https://www.instagram.com/lerakoptseva/) & [villawigman.de/residenz-valeriya-koptseva](https://villawigman.de/residenz-valeriya-koptseva/)
+    [instagram.com/lerakoptseva](https://www.instagram.com/lerakoptseva/) & [villawigman.de](https://villawigman.de/residenz-valeriya-koptseva/)
 
 ::: bilder
 bilder:

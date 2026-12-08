@@ -44,9 +44,9 @@ The pitching should be feasible with minimal technical equipment. The hall canno
 Applications must be sent to [projektkoordination@freie-theater-sachsen.de](mailto:projektkoordination@freie-theater-sachsen.de) by 20 November 2025, stating your full contact details (name, address, telephone number, email address). Please use the subject line: Application PITCHING – TPD 2026.
 
 Further information is available here:  
-[freie-theater-sachsen.de/pitching-im-rahmen-der-tanzplattform-deutschland-2026](https://www.freie-theater-sachsen.de/en/pitching-part-tanzplattform-deutschland-2026)
+[freie-theater-sachsen.de](https://www.freie-theater-sachsen.de/en/pitching-part-tanzplattform-deutschland-2026)
 
-## [+++ Here you’ll find all relevant information for the PITCHING +++](https://fts-vs.e-fork.net/sites/default/files/2025-10/2025-10-17_OpenCall%20PITCHING-eng.pdf)
+**[+++ Here you’ll find all relevant information for the PITCHING +++](https://fts-vs.e-fork.net/sites/default/files/2025-10/2025-10-17_OpenCall%20PITCHING-eng.pdf)**
 
 ## Selection
 
@@ -71,4 +71,4 @@ An open round for information, networking, and questions. We look forward to the
 **Registration**:  
 If you are interested, please register by November 22 at this email address: [kontakt@tanznetzdresden.de](mailto:kontakt@tanznetzdresden.de)
 
-## [This is the zoom-Link to the event](https://us06web.zoom.us/j/81483505923?pwd=IS5NebP7dzc1kPfVEjmpgGv8gQhbgm.1)
+**[This is the zoom-Link to the event](https://us06web.zoom.us/j/81483505923?pwd=IS5NebP7dzc1kPfVEjmpgGv8gQhbgm.1)**

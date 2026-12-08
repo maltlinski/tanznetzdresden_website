@@ -11,13 +11,13 @@ Die villa\\wigman öffnet mit [SOLO2](https://villawigman.de/solo-hoch-zwei-2023
 
 Für [SOLO2](https://villawigman.de/solo-hoch-zwei-2023/) hat sich das Team der villa/wigman wirklich wieder ordentlich ins Zeug gelegt, denn zahlreiche Kurzstücke an verschiedenen Orten der villa\\wigman laden das interessierte Publikum ein, die Künstler:innen in ihrer Experimentierlust, ihren künstlerischen Sichtweisen und ihrem Mut zum Wagnis kennenzulernen. Und natürlich sind auch zahlreiche Mitglieder:innen des TanzNetzDresden sind mit dabei und können mit eigenen Stücken entdeckt werden.
 
-## Konkret werden die folgenden Künstler:innen an SOLO2 auftreten:
+**Konkret werden die folgenden Künstler:innen an SOLO2 auftreten:**
 
 **Tanz, Theater & Performance:** Amit Abend, Julia Amme, Odbayar Batsuuri, Makhina Dzhuraeva, Katja Erfurth, Cindy Hammer, Michael McCrae, Ferdinand Nowitzky, Nora Otte, Jule Rottluff, Olimpia Scardi, Romy Schwarzer, Anna Till
 
 **Musik:** Stephi Krah, Benjamin Rottluff
 
-### Der vollständige Timetable von [SOLO2](https://villawigman.de/solo-hoch-zwei-2023/) sieht wie folgt aus:
+**Der vollständige Timetable von [SOLO2](https://villawigman.de/solo-hoch-zwei-2023/) sieht wie folgt aus:**
 
 11 & 13:20 & 15:40 Uhr  
 **Romy Schwarzer** | Chanson
@@ -61,14 +61,14 @@ Für [SOLO2](https://villawigman.de/solo-hoch-zwei-2023/) hat sich das Team der 
 13:10 & 15:30 & 17:40 Uhr  
 **Anna Till & Irene Sieben** | Probe zu „Von außen bewegt“  (1959/60) nach Manja Chmièl
 
-### Informationen
+## Informationen
 
 **Termin**: 22. Oktober 2023; 11 bis 17 Uhr  
 **Ort**: v[illa/wigman](https://villawigman.de/), Bautzner Str. 107, 01099 Dresden  
 **Tickets**: 10 Euro / erm. 8 Euro  
 Kinder bis 12 Jahre freier Eintritt
 
-## Reservierung für Tickets für SOLO2 können unter folgendem Link vorgenommen werden: [reservierung@villawigman.de](mailto:reservierung@villawigman.de)
+**Reservierung für Tickets für SOLO2 können unter folgendem Link vorgenommen werden: [reservierung@villawigman.de](mailto:reservierung@villawigman.de)**
 
 ## Über villa/wigman Dresden
 

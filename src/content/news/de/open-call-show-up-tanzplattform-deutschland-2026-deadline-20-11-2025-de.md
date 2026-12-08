@@ -39,9 +39,9 @@ Bewerben können sich Einzelkünstler:innen oder Duos. Die aussagekräftige Bewe
 Die Bewerbung ist bis zum 20.11.2025 unter Angabe des vollständigen Kontakts (Name, Anschrift, Telefonnummer, E-Mailadresse) an [projektkoordination@freie-theater-sachsen.de](mailto:projektkoordination@freie-theater-sachsen.de) zu senden (Betreff: Bewerbung SHOW UP!  – TPD 2026).
 
 Weitere Informationen gibt es unter:  
-[freie-theater-sachsen.de/show-im-rahmen-der-tanzplattform-deutschland-2026](https://www.freie-theater-sachsen.de/show-im-rahmen-der-tanzplattform-deutschland-2026)
+[freie-theater-sachsen.de](https://www.freie-theater-sachsen.de/show-im-rahmen-der-tanzplattform-deutschland-2026)
 
-## [+++ Hier geht es zum vollständigen Open Call in deutscher Sprache +++](https://fts-vs.e-fork.net/sites/default/files/2025-10/2025-10-17_Ausschreibung%20SHOW%20UP.pdf)
+**[+++ Hier geht es zum vollständigen Open Call in deutscher Sprache +++](https://fts-vs.e-fork.net/sites/default/files/2025-10/2025-10-17_Ausschreibung%20SHOW%20UP.pdf)**
 
 ## Auswahl
 
@@ -66,4 +66,4 @@ Eine offene Runde zum Informieren, Vernetzen und Fragenstellen. Wir freuen uns a
 **Anmeldung:**  
 Bitte meldet Euch bei Interesse bis 22.11. unter dieser Email-Adresse an: [kontakt@tanznetzdresden.de](mailto:kontakt@tanznetzdresden.de)
 
-## [Zoom-Link zur Veranstaltung](https://us06web.zoom.us/j/81483505923?pwd=IS5NebP7dzc1kPfVEjmpgGv8gQhbgm.1)
+**[Zoom-Link zur Veranstaltung](https://us06web.zoom.us/j/81483505923?pwd=IS5NebP7dzc1kPfVEjmpgGv8gQhbgm.1)**

@@ -50,6 +50,6 @@ All diese Formate und Angebote werden gesammelt und daraus ein Katalog erstellt,
 Bitte bedenke bei der Frage nach den Kosten, dass es sich häufig um sehr kleine, teilweise ehrenamtlich geführte Initiativen und Vereine handelt. Alle Angebote, Formate und Kontakte werden durch Kompliz\* geprüft.
 
 **Eintragen könnt ihr euer Format unter folgendem Link (auch den Kompliz\* Newsletter kann man dort abonnieren):**  
-[kompliz.aidaform.com/wahlfeste-angebote-kulturinitiativen](https://kompliz.us7.list-manage.com/track/click?u=276612c2b13c2bcf4e90e8eae&id=e263a3e624&e=eccb399bd2)
+[kompliz.aidaform.com](https://kompliz.us7.list-manage.com/track/click?u=276612c2b13c2bcf4e90e8eae&id=e263a3e624&e=eccb399bd2)
 
 Quelle der Header Grafik: [kompliz.de](https://www.kompliz.de/)

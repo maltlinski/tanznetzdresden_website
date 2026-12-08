@@ -17,8 +17,8 @@ Dort konnten im Anschluss einerseits zahlreiche Fotos bestaunt werden, die zwisc
 
 Mehr zur fünften Ausgabe von vision:danceable sowie zum Format selbst, gibt es unter folgenden Links:
 
-- [societaetstheater.de/veranstaltung/visiondanceable-5](https://www.societaetstheater.de/veranstaltung/visiondanceable-5/)
-- [tanznetzdresden.de/vision-danceable](/#formate)
+- [societaetstheater.de](https://www.societaetstheater.de/veranstaltung/visiondanceable-5/)
+- [vision:danceable](/formate/#vision-danceable)
 
 Welttanztag & vision:danceable #5 – die Fotos
 
@@ -98,7 +98,7 @@ bilder:
     alt: ""
 :::
 
-### An dieser Stelle bedanken wir uns noch einmal recht herzlich bei allen Gäst:innen dieses besonderen Welttanztages, bei allen jungen Menschen, die am Flashmob teilgenommen und vorher fleißig geübt haben und natürlich bei unseren Partnern: dem Societaetstheater, der Hochschule für Musik Carl Maria von Weber sowie der Crew von vision:danceable – ohne euch wäre dieser Welttanztag nicht so wundervoll geworden, wie er es war.
+An dieser Stelle bedanken wir uns noch einmal recht herzlich bei allen Gäst:innen dieses besonderen Welttanztages, bei allen jungen Menschen, die am Flashmob teilgenommen und vorher fleißig geübt haben und natürlich bei unseren Partnern: dem Societaetstheater, der Hochschule für Musik Carl Maria von Weber sowie der Crew von vision:danceable – ohne euch wäre dieser Welttanztag nicht so wundervoll geworden, wie er es war.
 
 ### Bis zum nächsten Jahr! :)
 

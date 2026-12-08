@@ -24,7 +24,7 @@ Das Showing gewährt einen Einblick in den aktuellen Arbeitsprozess und zeigt Au
 - **Eine Anmeldung ist nicht nötig**
 
 Weitere Informationen gibt es unter folgendem Link:  
-[villawigman.de/residence-plus\_rika-yotsumoto](https://villawigman.de/residence-plus_rika-yotsumoto/)
+[villawigman.de](https://villawigman.de/residence-plus_rika-yotsumoto/)
 
 ### Rika Yotsumoto
 

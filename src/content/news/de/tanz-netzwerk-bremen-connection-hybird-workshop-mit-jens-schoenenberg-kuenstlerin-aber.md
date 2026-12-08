@@ -17,11 +17,11 @@ Mit diesem Workshop möchten wir aufzeigen, welche Möglichkeiten für die Absic
 
 **Datum:** Freitag, 31. März 2023; von 11 bis 14:30 Uhr  
 **Ort:** Der Workshop findet in hybrider Form in Münster statt und ist eine Kooperation mit TanzXchange Münster.  
-**Referent:** Jens Schoenenberg ([YOU OMA Management GmbH](https://www.you-management.com/DE/aboutDE.html))**  
-Eintritt freiWichtig:** Bitte gebt bei der Anmeldung in dem Feld „Anmerkung“ an, ob ihr analog oder online teilnehmt! Wenn ihr aus Dresden kommt, so gebt dies bitte auch an.
+**Referent:** Jens Schoenenberg ([YOU OMA Management GmbH](https://www.you-management.com/DE/aboutDE.html))  
+**Eintritt freiWichtig:** Bitte gebt bei der Anmeldung in dem Feld „Anmerkung“ an, ob ihr analog oder online teilnehmt! Wenn ihr aus Dresden kommt, so gebt dies bitte auch an.
 
 Weitere Informationen sowie das Online-Formular zur Anmeldung für den Workshop gibt es unter folgendem Link:  
-[lafdk-bremen.de/veranstaltung/workshop-mit-jens-schoenenberg-kuenstlerin-quotaber-sicherquot-tanznetzwerkbremen-connection-2275](https://lafdk-bremen.de/veranstaltung/workshop-mit-jens-schoenenberg-kuenstlerin-quotaber-sicherquot-tanznetzwerkbremen-connection-2275)
+[lafdk-bremen.de](https://lafdk-bremen.de/veranstaltung/workshop-mit-jens-schoenenberg-kuenstlerin-quotaber-sicherquot-tanznetzwerkbremen-connection-2275)
 
 ### Jens Schoenenberg
 

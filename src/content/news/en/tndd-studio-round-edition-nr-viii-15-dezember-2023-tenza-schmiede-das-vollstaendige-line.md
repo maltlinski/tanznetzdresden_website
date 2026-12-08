@@ -7,7 +7,7 @@ The line up of the upcoming and meanwhile eighth TNDD studio round edition, whic
 
 More than ever, visitors to the upcoming TNDD studio round can expect three exciting contributions from very different artists and collectives, which will be presented and discussed with the guests of the evening in our special studio atmosphere. As always, the format is free of charge. More about the upcoming are now online in this blog post.
 
-## The participants of the upcoming eighth edition are:
+**The participants of the upcoming eighth edition are:**
 
 - **Yuexuan Gui & Shiyu Liu** (Dresden): “nuán”
 - **Sophie Sengle & Franziska Ullrich** (Hannover/Kassel): “Never enough hands to unknot”
@@ -109,9 +109,9 @@ bilder:
 
 You see nothing, it’s there. Invisibly engraved in the memory of the air. The hairs on the back of your neck rise, measuring the tension. it spits Too much friction. What was liquid becomes sticky solid. What if we accept being connected, with pain and with pleasure? We accept dependency. We move in our powerlessness, power and the in-between. Identify with other species and listen to the sounds of mushrooms. Let’s expand our androcentric perspective and slip away into a world of fluid identities!
 
-### We are very much looking forward to the contributions and the subsequent exchange and cordially invite all interested parties to join us on December 15, 2023 from 8 p.m. at the [TENZA Schmiede](https://www.tenza.de/).
+We are very much looking forward to the contributions and the subsequent exchange and cordially invite all interested parties to join us on December 15, 2023 from 8 p.m. at the [TENZA Schmiede](https://www.tenza.de/).
 
-### All information on the respective pieces of the evening, which can of course be discussed again afterwards, can be found [*here*](/#formate).
+All information on the respective pieces of the evening, which can of course be discussed again afterwards, can be found [*here*](/#formate).
 
 TNDD studio round is a project by TanzNetzDresden. Funded by the Office for Culture and Monument Protection and the Cultural Foundation of the Free State of Saxony. The measure is co-financed by tax funds on the basis of the budget passed by the Saxon State Parliament.
 

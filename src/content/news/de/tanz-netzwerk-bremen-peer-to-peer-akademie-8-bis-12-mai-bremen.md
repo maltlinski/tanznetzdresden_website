@@ -31,7 +31,7 @@ Als Abschluss der Peer to Peer-Akademie veranstaltet [tanz\_netzwerk\_bremen CON
 Es wird unter anderem Beiträge von Susanna Curtis und Lea Connert geben. Ein detailierter Blog-Beitrag wird in Kürze erscheinen und dann hier zusätzlich verlinkt werden.
 
 Die Anmeldung für das Symposium kann jedoch bereits jetzt schon unter folgendem Link vorgenommen werden:  
-[lafdk-bremen.de/projekte/tanznetzwerkbremen-connection/symposium](https://lafdk-bremen.de/veranstaltung/symposium-tanznetzwerkbremen-connection-2308)
+[lafdk-bremen.de](https://lafdk-bremen.de/veranstaltung/symposium-tanznetzwerkbremen-connection-2308)
 
 ### Ablauf Peer to Peer-Akademie
 

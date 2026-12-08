@@ -19,10 +19,10 @@ facts:
 An alle Tanzbegeisterten, Schulen, Schüler und Bewegungsfans: Es ist Zeit, die Stadt in unsere Bühne zu verwandeln! Aus diesem Grund landen euch das TanzNetzDresden und das Team von vision:danceable laden euch in Kooperation mit dem [Societaetstheater](https://www.societaetstheater.de/) ein, den Welttag des Tanzes mit einem lebendigen Flashmob im öffentlichen Raum zu feiern. Die Choreografie stammt von TanzNetzDresden Mitglied [Yamile Anaid Navarro Luna](https://www.instagram.com/yamileanaidnavarroluna/).
 
 Wir bringen den Tanz direkt in das Stadtbild – spontan, einladend und für alle zugänglich. Im Anschluss spazieren wir gemeinsam zum Societaetstheater, wo ein Gespräch mit dem TanzNetzDresden sowie die offizielle Präsentation der fünften Ausgabe von vision:danceable stattfinden. Mehr zu diesem Termin gibt es unter folgendem Link:  
-[societaetstheater.de/veranstaltung/visiondanceable-5](https://www.societaetstheater.de/veranstaltung/visiondanceable-5/)
+[societaetstheater.de](https://www.societaetstheater.de/veranstaltung/visiondanceable-5/)
 
 Ihr wollt mehr über das Format vision:danceable erfahren, dann schaut gern unsere entsprechende Projektseite unter folgendem Link an:  
-[tanznetzdresden.de/vision-danceable](/#formate)
+[vision:danceable](/formate/#vision-danceable)
 
 [Video auf YouTube ansehen ↗](https://youtu.be/amAwDG5--Uw)
 
@@ -41,7 +41,7 @@ Unten findet ihr einen Link zu einem einfachen Video-Tutorial sowie den Musik-Tr
 
 **Video**:  [https://vimeo.com/1168824357](https://vimeo.com/1168824357)
 
-**Musik**: [https://www.swisstransfer.com/d/bf43e042-0168-446d-a411-6b2878aa5d1f](https://www.swisstransfer.com/d/bf43e042-0168-446d-a411-6b2878aa5d1f)
+**Musik**: [swisstransfer.com](https://www.swisstransfer.com/d/bf43e042-0168-446d-a411-6b2878aa5d1f)
 
 Komposition „To the Moon“ Matthieu Donner und Valeriia Lysenko. Unter der Leitung von Svetlana Smertin, Prof. Rhythmik und Elementare Musikpädagogik. Eine Kooperation mit Studierenden der Hochschule für Musik Carl Maria von Weber.
 
@@ -49,6 +49,6 @@ Bitte gebt uns bis spätestens 5. April 2026 Bescheid, ob ihr aktiv dabei seid, 
 
 Nutzt für alle Fragen gern unsere offizielle Mail-Adresse: [kontakt@tanznetzdresden.de](mailto:kontakt@tanznetzdresden.de)
 
-### Wir freuen uns auf jede:n Einzelne:n von euch und wünschen uns den größten Flashmob, den es je zum Welttanztag in Dresden gegeben hat.
+**Wir freuen uns auf jede:n Einzelne:n von euch und wünschen uns den größten Flashmob, den es je zum Welttanztag in Dresden gegeben hat.**
 
 Header-Foto: Simon Garbe

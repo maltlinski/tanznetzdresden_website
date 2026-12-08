@@ -33,9 +33,9 @@ Mehr zu Valeriya Koptseva gibt es unter
 ## Termin
 
 **Datum:** Freitag, 29. April (14–15:30 Uhr) & Samstag, 30. April (10–11:30 Uhr)  
-**Ort:** [TENZA Schmiede](https://www.tenza.de/), Pfotenhauerstraße 59, 01307 Dresden**  
-Gebühr & Anmeldung:** regulär: 8 Euro / TNDD Mitglieder:innen: 5 Euro (Bezahlung vor Ort in Bar)
+**Ort:** [TENZA Schmiede](https://www.tenza.de/), Pfotenhauerstraße 59, 01307 Dresden  
+**Gebühr & Anmeldung:** regulär: 8 Euro / TNDD Mitglieder:innen: 5 Euro (Bezahlung vor Ort in Bar)
 
-### Wichtig: bitte unter [registration@facingthedance.net](mailto:registration@facingthedance.net) im Vorfeld anmelden.
+**Wichtig: bitte unter [registration@facingthedance.net](mailto:registration@facingthedance.net) im Vorfeld anmelden.**
 
-### Weitere Informationen zum Workshop in deutscher, englischer und ukrainischer Sprach gibt es unter: [facingthedance.net/events/workshop-mit-valerija-koptseva](http://facingthedance.net/events/workshop-mit-valerija-koptseva/)
+**Weitere Informationen zum Workshop in deutscher, englischer und ukrainischer Sprach gibt es unter: [facingthedance.net](http://facingthedance.net/events/workshop-mit-valerija-koptseva/)**

@@ -21,7 +21,7 @@ Wissenschaftsminister Sebastian Gemkow sagte nach dem positiven Senatsvotum:
 »Ich gratuliere Professorin Christl sehr herzlich zur Bestätigung durch den Senat. Mit ihr setzt die Hochschule auf eine international sehr erfahrene, hoch anerkannte und gefragte Choreografin, die als Rektorin den hervorragenden Ruf der Dresdner Tanzausbildung weiter stärken kann und gleichzeitig eine gute Weiterentwicklung der Hochschule befördern kann. Ich freue mich auf die Zusammenarbeit. Gleichzeitig möchte ich mich bei den Mitgliedern der Auswahlkommission für die gute und professionelle Arbeit und Auswahl der jetzt bestätigten Kandidatin bedanken. Nicht zuletzt gilt mein Dank auch dem bisherigen Rektor Professor Jason Beechey, der die Palucca-Hochschule in den vergangenen fast 18 Jahren sehr erfolgreich zu einer der gefragtesten Tanzhochschulen der Welt entwickelt hat.«
 
 Alle Termine aus den Bereichen Tanz & Performance in Dresden – auch zum Tag der Offenen Tür der Palucca Hochschule für Tanz – gibt es im Tanzkalender Dresden des TanzNetzDresden unter:  
-[tanznetzdresden.de/tanzkalender](/termine/)
+[Tanzkalender](/termine/)
 
-**Verwendete Quelle:** Pressemitteilung des [Medienservice Sachsen](https://medienservice.sachsen.de/medien/news/1077000) vom 24. Juni 2024**  
-Foto-Credit**: Till Fiedler
+**Verwendete Quelle:** Pressemitteilung des [Medienservice Sachsen](https://medienservice.sachsen.de/medien/news/1077000) vom 24. Juni 2024  
+**Foto-Credit**: Till Fiedler

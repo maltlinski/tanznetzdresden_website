@@ -30,7 +30,7 @@ Und auch Sarah Biering vom LFTS zieht ein positives Fazit im Hinblick auf die in
 „Der Wunsch nach einem herzlichen, wohlwollenden Zusammenkommen, einer produktiven Vernetzung mit Künstler:innen, Companies und Produzierenden aus aller Welt hat sich eingelöst. Die Besuchenden waren von der Energie und Vielfalt der sächsischen Tanzszene inspiriert und zahlreiche neugierige Nachfragen am Stand sowie Blicke in die kürzlich vom LFTS herausgegebene Broschüre „[TANZ AUS SACHSEN](https://freie-theater-sachsen.de/wp-content/uploads/2024/08/Tanz-aus-Sachsen_LFTS.pdf)„, die die künstlerische Vielfalt in Sachsen portraitiert, haben uns sehr gefreut. Der konkrete Outcome des Netzwerkens, etwa in Form von internationalen Kooperationen, wird sich jedoch erst langfristig für die Künstler:innen zeigen können.“
 
 Die Broschüre „TANZ AUS SACHSEN“ kann man kostenfrei unter folgendem Link herunterladen:  
-[freie-theater-sachsen.de/tanz-aus-sachsen.pdf](https://freie-theater-sachsen.de/wp-content/uploads/2024/08/Tanz-aus-Sachsen_LFTS.pdf)
+[freie-theater-sachsen.de](https://freie-theater-sachsen.de/wp-content/uploads/2024/08/Tanz-aus-Sachsen_LFTS.pdf)
 
 Und nun präsentieren wir euch noch ein paar visuelle Eindrücke von der internationalen tanzmesse 2024:
 

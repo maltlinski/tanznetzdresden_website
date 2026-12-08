@@ -12,7 +12,7 @@ teaser: TanzNetzDresden & 4roomsCompany-Mitglied Victoria Henneberg und ihr Kün
 Seit 2018 belebt die 4roomsCompany die Dresdner Tanzszene mit ihren vielfältigen Produktionen. Gegründet von einem Zusammenschluss aus Tänzer:innen, Performer:innen und Choreograf:innen, erforscht die Company die Grenzen des Tanzes und bringt ihn an neue Orte. Besonders am Herzen liegt der Company die Zugänglichkeit von Tanz und Theater. In diesem Kontext möchten wir ankündigen, dass das TNDD und 4roomsCompany Mitglied [Victoria Henneberg](/verein/) und ihr Künstler:innen-Team am 15. Juni die Neuproduktion »Layers of Identity / Schichten der Identität« präsentieren wird, welche im Rahmen der von der 4roomsCompany kuratierten Veranstaltungsreihe »[Fensterblicke](/news/4roomscompany-bringt-tanz-performance-und-musik-in-die-dresdner-innenstadt-juni-kreativ/)« in der Kreativ.Raum.Börse in der Dresdner Innenstadt stattfindet.
 
 Mehr zum vollständigen Programm von »Fensterblicke« gibt es unter:  
-[wir-gestalten-dresden.de/fensterblicke](https://www.wir-gestalten-dresden.de/fensterblicke/) & [tanznetzdresden.de/4roomscompany-bringt-tanz-performance-und-musik-in-die-dresdner-innenstadt-juni-kreativ-raum-boerse](/news/4roomscompany-bringt-tanz-performance-und-musik-in-die-dresdner-innenstadt-juni-kreativ/)
+[wir-gestalten-dresden.de/fensterblicke](https://www.wir-gestalten-dresden.de/fensterblicke/) & [4roomsCompany bringt Tanz, Performance und Musik in die Dresdner Innenstadt • 1. Juni bis 5. Juli • Kreativ.Raum.Börse](/news/4roomscompany-bringt-tanz-performance-und-musik-in-die-dresdner-innenstadt-juni-kreativ/)
 
 ## »Layers of Identity / Schichten der Identität«
 

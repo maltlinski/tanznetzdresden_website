@@ -57,4 +57,4 @@ Weitere Informationen zum Programm gibt es unter:
 
 Die Residenzen werden gefördert vom Sächsischen Staatsministerium für Wissenschaft, Kultur und Tourismus. Diese Maßnahme wird mitfinanziert durch Steuermittel auf Grundlage des vom sächsischen Landtag beschlossenen Haushalts. Sowie durch die Förderung des Amtes für Kultur und Denkmalschutz der Landeshauptstadt Dresden.
 
-**Header-Foto:**Michaela Soost
+**Header-Foto:** Michaela Soost

@@ -66,7 +66,7 @@ Instagram: [instagram.com/lapau.li](https://www.instagram.com/lapau.li/)
 
 [Video auf Vimeo ansehen ↗](https://vimeo.com/716946331?embedded=true&source=video_title&owner=98272959)
 
-## Therese Bendjus & Daria Belous: Studies of Softening *(unfortunately cancelled due to illness and will be made up at the TNDD studio round#5 next fall)*
+Therese Bendjus & Daria Belous: Studies of Softening *(unfortunately cancelled due to illness and will be made up at the TNDD studio round#5 next fall)*
 
 ::: bilder
 darstellung: neben

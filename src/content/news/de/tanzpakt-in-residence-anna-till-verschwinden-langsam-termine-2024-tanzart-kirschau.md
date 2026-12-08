@@ -68,8 +68,8 @@ Anna Till arbeitet als freischaffende Choreografin und Tänzerin mit Basis in Dr
 
 Gerade wurde ihr Stück „Schwanensee in Sneakers“ (von Nora Otte, Anna Till, Konstanze Grotkopp, Johannes Till) für die Tanzplattform 2024 ausgewählt.
 
-**Mehr zu Anna Till gibt es unter den folgenden drei Links:  
-**[Website](https://www.annatill.de/)  
+**Mehr zu Anna Till gibt es unter den folgenden drei Links:**  
+[Website](https://www.annatill.de/)  
 [Instagram](https://www.instagram.com/anna.till.situationproductions/)  
 [Facebook](https://www.facebook.com/anna.till.3)
 

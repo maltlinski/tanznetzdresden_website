@@ -25,7 +25,7 @@ Die Termine der STUDIO ROUND in 2025 sind die Folgenden:
 Explizit hinweisen möchten wir außerdem darauf, dass nur einen Tag nach der Edition in Dresden, nämlich am 28.09.2025 in der TENZA das ebenfalls öffentliche Event [POP UP exchange](/#formate) stattfindet.
 
 Weitere Informationen zu diesem Termin gibt es unter:  
-[https://tanznetzdresden.de/pop-up-exchange](/#formate)
+[tanznetzdresden.de](/#formate)
 
 ## STUDIO ROUND – die beteiligten Künstler:innen & Stücke für Dresden
 
@@ -130,7 +130,7 @@ Termin**: 27. September 2025; ab 20 Uhr (Doors open: 19 Uhr)
 Der Eintritt ist frei. Alle Interessierten sind herzlich willkommen.
 
 Weitere Informationen zur TNDD studio round gibt es unter:  
-[https://tanznetzdresden.de/studio-round](/#formate)
+[Studio Round](/formate/#studio-round)
 
 Das Format STUDIO ROUND ist Teil der Projektmaßnahme ROUNDABOUT von TanzNetzDresden, ID\_Tanzhaus Frankfurt Rhein-Main, dem Tanznetz Freiburg und der Tanzzentrale der Region Nürnberg.  
 Unterstützt durch das NATIONALE PERFORMANCE NETZ – Impulsförderung Tanz & Theater – gefördert von der Beauftragten der Bundesregierung für Kultur und Medien sowie den Kultur- und Kunstministerien der Länder.

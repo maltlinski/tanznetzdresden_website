@@ -15,9 +15,9 @@ VISION DANCEABLE #1 soll den Grundstein für ein wiederkehrendes Format legen, w
 
 Bei VISION DANCEABLE sind konkret Tänzer:innen und spartenübergreifend arbeitende Künstler:innen Dresdens eingeladen, ihre Arbeit in Form von Kurzstücken, künstlerischen Interventionen und Tanzfilmen zu zeigen. Ausgehend von dieser Basis wird nun an drei Abenden im Oktober dem Publikum mit einem abwechslungsreichen Programm Einblick in die Arbeit der hiesigen Tanzschaffenden geboten.
 
-## Im Oktober bei VISION DANCEABLE #1 mit dabei:
+**Im Oktober bei VISION DANCEABLE #1 mit dabei:**
 
-### Jule Rottluff, Chiara Detscher, Makhina Dzhuraeva, Odbayar Batsuuri, Seraphine Detscher, Amit Abend, Benjamin Rottluff, Jeremy Detscher, João Pedro de Paula, Aurora Fradella, Wiete Sommer, Wenke Sommer, Levi van Huijgevoort
+Jule Rottluff, Chiara Detscher, Makhina Dzhuraeva, Odbayar Batsuuri, Seraphine Detscher, Amit Abend, Benjamin Rottluff, Jeremy Detscher, João Pedro de Paula, Aurora Fradella, Wiete Sommer, Wenke Sommer, Levi van Huijgevoort
 
 Die Visionen und Wünsche für das neue Format fassen die Initiator:innen Jule & Benjamin Rottluff sowie Chiara Detscher wie folgt zusammen:
 

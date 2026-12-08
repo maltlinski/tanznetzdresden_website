@@ -68,13 +68,13 @@ Neben den 13 Produktionen der Tanzplattform Deutschland 2026 hat die Jury zehn w
 - 14.03.: Colette Sadler, Cranky Bodies a/company, Polymer DMT/Fang Yun Lo, Yeliz Pazar, ZINADA
 
 Weitere Informationen hierzu gibt es unter:  
-[tanzplattform2026.de/2025-26/pitching-session](https://www.tanzplattform2026.de/2025-26/pitching-session)
+[tanzplattform2026.de](https://www.tanzplattform2026.de/2025-26/pitching-session)
 
 ## Tickets
 
 Die Tickets für die Tanzplattform Deutschland 2026 kosten je nach Programm und Spielstätte zwischen 8 und 35 Euro und sind online unter [www.tanzplattform2026.de](http://www.tanzplattform2026.de/) erhältlich. Für die beiden Familienstücke gibt es Familientickets.
 
-## Weitere Informationen zum Programm der Tanzplattform 2026 folgen in regelmäßigen Beiträgen auf dem Blog des TanzNetzDresden.
+**Weitere Informationen zum Programm der Tanzplattform 2026 folgen in regelmäßigen Beiträgen auf dem Blog des TanzNetzDresden.**
 
 *Die Tanzplattform Deutschland 2026 wird gefördert durch den Beauftragten der Bundesregierung für Kultur und Medien, das Sächsische Staatsministerium für Wissenschaft, Kultur und Tourismus, die Ostdeutsche Sparkassenstiftung gemeinsam mit der Ostsächsischen Sparkasse Dresden, das NATIONALE PERFORMANCE NETZ, So geht sächsisch und Aktion Mensch mit dem Freundeskreis HELLERAU e.V.*
 

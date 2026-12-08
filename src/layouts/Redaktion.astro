@@ -12,7 +12,9 @@ interface Props {
   voll?: boolean;
   /** breite Arbeitsfläche (Formular mit Vorschau daneben) */
   breit?: boolean;
+  /** Seitenleiste von selbst eingeklappt (Editor mit Vorschau), siehe Intern.astro */
+  leisteZu?: boolean;
 }
-const { title, current, voll = false, breit = false } = Astro.props;
+const { title, current, voll = false, breit = false, leisteZu = false } = Astro.props;
 ---
-<Intern title={`${title} · Redaktion`} current={current} voll={voll} breit={breit}><slot /></Intern>
+<Intern title={`${title} · Redaktion`} current={current} voll={voll} breit={breit} leisteZu={leisteZu}><slot /></Intern>

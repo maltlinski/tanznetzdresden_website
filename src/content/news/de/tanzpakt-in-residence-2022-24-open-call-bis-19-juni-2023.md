@@ -51,7 +51,7 @@ Das Exposé (auf deutsch oder englisch, maximal 2 Seiten) sollte folgende Punkte
 - Kurzbiografie mit max. 3 Video-Links vorangegangener Arbeiten
 - Angabe zu gewünschtem Zeitraum und Alternativzeitraum
 
-## Bewerbungsfrist ist der 19. Juni 2023 Bewerbungen bitte an: [residence@villa-wigman.de](mailto:residence@villa-wigman.de) schicken Betreff: „Bewerbung TANZPAKT in residence #2024“
+**Bewerbungsfrist ist der 19. Juni 2023 Bewerbungen bitte an: [residence@villa-wigman.de](mailto:residence@villa-wigman.de) schicken Betreff: „Bewerbung TANZPAKT in residence #2024“**
 
 Eventuelle Fragen bitte an [residence@villa-wigman.de](mailto:residence@villa-wigman.de) richten.
 

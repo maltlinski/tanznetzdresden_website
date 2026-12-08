@@ -24,7 +24,7 @@ Insgesamt 15 professionelle Tanzschaffende, die sich auf drei Gruppen à fünf P
 **Wichtig: Eine Bewerbung ist für Tanzschaffende aus ganz Deutschland möglich!**
 
 Ihr könnt euch noch bis zum 19. Februar über die Webseite des LAFDK Bremen bewerben. Alle Informationen sowie das Antragsformular gibt es unter:  
-[lafdk-bremen.de/projekte/tanznetzwerkbremen-connection/peer-to-peer-akademie](https://lafdk-bremen.de/projekte/tanznetzwerkbremen-connection/peer-to-peer-akademie)
+[lafdk-bremen.de](https://lafdk-bremen.de/projekte/tanznetzwerkbremen-connection/peer-to-peer-akademie)
 
 ## Peer to Peer-Akademie 8. bis 12. Mai 2023 in Bremen – weitere Informationen
 
@@ -37,7 +37,7 @@ Als Abschluss der Peer to Peer-Akademie veranstaltet [tanz\_netzwerk\_bremen CON
 Es wird unter anderem Beiträge von Susanna Curtis und Godlive Lawani geben.
 
 Die Anmeldung für das Symposium wird in Kürze möglich sein. Nutzt hierfür bitte folgenden Link:  
-[lafdk-bremen.de/projekte/tanznetzwerkbremen-connection/symposium](https://lafdk-bremen.de/projekte/tanznetzwerkbremen-connection/symposium)
+[lafdk-bremen.de](https://lafdk-bremen.de/projekte/tanznetzwerkbremen-connection/symposium)
 
 ### Ablauf Peer to Peer-Akademie
 
