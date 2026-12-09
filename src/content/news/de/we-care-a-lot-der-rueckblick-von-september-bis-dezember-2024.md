@@ -103,7 +103,7 @@ Weitere Informationen zu POP UP exchange gibt es unter:
 
 ## VISION DANCEABLE #3
 
-Am 1. und 2. November fand im Dresdner Societaetstheater die dritte Auflage des Formats VISION DANCEABLE statt, bei der die Vielseitigkeit des Tanzes sowie der spartenübergreifenden künstlerischen Arbeit im Allgemeinen und das Spektrum hiesiger Produktionen im Speziellen gezeigt werden sollen. Auch diese Veranstaltung fand als Kooperation mit dem ABOUT BLANK Collective, der 4roomsCompany, dem TanzNetzDresden, dem Societaetstheater sowie der TENZA Schmiede statt.
+Am 1. und 2. November fand im Dresdner Societaetstheater die dritte Auflage des Formats VISION DANCEABLE statt, bei der die Vielseitigkeit des Tanzes sowie der spartenübergreifenden künstlerischen Arbeit im Allgemeinen und das Spektrum hiesiger Produktionen im Speziellen gezeigt werden sollen. Auch diese Veranstaltung fand als Kooperation mit dem ABOUT BLANK Collective, der 4roomsCompany, dem TanzNetzDresden, dem Societaetstheater sowie der TENZA statt.
 
 In Ausgabe #3 brachte das ABOUT BLANK Collective und die 4rooms Company unter dem Titel »contemporary dance shots« erneut aktuelle künstlerische Positionen der lokalen freien Tanzszene auf die Bühne. In kurzen Formaten und frei von thematischen Vorgaben teilten sie die Vielfalt des zeitgenössischen Tanzes. Der lokalen Szene bot sich erneut eine Plattform für Austausch und Vernetzung. Alle Tanzbegeisterten und Neugierigen waren abermals herzlich eingeladen!
 

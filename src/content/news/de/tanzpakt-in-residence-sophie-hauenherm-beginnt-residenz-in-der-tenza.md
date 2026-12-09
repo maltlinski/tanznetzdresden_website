@@ -1,5 +1,5 @@
 ---
-title: TANZPAKT in residence • Sophie Hauenherm beginnt Residenz in der Dresdner TENZA Schmiede
+title: TANZPAKT in residence • Sophie Hauenherm beginnt Residenz in der Dresdner TENZA
 date: 2023-07-07
 category: Training
 author: TanzNetzDresden
@@ -7,7 +7,7 @@ image: ../../../assets/news/2023/tanznetzdresden-tanzpakt-in-residenz-sophie-hau
 teaser: Am 19. Juni ist der Open Call für den dritten TANZPAKT in residence-Jahrgang zu Ende gegangen und wir freuen uns sehr, dass sich für die TANZPAKT-Residenzen 2024 insgesamt 27 Künstler:innen beworben haben. Am 10.
 ---
 
-Am 19. Juni ist der Open Call für den dritten TANZPAKT in residence-Jahrgang zu Ende gegangen und wir freuen uns sehr, dass sich für die TANZPAKT-Residenzen 2024 insgesamt 27 Künstler:innen beworben haben. Am 10. Juli kommt eine Fachjury zusammen, um die fünf Resident:innen für das kommende Jahr auszuwählen. Doch auch abseits des Auswahlprozesses gibt es einiges in Sachen TANZPAKT in residence zu berichten, denn aktuell beginnt die Residenz von Sophie Hauenherm in der [TENZA Schmiede](https://www.tenza.de/), in deren Rahmen es im Juli (und Dezember) auch öffentliche Termine geben wird. Mehr dazu nun im Beitrag.
+Am 19. Juni ist der Open Call für den dritten TANZPAKT in residence-Jahrgang zu Ende gegangen und wir freuen uns sehr, dass sich für die TANZPAKT-Residenzen 2024 insgesamt 27 Künstler:innen beworben haben. Am 10. Juli kommt eine Fachjury zusammen, um die fünf Resident:innen für das kommende Jahr auszuwählen. Doch auch abseits des Auswahlprozesses gibt es einiges in Sachen TANZPAKT in residence zu berichten, denn aktuell beginnt die Residenz von Sophie Hauenherm in der [TENZA](https://www.tenza.de/), in deren Rahmen es im Juli (und Dezember) auch öffentliche Termine geben wird. Mehr dazu nun im Beitrag.
 
 ## Sophie Hauenherm
 
@@ -30,11 +30,11 @@ bilder:
 
 ## Residenz zum Thema „Schmetterlingseffekt“
 
-Sophie Hauenherm beginnt im Juli 2023 ihre TANZPAKT-Residenz in der Dresdner [TENZA Schmiede](https://www.tenza.de/). Tanz und Psychologie gehören gleichermaßen zu ihrem Leben und sie möchte diese Verbindung zwischen Kunst und Wissenschaft auch in ihre Arbeit als Tänzerin einbeziehen. Aus der Chaostheorie stammend, gibt es einen Begriff, welcher sie besonders interessiert: der Schmetterlingseffekt. Es ist ein Phänomen der Nichtlinearen Dynamik und soll der Schwerpunkt ihrer Solorecherche werden. Wie funktioniert der Effekt übertragen auf die Bewegung des Körpers und die Ausbreitung im Raum? Welche Auswirkung haben Gedankenvorgänge auf den Körper und umgekehrt? Zu diesem Prozess gehören gleichermaßen die Literaturrecherche, als auch die Erkundung innerhalb der tänzerischen Soloarbeit.
+Sophie Hauenherm beginnt im Juli 2023 ihre TANZPAKT-Residenz in der Dresdner [TENZA](https://www.tenza.de/). Tanz und Psychologie gehören gleichermaßen zu ihrem Leben und sie möchte diese Verbindung zwischen Kunst und Wissenschaft auch in ihre Arbeit als Tänzerin einbeziehen. Aus der Chaostheorie stammend, gibt es einen Begriff, welcher sie besonders interessiert: der Schmetterlingseffekt. Es ist ein Phänomen der Nichtlinearen Dynamik und soll der Schwerpunkt ihrer Solorecherche werden. Wie funktioniert der Effekt übertragen auf die Bewegung des Körpers und die Ausbreitung im Raum? Welche Auswirkung haben Gedankenvorgänge auf den Körper und umgekehrt? Zu diesem Prozess gehören gleichermaßen die Literaturrecherche, als auch die Erkundung innerhalb der tänzerischen Soloarbeit.
 
-Am 25. Juli 2023 gibt Sophie Hauenherm in diesem Zusammenhang von 17:30 bis 19:30 Uhr in der [TENZA Schmiede](https://www.tenza.de/) einen Workshop im Rahmen ihrer Residenz. Alle Interessierten sind hierzu recht herzlich willkommen!
+Am 25. Juli 2023 gibt Sophie Hauenherm in diesem Zusammenhang von 17:30 bis 19:30 Uhr in der [TENZA](https://www.tenza.de/) einen Workshop im Rahmen ihrer Residenz. Alle Interessierten sind hierzu recht herzlich willkommen!
 
-Bereits jetzt sei außerdem angekündigt, dass es am 12. Dezember 2023 einen zweiten Workshop-Termin mit Sophie Hauenherm in der TENZA Schmiede geben wird. Außerdem ist für den 18. Dezember 2023 ein Showing geplant. Weitere Informationen hierzu folgen zu gegebener Zeit.
+Bereits jetzt sei außerdem angekündigt, dass es am 12. Dezember 2023 einen zweiten Workshop-Termin mit Sophie Hauenherm in der TENZA geben wird. Außerdem ist für den 18. Dezember 2023 ein Showing geplant. Weitere Informationen hierzu folgen zu gegebener Zeit.
 
 Mehr zur Residenz von Sophie Hauenherm gibt es unter  
 [villawigman.de/residenz-sophie-hauenherm](https://villawigman.de/residenz-sophie-hauenherm/)
@@ -46,7 +46,7 @@ Mehr zur Residenz von Sophie Hauenherm gibt es unter
 Tanzen ist eine universelle und individuelle Sprache. Ziel des Workshops ist es, mit sich selbst und mit anderen durch Bewegungen zu kommunizieren. Es gibt KEINE Voraussetzungen, außer Neugierde etwas Neues auszuprobieren oder etwas Bekanntes neu zu erfahren. Dieser Workshop ist für alle, die sich bewegen wollen in Einklang mit Musik, den eigenen Sinnen und dem Raum, in dem wir uns befinden werden. Selbst kleine Ereignisse können große Auswirkungen haben. So wie eine kleine Bewegung große Freiheit und ein kleines Miteinander große Verbundenheit schaffen kann.
 
 **Termin:** 25\. Juli 2023, 17:30 bis 19:30 Uhr (bitte 20 Minuten vor Workshop-Beginn erscheinen)  
-**Ort:** [TENZA Schmiede](https://www.tenza.de/), Pfotenhauerstraße 59, 01307 Dresden  
+**Ort:** [TENZA](https://www.tenza.de/), Pfotenhauerstraße 59, 01307 Dresden  
 **Sprache:** deutsch (optional mit Übersetzung ins Englische)  
 Der Eintritt ist frei und richtet sich an alle Interessierten.
 

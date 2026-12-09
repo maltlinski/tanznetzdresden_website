@@ -11,7 +11,7 @@ teaser: Das dreijährige Kooperationsprogramm »TANZPAKT in residence« ist abge
 
 ## TANZPAKT in residence
 
-TanzNetzDresden initiierte in Kooperation mit dem Verein [Villa Wigman für Tanz](https://villawigman.de/) und den Partnerorganisationen [TanzART Kirschau](https://www.tanzart-kirschau.de/), dem [Mondstaubtheater Zwickau](https://www.mondstaubtheater.de/), [TanzRaumGörlitz](https://trg.persona.co/), [Off-Bühne KOMPLEX in Chemnitz](https://www.chemnitzkomplex.de/), [LOFFT](https://www.lofft.de/) und [4fürTANZ Leipzig](https://4fuertanz.de/) sowie der [TENZA schmiede](https://www.tenza.de/) in Dresden von 2022 bis 2024 mit dem Programm »TANZPAKT in residence« ein umfangreiches Residenzprogramm, welches die Stärkung und Entwicklung der künstlerischen Qualität  
+TanzNetzDresden initiierte in Kooperation mit dem Verein [Villa Wigman für Tanz](https://villawigman.de/) und den Partnerorganisationen [TanzART Kirschau](https://www.tanzart-kirschau.de/), dem [Mondstaubtheater Zwickau](https://www.mondstaubtheater.de/), [TanzRaumGörlitz](https://trg.persona.co/), [Off-Bühne KOMPLEX in Chemnitz](https://www.chemnitzkomplex.de/), [LOFFT](https://www.lofft.de/) und [4fürTANZ Leipzig](https://4fuertanz.de/) sowie der [TENZA](https://www.tenza.de/) in Dresden von 2022 bis 2024 mit dem Programm »TANZPAKT in residence« ein umfangreiches Residenzprogramm, welches die Stärkung und Entwicklung der künstlerischen Qualität  
 der Tanzschaffenden in Sachsen zum Ziel hatte.
 
 Das Residenzprogramm und die investiven Maßnahmen des Programms TANZPAKT in residence (2022–2024) beförderte maßgeblich Künstler:innen aus Sachsen, mit ihren unterschiedlichen Biografien und künstlerischen Wegen in eine unverwechselbare und strahlkräftige Entwicklung, die auch überregional und international Bestand hat. Das öffentliche Sichtbarmachen der Residenzergebnisse ließ zum einen die regional Tanzinteressierten an diesen Prozessen teilhaben, wie es zum anderen die Möglichkeit bot, zukünftige überregionale Partner einzuladen, um den fortschreitenden Austausch über die Landesgrenzen hinweg voranzutreiben.
@@ -53,7 +53,7 @@ Die Jury für die Resident:innen aus 2024 bestand aus **Cindy Hammer** (go plast
 - **Tran Xuan Nam** (Off-Bühne [KOMPLEX](https://www.chemnitzkomplex.de/), Chemnitz)
 - **Josefina Maro** ([villa\\wigman](https://villawigman.de/), Dresden)
 - **Anna Till** ([TanzART](https://www.tanzart-kirschau.de/), Kirschau)
-- **Magdalena Weniger** ([TENZA Schmiede](https://www.tenza.de/), Dresden)
+- **Magdalena Weniger** ([TENZA](https://www.tenza.de/), Dresden)
 - **Charles Washington** ([LOFFT DAS THEATER](https://www.lofft.de/), Leipzig)
 
 ### Jury 2023
@@ -65,9 +65,9 @@ Die Jury für die Resident:innen aus 2024 bestand aus **Melanie Suchy**, freie T
 - **Valeriya Koptseva** ([villa\\wigman](https://villawigman.de/), Dresden)
 - **Nicole Dietz** ([Mondstaubtheater](https://www.mondstaubtheater.de/), Zwickau)
 - **Etienne Aweh** ([TanzART](https://www.tanzart-kirschau.de/), Kirschau)
-- **Sophie Hauenherm** ([TENZA Schmiede](https://www.tenza.de/), Dresden)
+- **Sophie Hauenherm** ([TENZA](https://www.tenza.de/), Dresden)
 - **Angelika Waniek** (Off-Bühne [KOMPLEX](https://www.chemnitzkomplex.de/), Chemnitz)
-- **Amit Abend** ([TENZA Schmiede](https://www.tenza.de/), Dresden)
+- **Amit Abend** ([TENZA](https://www.tenza.de/), Dresden)
 - **Cindy Hammer** ([LOFFT Das Theater](https://www.lofft.de/), Leipzig)
 - **Mandy Unger** ([TanzRaum](https://trg.persona.co/) Görlitz)
 

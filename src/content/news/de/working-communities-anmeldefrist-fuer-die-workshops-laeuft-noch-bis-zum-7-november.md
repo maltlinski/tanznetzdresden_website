@@ -29,7 +29,7 @@ Mehr Informationen zu den Workshops von WORKING COMMUNITIES gibt es [**hier**](/
 
 **Wichtig:** Die Teilnahme an den Workshops ist kostenfrei, die Teilnehmer:innenanzahl allerdings begrenzt. Anmeldungen können noch bis zum **7\. November 2021** unter [workingcommunities@tanznetzdresden.de](mailto:workingcommunities@tanznetzdresden.de) vorgenommen werden.
 
-Sämtliche Programmpunkte von WORKING COMMUNITIES sind kostenfrei. Die Teilnahme an der Jubiläumsparty am 11. November in der TENZA Schmiede kann aufgrund der aktuellen pandemischen Situation jedoch nur nach persönlicher Einladung und auf Basis der aktuellen geltenden Hygienevorschriften erfolgen.
+Sämtliche Programmpunkte von WORKING COMMUNITIES sind kostenfrei. Die Teilnahme an der Jubiläumsparty am 11. November in der TENZA kann aufgrund der aktuellen pandemischen Situation jedoch nur nach persönlicher Einladung und auf Basis der aktuellen geltenden Hygienevorschriften erfolgen.
 
 ::: hinweis
 Die Aktivitäten von TanzNetzDresden werden ermöglicht durch die institutionelle Förderung der Landeshauptstadt Dresden, die Konzeptförderung der Kulturstiftung des Freistaates Sachsen und #TakeNote des Fonds Darstellende Künste im Rahmen des Programms Neustart Kultur des Bundesministeriums für Kultur und Medien sowie der Bürgerstiftung Dresden.

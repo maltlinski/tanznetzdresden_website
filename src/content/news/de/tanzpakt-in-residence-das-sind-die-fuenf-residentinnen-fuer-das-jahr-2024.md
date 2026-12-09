@@ -22,7 +22,7 @@ Für das Jahr 2024 wurden aus den eingereichten Bewerbungen die folgenden fünf 
 - **Tran Xuan Nam** (Off-Bühne [KOMPLEX](https://www.chemnitzkomplex.de/), Chemnitz)
 - **Josefina Maro** ([villa\\wigman](https://villawigman.de/), Dresden)
 - **Anna Till** ([TanzART](https://www.tanzart-kirschau.de/), Kirschau)
-- **Magdalena Weniger** ([TENZA Schmiede](https://www.tenza.de/), Dresden)
+- **Magdalena Weniger** ([TENZA](https://www.tenza.de/), Dresden)
 - **Charles Washington** ([LOFFT DAS THEATER](https://www.lofft.de/), Leipzig)
 
 ## Über TANZPAKT in residence

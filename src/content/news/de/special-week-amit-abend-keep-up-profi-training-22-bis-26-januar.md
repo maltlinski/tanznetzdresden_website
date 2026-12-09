@@ -7,7 +7,7 @@ image: ../../../assets/news/2023/tanzpakt-in-residence-2023-amit-abend-sandro-ko
 teaser: Das Jahr 2024 beginnt auch in Sachen KEEP UP Profi-Traininng intensiv und spannend, denn vom 22. bis 26.
 ---
 
-*Das Jahr 2024 beginnt auch in Sachen KEEP UP Profi-Traininng intensiv und spannend, denn vom 22. bis 26. Januar wird es eine Special Week mit Amit Abend in der TENZA Schmiede geben, die professionellen Tänzer:innen ein breites Spektrum in Sachen Technik und Wahrnehmung eröffnet. Alles Weitere zu diesem Termin und zu Amit Abend findet ihr im heutigen Blog-Beitrag, der dieses Mal sowohl auf deutsch als auch auf [englisch](/en/news/special-week-amit-abend-keep-up-profi-training-22-bis-26-januar/) erscheint.*
+*Das Jahr 2024 beginnt auch in Sachen KEEP UP Profi-Traininng intensiv und spannend, denn vom 22. bis 26. Januar wird es eine Special Week mit Amit Abend in der TENZA geben, die professionellen Tänzer:innen ein breites Spektrum in Sachen Technik und Wahrnehmung eröffnet. Alles Weitere zu diesem Termin und zu Amit Abend findet ihr im heutigen Blog-Beitrag, der dieses Mal sowohl auf deutsch als auch auf [englisch](/en/news/special-week-amit-abend-keep-up-profi-training-22-bis-26-januar/) erscheint.*
 
 Amit Abend ist eine israelische Tanzkünstlerin, die derzeit in Dresden lebt. Sie studierte professionell Tanz an der Jerusalemer High School Academy for Music and Dance. Im Alter von 18 Jahren wurde Amit Abend in die Kibbutz Contemporary Dance Company II aufgenommen. Amit Abend arbeitete als Ensemblemitglied mit KCDC 2, Ephemera Dance Company, G-H-T und der verstorbenen Yaara Dolev. Sie arbeitete mit dem renommierten Künstler Sandro Kopp zusammen und war Gastchoreografin am Theater Görlitz. Ihr Tanzfilm „Stav“ läuft derzeit auf Festivals in aller Welt.
 
@@ -28,7 +28,7 @@ Mehr über Amit Abend gibt es unter:
 
 ## Special Week mit Amit Abend beim TNDD Profi-Training
 
-Amit Abend bietet in der Zeit vom 22. bis 26. Januar eine an fünf Tagen stattfindende Special Week im Rahmen des KEEP UP Profi-Trainings in der TENZA Schmiede an. Zum Ansatz und allem, was die Teilnehmer:innen erwartet sagt Amit Folgendes:
+Amit Abend bietet in der Zeit vom 22. bis 26. Januar eine an fünf Tagen stattfindende Special Week im Rahmen des KEEP UP Profi-Trainings in der TENZA an. Zum Ansatz und allem, was die Teilnehmer:innen erwartet sagt Amit Folgendes:
 
 > Diese besondere Woche bietet eine perfekte Gelegenheit, das neue Jahr mit einer neuen Perspektive zu beginnen. Mit verschiedenen Übungen werden wir unsere Wahrnehmung dessen, wozu wir fähig sind, herausfordern, uns selbst überraschen und verschiedene Bewegungsmöglichkeiten ausprobieren. Wir werden Qualitäten einladen, die wir im kommenden Jahr verstärkt erleben möchten, und Meditation, Schreiben und Bewegung nutzen, um über das vergangene Jahr nachzudenken und Vorsätze für das kommende Jahr zu fassen. Vor allem aber werden wir das neue Jahr mit Freude, Aufregung und einem Fest der Bewegung begrüßen.
 
@@ -40,7 +40,7 @@ Amit Abend bietet in der Zeit vom 22. bis 26. Januar eine an fünf Tagen stattfi
 **Anmeldung**: per Mail an [profitraining.tndd@gmail.com](mailto:profitraining.tndd@gmail.com)  
 **Kosten**: 5 Euro für TNDD-Mitglieder / 8 Euro für Nicht-Mitglieder; in bar vor Ort zu bezahlen  
 **Wichtig**: bitte erscheint 10 Minuten vor Kursbeginn  
-**Veranstaltungsort**: [TENZA Schmiede](https://www.tenza.de/), Pfotenhauerstraße 50 HH, 01307 Dresden
+**Veranstaltungsort**: [TENZA](https://www.tenza.de/), Pfotenhauerstraße 50 HH, 01307 Dresden
 
 ## Die Termine des KEEP UP Profi-Trainings
 

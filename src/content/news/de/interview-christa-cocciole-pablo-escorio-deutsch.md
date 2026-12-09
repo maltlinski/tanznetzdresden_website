@@ -7,7 +7,7 @@ image: ../../../assets/news/2021/tanznetzdresden-working-communities-tenza-schmi
 teaser: Als Teil des Programms von WORKING COMMUNITIES werden am Freitag, dem 12. November 2021 Christa Cocciole und Pablo Escoria im Rahmen ihres Workshops »Embodiment für soziale Transformation / …
 ---
 
-Als Teil des Programms von WORKING COMMUNITIES werden am Freitag, dem 12. November 2021 Christa Cocciole und Pablo Escoria im Rahmen ihres Workshops »Embodiment für soziale Transformation / Embodiment for Social Transformation« in der TENZA Schmiede zu Gast sein. Wir sprachen mit Christa Cocciole und Pablo Escoria im Vorfeld und können nun einige spannende Einblicke in ihre Arbeit und den anstehenden Workshop geben.
+Als Teil des Programms von WORKING COMMUNITIES werden am Freitag, dem 12. November 2021 Christa Cocciole und Pablo Escoria im Rahmen ihres Workshops »Embodiment für soziale Transformation / Embodiment for Social Transformation« in der TENZA zu Gast sein. Wir sprachen mit Christa Cocciole und Pablo Escoria im Vorfeld und können nun einige spannende Einblicke in ihre Arbeit und den anstehenden Workshop geben.
 
 ## Interview mit Christa Cocciole und Pablo Escorio
 
@@ -39,7 +39,7 @@ Alle Informationen zum kommenden Workshop »Embodiment für soziale Transformati
 
 Herzlichen Dank für das Interview!
 
-Der Workshop mit Christa Cocciole und Pablo Escoria findet am Freitag, dem 12.11.2021 von 15:00 bis 18:00 in der TENZA Schmiede, Pfotenhauer Straße 59 (HH), 01307 Dresden statt.
+Der Workshop mit Christa Cocciole und Pablo Escoria findet am Freitag, dem 12.11.2021 von 15:00 bis 18:00 in der TENZA, Pfotenhauer Straße 59 (HH), 01307 Dresden statt.
 
 Der Workshop wird in englischer Sprache gehalten und vor Ort übersetzt werden.
 

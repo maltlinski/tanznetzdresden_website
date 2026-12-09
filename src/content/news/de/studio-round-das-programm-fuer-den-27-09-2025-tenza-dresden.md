@@ -1,5 +1,5 @@
 ---
-title: STUDIO ROUND • das Programm für den 27.09.2025 in Dresden • TENZA Schmiede
+title: STUDIO ROUND • das Programm für den 27.09.2025 in Dresden • TENZA
 date: 2025-09-15
 category: Netzwerk
 author: TanzNetzDresden

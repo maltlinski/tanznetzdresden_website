@@ -4,12 +4,12 @@ date: 2022-09-26
 category: Training
 author: TanzNetzDresden
 image: ../../../assets/news/2022/tenza-schmiede-dresden-tanznetzdresden-training-1080x720-1.webp
-teaser: Das KEEP UP Profi Training in der TENZA Schmiede ist nach der Sommerpause wieder voll durchgestartet.
+teaser: Das KEEP UP Profi Training in der TENZA ist nach der Sommerpause wieder voll durchgestartet.
 ---
 
-Das KEEP UP Profi Training in der TENZA Schmiede ist nach der Sommerpause wieder voll durchgestartet. Heute gibt es aus diesem Grund einen Beitrag zu den anstehenden Terminen im Oktober und dem Special Guest Iacopo Loliva sowie Informationen zu den Terminen mit Malwina Stepien im September. Alles weitere folgt nun im Beitrag.
+Das KEEP UP Profi Training in der TENZA ist nach der Sommerpause wieder voll durchgestartet. Heute gibt es aus diesem Grund einen Beitrag zu den anstehenden Terminen im Oktober und dem Special Guest Iacopo Loliva sowie Informationen zu den Terminen mit Malwina Stepien im September. Alles weitere folgt nun im Beitrag.
 
-## TNDD Training in der TENZA Schmiede
+## TNDD Training in der TENZA
 
 Das Wichtigste gleich zu Beginn: sämtliche Termine des KEEP UP Profi Trainings für die Zeit vom 3. bis zum 28. Oktober folgen nun als Liste. Hinter dem jeweiligen Termin steht das konkrete Angebot sowie die vermittelnde Person, die den Kurs anbietet oder der Vermerk open space, falls es sich um einen solchen handelt.
 
@@ -43,7 +43,7 @@ Donnerstag, 27/10/2022 – special guest: Iacopo Loliva – Contemporary
 
 Freitag, 28/10/2022 – special guest: Iacopo Loliva – Contemporary
 
-Ort aller Kurse ist die TENZA Schmiede (Adresse: Pfotenhauerstraße 59, 01307 Dresden)
+Ort aller Kurse ist die TENZA (Adresse: Pfotenhauerstraße 59, 01307 Dresden)
 
 ## Special guest im Oktober: Iacopo Loliva
 
@@ -75,4 +75,4 @@ Malwina hat in letzter Zeit mit der Neuen Bühne Senftenberg und der Oper Frankf
 - Termine stehen in der oben angegebenen Liste
 - Teilnahmegebühr: regulär: 8 Euro / TNDD-Mitglieder: 5 Euro / Zahlung in bar vor Ort
 
-Mehr Informationen zum Programm und den Terminen gibt es [**auf der Website der TENZA Schmiede**](https://www.tenza.de/) und [**hier**](/profitraining/).
+Mehr Informationen zum Programm und den Terminen gibt es [**auf der Website der TENZA**](https://www.tenza.de/) und [**hier**](/profitraining/).

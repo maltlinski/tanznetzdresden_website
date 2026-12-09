@@ -1,14 +1,14 @@
 ---
-title: Workshops with Lorena Nogal at KEEP UP Profi-Training • November 1 & 2, 2024 • TENZA Schmiede
+title: Workshops with Lorena Nogal at KEEP UP Profi-Training • November 1 & 2, 2024 • TENZA
 date: 2024-09-11
 category: Training
 author: TanzNetzDresden
 image: ../../../assets/news/2024/tanznetzdresden-profi-training-lorena-nogal-2024-kopie-e1726053048693.webp
 draft: true
-teaser: In November, we will be offering two workshops with Lorena Nogal at the TENZA Schmiede at November 1 and 2 as part of our KEEP UP profi training.
+teaser: In November, we will be offering two workshops with Lorena Nogal at TENZA at November 1 and 2 as part of our KEEP UP profi training.
 ---
 
-*In November, we will be offering two workshops with Lorena Nogal at the [TENZA Schmiede](https://www.tenza.de/) at November 1 and 2 as part of our [KEEP UP profi training](/profitraining/). More information about this very special offer can be found in today’s blog post.*
+*In November, we will be offering two workshops with Lorena Nogal at [TENZA](https://www.tenza.de/) at November 1 and 2 as part of our [KEEP UP profi training](/profitraining/). More information about this very special offer can be found in today’s blog post.*
 
 ## Lorena Nogal
 

@@ -1,9 +1,9 @@
 ---
-title: TNDD studio round edition nr. VIII • December 15, 2023 • TENZA Schmiede • the complete line up
-teaser: The line up of the upcoming and meanwhile eighth TNDD studio round edition, which will take place on December 15, 2023 as usual starting at 8 p.m. at the TENZA Schmiede, is now online.
+title: TNDD studio round edition nr. VIII • December 15, 2023 • TENZA • the complete line up
+teaser: The line up of the upcoming and meanwhile eighth TNDD studio round edition, which will take place on December 15, 2023 as usual starting at 8 p.m. at TENZA, is now online.
 ---
 
-The line up of the upcoming and meanwhile eighth TNDD studio round edition, which will take place on December 15, 2023 as usual starting at 8 p.m. at the [TENZA Schmiede](http://tenza.de/), is now online. For this reason, there is also a blog post today, which will be about the artistic contributions of the upcoming TNDD studio round edition. Have fun reading and discovering.
+The line up of the upcoming and meanwhile eighth TNDD studio round edition, which will take place on December 15, 2023 as usual starting at 8 p.m. at [TENZA](http://tenza.de/), is now online. For this reason, there is also a blog post today, which will be about the artistic contributions of the upcoming TNDD studio round edition. Have fun reading and discovering.
 
 More than ever, visitors to the upcoming TNDD studio round can expect three exciting contributions from very different artists and collectives, which will be presented and discussed with the guests of the evening in our special studio atmosphere. As always, the format is free of charge. More about the upcoming are now online in this blog post.
 
@@ -109,7 +109,7 @@ bilder:
 
 You see nothing, it’s there. Invisibly engraved in the memory of the air. The hairs on the back of your neck rise, measuring the tension. it spits Too much friction. What was liquid becomes sticky solid. What if we accept being connected, with pain and with pleasure? We accept dependency. We move in our powerlessness, power and the in-between. Identify with other species and listen to the sounds of mushrooms. Let’s expand our androcentric perspective and slip away into a world of fluid identities!
 
-We are very much looking forward to the contributions and the subsequent exchange and cordially invite all interested parties to join us on December 15, 2023 from 8 p.m. at the [TENZA Schmiede](https://www.tenza.de/).
+We are very much looking forward to the contributions and the subsequent exchange and cordially invite all interested parties to join us on December 15, 2023 from 8 p.m. at [TENZA](https://www.tenza.de/).
 
 All information on the respective pieces of the evening, which can of course be discussed again afterwards, can be found [*here*](/#formate).
 

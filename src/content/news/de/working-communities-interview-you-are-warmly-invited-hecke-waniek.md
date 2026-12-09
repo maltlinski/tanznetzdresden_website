@@ -7,7 +7,7 @@ image: ../../../assets/news/2021/tanznetzdresden-working-communties-you-are-warm
 teaser: You Are Warmly Invited ist eine Initiative aus Leipzig, die im Rahmen von WORKING COMMUNITIES am 12. November 2021 mit einem Workshop unter dem Titel »Körperbezogenes Feedback in Arbeitsprozessen der Performing Arts«
 ---
 
-You Are Warmly Invited ist eine Initiative aus Leipzig, die im Rahmen von WORKING COMMUNITIES am 12. November 2021 mit einem Workshop unter dem Titel »Körperbezogenes Feedback in Arbeitsprozessen der Performing Arts« in der TENZA Schmiede zu Gast sein wird. Wir sprachen im Vorfeld mit den beiden Referent:innen Alisa Hecke und Angelika Warniek und wollen euch die Antworten aus diesem Interview natürlich nicht vorenthalten.
+You Are Warmly Invited ist eine Initiative aus Leipzig, die im Rahmen von WORKING COMMUNITIES am 12. November 2021 mit einem Workshop unter dem Titel »Körperbezogenes Feedback in Arbeitsprozessen der Performing Arts« in der TENZA zu Gast sein wird. Wir sprachen im Vorfeld mit den beiden Referent:innen Alisa Hecke und Angelika Warniek und wollen euch die Antworten aus diesem Interview natürlich nicht vorenthalten.
 
 ## Alisa Hecke und Angelika Waniek von You Are Warmly Invited im Interview
 
@@ -35,7 +35,7 @@ AW: *»Und bei mir waren es auch Momente, an denen ich als Performerin merkte, d
 
 Vielen Dank für das Gespräch!
 
-Der Workshop mit Alisa Hecke und Angelika Waniek findet am 12.11.2021 von 10:30 bis 13:30 in der TENZA Schmiede, Pfotenhauer Straße 59 HH, 01307 Dresden statt.
+Der Workshop mit Alisa Hecke und Angelika Waniek findet am 12.11.2021 von 10:30 bis 13:30 in der TENZA, Pfotenhauer Straße 59 HH, 01307 Dresden statt.
 
 **Wichtig**: Die Teilnahme an den Workshops ist kostenfrei, die Teilnehmer:innenanzahl allerdings begrenzt. Anmeldungen können noch bis zum **7\. November 2021** unter [workingcommunities@tanznetzdresden.de](mailto:workingcommunities@tanznetzdresden.de) vorgenommen werden.
 

@@ -1,13 +1,13 @@
 ---
-title: Special week with Tomas Bünger at KEEP UP Profi-Training • April 22 to 26, 2024 • TENZA Schmiede
+title: Special week with Tomas Bünger at KEEP UP Profi-Training • April 22 to 26, 2024 • TENZA
 date: 2024-03-12
 category: Training
 author: TanzNetzDresden
 image: ../../../assets/news/2024/tanznetzdresden-keep-up-profi-training-tomas-buenger-daniela-buchholz.webp
-teaser: In April, we will be offering a special week with Tomas Bünger at the TENZA Schmiede from April 22 to 26 as part of the KEEP UP training.
+teaser: In April, we will be offering a special week with Tomas Bünger at TENZA from April 22 to 26 as part of the KEEP UP training.
 ---
 
-*In April, we will be offering a special week with Tomas Bünger at the [TENZA Schmiede](https://www.tenza.de/) from April 22 to 26 as part of the [KEEP UP training](/profitraining/). More information about this very special offer can be found in today’s blog post, which as always will be published in [German](/news/special-week-mit-tomas-buenger-beim-keep-up-profi-training-22-bis-26-april-2024-tenza/) and English.*
+*In April, we will be offering a special week with Tomas Bünger at [TENZA](https://www.tenza.de/) from April 22 to 26 as part of the [KEEP UP training](/profitraining/). More information about this very special offer can be found in today’s blog post, which as always will be published in [German](/news/special-week-mit-tomas-buenger-beim-keep-up-profi-training-22-bis-26-april-2024-tenza/) and English.*
 
 ## Tomas Bünger
 
@@ -33,7 +33,7 @@ Tomas Bünger’s training is based on his many years of experience as a perform
 - **Registration**: via mail to [profitraining.tndd@gmail.com](mailto:profitraining.tndd@gmail.com)
 - **Cost**: 6 Euro for TNDD-members / 9 Euro for non-members; to be paid in cash on site
 - **Important**: please arrive 10 minutes before the start of class
-- **Venue**: [TENZA Schmiede,](https://www.tenza.de/) Pfotenhauerstraße 59 HH, 01307 Dresden
+- **Venue**: [TENZA,](https://www.tenza.de/) Pfotenhauerstraße 59 HH, 01307 Dresden
 
 ## The dates of KEEP UP profi training
 

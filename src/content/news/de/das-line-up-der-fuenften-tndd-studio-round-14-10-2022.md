@@ -4,10 +4,10 @@ date: 2022-10-10
 category: Netzwerk
 author: TanzNetzDresden
 image: ../../../assets/news/2022/tanznetzdresden-studio-round-5-2022-elia-pangaro-5.webp
-teaser: Das komplette Line up der kommenden TNDD studio round Ausgabe, die am 14. Juli wie gewohnt ab 20 Uhr in der TENZA Schmiede stattfinden wird, ist nun online und kann durchstöbert werden.
+teaser: Das komplette Line up der kommenden TNDD studio round Ausgabe, die am 14. Juli wie gewohnt ab 20 Uhr in der TENZA stattfinden wird, ist nun online und kann durchstöbert werden.
 ---
 
-Das komplette Line up der kommenden TNDD studio round Ausgabe, die am 14. Juli wie gewohnt ab 20 Uhr in der [TENZA Schmiede](http://www.tenza.de/) stattfinden wird, ist nun online und kann durchstöbert werden. Es erwarten euch drei spannende Beiträge ganz unterschiedlicher Künstler:innen, die in unserer besonderen Studio-Atmosphäre mit den Gäst:innen des Abends präsentiert und besprochen werden. Einer davon ist „Studies of Softeting“, jene Oroduktion die im Sommer kurzfristig abgesagt werden musste und nun glücklicherweise nachgeholt werden kann. Das Format ist wie immer kostenfrei. Die Beteiligten der anstehenden vierten Ausgabe sind:
+Das komplette Line up der kommenden TNDD studio round Ausgabe, die am 14. Juli wie gewohnt ab 20 Uhr in der [TENZA](http://www.tenza.de/) stattfinden wird, ist nun online und kann durchstöbert werden. Es erwarten euch drei spannende Beiträge ganz unterschiedlicher Künstler:innen, die in unserer besonderen Studio-Atmosphäre mit den Gäst:innen des Abends präsentiert und besprochen werden. Einer davon ist „Studies of Softeting“, jene Oroduktion die im Sommer kurzfristig abgesagt werden musste und nun glücklicherweise nachgeholt werden kann. Das Format ist wie immer kostenfrei. Die Beteiligten der anstehenden vierten Ausgabe sind:
 
 - Elia Pangaro (Italien)
 - Jack Bannerman (Deutschland)

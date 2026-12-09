@@ -21,7 +21,7 @@ bilder:
     alt: Iris Meusemann
 :::
 
-Für den Bereich der Projektkoordination von »WORKING COMMUNITIES«, unser überregionales Netzwerkprojekt, das im September und November 2021 stattfindet, konnten wir Iris Meusemann gewinnen. Als Kulturschaffende mit jahrzehntelanger und breit gefächerter Erfahrung wird sie unsere Vision sicherlich ordentlich voranbringen. Ab sofort und bis zur großen TanzNetzDresden-Jubiläumsfeier, die am 11. November in der TENZA Schmiede in Dresden über die Bühne gehen wird.
+Für den Bereich der Projektkoordination von »WORKING COMMUNITIES«, unser überregionales Netzwerkprojekt, das im September und November 2021 stattfindet, konnten wir Iris Meusemann gewinnen. Als Kulturschaffende mit jahrzehntelanger und breit gefächerter Erfahrung wird sie unsere Vision sicherlich ordentlich voranbringen. Ab sofort und bis zur großen TanzNetzDresden-Jubiläumsfeier, die am 11. November in der TENZA in Dresden über die Bühne gehen wird.
 
 Folgendes hat Iris über sich und ihre kommende Zusammenarbeit mit dem TNDD zu sagen:
 

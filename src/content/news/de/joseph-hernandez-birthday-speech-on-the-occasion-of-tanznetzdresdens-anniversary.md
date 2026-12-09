@@ -4,10 +4,10 @@ date: 2021-12-02
 category: Netzwerk
 author: TanzNetzDresden
 image: ../../../assets/news/2021/joseph-hernandez-alice-blangero-e1639390295268.webp
-teaser: On November 11, 2021, artist Joseph Hernandez presented an intensive and empathic birthday speech at the TENZA Schmiede on the occasion of TanzNetzDresden’s anniversary. We were very moved and entertained as well.
+teaser: On November 11, 2021, artist Joseph Hernandez presented an intensive and empathic birthday speech at TENZA on the occasion of TanzNetzDresden’s anniversary. We were very moved and entertained as well.
 ---
 
-On November 11, 2021, artist Joseph Hernandez presented an intensive and empathic birthday speech at the TENZA Schmiede on the occasion of TanzNetzDresden’s anniversary. We were very moved and entertained as well. Therefore we would like to give you the opportunity to read Joseph’s speech again today in full length.
+On November 11, 2021, artist Joseph Hernandez presented an intensive and empathic birthday speech at TENZA on the occasion of TanzNetzDresden’s anniversary. We were very moved and entertained as well. Therefore we would like to give you the opportunity to read Joseph’s speech again today in full length.
 
 ## »On community«
 

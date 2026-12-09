@@ -7,7 +7,7 @@ image: ../../../assets/news/2024/tanznetzdresden-profi-training-february-2024-ti
 teaser: Auch der Februar wird in Sachen KEEP UP Profi-Traininng intensiv und spannend, denn vom 19. bis 23.
 ---
 
-*Auch der Februar wird in Sachen KEEP UP Profi-Traininng intensiv und spannend, denn vom 19. bis 23. Februar wird es eine Special Week mit Tiago Manquinho in der TENZA Schmiede geben, die professionellen Tänzer:innen ein breites Spektrum in Sachen Technik und Wahrnehmung auf Basis von Vertrauen eröffnet. Alles Weitere zu diesem Termin und zu Tiago Manquinho findet ihr im heutigen Blog-Beitrag, der erneut sowohl auf deutsch als auch auf [englisch](/en/news/special-week-mit-tiago-manquinho-beim-keep-up-profi-training-19-bis-23-februar-2024/) erscheint.*
+*Auch der Februar wird in Sachen KEEP UP Profi-Traininng intensiv und spannend, denn vom 19. bis 23. Februar wird es eine Special Week mit Tiago Manquinho in der TENZA geben, die professionellen Tänzer:innen ein breites Spektrum in Sachen Technik und Wahrnehmung auf Basis von Vertrauen eröffnet. Alles Weitere zu diesem Termin und zu Tiago Manquinho findet ihr im heutigen Blog-Beitrag, der erneut sowohl auf deutsch als auch auf [englisch](/en/news/special-week-mit-tiago-manquinho-beim-keep-up-profi-training-19-bis-23-februar-2024/) erscheint.*
 
 ## Tiago Manquinho
 
@@ -32,7 +32,7 @@ Mehr über Tiago Manquinho gibt es unter:
 
 ## Special Week mit Tiago Manquinho beim TNDD Profi-Training
 
-Tiago Manquinho bietet in der Zeit vom 19. bis 23. Februar eine an fünf Tagen stattfindende Special Week im Rahmen des KEEP UP Profi-Trainings in der TENZA Schmiede an. Zum Ansatz und allem, was die Teilnehmer:innen erwartet sagt Tiago Folgendes:
+Tiago Manquinho bietet in der Zeit vom 19. bis 23. Februar eine an fünf Tagen stattfindende Special Week im Rahmen des KEEP UP Profi-Trainings in der TENZA an. Zum Ansatz und allem, was die Teilnehmer:innen erwartet sagt Tiago Folgendes:
 
 > Vertrauen ist ein sehr relevantes Thema in meinem Training. Vertrauen in sich selbst, Vertrauen in den anderen und Vertrauen in das Unbekannte und Unerwartete. Um in eine intensive Verbindung und komplexe Partnering-Möglichkeiten einzutauchen, werden wir eine tiefe vertrauensvolle physische/emotionale Verbindung zwischen den Tänzer:innen aufbauen. Wir tauchen in eine intensive somatische und emotionale Recherche ein und regulieren Energie, Intention und Gewicht. Wir werden Bewegung nach physikalischen Regel Raum geben und Erwartungen loslassen, um das Unerwartete zuzulassen.  Wir schaffen einen sicheren Rahmen, in dem wir wachsen können. Hinterfragen unserer Beziehung zur Schwerkraft. Unsere Grenzen zu erweitern und neue Spielräume zu entdecken.
 
@@ -43,7 +43,7 @@ Tiago Manquinho bietet in der Zeit vom 19. bis 23. Februar eine an fünf Tagen s
 **Anmeldung**: per Mail an [profitraining.tndd@gmail.com](mailto:profitraining.tndd@gmail.com)  
 **Kosten**: 5 Euro für TNDD-Mitglieder / 8 Euro für Nicht-Mitglieder; in bar vor Ort zu bezahlen  
 **Wichtig**: bitte erscheint 10 Minuten vor Kursbeginn  
-**Veranstaltungsort**: [TENZA Schmiede](https://www.tenza.de/), Pfotenhauerstraße 50 HH, 01307 Dresden
+**Veranstaltungsort**: [TENZA](https://www.tenza.de/), Pfotenhauerstraße 50 HH, 01307 Dresden
 
 ## Die Termine des KEEP UP Profi-Trainings
 

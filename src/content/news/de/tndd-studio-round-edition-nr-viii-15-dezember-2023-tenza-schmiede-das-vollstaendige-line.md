@@ -1,13 +1,13 @@
 ---
-title: TNDD studio round Edition Nr. VIII • 15. Dezember 2023 • TENZA Schmiede • das vollständige Line Up
+title: TNDD studio round Edition Nr. VIII • 15. Dezember 2023 • TENZA • das vollständige Line Up
 date: 2023-12-08
 category: Netzwerk
 author: TanzNetzDresden
 image: ../../../assets/news/2023/tanznetzdresden-tenza-studio-round-2022-darya-hauryk-studies-of-softening-therese-bendjus.webp
-teaser: Das Line up der kommenden und mittlerweile achten TNDD studio round Ausgabe, die am 15. Dezember 2023 wie gewohnt ab 20 Uhr in der TENZA Schmiede stattfinden wird, ist nun online.
+teaser: Das Line up der kommenden und mittlerweile achten TNDD studio round Ausgabe, die am 15. Dezember 2023 wie gewohnt ab 20 Uhr in der TENZA stattfinden wird, ist nun online.
 ---
 
-Das Line up der kommenden und mittlerweile achten TNDD studio round Ausgabe, die am 15. Dezember 2023 wie gewohnt ab 20 Uhr in der [TENZA Schmiede](http://www.tenza.de/) stattfinden wird, ist nun online. Aus diesem Grund gibt es heute auch einen Blog-Beitrag, in dem es um die künstlerischen Beiträge der kommenden TNDD studio round-Edition gehen soll. Viel Spaß beim Lesen und Entdecken.
+Das Line up der kommenden und mittlerweile achten TNDD studio round Ausgabe, die am 15. Dezember 2023 wie gewohnt ab 20 Uhr in der [TENZA](http://www.tenza.de/) stattfinden wird, ist nun online. Aus diesem Grund gibt es heute auch einen Blog-Beitrag, in dem es um die künstlerischen Beiträge der kommenden TNDD studio round-Edition gehen soll. Viel Spaß beim Lesen und Entdecken.
 
 Mehr denn je erwartet die Besuchenden der kommenden TNDD studio round drei spannende Beiträge ganz unterschiedlicher Künstler:innen und Kollektive, die in unserer besonderen Studio-Atmosphäre mit den Gäst:innen des Abends präsentiert und besprochen werden. Das Format ist wie immer kostenfrei. Mehr zum Programm gibt es nun im heutigen Beitrag.
 
@@ -111,7 +111,7 @@ Wir akzeptieren die Abhängigkeit. Bewegen uns in unserer Ohnmacht, Macht und de
 **Dauer**: 20 Minuten  
 **Performerinnen**: Sophie Sengle & Franziska Ullrich
 
-Wir freuen uns sehr auf die Beiträge und den anschließenden Austausch und laden alle Interessierten recht herzlich ein, am 15. Dezember 2023 ab 20 Uhr in der  [TENZA Schmiede](http://www.tenza.de/) mit dabei zu sein.
+Wir freuen uns sehr auf die Beiträge und den anschließenden Austausch und laden alle Interessierten recht herzlich ein, am 15. Dezember 2023 ab 20 Uhr in der  [TENZA](http://www.tenza.de/) mit dabei zu sein.
 
 **Alle Informationen zu den jeweiligen Stücken des Abends, die im Anschluss selbstverständlich auch wieder besprochen werden können, gibt es [hier](/#formate).**
 

@@ -4,7 +4,7 @@ date: 2022-09-08
 category: Ausschreibung
 author: TanzNetzDresden
 image: ../../../assets/news/2022/tenza-schmiede-dresden.webp
-alt: TENZA schmiede Dresden
+alt: TENZA Dresden
 deadline: 2022-09-30
 teaser: – realisiert in den Jahren 2022–24 ein umfangreiches Residenzprogramm für Sachsen, das die künstlerische Stärkung der Tanzschaffenden im Freistaat zum Ziel hat.
 ---

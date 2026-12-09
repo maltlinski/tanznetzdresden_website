@@ -19,9 +19,9 @@ Für das Jahr 2023 wurden aus den eingereichten Bewerbungen die folgenden acht K
 Valeriya Koptseva ([villa\\wigman](https://villawigman.de/), Dresden)  
 Nicole Dietz ([Mondstaubtheater](https://www.mondstaubtheater.de/), Zwickau)  
 Etienne Aweh ([TanzART](https://www.tanzart-kirschau.de/), Kirschau)  
-Sophie Hauenherm ([TENZA Schmiede](https://www.tenza.de/), Dresden)  
+Sophie Hauenherm ([TENZA](https://www.tenza.de/), Dresden)  
 Angelika Waniek (Off-Bühne [KOMPLEX](https://www.chemnitzkomplex.de/), Chemnitz)  
-Amit Abend ([TENZA Schmiede](https://www.tenza.de/), Dresden)  
+Amit Abend ([TENZA](https://www.tenza.de/), Dresden)  
 Cindy Hammer ([LOFFT Das Theater](https://www.lofft.de/), Leipzig)  
 Mandy Unger ([TanzRaum](https://trg.persona.co/) Görlitz)
 
@@ -37,7 +37,7 @@ Von 2022–2024 werden insgesamt 18 Residenzen ermöglicht. Jedes Jahr findet e
 
 ## TANZPAKT in residence – Open Call 2023
 
-Der Verein Villa Wigman für Tanz initiiert in Kooperation mit dem Verein [TanzNetzDresden](/) und den Partnerorganisationen [TanzART Kirschau](https://www.tanzart-kirschau.de/), dem [Mondstaubtheater Zwickau](https://www.mondstaubtheater.de/), [TanzRaumGörlitz](https://trg.persona.co/), [Off-Bühne KOMPLEX in Chemnitz](https://www.chemnitzkomplex.de/), [LOFFT](https://www.lofft.de/) und [4fürTANZ Leipzig](https://4fuertanz.de/) sowie der [TENZA schmiede](https://www.tenza.de/) in Dresden von 2022 bis 2024 mit dem Programm »TANZPAKT in residence« ein umfangreiches Residenzprogramm, welches die Stärkung und Entwicklung der künstlerischen Qualität der Tanzschaffenden in Sachsen zum Ziel hat.
+Der Verein Villa Wigman für Tanz initiiert in Kooperation mit dem Verein [TanzNetzDresden](/) und den Partnerorganisationen [TanzART Kirschau](https://www.tanzart-kirschau.de/), dem [Mondstaubtheater Zwickau](https://www.mondstaubtheater.de/), [TanzRaumGörlitz](https://trg.persona.co/), [Off-Bühne KOMPLEX in Chemnitz](https://www.chemnitzkomplex.de/), [LOFFT](https://www.lofft.de/) und [4fürTANZ Leipzig](https://4fuertanz.de/) sowie der [TENZA](https://www.tenza.de/) in Dresden von 2022 bis 2024 mit dem Programm »TANZPAKT in residence« ein umfangreiches Residenzprogramm, welches die Stärkung und Entwicklung der künstlerischen Qualität der Tanzschaffenden in Sachsen zum Ziel hat.
 
 Das Residenzprogramm und die investiven Maßnahmen des Programms TANZPAKT in residence (2022–2024) befördern maßgeblich Künstler:innen aus Sachsen, mit ihren unterschiedlichen Biografien und künstlerischen Wegen in eine unverwechselbare und strahlkräftige Entwicklung, die auch überregional und international Bestand hat. Das öffentliche Sichtbarmachen der Residenzergebnisse lässt zum einen die regional Tanzinteressierten an diesen Prozessen teilhaben, wie es zum anderen die Möglichkeit bietet, zukünftige überregionale Partner einzuladen, um den fortschreitenden Austausch über die Landesgrenzen hinweg voran zu treiben.
 

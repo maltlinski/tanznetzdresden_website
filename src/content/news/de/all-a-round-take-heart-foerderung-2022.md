@@ -29,7 +29,7 @@ Des weiteren wird mit „KEEP UP“ eine Weiterbildungsstruktur in Form von Prof
 
 Die TNDD STUDIO ROUND ist das öffentliches Studioformat des TanzNetzDresden, in dem sich lokale Künstler:innen und Gäst:innen begegnen, ihre Arbeiten präsentieren und miteinander sowie mit dem Publikum in Austausch treten. Ein dynamischer und höchst abwechslungsreicher Austausch, der den künstlerischen Prozessen einen Resonanzraum gibt und gleichzeitig Feedback-Systeme schult.
 
-Nach vier erfolgreichen Ausgaben der TNDD STUDIO ROUND ist für den Herbst 2022 nun die fünfte Auflage des Formats in der Dresdner TENZA Schmiede geplant und wir freuen uns sehr, dass wir diese Edition dank der #TakeHeart Förderung so umsetzen können, dass sie dem Anspruch des Formats gerecht wird. Mehr zur TNDD STUDIO ROUND gibt es [**hier**](/#formate). Konkrete Informationen zur fünften Auflage folgen zu gegebener Zeit.
+Nach vier erfolgreichen Ausgaben der TNDD STUDIO ROUND ist für den Herbst 2022 nun die fünfte Auflage des Formats in der Dresdner TENZA geplant und wir freuen uns sehr, dass wir diese Edition dank der #TakeHeart Förderung so umsetzen können, dass sie dem Anspruch des Formats gerecht wird. Mehr zur TNDD STUDIO ROUND gibt es [**hier**](/#formate). Konkrete Informationen zur fünften Auflage folgen zu gegebener Zeit.
 
 ## POP UP EXCHANGE – das überregionale Diskurs- und Aufführungsformat des TanzNetzDresden
 

@@ -7,7 +7,7 @@ image: ../../../assets/news/2023/vision-danceable-1-foto-andre-wirsig-e169642209
 teaser: Im Oktober wird es im Dresdner Societaetstheater den Auftakt eines Formats unter dem Titel VISION DANCEABLE geben, bei der die Vielseitigkeit des Tanzes sowie der spartenübergreifenden künstlerischen …
 ---
 
-Im Oktober wird es im Dresdner Societaetstheater den Auftakt eines Formats unter dem Titel VISION DANCEABLE geben, bei der die Vielseitigkeit des Tanzes sowie der spartenübergreifenden künstlerischen Arbeit im Allgemeinen und das Spektrum hiesiger Produktionen im Speziellen gezeigt werden sollen. Die Reihe findet als Kooperation mit dem ABOUT BLANK Collective, der 4roomsCompany, dem TanzNetzDresden, dem Societaetstheater sowie der TENZA Schmiede statt. Alle weiteren Informationen zu den Terminen, die am 5., 6. & 7. Oktober stattfinden, gibt es im heutigen Beitrag.
+Im Oktober wird es im Dresdner Societaetstheater den Auftakt eines Formats unter dem Titel VISION DANCEABLE geben, bei der die Vielseitigkeit des Tanzes sowie der spartenübergreifenden künstlerischen Arbeit im Allgemeinen und das Spektrum hiesiger Produktionen im Speziellen gezeigt werden sollen. Die Reihe findet als Kooperation mit dem ABOUT BLANK Collective, der 4roomsCompany, dem TanzNetzDresden, dem Societaetstheater sowie der TENZA statt. Alle weiteren Informationen zu den Terminen, die am 5., 6. & 7. Oktober stattfinden, gibt es im heutigen Beitrag.
 
 ## VISION DANCEABLE #1
 
@@ -27,7 +27,7 @@ Die einzelnen Programmpunkte der Abend gibt es in detaillierter Form auf der ***
 
 ### Informationen
 
-- **Titel**: [VISION DANCEABLE #1](https://www.societaetstheater.de/veranstaltung/vision-danceable-1/) (eine Kooperation mit dem Societatetstheater Dresden, dem ABOUT Blank Collective, der 4roomsCompany. Präsentiert mit freundlicher Unterstützung des TanzNetzDresden und der TENZA Schmiede)
+- **Titel**: [VISION DANCEABLE #1](https://www.societaetstheater.de/veranstaltung/vision-danceable-1/) (eine Kooperation mit dem Societatetstheater Dresden, dem ABOUT Blank Collective, der 4roomsCompany. Präsentiert mit freundlicher Unterstützung des TanzNetzDresden und der TENZA)
 - **Termin**: 5. & 7. Oktober sowie am 6. Oktober im Rahmen der Langen Socie Nacht; immer jeweils ab 20 Uhr
 - **Gesamtdauer aller Beiträge**: ca. 70 Minuten
 - **Ort**: Gutmann-Saal, [Societaetstheater](https://www.societaetstheater.de/), An d. Dreikönigskirche 1A, 01097 Dresden

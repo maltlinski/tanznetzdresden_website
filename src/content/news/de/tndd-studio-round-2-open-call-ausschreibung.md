@@ -4,10 +4,10 @@ date: 2021-09-21
 category: Ausschreibung
 author: TanzNetzDresden
 image: ../../../assets/news/2021/tanznetz-studio-round-dresden-2021-tenza-schmiede.webp
-teaser: Die TNDD studio round geht nach einer erfolgreichen Premiere im September am 5. November in die zweite Runde und sucht ab sofort künstlerische Beiträge, die bei der kommenden Auflage in der TENZA Schmiede gezeigt werden.
+teaser: Die TNDD studio round geht nach einer erfolgreichen Premiere im September am 5. November in die zweite Runde und sucht ab sofort künstlerische Beiträge, die bei der kommenden Auflage in der TENZA gezeigt werden.
 ---
 
-Die TNDD studio round geht nach einer erfolgreichen Premiere im September am 5. November in die zweite Runde und sucht ab sofort künstlerische Beiträge, die bei der kommenden Auflage in der TENZA Schmiede gezeigt werden. Alle Details zur Ausschreibung, die noch bis zum 5. Oktober läuft findet ihr im Beitrag weiter unten. (for english version please click and scroll down)
+Die TNDD studio round geht nach einer erfolgreichen Premiere im September am 5. November in die zweite Runde und sucht ab sofort künstlerische Beiträge, die bei der kommenden Auflage in der TENZA gezeigt werden. Alle Details zur Ausschreibung, die noch bis zum 5. Oktober läuft findet ihr im Beitrag weiter unten. (for english version please click and scroll down)
 
 ## – das neue Austausch & Präsentationsformat von TanzNetzDresden –
 
@@ -15,7 +15,7 @@ TNDD studio round bringt lokale Künstler:innen und Gast:innen in einem Studioev
 
 Gesucht werden pro Event **2 lokale Beiträge (aus Dresden oder Sachsen) und 2 Gast Beiträge** (Solo – oder Duo, **zwischen 5 und 20 Minuten maxima**l). Idee ist es außerdem, die Beiträge mit einem Publikums-Warm-Up und einem anschließenden Q+A zu rahmen.
 
-Die **zweite Edition soll am 5. November 2021** in der [TENZA Schmiede](http://www.tenza.de/) stattfinden. Tagsüber kann in dem Studio geprobt und vorbereitet werden.
+Die **zweite Edition soll am 5. November 2021** in der [TENZA](http://www.tenza.de/) stattfinden. Tagsüber kann in dem Studio geprobt und vorbereitet werden.
 
 Zu beachten ist, dass es ein simples technisches Setting geben wird und möglichst ohne Umbauten geplant werden sollte. Die technische Ausstattung beinhaltet eine Sound-Anlage, an die sich angeschlossen werden kann, sowie eine Lichtstimmung in warm und kalt. Das Event wird dokumentiert (Foto und Video) und danach den Beteiligten zur Verfügung gestellt.
 
@@ -45,7 +45,7 @@ Mehr über TNDD studio round gibt es [**hier**](/#formate).
 
 **The new format of TanzNetzDresden is looking for artistic contributions**, which will take place in 2021 in two editions in the fall. *TNDD studio round* is a presentation and exchange format, to bring the local scene and guests in contact. We are looking for **2 local contributions (from Dresden or Saxony) and 2 guest contributions** (solo or duo, **between 5 and 20 minutes maximum**) per event.
 
-It is intended that each TNDD Studio Round will include an audience warm-up and a Q + A. We are interested to talk with the artist from each edition how this can support their artist process. The **first edition is scheduled to take place on November 5th, 2021** at [TENZA Schmiede](http://www.tenza.de/). During the day, rehearsals and preparations can take place in the studio.
+It is intended that each TNDD Studio Round will include an audience warm-up and a Q + A. We are interested to talk with the artist from each edition how this can support their artist process. The **first edition is scheduled to take place on November 5th, 2021** at [TENZA](http://www.tenza.de/). During the day, rehearsals and preparations can take place in the studio.
 
 It should be noted that there will be a simple technical setting and should be planned as far as possible without any major changes to the studio. The technical equipment will include a sound system and simple lighting that has the possibility of a warm and or cold mood. The event will be documented (photo and video) and then made available to the participants.
 

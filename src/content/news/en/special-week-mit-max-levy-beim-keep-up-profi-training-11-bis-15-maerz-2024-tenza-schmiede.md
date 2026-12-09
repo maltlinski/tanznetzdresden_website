@@ -1,5 +1,5 @@
 ---
-title: Special week with Max Levy at KEEP UP professional training • March 11 until 15, 2024 • TENZA Schmiede
+title: Special week with Max Levy at KEEP UP professional training • March 11 until 15, 2024 • TENZA
 teaser: In March we will present a special week with Max Levy from March 11 to 15 as part of the KEEP UP professional training.
 ---
 
@@ -35,7 +35,7 @@ Max’s training is a mixture of mental preparation, guided improvisation and ph
 ## Informationen on the special week with Max Levy
 
 - **Dates**: March 11 until 15, 2024 (Monday-Friday), 11:00 a.m. – 12:30 p.m.
-- **Venue**: [TENZA Schmiede,](https://www.tenza.de/) Pfotenhauerstraße 59 HH, 01307 Dresden
+- **Venue**: [TENZA,](https://www.tenza.de/) Pfotenhauerstraße 59 HH, 01307 Dresden
 - **Registration**: via mail to [profitraining.tndd@gmail.com](mailto:profitraining.tndd@gmail.com)
 - **Duration:** 1,5 hour per day
 - **Cost**: 6 Euro for TNDD-members / 9 Euro for non-members; to be paid in cash on site

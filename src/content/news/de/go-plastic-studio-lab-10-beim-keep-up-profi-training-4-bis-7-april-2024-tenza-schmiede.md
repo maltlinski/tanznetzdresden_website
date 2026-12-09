@@ -1,13 +1,13 @@
 ---
-title: "go plastic STUDIO LAB #10 beim KEEP UP Profi-Training • 4. bis 7. April 2024 • TENZA Schmiede"
+title: "go plastic STUDIO LAB #10 beim KEEP UP Profi-Training • 4. bis 7. April 2024 • TENZA"
 date: 2024-03-09
 category: Training
 author: TanzNetzDresden
 image: ../../../assets/news/2024/studiolab-10-allgemein.webp
-teaser: Wir starten vom 4 . bis 7. April beim KEEP UP Profi Training in der TENZA Schmiede mit einer weiteren Ausgabe des go plastic STUDIO LAB, wobei es sich dieses Mal sogar um ein Jubiläum handelt, denn …
+teaser: Wir starten vom 4 . bis 7. April beim KEEP UP Profi Training in der TENZA mit einer weiteren Ausgabe des go plastic STUDIO LAB, wobei es sich dieses Mal sogar um ein Jubiläum handelt, denn …
 ---
 
-*Wir starten vom 4 . bis 7.  April beim KEEP UP Profi Training in der TENZA Schmiede mit einer weiteren Ausgabe des go plastic STUDIO LAB, wobei es sich dieses Mal sogar um ein Jubiläum handelt, denn das STUDIO LAB findet zum zehnten Mal statt. Gratulation! Alles Weitere zu den anstehenden Terminen dieses besonderen Angebots gibt es im folgenden Beitrag.*
+*Wir starten vom 4 . bis 7.  April beim KEEP UP Profi Training in der TENZA mit einer weiteren Ausgabe des go plastic STUDIO LAB, wobei es sich dieses Mal sogar um ein Jubiläum handelt, denn das STUDIO LAB findet zum zehnten Mal statt. Gratulation! Alles Weitere zu den anstehenden Terminen dieses besonderen Angebots gibt es im folgenden Beitrag.*
 
 Die Teilnahme am Compagnie / TNDD Profitraining kostet für TNDD-Mitglieder 6 Euro pro Einheit; für nicht-TNDD-Mitglieder:innen kostet es 9 Euro pro Einheit. Da sich die [go plastic company](https://www.goplasticcompany.de/) jedoch in einer anderen Fördersituation als in der Vergangenheit befindet, können die Workshops jedoch leider nicht mehr kostenfrei bzw. auf Spendenbasis angeboten werden. Dennoch haben sich die Organisator:innen um eine faire Teilnahmepreis-Struktur bemüht, damit möglichst viele Menschen teilnehmen können.
 
@@ -86,7 +86,7 @@ Workshop einzeln: 15 Euro
 2 Workshops: 25 Euro  
 3 Workshops: 35 Euro
 
-**Ort**: [TENZA Schmiede](https://www.tenza.de/), Pfotenhauerstraße 59 HH, 01307 Dresden  
+**Ort**: [TENZA](https://www.tenza.de/), Pfotenhauerstraße 59 HH, 01307 Dresden  
 [https://www.tenza.de](https://www.tenza.de/)
 
 Weitere Informationen zur Anmeldung, Bezahlung und Teilnahme erhaltet ihr via Mail unter [info@goplasticcompagnie.de](mailto:info@goplasticcompagnie.de).
@@ -112,7 +112,7 @@ Detaillierte Informationen zum go plastic STUDIO LAB gibt es unter
 - **26.04**. – Special Week mit Tomas Bünger
 
 Wenn nicht anders angegeben, dann stets von 10 bis 11:30 Uhr.  
-**Ort**: [TENZA Schmiede](https://www.tenza.de/), Pfotenhauerstraße 59, 01307 Dresden
+**Ort**: [TENZA](https://www.tenza.de/), Pfotenhauerstraße 59, 01307 Dresden
 
 Weitere Informationen zum KEEP UP Profi Training gibt es unter:  
 [Profitraining KEEP UP](/profitraining/)

@@ -1,13 +1,13 @@
 ---
-title: TNDD studio round Edition Nr. VII • 8. September 2023 • TENZA Schmiede • das vollständige Line Up
+title: TNDD studio round Edition Nr. VII • 8. September 2023 • TENZA • das vollständige Line Up
 date: 2023-08-21
 category: Netzwerk
 author: TanzNetzDresden
 image: ../../../assets/news/2023/tanznetzdresden-studio-round-6-2023-header-cut-scaled-e1692620321584.webp
-teaser: Das Line up der kommenden und mittlerweile siebenten TNDD studio round Ausgabe, die am 8. September 2023 wie gewohnt ab 20 Uhr in der TENZA Schmiede stattfinden wird, ist nun online.
+teaser: Das Line up der kommenden und mittlerweile siebenten TNDD studio round Ausgabe, die am 8. September 2023 wie gewohnt ab 20 Uhr in der TENZA stattfinden wird, ist nun online.
 ---
 
-Das Line up der kommenden und mittlerweile siebenten TNDD studio round Ausgabe, die am 8. September 2023 wie gewohnt ab 20 Uhr in der [TENZA Schmiede](http://www.tenza.de/) stattfinden wird, ist nun online. Aus diesem Grund gibt es heute auch einen Blog-Beitrag, in dem es um die künstlerischen Beiträge der kommenden TNDD studio round-Edition gehen soll. Viel Spaß beim Lesen und Entdecken.
+Das Line up der kommenden und mittlerweile siebenten TNDD studio round Ausgabe, die am 8. September 2023 wie gewohnt ab 20 Uhr in der [TENZA](http://www.tenza.de/) stattfinden wird, ist nun online. Aus diesem Grund gibt es heute auch einen Blog-Beitrag, in dem es um die künstlerischen Beiträge der kommenden TNDD studio round-Edition gehen soll. Viel Spaß beim Lesen und Entdecken.
 
 Mehr denn je erwartet die Besuchenden der kommenden TNDD studio round drei spannende Beiträge ganz unterschiedlicher Künstler:innen und Kollektive, die in unserer besonderen Studio-Atmosphäre mit den Gäst:innen des Abends präsentiert und besprochen werden. Das Format ist wie immer kostenfrei. Neu ist, dass ein Beitrag in Kooperation mit dem [Satellite Art Network](https://linktr.ee/satellite_art_network) (SAN) gezeigt wird. Mehr dazu jedoch ebenfalls im Beitrag.
 
@@ -112,10 +112,10 @@ Satellite Art Network (SAN) ist ein Projekt der Initiative *Facing the Dance* un
 
 Unterstützt durch das NATIONALE PERFORMANCE NETZ Impulsförderung Tanz & Theater, gefördert von der Beauftragten der Bundesregierung für Kultur und Medien, sowie den Kultur- und Kunstministerien der Länder und der Landeshauptstadt Dresden, Amt für Kultur und Denkmalschutz.
 
-Wir freuen uns sehr auf die Beiträge und den anschließenden Austausch und laden alle Interessierten recht herzlich ein, am 8. September 2023 ab 20 Uhr in der  [TENZA Schmiede](http://www.tenza.de/) mit dabei zu sein.
+Wir freuen uns sehr auf die Beiträge und den anschließenden Austausch und laden alle Interessierten recht herzlich ein, am 8. September 2023 ab 20 Uhr in der  [TENZA](http://www.tenza.de/) mit dabei zu sein.
 
 **Alle Informationen zu den jeweiligen Stücken des Abends, die im Anschluss selbstverständlich auch wieder besprochen werden können, gibt es [hier](/#formate).**
 
 Die TNDD studio round ist ein Projekt von TanzNetzDresden. Gefördert vom Amt für Kultur und Denkmalschutz und der Kulturstiftung des Freistaates Sachsen. Die Maßnahme wird mitfinanziert durch Steuermittel auf Grundlage des vom Sächsischen Landtag beschlossenen Haushalts.
 
-Header-Photo: Makhina Dzhuraeva: „Red Herring“, performed at TNDD studio round VI (14.04.2023), TENZA Schmiede
+Header-Photo: Makhina Dzhuraeva: „Red Herring“, performed at TNDD studio round VI (14.04.2023), TENZA

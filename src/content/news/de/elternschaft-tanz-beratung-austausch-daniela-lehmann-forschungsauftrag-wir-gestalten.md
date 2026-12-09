@@ -7,7 +7,7 @@ image: ../../../assets/news/2023/tanznetzdresden-elternschaft-tanz-2023-wir-gest
 teaser: Das TanzNetzDresden-Projekt »Elternschaft & Tanz« geht in die nächste Phase. Denn nachdem sich das TNDD dem Thema annahm und am 1.
 ---
 
-Das TanzNetzDresden-Projekt »Elternschaft & Tanz« geht in die nächste Phase. Denn nachdem sich das TNDD dem Thema annahm und am 1. April 2023 in der [TENZA Schmiede](https://www.tenza.de/) die dazugehörige Kick Off-Veranstaltung stattfand, geht es nun an die Nacharbeit und das dazu passende praktische Angebot. Alles weitere zum Thema und die Antwort auf die Frage, was TNDD-Mitglied Daniela Lehmann damit zu tun hat, gibt es im heutigen Blog-Beitrag. Viel Spaß beim Lesen.
+Das TanzNetzDresden-Projekt »Elternschaft & Tanz« geht in die nächste Phase. Denn nachdem sich das TNDD dem Thema annahm und am 1. April 2023 in der [TENZA](https://www.tenza.de/) die dazugehörige Kick Off-Veranstaltung stattfand, geht es nun an die Nacharbeit und das dazu passende praktische Angebot. Alles weitere zum Thema und die Antwort auf die Frage, was TNDD-Mitglied Daniela Lehmann damit zu tun hat, gibt es im heutigen Blog-Beitrag. Viel Spaß beim Lesen.
 
 Beim Projekt »Elternschaft & Tanz« des TanzNetzDresden geht es um die Vereinbarkeit von Familie und Beruf – speziell im Kunstbetrieb und eben auch im Bereich des Tanzes. Ein aktuelles und immenses Problem, denn genau jene Vereinbarkeit stellt nach wie vor eine große Herausforderung dar.  Angeregt wurde das Format durch die Initiative „Arbeitsgemeinschaft Elternschaft und Kunst“, die bereits 2021 und 2022 zu ähnlich gelagerten Veranstaltungen einlud. Am 1. April 2023 wurden darauf aufbauend Impulse angeboten und dazu eingeladen, sich miteinander in entspannter Atmosphäre auszutauschen.
 
@@ -41,7 +41,7 @@ Wer Informationen zu vergangenen Veranstaltungen der Veranstaltungsreihe „Elte
 [werkst.art/elternschaft](https://www.werkst.art/elternschaft) & [Elternschaft und Kunstbetrieb – Wege und Lösungen](/news/elternschaft-und-kunstbetrieb/)
 
 Informationen zu dieser Kick Off-Veranstaltung des TanzNetzDresden gibt es unter folgendem Link:  
-[Elternschaft und Tanz • Kick Off am 1. April 2023 in der TENZA Schmiede](/news/elternschaft-und-tanz-kick-off-1-april-2023-tenza-schmiede/)
+[Elternschaft und Tanz • Kick Off am 1. April 2023 in der TENZA](/news/elternschaft-und-tanz-kick-off-1-april-2023-tenza-schmiede/)
 
 Die Aktivitäten von TanzNetzDresden werden gefördert vom Fonds Darstellende Künste aus Mitteln der Beauftragten der Bundesregierung für Kultur und Medien im Rahmen von NEUSTART KULTUR, TANZPAKT in residence (2022–2024), den DACHVERBAND TANZ Deutschland, der Institutionellen Förderung der Landeshauptstadt Dresden, der Projektförderung der Kulturstiftung des Freistaates Sachsen und der Bürgerstiftung Dresden.
 

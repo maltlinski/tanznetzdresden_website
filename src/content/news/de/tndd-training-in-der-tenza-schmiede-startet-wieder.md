@@ -1,15 +1,15 @@
 ---
-title: TNDD Training in der TENZA Schmiede startet wieder
+title: TNDD Training in der TENZA startet wieder
 date: 2021-09-14
 category: Training
 author: TanzNetzDresden
 image: ../../../assets/news/2019/tanz-netz-dresden-training-e1663142484784.webp
-teaser: Das TNDD Training in der TENZA Schmiede startet wieder. Das vollständige Angebot für die Zeit vom 20. September bis 28.
+teaser: Das TNDD Training in der TENZA startet wieder. Das vollständige Angebot für die Zeit vom 20. September bis 28.
 ---
 
-Das TNDD Training in der TENZA Schmiede startet wieder. Das vollständige Angebot für die Zeit vom 20. September bis 28. Oktober sowie alle Informationen zu den aktuellen Hygiene-Auflagen, unter denen das Training stattfinden darf findet ihr weiter unten im Beitrag.
+Das TNDD Training in der TENZA startet wieder. Das vollständige Angebot für die Zeit vom 20. September bis 28. Oktober sowie alle Informationen zu den aktuellen Hygiene-Auflagen, unter denen das Training stattfinden darf findet ihr weiter unten im Beitrag.
 
-## TNDD Training in der TENZA Schmiede
+## TNDD Training in der TENZA
 
 Das Wichtigste gleich zu Beginn: sämtliche Termine des TNDD Trainings für die Zeit vom 20. September bis zum 28. Oktober. Hinter dem jeweiligen Termin findet ihr das konkrete Angebot, den Grad der Vorkenntnisse sowie die vermittelnde Person, die den Kurs anbietet.
 
@@ -37,8 +37,8 @@ Das Wichtigste gleich zu Beginn: sämtliche Termine des TNDD Trainings für die 
 
 28.10.2021: Zeitgenössisch – für Profis und Laien mit Dominik Strobl
 
-## Ort aller Kurse ist die TENZA Schmiede (Adresse: Pfotenhauerstraße 59, 01307 Dresden)
+## Ort aller Kurse ist die TENZA (Adresse: Pfotenhauerstraße 59, 01307 Dresden)
 
-WICHTIG: Im Moment gilt in der TENZA Schmiede (wenn Unterricht ohne Maske), dass alle Teilnehmer:innen tagesaktuell getestet sein müssen. Trotz Impfung oder Genesen. Zusätzlich muss ein Check-In über die Corona Warn App vorgenommen werden.
+WICHTIG: Im Moment gilt in der TENZA (wenn Unterricht ohne Maske), dass alle Teilnehmer:innen tagesaktuell getestet sein müssen. Trotz Impfung oder Genesen. Zusätzlich muss ein Check-In über die Corona Warn App vorgenommen werden.
 
-Mehr Informationen zum Programm und den Terminen gibt es [**auf der Website der TENZA Schmiede**](https://www.tenza.de/) und **hier**.
+Mehr Informationen zum Programm und den Terminen gibt es [**auf der Website der TENZA**](https://www.tenza.de/) und **hier**.

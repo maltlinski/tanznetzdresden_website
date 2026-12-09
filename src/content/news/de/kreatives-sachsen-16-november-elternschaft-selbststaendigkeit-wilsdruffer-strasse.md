@@ -34,6 +34,6 @@ Wer Informationen zu vergangenen Veranstaltungen der Veranstaltungsreihe „Elte
 [werkst.art/elternschaft](https://www.werkst.art/elternschaft) & [Elternschaft und Kunstbetrieb – Wege und Lösungen](/news/elternschaft-und-kunstbetrieb/)
 
 Informationen zur »Elternschaft & Tanz«-Kick Off-Veranstaltung des TanzNetzDresden aus April 2023 gibt es unter folgendem Link:  
-[Elternschaft und Tanz • Kick Off am 1. April 2023 in der TENZA Schmiede](/news/elternschaft-und-tanz-kick-off-1-april-2023-tenza-schmiede/)
+[Elternschaft und Tanz • Kick Off am 1. April 2023 in der TENZA](/news/elternschaft-und-tanz-kick-off-1-april-2023-tenza-schmiede/)
 
 Header-Grafik:[Kreatives Sachsen](https://www.kreatives-sachsen.de/)

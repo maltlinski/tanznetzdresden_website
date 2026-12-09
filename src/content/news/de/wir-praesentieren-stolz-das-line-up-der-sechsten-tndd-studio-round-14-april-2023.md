@@ -4,10 +4,10 @@ date: 2023-03-25
 category: Netzwerk
 author: TanzNetzDresden
 image: ../../../assets/news/2023/tanznetzdresden-studio-round-2023-inesorabilmenteunavia-performed-at-teatro-di-anghiari.webp
-teaser: Das komplette Line up der kommenden und nunmehr sechsten TNDD studio round Ausgabe, die am 14. April 2023 wie gewohnt ab 20 Uhr in der TENZA Schmiede stattfinden wird, ist nun online und kann durchstöbert werden.
+teaser: Das komplette Line up der kommenden und nunmehr sechsten TNDD studio round Ausgabe, die am 14. April 2023 wie gewohnt ab 20 Uhr in der TENZA stattfinden wird, ist nun online und kann durchstöbert werden.
 ---
 
-Das komplette Line up der kommenden und nunmehr sechsten TNDD studio round Ausgabe, die am 14. April 2023 wie gewohnt ab 20 Uhr in der [TENZA Schmiede](http://www.tenza.de/) stattfinden wird, ist nun online und kann durchstöbert werden. Es erwarten euch erneut drei spannende Beiträge ganz unterschiedlicher Künstler:innen und Kollektive, die in unserer besonderen Studio-Atmosphäre mit den Gäst:innen des Abends präsentiert und besprochen werden. Das Format ist wie immer kostenfrei. Die Beteiligten der anstehenden sechsten Ausgabe sind:
+Das komplette Line up der kommenden und nunmehr sechsten TNDD studio round Ausgabe, die am 14. April 2023 wie gewohnt ab 20 Uhr in der [TENZA](http://www.tenza.de/) stattfinden wird, ist nun online und kann durchstöbert werden. Es erwarten euch erneut drei spannende Beiträge ganz unterschiedlicher Künstler:innen und Kollektive, die in unserer besonderen Studio-Atmosphäre mit den Gäst:innen des Abends präsentiert und besprochen werden. Das Format ist wie immer kostenfrei. Die Beteiligten der anstehenden sechsten Ausgabe sind:
 
 - **Ka Dietze** (Deutschland): „# 2.1.2.1 I Wo beginnt Tanz … endet\_beginnt Klang … endet Tanz?“
 - **Makhina Dzhuraeva** (Deutschland): „Red Herring“
@@ -115,7 +115,7 @@ Die Form verwandelt sich in reine Energie, es gibt keinen Anfang und kein Ende. 
 
 Foto: INESORABILMENTEUNAVIA. Aufführung im TEATRO DI ANGHIARI
 
-Wir freuen uns sehr auf die Beiträge und den anschließenden Austausch und laden alle Interessierten recht herzlich ein, am 14. April 2023 ab 20 Uhr in der  [TENZA Schmiede](http://www.tenza.de/) mit dabei zu sein.
+Wir freuen uns sehr auf die Beiträge und den anschließenden Austausch und laden alle Interessierten recht herzlich ein, am 14. April 2023 ab 20 Uhr in der  [TENZA](http://www.tenza.de/) mit dabei zu sein.
 
 Alle Informationen zu den jeweiligen Stücken des Abends, die im Anschluss selbstverständlich auch wieder besprochen werden können, gibt es [**hier**](/#formate). *(if you scroll down there you also can find all the information in english)*
 

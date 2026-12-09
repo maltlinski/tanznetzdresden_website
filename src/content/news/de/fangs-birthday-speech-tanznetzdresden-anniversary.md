@@ -4,10 +4,10 @@ date: 2021-12-10
 category: Netzwerk
 author: TanzNetzDresden
 image: ../../../assets/news/2021/fang-yun-lo-portrait-2021-tanznetzdresden-scaled-e1664356325671.webp
-teaser: On November 11, 2021, artist Fang Yun Lo gave a short birthday speech at the TENZA Schmiede on the occasion of TanzNetzDresden’s anniversary.
+teaser: On November 11, 2021, artist Fang Yun Lo gave a short birthday speech at TENZA on the occasion of TanzNetzDresden’s anniversary.
 ---
 
-On November 11, 2021, artist Fang Yun Lo gave a short birthday speech at the TENZA Schmiede on the occasion of TanzNetzDresden’s anniversary. We were very moved and liked her words and therefore we would like to give you the opportunity to read Fang’s speech again today.
+On November 11, 2021, artist Fang Yun Lo gave a short birthday speech at TENZA on the occasion of TanzNetzDresden’s anniversary. We were very moved and liked her words and therefore we would like to give you the opportunity to read Fang’s speech again today.
 
 ## »Happy 11 years TNDD«
 

@@ -1,5 +1,5 @@
 ---
-title: Elternschaft und Tanz • Kick Off am 1. April 2023 in der TENZA Schmiede
+title: Elternschaft und Tanz • Kick Off am 1. April 2023 in der TENZA
 date: 2023-02-17
 category: Netzwerk
 author: TanzNetzDresden
@@ -7,11 +7,11 @@ image: ../../../assets/news/2023/tanznetzdresden-elternschaft-tanz-e167671925952
 teaser: Die Vereinbarkeit von Familie und Beruf – speziell im Kunstbetrieb – stellt nach wie vor eine große Herausforderung dar. Auch im Bereich des Tanzes tritt dies deutlich zutage.
 ---
 
-Die Vereinbarkeit von Familie und Beruf – speziell im Kunstbetrieb – stellt nach wie vor eine große Herausforderung dar. Auch im Bereich des Tanzes tritt dies deutlich zutage. Aus diesem Grund lädt das TanzNetzDresden am 1. April 2023 unter dem Titel „Elternschaft und Tanz“ in die TENZA Schmiede ein, um spezifisch Tanzschaffende mit Kindern und deren Arbeitsrealitäten in den Fokus zu nehmen. Alle Informationen gibt es nun im Beitrag.
+Die Vereinbarkeit von Familie und Beruf – speziell im Kunstbetrieb – stellt nach wie vor eine große Herausforderung dar. Auch im Bereich des Tanzes tritt dies deutlich zutage. Aus diesem Grund lädt das TanzNetzDresden am 1. April 2023 unter dem Titel „Elternschaft und Tanz“ in die TENZA ein, um spezifisch Tanzschaffende mit Kindern und deren Arbeitsrealitäten in den Fokus zu nehmen. Alle Informationen gibt es nun im Beitrag.
 
 ## Elternschaft und Tanz
 
-Die Veranstaltung „Elternschaft & Tanz“, die am 1. April 2023 in der Dresdner [TENZA Schmiede](https://www.tenza.de/) stattfindet versteht sich als ein spezifisch auf Tanzschaffende ausgerichtetes Format, das durch die Initiative „Arbeitsgemeinschaft Elternschaft und Kunst“ angeregt wurde, die bereits 2021 und 2022 zu ähnlich gelagerten Veranstaltungen einlud.
+Die Veranstaltung „Elternschaft & Tanz“, die am 1. April 2023 in der Dresdner [TENZA](https://www.tenza.de/) stattfindet versteht sich als ein spezifisch auf Tanzschaffende ausgerichtetes Format, das durch die Initiative „Arbeitsgemeinschaft Elternschaft und Kunst“ angeregt wurde, die bereits 2021 und 2022 zu ähnlich gelagerten Veranstaltungen einlud.
 
 Der Titel der Veranstaltungen lässt hierbei bereits erahnen, dass es die im Bereich des Tanzes Arbeitenden sind, die hier bei einem Kick Off-Termin gezielt Impulse angeboten bekommen und eingeladen sind, sich miteinander in entspannter Atmosphäre auszutauschen.
 
@@ -31,7 +31,7 @@ Mit dem Treffen am 1. April 2023 will das TanzNetzDresden hierbei folgende Inhal
 **Titel:** Elternschaft & Tanz (Kick Off-Treffen)  
 **Termin**: 1. April 2023  
 **Timetable**: 10:30 Uhr bis 15:00 Uhr (ab 9:30 Uhr Ankommen); ein gemeinsames Mittagessen ist geplant  
-**Ort**: [TENZA Schmiede](https://www.tenza.de/), Pfotenhauerstr. 59 HH, 01307 Dresden  
+**Ort**: [TENZA](https://www.tenza.de/), Pfotenhauerstr. 59 HH, 01307 Dresden  
 **Eintritt freiWichtig**: eine Anmeldung für eine Kinderbetreuung muss im Vorfeld unter [fraueumann@posteo.de](mailto:fraueumann@posteo.de) oder 0176/24929782 vorgenommen werden
 
 Wer Informationen zu vergangenen Veranstaltungen der Veranstaltungsreihe „Elternschaft & Kunstbetrieb“ aus 2021 & 2022 sucht, findet diese unter den folgenden Links:  

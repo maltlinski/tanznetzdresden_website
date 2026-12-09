@@ -35,7 +35,7 @@ You’ll find all information for the upcoming workshop »Embodiment for Social 
 
 Thank you very much for the interview!
 
-The workshop with Christa Cocciole and Pablo Escoria takes place on the 12.11.2021 from 15:00 until 18:00 at the TENZA Schmiede, Pfotenhauer street 59 (rear building), 01307 Dresden.
+The workshop with Christa Cocciole and Pablo Escoria takes place on the 12.11.2021 from 15:00 until 18:00 at TENZA, Pfotenhauer street 59 (rear building), 01307 Dresden.
 
 **Important**: Participation in the workshops is free of charge, but the number of participants is limited. Registrations phase is officially over but you still can write at [workingcommunities@tanznetzdresden.de](mailto:workingcommunities@tanznetzdresden.de) to ask if there are places left.
 

@@ -16,7 +16,7 @@ TNDD studio round bringt lokale Künstler:innen und Gäst:innen in einem Studioe
 
 Gesucht werden pro Event **2 lokale Beiträge (aus Dresden oder Sachsen) und 2 Gast-Beiträge** (Solo – oder Duo, **zwischen 5 und 20 Minuten maximal**). Außerdem gibt es die Idee, die Beiträge mit einem Publikums-Warm-Up und einem anschließenden Q+A zu rahmen.
 
-Die nächsten zwei Editionen werden am **08\. September 2023** und am **15. Dezember 2023** in der [TENZA Schmiede](http://www.tenza.de/) stattfinden. Tagsüber kann in dem Studio geprobt und vorbereitet werden.
+Die nächsten zwei Editionen werden am **08\. September 2023** und am **15. Dezember 2023** in der [TENZA](http://www.tenza.de/) stattfinden. Tagsüber kann in dem Studio geprobt und vorbereitet werden.
 
 Zu beachten ist, dass es ein simples technisches Setting geben wird und möglichst ohne Umbauten geplant werden sollte. Die technische Ausstattung beinhaltet eine Sound-Anlage, an die sich angeschlossen werden kann, sowie eine Lichtstimmung in warm und kalt. Das Event wird dokumentiert (Foto und Video) und danach den Beteiligten zur Verfügung gestellt.
 
@@ -45,7 +45,7 @@ Ein Projekt von TanzNetzDresden. Gefördert vom Amt für Kultur und Denkmalschut
 
 ## – studio round – the exchange & presentation format of TanzNetzDresden –
 
-TNDD’s studio round is again looking for artistic contributions. The next editions are scheduled to take place on **September 8th** and **December 15th, 2023** at [TENZA Schmiede](http://www.tenza.de/). *TNDD studio round* is a presentation and exchange format, to bring the local scene and guests in contact. We are looking for 2 local contributions (from Dresden or Saxony) and 2 guest contributions (solo or duo, between 5 and 20 minutes maximum) per event.
+TNDD’s studio round is again looking for artistic contributions. The next editions are scheduled to take place on **September 8th** and **December 15th, 2023** at [TENZA](http://www.tenza.de/). *TNDD studio round* is a presentation and exchange format, to bring the local scene and guests in contact. We are looking for 2 local contributions (from Dresden or Saxony) and 2 guest contributions (solo or duo, between 5 and 20 minutes maximum) per event.
 
 It is intended that each TNDD studio round will include an audience warm-up and a Q + A. We are interested to talk with the artist from each edition how this can support their artist process. During the date of the event, rehearsals and preparations can take place in the studio.
 

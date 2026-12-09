@@ -24,7 +24,7 @@ Mehr über den Workshop, das Konzept dahinter sowie zu Alexandre May gibt es [**
 **Workshop**: »Caring in Motion« mit Alexandre May  
 **Sprache**: englisch  
 **Termine**: 04. & 05.02.2023; jeweils von 10:00 bis 17:00 Uhr (inkl. 1 Stunde Pause)  
-**Ort**: [TENZA Schmiede](https://www.tenza.de/), Pfotenhauerstraße 59, 01307 Dresden  
+**Ort**: [TENZA](https://www.tenza.de/), Pfotenhauerstraße 59, 01307 Dresden  
 **Teilnahmegebühr**: 50 Euro pro Person (zahlbar in bar vor Ort)  
 **Anmeldung**: Die Teilnehmerzahl ist begrenzt; eine Anmeldung muss daher per Mail an [training@tanznetzdresden.de](mailto:training@tanznetzdresden.de) erfolgen.
 

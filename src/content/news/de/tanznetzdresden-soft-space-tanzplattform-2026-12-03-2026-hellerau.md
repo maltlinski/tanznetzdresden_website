@@ -50,7 +50,7 @@ Und wer entdecken möchte, wo sich das TanzNetzDresden bereits in der Vergangenh
 - [»Elternschaft & Tanz« • Beratung und Austausch mit Daniela Lehmann • Forschungsauftrag von Wir gestalten Dresden (29.08.2023)](/news/elternschaft-tanz-beratung-austausch-daniela-lehmann-forschungsauftrag-wir-gestalten/)
 - [»Elternschaft & Tanz« • ein Film von Simon Garbe zur Kick Off-Veranstaltung vom 1. April 2023 (15.08.2023)](/news/elternschaft-tanz-ein-film-von-simon-garbe-zur-kick-off-veranstaltung-vom-1-april-2023-2/)
 - [Elternschaft und Kunstbetrieb – Wege und Lösungen](/news/elternschaft-und-kunstbetrieb/) (25.05.2022)
-- [Elternschaft und Tanz • Kick Off am 1. April 2023 in der TENZA Schmiede](/news/elternschaft-und-tanz-kick-off-1-april-2023-tenza-schmiede/) (17.02.2023)
+- [Elternschaft und Tanz • Kick Off am 1. April 2023 in der TENZA](/news/elternschaft-und-tanz-kick-off-1-april-2023-tenza-schmiede/) (17.02.2023)
 - [»CARE ABOUT« • Der große TanzNetzDresden-Rückblick • 2023/24](/news/care-about-der-grosse-tanznetzdresden-rueckblick-2023-24/) (23.10.2024)
 
 ## Tanzplattform 2026

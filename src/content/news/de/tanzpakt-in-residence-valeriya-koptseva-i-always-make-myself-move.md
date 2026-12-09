@@ -34,7 +34,7 @@ Mittels Improvisationsübungen sollen Verbindung zwischen Körper-Geist-Seele au
 
 **Open Classes:Termin**: 16. bis 20.01.2023; jeweils ab 10 Uhr  
 **Dauer**: ca. 90 Minuten  
-**Ort**: [TENZA Schmiede](https://www.tenza.de/)
+**Ort**: [TENZA](https://www.tenza.de/)
 
 ## Öffentliches Gespräch – 27.01.2023, 18 Uhr
 
@@ -72,9 +72,9 @@ Für das Jahr 2023 wurden aus den eingereichten Bewerbungen die folgenden acht K
 Valeriya Koptseva ([villa\\wigman](https://villawigman.de/), Dresden)  
 Nicole Dietz ([Mondstaubtheater](https://www.mondstaubtheater.de/), Zwickau)  
 Etienne Aweh ([TanzART](https://www.tanzart-kirschau.de/), Kirschau)  
-Sophie Hauenherm ([TENZA Schmiede](https://www.tenza.de/), Dresden)  
+Sophie Hauenherm ([TENZA](https://www.tenza.de/), Dresden)  
 Angelika Waniek (Off-Bühne [KOMPLEX](https://www.chemnitzkomplex.de/), Chemnitz)  
-Amit Abend ([TENZA Schmiede](https://www.tenza.de/), Dresden)  
+Amit Abend ([TENZA](https://www.tenza.de/), Dresden)  
 Cindy Hammer ([LOFFT Das Theater](https://www.lofft.de/), Leipzig)  
 Mandy Unger ([TanzRaum](https://trg.persona.co/) Görlitz)
 
@@ -88,7 +88,7 @@ Für das Jahr 2023 konnten sich Künstler:innen mit Arbeitsschwerpunkt in Sachse
 TANZPAKT in residence versteht sich als grundlegendes Instrument, Künstler:innen in die Exzellenz zu befördern, indem es Zeit-Räume für Forschung zur Verfügung stellt und nachhaltige Strukturen schafft, die der Tanzszene der Region ein professionelles und kontinuierliches Arbeiten ermöglichen.  
 Von 2022–2024 werden insgesamt 18 Residenzen ermöglicht. Jedes Jahr findet eine neue Ausschreibung und Auswahl der Residenzen für das Folgejahr statt. Die Vergabe erfolgt über eine Jury.
 
-Der Verein Villa Wigman für Tanz initiiert in Kooperation mit dem Verein [TanzNetzDresden](/) und den Partnerorganisationen [TanzART Kirschau](https://www.tanzart-kirschau.de/), dem [Mondstaubtheater Zwickau](https://www.mondstaubtheater.de/), [TanzRaumGörlitz](https://trg.persona.co/), [Off-Bühne KOMPLEX in Chemnitz](https://www.chemnitzkomplex.de/), [LOFFT](https://www.lofft.de/) und [4fürTANZ Leipzig](https://4fuertanz.de/) sowie der [TENZA schmiede](https://www.tenza.de/) in Dresden von 2022 bis 2024 mit dem Programm »TANZPAKT in residence« ein umfangreiches Residenzprogramm, welches die Stärkung und Entwicklung der künstlerischen Qualität der Tanzschaffenden in Sachsen zum Ziel hat.
+Der Verein Villa Wigman für Tanz initiiert in Kooperation mit dem Verein [TanzNetzDresden](/) und den Partnerorganisationen [TanzART Kirschau](https://www.tanzart-kirschau.de/), dem [Mondstaubtheater Zwickau](https://www.mondstaubtheater.de/), [TanzRaumGörlitz](https://trg.persona.co/), [Off-Bühne KOMPLEX in Chemnitz](https://www.chemnitzkomplex.de/), [LOFFT](https://www.lofft.de/) und [4fürTANZ Leipzig](https://4fuertanz.de/) sowie der [TENZA](https://www.tenza.de/) in Dresden von 2022 bis 2024 mit dem Programm »TANZPAKT in residence« ein umfangreiches Residenzprogramm, welches die Stärkung und Entwicklung der künstlerischen Qualität der Tanzschaffenden in Sachsen zum Ziel hat.
 
 Das Residenzprogramm und die investiven Maßnahmen des Programms TANZPAKT in residence (2022–2024) befördern maßgeblich Künstler:innen aus Sachsen, mit ihren unterschiedlichen Biografien und künstlerischen Wegen in eine unverwechselbare und strahlkräftige Entwicklung, die auch überregional und international Bestand hat. Das öffentliche Sichtbarmachen der Residenzergebnisse lässt zum einen die regional Tanzinteressierten an diesen Prozessen teilhaben, wie es zum anderen die Möglichkeit bietet, zukünftige überregionale Partner einzuladen, um den fortschreitenden Austausch über die Landesgrenzen hinweg voran zu treiben.
 

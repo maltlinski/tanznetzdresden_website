@@ -4,10 +4,10 @@ date: 2022-10-10
 category: Netzwerk
 author: TanzNetzDresden
 image: ../../../assets/news/2022/tanznetzdresden-studio-round-5-2022-1-e1665414384923.webp
-teaser: The complete line up of the upcoming TNDD studio round edition, which will take place on October 14th as usual from 8pm at the TENZA Schmiede, is now online and can be browsed.
+teaser: The complete line up of the upcoming TNDD studio round edition, which will take place on October 14th as usual from 8pm at TENZA, is now online and can be browsed.
 ---
 
-The complete line up of the upcoming TNDD studio round edition, which will take place on October 14th as usual from 8pm at the [TENZA Schmiede](http://www.tenza.de/), is now online and can be browsed. Once again, you can expect three exciting contributions from very different artists, which will be presented and discussed with the guests of the evening in our special studio atmosphere. One of them is “Studies of Softeting”, the production that had to be cancelled at short notice in the summer and can now fortunately be made up for. As always, the format is free of charge. The participants of the upcoming fourth edition are:
+The complete line up of the upcoming TNDD studio round edition, which will take place on October 14th as usual from 8pm at [TENZA](http://www.tenza.de/), is now online and can be browsed. Once again, you can expect three exciting contributions from very different artists, which will be presented and discussed with the guests of the evening in our special studio atmosphere. One of them is “Studies of Softeting”, the production that had to be cancelled at short notice in the summer and can now fortunately be made up for. As always, the format is free of charge. The participants of the upcoming fourth edition are:
 
 - Elia Pangaro (Italy)
 - Jack Bannerman (Germany)
@@ -107,7 +107,7 @@ Daria Belous is a Belarusian-born improvisation movement artist, engaging in per
 
 Photos: Anton Gerzina & Nihad Nino Pusija
 
-We are very much looking forward to the contributions and the subsequent exchange and cordially invite all interested parties to join us on October 14 from 8 pm at [TENZA Schmiede](http://www.tenza.de/).
+We are very much looking forward to the contributions and the subsequent exchange and cordially invite all interested parties to join us on October 14 from 8 pm at [TENZA](http://www.tenza.de/).
 
 All information about the respective pieces of the evening, which of course can be discussed afterwards, can also be found [**here**](/#formate).
 

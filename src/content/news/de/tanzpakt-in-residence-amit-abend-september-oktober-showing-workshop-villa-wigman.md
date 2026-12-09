@@ -24,7 +24,7 @@ Während wir sitzen, während wir atmen, während wir uns bewegen und uns mit de
 ### Informationen
 
 **Termin**: 13. September 2023; 10 bis 13 Uhr  
-**Ort**: TENZA Schmiede,  
+**Ort**: TENZA,  
 **Sprache**: englisch  
 Der Eintritt ist frei  
 \- der Workshop ist sowohl für professionelle Tänzer:innen als auch für Laien geeignet -

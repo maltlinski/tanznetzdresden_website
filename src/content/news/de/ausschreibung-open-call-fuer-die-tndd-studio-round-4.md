@@ -5,10 +5,10 @@ category: Ausschreibung
 author: TanzNetzDresden
 image: ../../../assets/news/2022/tanznetzdresden-studio-round-4-2022-ausschreibung.webp
 deadline: 2022-06-07
-teaser: Die TNDD studio round Nummer drei am 8. April in der TENZA Schmiede war abermals ein voller Erfolg. Und genau deshalb lässt die vierte Ausgabe nicht lange auf sich warten und kann nun mit dem 8.
+teaser: Die TNDD studio round Nummer drei am 8. April in der TENZA war abermals ein voller Erfolg. Und genau deshalb lässt die vierte Ausgabe nicht lange auf sich warten und kann nun mit dem 8.
 ---
 
-Die TNDD studio round Nummer drei am 8. April in der TENZA Schmiede war abermals ein voller Erfolg. Und genau deshalb lässt die vierte Ausgabe nicht lange auf sich warten und kann nun mit dem 8. Juli konkret angekündigt werden. Damit abermals spannende Beiträge und viel Austausch garantiert sind, können aktuell noch bis 7. Juni 2022 künstlerische Beiträge eingereicht werden, die bei der kommenden Auflage in der TENZA Schmiede gezeigt werden können. Alle Details zur Ausschreibung findet ihr im Beitrag weiter unten. (for english version please click and scroll down)
+Die TNDD studio round Nummer drei am 8. April in der TENZA war abermals ein voller Erfolg. Und genau deshalb lässt die vierte Ausgabe nicht lange auf sich warten und kann nun mit dem 8. Juli konkret angekündigt werden. Damit abermals spannende Beiträge und viel Austausch garantiert sind, können aktuell noch bis 7. Juni 2022 künstlerische Beiträge eingereicht werden, die bei der kommenden Auflage in der TENZA gezeigt werden können. Alle Details zur Ausschreibung findet ihr im Beitrag weiter unten. (for english version please click and scroll down)
 
 ## – studio round – das Austausch & Präsentationsformat von TanzNetzDresden –
 
@@ -16,7 +16,7 @@ TNDD studio round bringt lokale Künstler:innen und Gast:innen in einem Studioev
 
 Gesucht werden pro Event **2 lokale Beiträge (aus Dresden oder Sachsen) und 2 Gast Beiträge** (Solo – oder Duo, **zwischen 5 und 20 Minuten maximal**). Idee ist es außerdem, die Beiträge mit einem Publikums-Warm-Up und einem anschließenden Q+A zu rahmen.
 
-Die **vierte Edition wird am 8. Juli 2022** in der [TENZA Schmiede](http://www.tenza.de/) stattfinden. Tagsüber kann in dem Studio geprobt und vorbereitet werden.
+Die **vierte Edition wird am 8. Juli 2022** in der [TENZA](http://www.tenza.de/) stattfinden. Tagsüber kann in dem Studio geprobt und vorbereitet werden.
 
 Zu beachten ist, dass es ein simples technisches Setting geben wird und möglichst ohne Umbauten geplant werden sollte. Die technische Ausstattung beinhaltet eine Sound-Anlage, an die sich angeschlossen werden kann, sowie eine Lichtstimmung in warm und kalt. Das Event wird dokumentiert (Foto und Video) und danach den Beteiligten zur Verfügung gestellt.
 
@@ -48,9 +48,9 @@ Ein Projekt von TanzNetzDresden. Gefördert vom Amt für Kultur und Denkmalschut
 
 ## Open call for TNDD studio round #4
 
-The TNDD studio round number three on April 8 in the TENZA Schmiede was once again a great success. And that is exactly why the fourth edition is not long in coming and can now be announced concretely with July 8. In order to guarantee exciting contributions and a lot of exchange, artistic contributions can currently be submitted until June 7, 2022, which can be shown at the next edition in the TENZA Schmiede. All details about the call for entries can be found in the article below.
+The TNDD studio round number three on April 8 in TENZA was once again a great success. And that is exactly why the fourth edition is not long in coming and can now be announced concretely with July 8. In order to guarantee exciting contributions and a lot of exchange, artistic contributions can currently be submitted until June 7, 2022, which can be shown at the next edition in TENZA. All details about the call for entries can be found in the article below.
 
-**TNDD’s studio round is again looking for artistic contributions**, which will take place within the next edition on July 8th, 2022 at [TENZA Schmiede](http://www.tenza.de/). *TNDD studio round* is a presentation and exchange format, to bring the local scene and guests in contact. We are looking for **2 local contributions (from Dresden or Saxony) and 2 guest contributions** (solo or duo, **between 5 and 20 minutes maximum**) per event.
+**TNDD’s studio round is again looking for artistic contributions**, which will take place within the next edition on July 8th, 2022 at [TENZA](http://www.tenza.de/). *TNDD studio round* is a presentation and exchange format, to bring the local scene and guests in contact. We are looking for **2 local contributions (from Dresden or Saxony) and 2 guest contributions** (solo or duo, **between 5 and 20 minutes maximum**) per event.
 
 It is intended that each TNDD studio round will include an audience warm-up and a Q + A. We are interested to talk with the artist from each edition how this can support their artist process. During the April 8th, 2022, rehearsals and preparations can take place in the studio.
 

@@ -60,7 +60,7 @@ Alle Termine der STUDIO ROUND in 2025 sind die Folgenden:
 - **Sonntag, 7. Dezember 2025** im [Frankfurt LAB](https://frankfurt-lab.com/), Frankfurt am Main
 
 Weitere Informationen zu den einzelnen Produktionen gibt es unter den folgenden Links:  
-[Studio Round](/formate/#studio-round) & [STUDIO ROUND • das Programm für den 27.09.2025 in Dresden • TENZA Schmiede](/news/studio-round-das-programm-fuer-den-27-09-2025-tenza-dresden/)
+[Studio Round](/formate/#studio-round) & [STUDIO ROUND • das Programm für den 27.09.2025 in Dresden • TENZA](/news/studio-round-das-programm-fuer-den-27-09-2025-tenza-dresden/)
 
 ## POP UP exchange – der Rückblick
 

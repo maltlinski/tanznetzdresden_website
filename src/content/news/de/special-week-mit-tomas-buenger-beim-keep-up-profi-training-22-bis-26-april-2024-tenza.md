@@ -1,13 +1,13 @@
 ---
-title: Special Week mit Tomas Bünger beim KEEP UP Profi-Training • 22. bis 26. April 2024 • TENZA Schmiede
+title: Special Week mit Tomas Bünger beim KEEP UP Profi-Training • 22. bis 26. April 2024 • TENZA
 date: 2024-03-12
 category: Training
 author: TanzNetzDresden
 image: ../../../assets/news/2024/tanznetzdresden-keep-up-profi-training-tomas-buenger-daniela-buchholz.webp
-teaser: Im April werden wir in der TENZA Schmiede vom 22. bis 26. April eine Special Week mit Tomas Bünger im Rahmen des KEEP UP Trainings anbieten.
+teaser: Im April werden wir in der TENZA vom 22. bis 26. April eine Special Week mit Tomas Bünger im Rahmen des KEEP UP Trainings anbieten.
 ---
 
-*Im April werden wir in der TENZA Schmiede vom 22. bis 26. April eine Special Week mit Tomas Bünger im Rahmen des KEEP UP Trainings anbieten. Mehr Informationen zu diesem ganz besonderen Angebot gibt es in unserem heutigen Blog-Beitrag, der wie immer in [deutscher](/news/special-week-with-tomas-buenger-at-keep-up-profi-training-april-22-to-26-2024-tenza/) und englischer Sprache erscheint.*
+*Im April werden wir in der TENZA vom 22. bis 26. April eine Special Week mit Tomas Bünger im Rahmen des KEEP UP Trainings anbieten. Mehr Informationen zu diesem ganz besonderen Angebot gibt es in unserem heutigen Blog-Beitrag, der wie immer in [deutscher](/news/special-week-with-tomas-buenger-at-keep-up-profi-training-april-22-to-26-2024-tenza/) und englischer Sprache erscheint.*
 
 ## Tomas Bünger
 
@@ -30,7 +30,7 @@ Das Training von Tomas Bünger basiert auf seinen jahrelangen Erfahrungen als Pe
 
 - **Termine**: 22. bis 26. April 2024 (Montag bis Freitag), 10–11:30 Uhr; bitte 10 Minuten vor Kursbeginn erscheinen
 - **Stil**: Zeitgenössisch
-- **Ort**: [TENZA Schmiede,](https://www.tenza.de/) Pfotenhauerstraße 59 HH, 01307 Dresden
+- **Ort**: [TENZA,](https://www.tenza.de/) Pfotenhauerstraße 59 HH, 01307 Dresden
 - **Registrierung**: via mail an [profitraining.tndd@gmail.com](mailto:profitraining.tndd@gmail.com)
 - **Dauer:** 1,5 Stunden pro Tag
 - **Kosten**: 6 Euro für TNDD-Mitglieder:innen / 9 Euro für Nicht-Mitglieder:innen; Bezahlung in bar vor Ort
