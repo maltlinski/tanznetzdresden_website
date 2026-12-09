@@ -5,17 +5,19 @@ Lauf neu. Anleitung und Regeln: [news.md](news.md#alte-beiträge-aus-wordpress).
 
 ## Überblick
 
-- **232 Beiträge** übernommen (2 davon als Entwurf), **14 mit englischer Fassung**, 2 nur auf Englisch geschrieben.
-- Rubriken: Verein 5, Netzwerk 139, Training 35, Ausschreibung 32, Stimme 8, Rückblick 13. Erkannt am Titel, sonst „Netzwerk“; bitte stichprobenartig prüfen.
-- Fristen erkannt: 18. Titelbild: 232 von 232.
+- **234 Beiträge** übernommen (die letzten zwei am 9. Dezember 2026 nachgetragen) (2 davon als Entwurf), **14 mit englischer Fassung**, 2 nur auf Englisch geschrieben.
+- Rubriken: Verein 5, Netzwerk 140, Training 35, Ausschreibung 32, Stimme 9, Rückblick 13. Erkannt am Titel, sonst „Netzwerk“; bitte stichprobenartig prüfen.
+- Fristen erkannt: 18. Titelbild: 234 von 234.
 - „Auf einen Blick“ aus beschrifteten Zeilen (Datum, Ort, Eintritt …): 1 Beiträge.
-- Weiterleitungen von alten Adressen: 287.
-- Medien: 594 übernommen, 3 fehlen.
+- Weiterleitungen von alten Adressen: 289.
+- Medien: 597 übernommen, 3 fehlen.
 
 ## Beiträge
 
 | Datum | Titel | Rubrik | Frist | Englisch | Hinweise |
 |---|---|---|---|---|---|
+| 2026-12-07 | [»Dresden als Tanzstandort erhalten – freie und institutionelle Strukturen gemeinsam sichern«](../src/content/news/de/statement-tanznetzdresden-zur-einstellung-foerderung-dfdc-2029.md) | Stimme |  |  |  |
+| 2026-12-03 | [Ho! Ho! Ho! • Das TanzNetzDresden lädt zum weihnachtlichen Get Together • 12.12.2026 • STUDIO 56](../src/content/news/de/ho-ho-ho-das-tanznetzdresden-laedt-zum-weihnachtlichen-get-together-12-12-2026-studio56.md) | Netzwerk |  |  |  |
 | 2026-10-08 | [Ta-dah!! • Wir präsentieren: der neue Vorstand des TanzNetzDresden für die kommenden zwei Jahre](../src/content/news/de/neuer-vorstand-tanznetzdresden-2026.md) | Verein |  |  |  |
 | 2026-09-28 | [»Kürzungen treffen Menschen« • TNDD-Statement zum sächsischen Doppelhaushalt 2027/28](../src/content/news/de/kuerzungen-treffen-menschen-tndd-statement-zum-saechsischen-doppelhaushalt-2027-28.md) | Netzwerk |  |  |  |
 | 2026-05-27 | [residence plus • Showing von und mit Rika Yotsumoto: »MOTHERHOOD - a body of work«• 01.07.2026 • villla/wigman](../src/content/news/de/residence-plus-showing-rika-yotsumoto-motherhood-a-body-of-work-01-07-2026-villla-wigman.md) | Netzwerk |  |  |  |
