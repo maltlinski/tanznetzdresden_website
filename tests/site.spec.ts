@@ -551,7 +551,7 @@ test('Kooperationen: Orte in Datei-Reihenfolge, Karte erst nach Klick', async ({
   });
   await page.goto('/kooperationen/');
   await keinHinweis(page);
-  await expect(page.locator('.venue__name').first()).toHaveText('TENZA Schmiede');
+  await expect(page.locator('.venue__name').first()).toHaveText('TENZA');
   await expect(page.locator('.venue.is-seed')).toHaveCount(1);
   await expect(page.locator('.group')).toHaveCount(8);
   await page.waitForTimeout(500);

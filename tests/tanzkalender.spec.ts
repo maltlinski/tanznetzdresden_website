@@ -26,7 +26,7 @@ test('Liste: heute, Trainingswoche gebündelt, Termin aufklappen mit Ort, Adress
   await expect(heute).toContainText('Heute');
   // Profitraining der Woche in einer Zeile
   await expect(heute.locator('.tk-ev')).toHaveCount(1);
-  await expect(heute.locator('.tk-zeile2')).toHaveText('Mo · Di · Mi · Fr · mit Leon Börgens · TENZA Schmiede');
+  await expect(heute.locator('.tk-zeile2')).toHaveText('Mo · Di · Mi · Fr · mit Leon Börgens · TENZA');
   await expect(heute.locator('.badge')).toHaveText('Training');
 
   const knopf = l.getByRole('button', { name: /Studio Round #9/ });

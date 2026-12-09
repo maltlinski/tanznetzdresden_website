@@ -59,7 +59,7 @@ Maßgeblich ist immer der Wortlaut im jeweiligen Bescheid bzw. dessen Anlage zur
 ## 4. Inhalte (Presse und Vorstand)
 
 - [ ] **Termine**: Platzhalter aus dem Entwurf durch echte ersetzen (*Intern → Kalender*), alte löschen.
-- [ ] **Orte** (*Kooperationen → Orte*): Adressen prüfen und ergänzen (TENZA Schmiede, Palucca, Semperoper, Staatsoperette,
+- [ ] **Orte** (*Kooperationen → Orte*): Adressen prüfen und ergänzen (TENZA, Palucca, Semperoper, Staatsoperette,
   HELLERAU fehlen noch). Der Tanzkalender zeigt sie unter dem Ort eines Termins.
 - [ ] **Alte Beiträge** (WordPress, docs/news.md#alte-beiträge-aus-wordpress): Bericht `docs/wordpress-import.md`
       durchsehen (Rubriken, Fristen, Hinweise), Bildbeschreibungen der wichtigsten Titelbilder ergänzen. **Bilder und

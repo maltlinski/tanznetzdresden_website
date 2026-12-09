@@ -14,7 +14,7 @@ const mo = montag(heute);
 const ALLE = [1, 2, 3, 4, 5, 6, 7];
 const pub = (z: Record<string, unknown>) => ({ titel: '', kurz: '', text: '', schwerpunkte: [], mitbringen: '', bild: null, bild_alt: '', ...z });
 const zeilen = () => [
-  { id: 'k1', dozent: 'aurora-fradella', woche: mo, tage: ALLE, notiz: 'Bitte bis Freitag beschreiben.', ort: 'TENZA Schmiede' },
+  { id: 'k1', dozent: 'aurora-fradella', woche: mo, tage: ALLE, notiz: 'Bitte bis Freitag beschreiben.', ort: 'TENZA' },
   { id: 'k2', dozent: 'charles-washington', woche: mo, tage: ALLE, art: 'workshop', zeit: '11:00–15:00', titel: 'Release', kurz: 'Gewicht abgeben.' },
   { id: 'k3', dozent: 'aurora-fradella', woche: plusTage(mo, 28), tage: [6], art: 'workshop', titel: 'Floor', kurz: 'Am Boden.', veroeffentlicht: pub({ titel: 'Floor', kurz: 'Am Boden.' }) },
   { id: 'k4', dozent: 'aurora-fradella', woche: plusTage(mo, -21), tage: [1, 2], titel: 'Spiralen', kurz: 'Rein und raus.', schwerpunkte: ['Floorwork'], mitbringen: 'Knieschoner' },
@@ -84,7 +84,7 @@ test('Planung: einplanen, Überschneidung, bearbeiten, löschen und rückgängig
   await expect(dlg).toBeHidden();
   await expect(page.locator('[data-ku-toast]')).toContainText('Eingeplant. Laura Gary sieht den Termin jetzt und kann ihn beschreiben.');
   const neu = m.keepupAenderungen.find((a) => a.methode === 'POST')!.body;
-  expect(neu).toEqual({ art: 'training', dozent: 'laura-gary', woche: plusTage(mo, 7), tage: [1, 2, 3, 4, 5], zeit: '10:00–11:30', ort: 'TENZA Schmiede', notiz: 'Raum 2' });
+  expect(neu).toEqual({ art: 'training', dozent: 'laura-gary', woche: plusTage(mo, 7), tage: [1, 2, 3, 4, 5], zeit: '10:00–11:30', ort: 'TENZA', notiz: 'Raum 2' });
 
   // bestehende Einplanung: Workshop-Umschalter setzt Samstag und andere Zeit; dann löschen mit Rückfrage
   const ku = page.locator(`[data-woche="${mo}"] .pl-block:not(.pl-block--termin)`);

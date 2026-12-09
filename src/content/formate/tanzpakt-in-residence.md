@@ -15,7 +15,7 @@ alt: "Caroline Beach während ihrer TANZPAKT-Residenz 2022"
 alt_en: "Caroline Beach during her TANZPAKT residency in 2022"
 fakten:
   - { label: "Umfang", label_en: "Scope", wert: "18 Residenzen · Dresden, Kirschau, Zwickau, Görlitz, Chemnitz, Leipzig", wert_en: "18 residencies · Dresden, Kirschau, Zwickau, Görlitz, Chemnitz, Leipzig" }
-  - { label: "Partner", label_en: "Partners", wert: "Villa Wigman für Tanz · TanzART Kirschau · Mondstaubtheater Zwickau · TanzRaumGörlitz · KOMPLEX Chemnitz · LOFFT · 4fürTANZ Leipzig · TENZA Schmiede" }
+  - { label: "Partner", label_en: "Partners", wert: "Villa Wigman für Tanz · TanzART Kirschau · Mondstaubtheater Zwickau · TanzRaumGörlitz · KOMPLEX Chemnitz · LOFFT · 4fürTANZ Leipzig · TENZA" }
   - { label: "Förderung", label_en: "Funding", wert: "TANZPAKT Stadt-Land-Bund" }
 links:
   - { text: "Resident:innen 2024", text_en: "Residents 2024", news: "tanzpakt-in-residence-das-sind-die-fuenf-residentinnen-fuer-das-jahr-2024" }

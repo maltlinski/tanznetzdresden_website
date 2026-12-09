@@ -192,7 +192,7 @@ export const bereiche: Bereich[] = [
       { typ: 'datumzeit', key: 'start', label: 'Beginn', pflicht: true, hilfe: 'Ortszeit Dresden.' },
       { typ: 'datumzeit', key: 'end', label: 'Ende', erweitert: true, hilfe: 'Optional, für den Kalender-Export.' },
       { typ: 'text', key: 'timeLabel', label: 'Uhrzeit anders anzeigen', en: true, erweitert: true, hilfe: 'Optional, z. B. „11:00–15:00 Uhr“ oder „ganztägig“.' },
-      { typ: 'text', key: 'venue', label: 'Ort', pflicht: true, platzhalter: 'z. B. TENZA Schmiede', hilfe: 'Heißt der Ort wie einer unter Kooperationen → Orte, zeigt der Kalender Adresse und Route.' },
+      { typ: 'text', key: 'venue', label: 'Ort', pflicht: true, platzhalter: 'z. B. TENZA', hilfe: 'Heißt der Ort wie einer unter Kooperationen → Orte, zeigt der Kalender Adresse und Route.' },
       { typ: 'text', key: 'eintritt', label: 'Eintritt', en: true, max: 80, platzhalter: 'z. B. Eintritt frei', hilfe: 'Optional, z. B. „Eintritt auf Spendenbasis“ oder „Tickets über das Societaetstheater“.' },
       { typ: 'auswahl', key: 'category', label: 'Kategorie', pflicht: true, optionen: opt('Bühne', 'Training', 'Diskurs') },
       { typ: 'textlang', key: 'teaser', label: 'Kurzbeschreibung', pflicht: true, en: true, zeilen: 2, max: 300, hilfe: 'Ein Satz für Kalender und Startseite.' },

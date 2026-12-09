@@ -20,7 +20,7 @@ const [h1, accent] = zeilen(kopf.titel);
 const t = {
   ...kopf, h1, accent, ...wege, pressP: fuellen(wege.pressP, { name: verein.press.contact, rolle: verein.press.role }),
   // nur für Screenreader
-  ...tr(lang, { de: { mapTitle: 'Karte: Lage der TENZA Schmiede' }, en: { mapTitle: 'Map: location of TENZA Schmiede' } }),
+  ...tr(lang, { de: { mapTitle: 'Karte: Lage der TENZA' }, en: { mapTitle: 'Map: location of TENZA' } }),
 };
 ---
 <Page title={t.title} description={t.desc} route="kontakt">

@@ -13,7 +13,7 @@ image: "../../assets/photos/tenza-schmiede-dresden-tanznetzdresden-training-1080
 alt: "Solo-Tänzerin im Kopfstand"
 alt_en: "Solo dancer in a headstand"
 fakten:
-  - { label: "Ort", label_en: "Venue", wert: "TENZA Schmiede" }
+  - { label: "Ort", label_en: "Venue", wert: "TENZA" }
   - { label: "Rhythmus", label_en: "Rhythm", wert: "3–5× pro Woche", wert_en: "3–5 times a week" }
   - { label: "Projektleitung", label_en: "Project lead", wert: "Rika Yotsumoto" }
 links:

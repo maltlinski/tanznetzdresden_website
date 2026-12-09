@@ -3,7 +3,7 @@
 # sitz: true markiert den Ausgangspunkt des Netzes (magenta). verbunden: ids anderer Orte → Linien.
 # kurz: Beschriftung auf der Karte (sonst name). Reihenfolge = Reihenfolge in der Liste.
 - id: tenza
-  name: "TENZA Schmiede"
+  name: "TENZA"
   kurz: "TENZA"
   rolle: "Sitz · KEEP UP"
   rolle_en: "Home · KEEP UP"

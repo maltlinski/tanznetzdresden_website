@@ -82,7 +82,7 @@ const heute = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).fo
 const mo = montag(heute);
 const J = Number(heute.slice(0, 4));
 const keepup = [
-  { id: 'k1', dozent: 'aurora-fradella', woche: mo, tage: [1, 2, 3, 4, 5], ort: 'TENZA Schmiede', titel: 'Spiralen', kurz: 'Rein und raus.' },
+  { id: 'k1', dozent: 'aurora-fradella', woche: mo, tage: [1, 2, 3, 4, 5], ort: 'TENZA', titel: 'Spiralen', kurz: 'Rein und raus.' },
   { id: 'k2', dozent: 'aurora-fradella', woche: plusTage(mo, 28), tage: [6], art: 'workshop', zeit: '11:00–15:00', titel: 'Floor', kurz: 'Am Boden.' },
   { id: 'k3', dozent: 'aurora-fradella', woche: plusTage(mo, -21), tage: [1, 2], titel: 'Release', kurz: 'Gewicht abgeben.' },
 ];

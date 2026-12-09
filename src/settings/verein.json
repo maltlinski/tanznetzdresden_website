@@ -46,7 +46,7 @@
     "rhythmNote": "pro Woche, plus Workshops",
     "fee": "9 € / 6 €",
     "feeNote": "regulär / Mitglieder · bar vor Ort",
-    "place": "TENZA Schmiede",
+    "place": "TENZA",
     "placeAddress": "Pfotenhauerstraße 59 · 01307 Dresden"
   },
   "membership": {
@@ -72,7 +72,7 @@
   "map": {
     "lat": 51.0546,
     "lon": 13.7699,
-    "note": "Koordinaten der TENZA Schmiede – bitte prüfen"
+    "note": "Koordinaten der TENZA – bitte prüfen"
   },
   "press": {
     "contact": "Thomas Natzschka",

@@ -274,7 +274,7 @@ test('Termin ändern: nur das Geänderte, Kommentare bleiben', async ({ page }) 
   expect(a.pfad).toBe(pfad);
   expect(a.alt).toBe(aktuell(pfad));
   const vorher = readFileSync(pfad, 'utf8');
-  expect(a.text).toBe(vorher.replace('venue: "TENZA Schmiede"', 'venue: Villa Wigman'));
+  expect(a.text).toBe(vorher.replace('venue: "TENZA"', 'venue: Villa Wigman'));
   expect(gespeichert[0].nachricht).toBe('Termin „KEEP UP · Workshop Floorwork“ geändert');
 });
 
