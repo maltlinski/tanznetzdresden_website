@@ -2,7 +2,7 @@
  * Formate-Seite (src/views/FormateView.astro): Kopf als Netz der Formate (zufällig geknüpft, Namen überlappen
  * sich nicht und lassen den Text frei, Knoten weichen der Maus entgegen, „Netz neu knüpfen“), Kurzbeschreibung
  * des Formats unter der Maus, nächste Termine (beim Öffnen neu gewählt), Filter „Ich möchte …“, Fotos mit
- * Wischer und Parallax, Archiv und die nächste Ausschreibung.
+ * Parallax, Archiv und die nächste Ausschreibung.
  * Ohne JavaScript: das Netz in fester Lage unter dem Text, alle Formate darunter, das Archiv zum Aufklappen.
  */
 import { gsap, ScrollTrigger, EASE, motionOk } from './gsap';
@@ -301,20 +301,6 @@ function details(): (rubrik: string) => void {
     filtern('');
     chips[0]?.focus();
   });
-  // Fotos wischen von links herein
-  const wipes = ALLE<HTMLElement>(document, '[data-wipe]');
-  if (motionOk() && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
-      (en) =>
-        en.forEach((e) => {
-          if (!e.isIntersecting) return;
-          io.unobserve(e.target);
-          (e.target as HTMLElement).animate?.([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1000, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' });
-        }),
-      { threshold: 0.15 },
-    );
-    wipes.forEach((w) => io.observe(w));
-  }
   // Fotos gleiten beim Scrollen langsamer als die Seite (Parallax)
   if (motionOk()) {
     ALLE<HTMLElement>(document, '[data-par]').forEach((im) =>

@@ -78,7 +78,7 @@ Formate-Seite bzw. das Tanzkalender-Archiv weiter (`src/content/news/weiterleitu
   `src/lib/formate-termin.ts` (läuft auch im Browser), Bewegung und Filter `src/scripts/formate.ts`.
 - Archiv-Seite: `src/views/TanzkalenderArchivView.astro`, Großansicht `src/scripts/tanzkalender-archiv.ts`.
 - Bewegung: Überschrift und Text gleiten herein, die Linien zeichnen sich von links, die Namen folgen; die Fotos
-  der Formate wischen herein und gleiten beim Scrollen langsamer als die Seite (Parallax). Bei „Bewegung
+  der Formate stehen gleich da (ohne Einwischen) und gleiten beim Scrollen langsamer als die Seite (Parallax). Bei „Bewegung
   reduzieren“ nichts davon: das Netz steht still, „Netz neu knüpfen“ verteilt ohne Übergang.
 - Ohne JavaScript steht das Netz in fester Lage (wie im Entwurf, `startLage()`) unter dem Text, der Knopf fehlt.
 - Tests: `tests/formate.spec.ts`.
