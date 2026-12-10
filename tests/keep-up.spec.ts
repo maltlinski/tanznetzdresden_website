@@ -229,7 +229,10 @@ test('Profitraining: Tagesansicht zeigt die Beschreibung mit Bild, Pfeile spring
     const res = await route.fetch();
     const html = (await res.text()).replace(/(<script type="application\/json" data-kcal-data>)([\s\S]*?)(<\/script>)/, (_, a: string, json: string, c: string) => {
       const d = JSON.parse(json) as { days: Record<string, Record<string, unknown>[]> };
-      tag = Object.keys(d.days).sort().find((k) => k >= heute && d.days[k].some((e) => e.beschreibung))!;
+      // ein Tag mit Training, auf den wieder ein Training folgt (kein Workshop o. Ä., der anders aussieht)
+      const tage = Object.keys(d.days).sort();
+      const training = (k?: string) => !!k && d.days[k].some((e) => e.beschreibung);
+      tag = tage.find((k, i) => k >= heute && training(k) && training(tage[i + 1]))!;
       const e = d.days[tag].find((x) => x.beschreibung)!;
       e.beschreibung = {
         titel: 'Boden und Bögen', kurz: 'Wir rollen und landen weich.', absaetze: ['Erst warm.', 'Dann Phrasen.'], schwerpunkte: ['Floorwork'],
@@ -242,7 +245,11 @@ test('Profitraining: Tagesansicht zeigt die Beschreibung mit Bild, Pfeile spring
   await page.goto('/profitraining/');
   const panel = page.locator('.kcal__panel');
   await panel.scrollIntoViewIfNeeded();
-  await expect(page.locator(`.kcal__day[data-date="${tag}"]`)).toHaveAttribute('aria-pressed', 'true');
+  // die Seite wählt den nächsten Termin; mit dem Pfeil weiter bis zu diesem Tag
+  await expect(page.locator('.kcal__day[aria-pressed="true"]')).toHaveCount(1);
+  const tagKnopf = page.locator(`.kcal__day[data-date="${tag}"]`);
+  for (let i = 0; i < 10 && (await tagKnopf.getAttribute('aria-pressed')) !== 'true'; i++) await panel.getByRole('button', { name: 'Nächster Termin' }).click();
+  await expect(tagKnopf).toHaveAttribute('aria-pressed', 'true');
   await expect(panel.locator('.kcal__titel')).toHaveText('Boden und Bögen');
   await expect(panel.locator('.kcal__kurz')).toHaveText('Wir rollen und landen weich.');
   await expect(panel.locator('.kcal__absatz')).toHaveText(['Erst warm.', 'Dann Phrasen.']);

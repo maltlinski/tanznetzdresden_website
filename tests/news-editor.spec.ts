@@ -17,6 +17,11 @@ const typen = (page: Page) => page.locator('.ab-block__typ');
 const ende = (page: Page, name: string) => page.locator('.ab-ende').getByRole('button', { name, exact: true }).click();
 const panel = (page: Page) => page.locator('[data-pub]');
 const msg = (page: Page) => page.locator('[data-msg]');
+/** Leeren Editor öffnen und warten, bis er fertig geladen ist (er setzt dann den Cursor in den Titel) – sonst überschreibt er schon Getipptes */
+async function neuerBeitrag(page: Page) {
+  await page.goto('/intern/news/bearbeiten/');
+  await expect(page.getByLabel('Titel', { exact: true })).toBeFocused();
+}
 async function panelOeffnen(page: Page) {
   await page.locator('[data-pub-oeffnen]').click();
   await expect(panel(page)).toBeVisible();
@@ -25,7 +30,7 @@ const online = { id: 'n1', slug: 'online', status: 'veroeffentlicht', title: 'Sc
 
 test('Beitrag mit Zwischentitel, Galerie, Zitat und Baustein veröffentlichen', async ({ page }) => {
   const m = await redaktion(page);
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   await page.getByRole('radio', { name: 'Rückblick' }).check({ force: true });
   await page.getByLabel('Titel', { exact: true }).fill('3 Jahre TANZPAKT in residence • Resümee und Rückschau');
   await page.getByLabel('Teaser', { exact: true }).fill('Das dreijährige Kooperationsprogramm ist abgeschlossen.');
@@ -93,7 +98,7 @@ test('Beitrag mit Zwischentitel, Galerie, Zitat und Baustein veröffentlichen', 
 
 test('Pflichtpunkte sperren das Veröffentlichen, die Bildbeschreibung ist nur empfohlen', async ({ page }) => {
   const m = await redaktion(page);
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   await panelOeffnen(page);
   await expect(panel(page).locator('[data-pub-block]')).toBeVisible();
   await expect(panel(page).getByRole('button', { name: 'Jetzt veröffentlichen' })).toBeDisabled();
@@ -118,7 +123,7 @@ test('Pflichtpunkte sperren das Veröffentlichen, die Bildbeschreibung ist nur e
 test('Adresse eines älteren Beitrags sperrt das Veröffentlichen (er erschiene sonst nicht)', async ({ page }) => {
   const alt = readdirSync('src/content/news/de').find((n) => n.endsWith('.md'))!.replace(/\.md$/, '');
   const m = await redaktion(page);
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   await page.getByLabel('Titel', { exact: true }).fill('Neuer Beitrag');
   await page.getByLabel('Teaser', { exact: true }).fill('Kurz.');
   const hinweis = page.locator('[data-slug-belegt]');
@@ -141,7 +146,7 @@ test('Adresse eines älteren Beitrags sperrt das Veröffentlichen (er erschiene 
 
 test('Emoji im Titel sperren das Veröffentlichen (Gestaltungsregel)', async ({ page }) => {
   await redaktion(page);
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   await page.getByLabel('Titel', { exact: true }).fill('Sommerfest 🎉');
   await page.getByLabel('Teaser', { exact: true }).fill('Kurz.');
   await panelOeffnen(page);
@@ -183,7 +188,7 @@ test('Vorhandener Beitrag: Blöcke mit Englisch, unverändert veröffentlicht bl
 
 test('Blöcke verschieben (auch ziehen), einfügen und löschen', async ({ page, isMobile }) => {
   await redaktion(page);
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   await page.getByLabel('Absatz, Block 1', { exact: true }).fill('Erster');
   await ende(page, '+ Hinweiskasten');
   await page.getByLabel('Hinweiskasten, Block 2', { exact: true }).fill('Kasten');
@@ -211,7 +216,7 @@ test('Blöcke verschieben (auch ziehen), einfügen und löschen', async ({ page,
 
 test('Link einfügen: Person aus dem Netzwerk suchen', async ({ page }) => {
   await redaktion(page);
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   const text = page.getByLabel('Absatz, Block 1', { exact: true });
   await text.fill('Mit Rika im Studio.');
   // „Rika“ auswählen
@@ -236,7 +241,7 @@ test('Link einfügen: Person aus dem Netzwerk suchen', async ({ page }) => {
 
 test('Texteditor: fett, kursiv, Liste und kleine Überschrift ohne Markdown-Zeichen', async ({ page }) => {
   const m = await redaktion(page);
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   await page.getByLabel('Titel', { exact: true }).fill('Texteditor');
   const text = page.getByLabel('Absatz, Block 1', { exact: true });
   await text.click();
@@ -272,7 +277,7 @@ test('Texteditor: ein vorhandener Text (Links, Personenkarten, Zeilenumbruch) bl
 
 test('Vorlage „Rückblick“ legt Aufbau und Rubrik an', async ({ page }) => {
   await redaktion(page);
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   await page.getByRole('button', { name: /^Rückblick/ }).click();
   await expect(page.getByRole('radio', { name: 'Rückblick' })).toBeChecked();
   await expect(typen(page)).toHaveText(['Absatz', 'Bild', 'Zwischentitel', 'Absatz', 'Bild', 'Hinweiskasten']);
@@ -282,7 +287,7 @@ test('Vorlage „Rückblick“ legt Aufbau und Rubrik an', async ({ page }) => {
 
 test('Rubrik Ausschreibung zeigt die Frist, Stimme das Zitat für die Übersicht', async ({ page }) => {
   const m = await redaktion(page);
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   await expect(page.getByLabel('Bewerbungsfrist')).toBeHidden();
   await page.locator('.ne-chip', { hasText: 'Ausschreibung' }).click();
   await page.getByLabel('Bewerbungsfrist').fill('2099-11-15');
@@ -307,7 +312,7 @@ test('Titelbild und Fotos aus der Mediathek; ihre Angaben gelten überall', asyn
     andere: [{ id: 'a1', title: 'Älterer Beitrag', status: 'veroeffentlicht', body: '', image_path: 'vorhanden/titel.jpg', image_alt: '' }],
     medien: [{ datei: 'vorhanden/titel.jpg', alt: 'Probe im Studio', alt_en: 'Rehearsal', credit: 'Kim Foto', focus: '30% 40%' }],
   });
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   await page.locator('[data-cover-leer]').getByRole('button', { name: 'Aus Mediathek' }).click();
   const dlg = page.getByRole('dialog', { name: 'Bild wählen' });
   await dlg.getByRole('button', { name: 'Probe im Studio wählen' }).click();
@@ -341,7 +346,7 @@ test('Titelbild und Fotos aus der Mediathek; ihre Angaben gelten überall', asyn
 
 test('Entwürfe speichert der Editor selbst, sobald ein Titel da ist', async ({ page }) => {
   const m = await redaktion(page);
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   await expect(page.locator('[data-sicher]')).toHaveText('Noch nicht gespeichert');
   await page.getByLabel('Titel', { exact: true }).fill('Speichert sich selbst');
   await expect.poll(() => m.gespeichert.length, { timeout: 8000 }).toBeGreaterThan(0);
@@ -388,7 +393,7 @@ test('Offline nehmen macht den Beitrag wieder zum Entwurf', async ({ page }) => 
 
 test('Planen: Beitrag erscheint an einem späteren Tag', async ({ page }) => {
   const m = await redaktion(page);
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   await page.getByLabel('Titel', { exact: true }).fill('Kommt später');
   await page.getByLabel('Teaser', { exact: true }).fill('Kurz.');
   await panelOeffnen(page);
@@ -402,7 +407,7 @@ test('Planen: Beitrag erscheint an einem späteren Tag', async ({ page }) => {
 
 test('Newsletter vormerken und Story-Bild herunterladen', async ({ page }) => {
   const m = await redaktion(page);
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   await page.getByLabel('Titel', { exact: true }).fill('Mit Story');
   await page.getByLabel('Teaser', { exact: true }).fill('Kurz.');
   await page.locator('[data-photo-input]').first().setInputFiles(FOTOS[1]);
@@ -419,7 +424,7 @@ test('Newsletter vormerken und Story-Bild herunterladen', async ({ page }) => {
 /** Beitrag mit Titelbild (Fokus oben), Absatz und Galerie aus zwei Fotos – für die Tests der Vorschau */
 async function beitragMitFotos(page: Page) {
   await redaktion(page);
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   await page.getByLabel('Titel', { exact: true }).fill('Rückblick mit Fotos');
   await page.getByLabel('Teaser', { exact: true }).fill('Drei Jahre in Bildern.');
   await page.locator('[data-photo-input]').first().setInputFiles(FOTOS[2]);
@@ -503,7 +508,7 @@ test('Schmales Fenster: Vorschau groß über dem Editor, auch auf Englisch', asy
 test('Direkt bearbeiten: Titel, Absätze und Fotobreite in der Vorschau ändern', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Vorschau neben dem Formular nur auf breiten Bildschirmen');
   await redaktion(page);
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   await page.getByLabel('Titel', { exact: true }).fill('Rückblick');
   await page.locator('[data-key="0-de"]').evaluate((ta: HTMLTextAreaElement) => {
     ta.value = 'Erster Absatz mit **fett**.';
@@ -581,7 +586,7 @@ test('Direkt bearbeiten: Titel, Absätze und Fotobreite in der Vorschau ändern'
 test('Direkt bearbeiten: Schriftgröße, neue Blöcke, Verdoppeln, Löschen, Rückgängig', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Vorschau neben dem Formular nur auf breiten Bildschirmen');
   await redaktion(page);
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   await page.getByLabel('Titel', { exact: true }).fill('Größen');
   await page.getByLabel('Absatz, Block 1', { exact: true }).fill('Ein Absatz.');
   const vs = page.frameLocator('[data-vp] iframe');
@@ -646,7 +651,7 @@ test('Schriftgröße bleibt beim Hin und Her (Markdown) erhalten', async () => {
 test('Vorschau: lange Zitate werden kleiner gesetzt', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Vorschau neben dem Formular nur auf breiten Bildschirmen');
   await redaktion(page);
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   await page.getByLabel('Titel', { exact: true }).fill('Zitate');
   await page.getByLabel('Absatz, Block 1', { exact: true }).fill('Erster Absatz.');
   await ende(page, '+ Zitat');
@@ -661,7 +666,7 @@ test('Vorschau: lange Zitate werden kleiner gesetzt', async ({ page, isMobile })
 test('Kopfbereich: mit Titelbild eine Variante wählen, ohne Titelbild Farbfläche und Knoten', async ({ page, isMobile }) => {
   test.slow(); // lädt mehrere Fotos hoch und die Vorschau neu – unter Last mehr als 30 s
   const m = await redaktion(page);
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   await page.getByLabel('Titel', { exact: true }).fill('vision:danceable #6');
   await page.getByLabel('Teaser', { exact: true }).fill('Am 26. November zeigt die Kurzstückreihe neue Arbeiten.');
   await page.getByLabel('Absatz, Block 1', { exact: true }).fill('Text.');
@@ -709,7 +714,7 @@ test('Kopfbereich: mit Titelbild eine Variante wählen, ohne Titelbild Farbfläc
 
 test('Eckdaten stehen offen im Editor und oben im Beitrag', async ({ page, isMobile }) => {
   const m = await redaktion(page);
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   await page.getByLabel('Titel', { exact: true }).fill('Studio Round #9');
   await page.getByRole('button', { name: '+ Eckdatum' }).click();
   await page.locator('[data-fakten]').getByLabel('Bezeichnung').fill('Wann');
@@ -723,7 +728,7 @@ test('Eckdaten stehen offen im Editor und oben im Beitrag', async ({ page, isMob
 
 test('Bildpaar, Bildstrecke und Bild & Text: Blöcke anlegen, Checkliste, Vorschau', async ({ page, isMobile }) => {
   const m = await redaktion(page);
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   await page.getByLabel('Titel', { exact: true }).fill('Welttanztag 2026');
   await page.getByLabel('Teaser', { exact: true }).fill('Die Stadt als Bühne.');
   await page.getByLabel('Absatz, Block 1', { exact: true }).fill('Zum Welttanztag gehen wir raus.');
@@ -803,7 +808,7 @@ test('Bildpaar, Bildstrecke und Bild & Text: Blöcke anlegen, Checkliste, Vorsch
 
 test('Ein Foto: Breite Textbreite, weit, randlos oder neben dem Text', async ({ page }) => {
   const m = await redaktion(page);
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   await page.getByLabel('Titel', { exact: true }).fill('Ein Foto');
   await ende(page, '+ Bild');
   const block = page.locator('.ab-block').nth(1);
@@ -820,7 +825,7 @@ test('Ein Foto: Breite Textbreite, weit, randlos oder neben dem Text', async ({ 
 test('Editor und Veröffentlichen-Panel sind barrierearm (axe)', async ({ page }) => {
   await redaktion(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   await ende(page, '+ Bild');
   await page.locator('.ab-block').nth(1).locator('input[type=file]').setInputFiles(FOTOS.slice(0, 2));
   await expect(page.locator('.fb-bild.is-laedt')).toHaveCount(0);
@@ -887,7 +892,7 @@ test('Format: Zoom, „ganz zeigen“ und alle Formate der Fotos bleiben beim Hi
 test('Fotos formatieren im Editor: Zoom, ganz zeigen, Format; direkt in der Vorschau verschieben und zoomen', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Vorschau neben dem Formular nur auf breiten Bildschirmen');
   const m = await redaktion(page);
-  await page.goto('/intern/news/bearbeiten/');
+  await neuerBeitrag(page);
   await page.getByLabel('Titel', { exact: true }).fill('Fotos formatieren');
   await page.getByLabel('Teaser', { exact: true }).fill('Kurz.');
   await ende(page, '+ Bild');
