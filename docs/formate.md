@@ -41,7 +41,8 @@ eigenen Seite, Feld `seite`, z. B. KEEP UP → Profitraining). Im Menü führt �
 Jedes Format ist ein Knoten: magenta Quadrat, Name, Nummer und Rubrik. Linien verbinden die Knoten zu einem Netz
 (kürzeste Verbindung aller Knoten, dazu einige Querlinien). Beim Öffnen verteilt der Browser die Namen zufällig –
 ohne Überlappung, innerhalb der Bühne und ohne den Text oben links zu verdecken; „Netz neu knüpfen“ verteilt sie
-neu. Knoten in der Nähe der Maus neigen sich ihr zu; steht die Maus (oder der Fokus) auf einem Namen, rückt er nach
+neu. Der Text oben links hält dabei schon den Platz für die längste Kurzbeschreibung frei (gemessen beim Verteilen),
+damit er beim Darüberfahren nicht über die Namen darunter wächst und sie unanklickbar macht. Knoten in der Nähe der Maus neigen sich ihr zu; steht die Maus (oder der Fokus) auf einem Namen, rückt er nach
 außen, und unter der Überschrift steht die Kurzbeschreibung des Formats. Die Texte des Kastens (ohne gewähltes
 Format) und des Knopfs stehen unter *Texte → Formate → Kopf*. Neue oder ausgeblendete Formate brauchen nichts
 weiter: das Netz richtet sich nach den sichtbaren Formaten.

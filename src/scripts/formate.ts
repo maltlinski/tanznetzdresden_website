@@ -73,6 +73,7 @@ function kopf() {
   if (!root || !buehne) return;
   const intro = root.querySelector<HTMLElement>('[data-fo-intro]')!;
   const knoten = ALLE<HTMLElement>(buehne, '[data-knoten]');
+  const info = root.querySelector<HTMLElement>('[data-fo-info]')!;
   const infoK = root.querySelector<HTMLElement>('[data-fo-info-k]')!;
   const infoT = root.querySelector<HTMLElement>('[data-fo-info-t]')!;
   const knopf = root.querySelector<HTMLButtonElement>('[data-fo-knuepfen]')!;
@@ -111,6 +112,32 @@ function kopf() {
     return [i.left - b.left - 30, i.top - b.top - 30, i.right - b.left + 30, i.bottom - b.top + 30];
   };
 
+  /**
+   * Platz für die längste Kurzbeschreibung: liegt der Text über der Bühne, wächst er sonst beim Darüberfahren
+   * (z. B. Studio Round) über die Namen darunter und verdeckt sie. Gemessen an einer unsichtbaren Kopie,
+   * damit Screenreader nichts davon ansagen.
+   */
+  const infoPlatz = () => {
+    info.style.minHeight = '';
+    if (!freiFlaeche()) return;
+    const probe = info.cloneNode(true) as HTMLElement;
+    probe.removeAttribute('aria-live');
+    probe.removeAttribute('data-fo-info');
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = `position:absolute;left:0;top:0;visibility:hidden;min-height:0;width:${info.offsetWidth}px`;
+    intro.append(probe);
+    const k = probe.querySelector<HTMLElement>('[data-fo-info-k]')!;
+    const t = probe.querySelector<HTMLElement>('[data-fo-info-t]')!;
+    let hoch = info.offsetHeight;
+    for (const el of knoten) {
+      k.textContent = el.dataset.kicker ?? '';
+      t.textContent = el.dataset.text ?? '';
+      hoch = Math.max(hoch, probe.offsetHeight);
+    }
+    probe.remove();
+    info.style.minHeight = `${Math.ceil(hoch)}px`;
+  };
+
   const setzen = () => {
     knoten.forEach((el, i) => {
       const l = lage[i];
@@ -143,6 +170,7 @@ function kopf() {
       const a = el.querySelector<HTMLElement>('.fo-knoten__a')!;
       return { b: a.offsetWidth, h: a.offsetHeight };
     });
+    infoPlatz();
     const frei = freiFlaeche();
     let neu = verteilen(groessen, sw, sh, frei);
     // kein Platz gefunden: die feste Lage aus dem Build – unter dem Text immer, über dem Text nur beim ersten Mal

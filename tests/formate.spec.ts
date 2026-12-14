@@ -54,6 +54,24 @@ test('Formate: Menü, Kopf als Netz, Kurzbeschreibung unter der Maus, neu knüpf
   await netz.getByRole('link', { name: /KEEP UP/ }).blur();
   await expect(info).toContainText('Menschen · Orte · Partner');
 
+  // die längste Kurzbeschreibung (Studio Round) legt den Text nicht über einen Namen: alle bleiben anklickbar
+  // (breit liegt der Text über dem Netz und behält seine Höhe; auf dem Handy steht er darüber und darf wachsen)
+  const textHoehe = (await info.boundingBox())!.height;
+  await netz.getByRole('link', { name: /Studio Round/ }).focus();
+  await expect(info).toContainText('Open Call');
+  if (!isMobile) expect((await info.boundingBox())!.height).toBe(textHoehe);
+  const verdeckt = await page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>('.fo-knoten__a')]
+      .filter((a) => {
+        const r = a.getBoundingClientRect();
+        const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return r.bottom > 0 && r.top < innerHeight && !!el && !a.contains(el);
+      })
+      .map((a) => a.textContent),
+  );
+  expect(verdeckt).toEqual([]);
+  await netz.getByRole('link', { name: /Studio Round/ }).blur();
+
   // neu knüpfen: andere Lage, wieder ohne Überlappung
   const vorher = await netz.locator('[data-knoten]').evaluateAll((l) => l.map((el) => (el as HTMLElement).style.getPropertyValue('--xb')).join());
   await page.getByRole('button', { name: 'Netz neu knüpfen' }).click();
