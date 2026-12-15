@@ -1,0 +1,69 @@
+name: Deploy (Cloudflare)
+
+# Zweiter Weg neben GitHub Pages (docs/deployment.md#cloudflare-pages): baut zu denselben Zeitpunkten wie
+# „Deploy (GitHub Pages)“ – bei jeder Änderung auf main, jede Nacht, auf Zuruf von Supabase – und lädt die Seite zu
+# Cloudflare Pages hoch. Lädt nur hoch, wenn CLOUDFLARE_ACCOUNT_ID (Variable oder Secret) und das Secret
+# CLOUDFLARE_API_TOKEN eingetragen sind. Solange die Seite unter der Testadresse *.pages.dev liegt, sollen Suchmaschinen sie nicht aufnehmen.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * *'
+  repository_dispatch:
+    types: [profile-updated]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare
+  cancel-in-progress: false
+
+env:
+  # Name des Projekts bei Cloudflare; Adresse der Website (bis zum Umzug der Domain die Testadresse)
+  PROJEKT: ${{ vars.CLOUDFLARE_PROJECT || 'tanznetzdresden' }}
+  ADRESSE: ${{ vars.CLOUDFLARE_SITE_URL || 'https://tanznetzdresden.pages.dev' }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Eingerichtet?
+        id: da
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::Cloudflare ist noch nicht eingerichtet (CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID) – nichts hochgeladen."; fi
+      - if: steps.da.outputs.ok == 'true'
+        uses: actions/checkout@v4
+      - if: steps.da.outputs.ok == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - if: steps.da.outputs.ok == 'true'
+        run: npm ci
+      - name: Build
+        if: steps.da.outputs.ok == 'true'
+        run: npm run build
+        env:
+          # bei Cloudflare liegt die Seite direkt unter der Adresse, ohne Unterpfad
+          SITE_URL: ${{ env.ADRESSE }}
+          BASE_PATH: /
+          PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
+          PUBLIC_SUPABASE_ANON_KEY: ${{ vars.PUBLIC_SUPABASE_ANON_KEY }}
+      - name: Server-Header
+        if: steps.da.outputs.ok == 'true'
+        run: |
+          if [ -f cloudflare/_headers ]; then cp cloudflare/_headers dist/_headers; else printf '/*\n' > dist/_headers; fi
+          # Testadresse: nicht in Suchmaschinen
+          if [[ "$ADRESSE" == *.pages.dev* ]]; then printf '  X-Robots-Tag: noindex\n' >> dist/_headers; fi
+      - name: Hochladen
+        if: steps.da.outputs.ok == 'true'
+        run: |
+          # beim ersten Mal das Projekt anlegen (gibt es es schon, meldet Cloudflare das nur)
+          npx --yes wrangler@4 pages project create "$PROJEKT" --production-branch=main || true
+          npx --yes wrangler@4 pages deploy dist --project-name="$PROJEKT" --branch=main --commit-dirty=true
