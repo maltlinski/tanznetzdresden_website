@@ -5,6 +5,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { giroCodeSvg, isValidIban } from '../src/lib/girocode';
 import { text } from './texte';
 import { supabase } from '../src/settings/supabase';
+import { suchmaschinen } from '../src/settings/suchmaschinen';
 import { galerie, newsDateien, veroeffentlicht } from './news-daten';
 import { dozentin, kcalTage, monatLabel, plusTage, profileMitTerminen, tagLabel, trainingstage } from './kalender-daten';
 
@@ -470,6 +471,17 @@ test('News: übernommene Beiträge ohne Sternchen auf der Seite, Adressen als Li
     }
   }
   expect(fehler).toEqual([]);
+});
+
+test('Suchmaschinen: bis zum Livegang trägt jede Seite „noindex“, robots.txt bleibt offen', async ({ request }) => {
+  // Schalter src/settings/suchmaschinen.ts (docs/livegang.md)
+  for (const pfad of ['/', '/formate/', '/en/']) {
+    const html = await (await request.get(pfad)).text();
+    if (suchmaschinen) expect(html).not.toContain('name="robots"');
+    else expect(html).toContain('<meta name="robots" content="noindex, nofollow">');
+  }
+  const robots = await (await request.get('/robots.txt')).text();
+  expect(robots).not.toMatch(/^Disallow:\s*\/\s*$/m);
 });
 
 test('Alte Adressen der WordPress-Website leiten auf die neuen weiter', async ({ page, request }) => {

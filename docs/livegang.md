@@ -81,6 +81,8 @@ Maßgeblich ist immer der Wortlaut im jeweiligen Bescheid bzw. dessen Anlage zur
 
 **Website**
 
+- [ ] **Für Suchmaschinen sichtbar machen:** In `src/settings/suchmaschinen.ts` `suchmaschinen = true` setzen. Bis
+      dahin trägt jede Seite „noindex, nofollow“ und erscheint bei keiner Suchmaschine.
 - [ ] Domain und HTTPS (docs/deployment.md); die Adresse kommt aus `SITE_URL` bzw. `astro.config.mjs`.
       Beim Umzug der Domain leiten die alten Beitragsadressen (`/<beitrag>/`) automatisch auf `/news/<beitrag>/`
       weiter (`src/content/news/weiterleitungen.json`).

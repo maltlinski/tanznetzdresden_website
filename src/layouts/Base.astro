@@ -28,6 +28,7 @@ import { jsonImHtml } from '../lib/json-im-html';
 import bilder from '../settings/bilder.json';
 import { bildStilCss, seitenPfad, type BildStile } from '../lib/bild-stil';
 import { testlauf } from '../lib/testlauf';
+import { suchmaschinen } from '../settings/suchmaschinen';
 
 export interface Alternates { de?: string | null; en?: string | null }
 
@@ -92,7 +93,8 @@ const bildCss = testlauf ? '' : bildStilCss((bilder as unknown as BildStile)[sei
     <meta name="description" content={description} />
     <meta name="designer" content={gestaltung.name} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {/* bis zum Livegang alle Seiten (src/settings/suchmaschinen.ts) */}
+    {(noindex || !suchmaschinen) && <meta name="robots" content="noindex, nofollow" />}
     {alt.de && <link rel="alternate" hreflang="de" href={alt.de} />}
     {alt.en && <link rel="alternate" hreflang="en" href={alt.en} />}
     {alt.de && <link rel="alternate" hreflang="x-default" href={alt.de} />}
