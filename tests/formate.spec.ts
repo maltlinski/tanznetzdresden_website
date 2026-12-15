@@ -34,12 +34,13 @@ test('Formate: Menü, Kopf als Netz, Kurzbeschreibung unter der Maus, neu knüpf
   const lage = await page.evaluate(() => {
     const r = (el: Element) => el.getBoundingClientRect();
     const namen = [...document.querySelectorAll('.fo-knoten__a')].map(r);
-    const intro = r(document.querySelector('[data-fo-intro]')!);
+    // der Text: Überschrift, Beschreibung, Knopf (rechts neben Beschreibung und Knopf dürfen Namen stehen)
+    const text = ['[data-fo-intro] h1', '[data-fo-info]', '[data-fo-knuepfen]'].map((s) => r(document.querySelector(s)!));
     const buehne = r(document.querySelector('[data-fo-buehne]')!);
     const trifft = (a: DOMRect, b: DOMRect) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
     return {
       ueberlappt: namen.some((a, i) => namen.some((b, j) => j > i && trifft(a, b))),
-      imText: namen.some((a) => trifft(a, intro)),
+      imText: namen.some((a) => text.some((t) => trifft(a, t))),
       draussen: namen.some((a) => a.left < buehne.left - 1 || a.right > buehne.right + 1),
     };
   });
@@ -84,6 +85,42 @@ test('Formate: Menü, Kopf als Netz, Kurzbeschreibung unter der Maus, neu knüpf
   const termin = page.locator('#keep-up [data-fo-cta] [data-t]');
   await expect(termin).toHaveText(/^(Heute · )?\p{L}{2} (· )?\d{1,2}\. \p{L}{3} · \d\d:\d\d/u);
   await expect(termin).toHaveCSS('font-family', /JetBrains Mono/);
+});
+
+test('Formate: auf dem Laptop bleiben alle Namen im Netz anklickbar, auch mit der längsten Beschreibung', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Handy: der Text steht über dem Netz');
+  // häufigste Laptop-Größe: die Bühne ist nur so hoch wie das Mindestmaß (600px)
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await oeffnen(page, '/formate/');
+  const netz = page.getByRole('navigation', { name: 'Formate', exact: true });
+  await expect(netz.locator('[data-pre]').last()).toHaveCSS('opacity', '1');
+  // nurText: nur, was der Text verdeckt (der gewählte Name wird größer und darf kurz über seinen Nachbarn reichen)
+  const verdeckt = (nurText = false) =>
+    page.evaluate(
+      (nurText) =>
+        [...document.querySelectorAll<HTMLElement>('.fo-knoten__a')]
+          .filter((a) => {
+            const r = a.getBoundingClientRect();
+            const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+            // außerhalb des Bildausschnitts gibt es nichts zu prüfen
+            return !!el && !a.contains(el) && (!nurText || !!el.closest('[data-fo-intro]'));
+          })
+          .map((a) => a.querySelector('.fo-knoten__t')!.textContent),
+      nurText,
+    );
+  for (let i = 0; i < 5; i++) {
+    await page.mouse.move(0, 0);
+    await expect.poll(() => verdeckt()).toEqual([]);
+    await netz.getByRole('link', { name: /Studio Round/ }).focus();
+    await expect(page.locator('[data-fo-info]')).toContainText('Open Call');
+    await expect.poll(() => verdeckt(true)).toEqual([]);
+    await netz.getByRole('link', { name: /Studio Round/ }).blur();
+    const lage = () => netz.locator('[data-knoten]').evaluateAll((l) => l.map((el) => (el as HTMLElement).style.getPropertyValue('--xb')).join());
+    const vorher = await lage();
+    await page.getByRole('button', { name: 'Netz neu knüpfen' }).click();
+    await expect.poll(lage).not.toBe(vorher);
+    await expect(netz.locator('[data-pre]').last()).toHaveCSS('opacity', '1');
+  }
 });
 
 test('Formate: ohne JavaScript steht das Netz unter dem Text', async ({ browser }) => {

@@ -89,21 +89,22 @@ export function festerZufall(start = 41) {
   };
 }
 
-type Rechteck = [number, number, number, number];
+export type Rechteck = [number, number, number, number];
 
 /**
- * Knoten zufällig verteilen (im Browser, in Pixeln): Namen überlappen sich nicht, bleiben in der Bühne und meiden
- * `frei` (den Text oben links). Breite Namen zuerst; je Knoten wird unter bis zu 24 passenden Stellen die gewählt,
- * die am weitesten von den schon gesetzten entfernt ist. Ohne Lösung nach 40 Versuchen: null.
+ * Knoten zufällig verteilen (im Browser, in Pixeln): Namen überlappen sich nicht (mindestens `abstand` px), bleiben
+ * in der Bühne und meiden die Flächen in `frei` (den Text oben links). Breite Namen zuerst; je Knoten wird unter bis
+ * zu 24 passenden Stellen die gewählt, die am weitesten von den schon gesetzten entfernt ist. Ohne Lösung nach
+ * 40 Versuchen: null.
  */
 export function verteilen(
   groessen: { b: number; h: number }[],
   sw: number,
   sh: number,
-  frei: Rechteck | null,
+  frei: Rechteck[],
   zufall: () => number = Math.random,
+  abstand = 20,
 ): Lage[] | null {
-  const abstand = 20;
   const trifft = (a: Rechteck, b: Rechteck) => a[0] < b[2] + abstand && a[2] + abstand > b[0] && a[1] < b[3] + abstand && a[3] + abstand > b[1];
   const reihe = groessen.map((_, i) => i).sort((a, b) => groessen[b].b - groessen[a].b);
   for (let versuch = 0; versuch < 40; versuch++) {
@@ -120,7 +121,7 @@ export function verteilen(
         const y = H / 2 + zufall() * Math.max(sh - H, 0);
         const seite: Seite = x + 12 + W < sw ? (x - 12 - W > 0 && zufall() < 0.4 ? 'l' : 'r') : 'l';
         const rc: Rechteck = seite === 'r' ? [x - 8, y - H / 2, x + 12 + W, y + H / 2] : [x - 12 - W, y - H / 2, x + 8, y + H / 2];
-        if (rc[0] < 0 || rc[2] > sw || (frei && trifft(rc, frei)) || flaechen.some((q) => trifft(rc, q))) continue;
+        if (rc[0] < 0 || rc[2] > sw || frei.some((q) => trifft(rc, q)) || flaechen.some((q) => trifft(rc, q))) continue;
         c++;
         const d = punkte.length ? Math.min(...punkte.map((p) => Math.hypot(p[0] - x, p[1] - y))) : zufall();
         if (d > bd) {

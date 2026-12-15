@@ -6,7 +6,7 @@
  * Ohne JavaScript: das Netz in fester Lage unter dem Text, alle Formate darunter, das Archiv zum Aufklappen.
  */
 import { gsap, ScrollTrigger, EASE, motionOk } from './gsap';
-import { knuepfen, verteilen, type Kante, type Lage } from '../lib/formate-netz';
+import { knuepfen, verteilen, type Kante, type Lage, type Rechteck } from '../lib/formate-netz';
 import { ueberschriften } from './split-text';
 import { kopfAuftritt, KOPF } from './kopf-auftritt';
 import { heuteDresden, naechster, terminText, type FormatTermin } from '../lib/formate-termin';
@@ -74,6 +74,7 @@ function kopf() {
   const intro = root.querySelector<HTMLElement>('[data-fo-intro]')!;
   const knoten = ALLE<HTMLElement>(buehne, '[data-knoten]');
   const info = root.querySelector<HTMLElement>('[data-fo-info]')!;
+  const h1 = intro.querySelector<HTMLElement>('h1')!;
   const infoK = root.querySelector<HTMLElement>('[data-fo-info-k]')!;
   const infoT = root.querySelector<HTMLElement>('[data-fo-info-t]')!;
   const knopf = root.querySelector<HTMLButtonElement>('[data-fo-knuepfen]')!;
@@ -104,22 +105,29 @@ function kopf() {
   let raf = 0;
   let busy = false;
 
-  /** Text oben links freihalten, wenn er über der Bühne liegt (ab 720px) */
-  const freiFlaeche = (): [number, number, number, number] | null => {
+  /**
+   * Text oben links freihalten, wenn er über der Bühne liegt (ab 720px): die Überschrift in ganzer Breite und darunter
+   * nur die schmale Spalte mit Beschreibung und Knopf – rechts daneben dürfen Namen stehen. Leer: Text über der Bühne.
+   */
+  const freiFlaechen = (): Rechteck[] => {
     const b = buehne.getBoundingClientRect();
     const i = intro.getBoundingClientRect();
-    if (i.bottom <= b.top + 1) return null;
-    return [i.left - b.left - 30, i.top - b.top - 30, i.right - b.left + 30, i.bottom - b.top + 30];
+    if (i.bottom <= b.top + 1) return [];
+    const ueber = h1.getBoundingClientRect().bottom;
+    const rechts = Math.max(info.getBoundingClientRect().right, knopf.hidden ? 0 : knopf.getBoundingClientRect().right);
+    const rand = 30;
+    const r = (l: number, o: number, re: number, u: number): Rechteck => [l - b.left - rand, o - b.top - rand, re - b.left + rand, u - b.top + rand];
+    return [r(i.left, i.top, i.right, ueber), r(i.left, ueber, rechts, i.bottom)];
   };
 
   /**
-   * Platz für die längste Kurzbeschreibung: liegt der Text über der Bühne, wächst er sonst beim Darüberfahren
-   * (z. B. Studio Round) über die Namen darunter und verdeckt sie. Gemessen an einer unsichtbaren Kopie,
-   * damit Screenreader nichts davon ansagen.
+   * Platz für die längste Kurzbeschreibung (`an`), sonst nur für die angezeigte: liegt der Text über der Bühne, wächst
+   * er beim Darüberfahren (z. B. Studio Round) sonst über die Namen darunter und verdeckt sie. Gemessen an einer
+   * unsichtbaren Kopie, damit Screenreader nichts davon ansagen.
    */
-  const infoPlatz = () => {
+  const infoPlatz = (an: boolean) => {
     info.style.minHeight = '';
-    if (!freiFlaeche()) return;
+    if (!an || !freiFlaechen().length) return;
     const probe = info.cloneNode(true) as HTMLElement;
     probe.removeAttribute('aria-live');
     probe.removeAttribute('data-fo-info');
@@ -170,11 +178,17 @@ function kopf() {
       const a = el.querySelector<HTMLElement>('.fo-knoten__a')!;
       return { b: a.offsetWidth, h: a.offsetHeight };
     });
-    infoPlatz();
-    const frei = freiFlaeche();
-    let neu = verteilen(groessen, sw, sh, frei);
-    // kein Platz gefunden: die feste Lage aus dem Build – unter dem Text immer, über dem Text nur beim ersten Mal
-    if (!neu && (!frei || !lage.length)) neu = innerWidth < 720 ? start.schmal : start.breit;
+    // erst mit Platz für die längste Beschreibung, dann enger, zuletzt nur für die angezeigte Beschreibung
+    let neu: Lage[] | null = null;
+    let frei: Rechteck[] = [];
+    for (const [reserve, abstand] of [[true, 20], [true, 8], [false, 8]] as const) {
+      infoPlatz(reserve);
+      frei = freiFlaechen();
+      neu = verteilen(groessen, sw, sh, frei, Math.random, abstand);
+      if (neu) break;
+    }
+    // kein Platz gefunden: die alte Lage bleibt; beim ersten Mal die feste Lage aus dem Build
+    if (!neu && !lage.length) neu = innerWidth < 720 ? start.schmal : start.breit;
     if (!neu) return false;
     lage = neu;
     kanten = knuepfen(lage.map((l) => [(l.x / 100) * sw, (l.y / 100) * sh]));

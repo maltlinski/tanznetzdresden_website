@@ -7,6 +7,8 @@ import orteRaw from '../content/kooperation/orte.yaml?raw';
 import gruppenRaw from '../content/kooperation/gruppen.yaml?raw';
 import statementsRaw from '../content/netzwerk/statements.yaml?raw';
 import { istSichtbar, nurSichtbare } from './sichtbar';
+import { testlauf } from './testlauf';
+import { testTermine } from './testtermine';
 
 /**
  * Sammlungen aus einer YAML-Datei kommen alphabetisch nach id zurück.
@@ -78,12 +80,16 @@ export const getDateiTermine = () => getCollection('termine', ({ data }) => !dat
 /**
  * Alle veröffentlichten Termine, chronologisch: Dateien und Termine aus Intern → Kalender.
  * Hat ein Termin aus dem Kalender dieselbe Adresse wie eine Datei, gilt der aus dem Kalender.
+ * Im Testlauf auf GitHub kommt ein Testtermin in der Zukunft dazu (src/lib/testtermine.ts).
  */
 export async function getTermine(): Promise<Termin[]> {
   const [dateien, kalender] = await Promise.all([getDateiTermine(), fetchKalender()]);
   const aus = kalender.map((r) => ({ id: r.slug, collection: 'termine', data: alsTerminDaten(r), body: r.text }) as Termin);
   const ids = new Set(aus.map((t) => t.id));
-  return [...dateien.filter((t) => !ids.has(t.id)), ...aus].sort((a, b) => sortKey(a.data.start) - sortKey(b.data.start));
+  const alle = [...dateien.filter((t) => !ids.has(t.id)), ...aus];
+  // Testlauf auf GitHub: ein Termin, der immer in der Zukunft liegt (src/lib/testtermine.ts)
+  if (testlauf) alle.push(...testTermine(dateien));
+  return alle.sort((a, b) => sortKey(a.data.start) - sortKey(b.data.start));
 }
 
 /** Kommende Termine ab Build-Zeitpunkt (der Browser blendet danach Vergangenes zusätzlich aus). */

@@ -312,6 +312,9 @@ const daten = jsonImHtml({
   /* Regel „Köpfe“: erste Zeile im Abstand --buehne-oben, Headline --kopf-kicker unter dem Kicker */
   .fo-kopf__inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding-top: var(--buehne-oben); padding-bottom: clamp(44px, 5vw, 64px); }
   .fo-intro { grid-column: 1; grid-row: 1; align-self: start; position: relative; z-index: 4; margin-bottom: 28px; }
+  /* nur der Text selbst fängt Maus und Finger; die leere Fläche daneben lässt sie zu den Namen im Netz durch */
+  .fo-intro { pointer-events: none; }
+  .fo-intro > :global(*) { pointer-events: auto; }
   .fo-h1 { margin: 0 0 clamp(20px, 2.4vw, 32px); font-family: var(--font-display); font-weight: 800; font-size: clamp(48px, 7vw, 112px); line-height: 0.92; letter-spacing: -0.035em; color: #fff; }
   .fo-h1__zeile { display: block; white-space: nowrap; }
   .fo-h1__zeile span { display: inline-block; }

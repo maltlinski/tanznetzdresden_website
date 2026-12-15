@@ -207,7 +207,9 @@ test('Gelesene Dateien kommen beim nächsten Öffnen aus dem Zwischenspeicher (G
   });
   await page.goto('/intern/redaktion/liste/?b=termine');
   await expect(page.getByRole('heading', { name: 'Ältere Termine', exact: true })).toBeVisible();
-  // erst neu laden, wenn die Liste steht (dann ist der Zwischenspeicher gefüllt)
+  // erst neu laden, wenn die Liste steht (dann ist der Zwischenspeicher gefüllt); die Vergangenen, denn kommende
+  // Termine gibt es in den Dateien bald keine mehr (neue stehen im Kalender)
+  await page.locator('[data-filter]').getByRole('button', { name: /^Vergangene/ }).click();
   await expect(page.locator('.r-zeile__t').first()).not.toBeEmpty();
   const termine = gelesen.filter((p) => p.startsWith('src/content/termine/'));
   expect(termine.length).toBeGreaterThan(0);
