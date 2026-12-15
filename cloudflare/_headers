@@ -1,0 +1,6 @@
+# Server-Header für Cloudflare Pages (docs/deployment.md). Der Workflow „Deploy (Cloudflare)“ legt die Datei beim
+# Hochladen in den gebauten Ordner. Die strenge Content-Security-Policy kommt erst nach dem Testen dazu.
+/*
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
