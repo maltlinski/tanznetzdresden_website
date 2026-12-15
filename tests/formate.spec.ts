@@ -117,6 +117,8 @@ test('Formate: auf dem Laptop bleiben alle Namen im Netz anklickbar, auch mit de
     await netz.getByRole('link', { name: /Studio Round/ }).blur();
     const lage = () => netz.locator('[data-knoten]').evaluateAll((l) => l.map((el) => (el as HTMLElement).style.getPropertyValue('--xb')).join());
     const vorher = await lage();
+    // erst, wenn die Linien fertig gezeichnet sind (vorher nimmt der Knopf keinen Klick an)
+    await expect(netz.locator('.fo-netz--js line').last()).toHaveAttribute('stroke-dashoffset', '0');
     await page.getByRole('button', { name: 'Netz neu knüpfen' }).click();
     await expect.poll(lage).not.toBe(vorher);
     await expect(netz.locator('[data-pre]').last()).toHaveCSS('opacity', '1');

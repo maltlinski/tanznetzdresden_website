@@ -15,6 +15,33 @@ Workflow selbst.
 DNS-Einträge setzen (siehe GitHub-Hilfe). Dann die Actions-Variablen `SITE_URL=https://tanznetzdresden.de` und
 `BASE_PATH=/` anlegen.
 
+## Cloudflare Pages (im Test, neben GitHub Pages)
+
+`.github/workflows/deploy-cloudflare.yml` („Deploy (Cloudflare)“, von Hand im Repository angelegt – die Claude-App darf keine Workflows schreiben) baut zu denselben Zeitpunkten wie GitHub Pages,
+diesmal ohne Unterpfad, und lädt den Ordner `dist/` mit `wrangler` zu Cloudflare hoch. Das Projekt legt der erste Lauf
+selbst an. Ohne die Zugangsdaten unten lädt der Workflow nichts hoch und meldet nur einen Hinweis.
+
+Einmalig:
+
+1. Cloudflare-Konto; die **Account ID** steht im Dashboard unter *Workers & Pages* rechts.
+2. *My Profile → API Tokens → Create Token → Custom token*, Berechtigung *Account → Cloudflare Pages → Edit*.
+3. GitHub → *Settings → Secrets and variables → Actions*: Secret `CLOUDFLARE_API_TOKEN`, Variable (oder Secret)
+   `CLOUDFLARE_ACCOUNT_ID`.
+4. Supabase → *Authentication → URL Configuration → Redirect URLs*: `https://tanznetzdresden.pages.dev/**`
+   (sonst funktionieren Anmelde- und Passwort-Links dort nicht).
+
+Optional als Variablen: `CLOUDFLARE_PROJECT` (Name des Projekts, Standard `tanznetzdresden`) und
+`CLOUDFLARE_SITE_URL` (Adresse der Website, Standard `https://tanznetzdresden.pages.dev`). Vergibt Cloudflare eine
+andere Testadresse (der Name ist schon belegt), steht sie im Projekt – dann `CLOUDFLARE_SITE_URL` darauf setzen.
+Solange die Adresse auf `.pages.dev` endet, bekommt jede Seite `X-Robots-Tag: noindex` (keine doppelte Seite bei
+Google). Die Server-Header stehen in `cloudflare/_headers`; die Content-Security-Policy kommt nach dem Testen dazu.
+
+**Umzug der Domain:** tanznetzdresden.de im Cloudflare-Projekt unter *Custom domains* eintragen (für die Adresse ohne
+„www“ muss die Domain meist mit ihren Nameservern zu Cloudflare); `CLOUDFLARE_SITE_URL=https://tanznetzdresden.de`;
+in Supabase die Redirect URLs und die Site URL sowie `SITE_URL` der Funktion `ausweis` anpassen; Cloudflare in
+`src/content/seiten/datenschutz.md` unter „Hosting“ eintragen und den Vertrag zur Auftragsverarbeitung im Dashboard
+abschließen; danach „Deploy (GitHub Pages)“ abschalten.
+
 ## Datenschutz-Hinweis zum Hosting
 
 GitHub Pages wird von GitHub Inc. (USA) betrieben. Das ist über das EU-US Data Privacy Framework zulässig, muss aber
