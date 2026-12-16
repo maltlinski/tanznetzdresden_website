@@ -307,3 +307,8 @@ Festlegungen aus der Durchsicht vom November 2026. Bei neuen Seiten und Baustein
   kurzer Text, beide Knöpfe gleich gewichtet; Überschrift, langer Text und Kategorien erst mit „Einstellungen“.
 - **Handy-Menü** füllt den Bildschirm, die Seite dahinter scrollt nicht (`src/components/sections/Header.astro`);
   darin zusätzlich „Netzwerk & Profile“ und „Kontakt & Presse“.
+- **Pakete mit Sicherheitslücken.** Steckt eine Lücke in einem Paket, das Astro selbst mitbringt, und gibt es noch
+  keine Astro-Version mit der geflickten Fassung, setzen wir die geflickte Fassung unter `overrides` in
+  `package.json` fest (nie Astro herabstufen, wie es `npm audit fix --force` vorschlägt). Derzeit: `css-what`
+  ab 8.1.0 (Astro 7.4.13 bringt über `svgo` noch 7.0.0 mit). Sobald `npm ls css-what` ohne den Eintrag eine
+  Version ab 8.1.0 zeigt, kann er wieder raus.
