@@ -18,8 +18,10 @@ const events = await getUpcoming(8);
 const posts = await getNews(lang);
 const lead = leadPost(posts);
 const rest = posts.filter((p) => p !== lead);
-const open = rest.filter((p) => p.deadline && daysLeft(p.deadline) >= 0);
-const side = [...open, ...rest.filter((p) => !open.includes(p))].slice(0, 2);
+// zuerst offene Ausschreibungen (nächste Frist zuerst), dann die neuesten Beiträge
+const open = rest.filter((p) => p.deadline && daysLeft(p.deadline) >= 0).sort((a, b) => a.deadline!.localeCompare(b.deadline!));
+// drei neben dem Titelthema, höchstens zwei weitere darunter (zeigt das Skript nur, wenn sie neben die Termine passen)
+const side = [...open, ...rest.filter((p) => !open.includes(p))].slice(0, 5);
 const tx = texte(lang, 'startseite', 'termine');
 const t = {
   kicker: tx.kicker, h: tx.titel, all: tx.alle, ics: tx.abo, submit: tx.einreichen,
@@ -40,8 +42,8 @@ const link = (p: Post) => url(lang, 'news', `${p.id}/`);
           <Tag>{t.kicker}</Tag>
           <h2 id="termine-h" class="h2" data-split>{t.h}</h2>
         </div>
-        <EventFilter events={events} target="home-events" />
       </div>
+      <EventFilter events={events} target="home-events" />
       <EventList events={events} id="home-events" kompakt max={4} />
       <div class="demn__links">
         <a class="mono-link" href={url(lang, 'termine')}>{t.all}</a>
@@ -58,6 +60,7 @@ const link = (p: Post) => url(lang, 'news', `${p.id}/`);
             <h2 id="news-h" class="h2" data-split>{t.jH}</h2>
           </div>
         </div>
+        <div class="demn__news">
         <a href={link(lead)} class="jl">
           {lead.image && (
             <span class="jl__img">
@@ -68,13 +71,12 @@ const link = (p: Post) => url(lang, 'news', `${p.id}/`);
           <span class="jl__meta">{meta(lead)}</span>
           <h3 class="jl__t">{lead.title}</h3>
         </a>
-        <div class="ji-liste">
-          {side.map((p, i) => (
-            <a href={link(p)} class:list={['ji', i === 0 && 'ji--erst']}>
-              <span class:list={['jl__meta', p.deadline && daysLeft(p.deadline) >= 0 && 'jl__meta--frist']}>{meta(p)}</span>
-              <h3 class="ji__t">{p.title}</h3>
-            </a>
-          ))}
+        {side.map((p, i) => (
+          <a href={link(p)} class:list={['ji', i === 0 && 'ji--erst', i < 3 ? 'ji--seite' : 'ji--mehr']} hidden={i >= 3} data-news-mehr={i >= 3 ? '' : undefined}>
+            <span class:list={['jl__meta', p.deadline && daysLeft(p.deadline) >= 0 && 'jl__meta--frist']}>{meta(p)}</span>
+            <h3 class="ji__t">{p.title}</h3>
+          </a>
+        ))}
         </div>
         <a class="mono-link demn__alle" href={url(lang, 'news')}>{t.jAll}</a>
       </div>
@@ -82,23 +84,70 @@ const link = (p: Post) => url(lang, 'news', `${p.id}/`);
   </div>
 </section>
 
+<script>
+  // News so hoch wie die Termine: weitere Beiträge paarweise zeigen, solange die News nicht höher werden als die Termine
+  function angleichen() {
+    const grid = document.querySelector<HTMLElement>('.demn__grid');
+    const termine = grid?.querySelector<HTMLElement>('.demn__termine');
+    const news = grid?.querySelector<HTMLElement>('.demn__journal');
+    if (!grid || !termine || !news) return;
+    const mehr = [...news.querySelectorAll<HTMLElement>('[data-news-mehr]')];
+    const alle = news.querySelector<HTMLElement>('.demn__alle');
+    const links = termine.querySelector<HTMLElement>('.demn__links');
+    mehr.forEach((el) => (el.hidden = true));
+    if (alle) alle.style.minHeight = '';
+    if (termine.offsetTop !== news.offsetTop) return; // untereinander (Handy): nur die ersten drei
+    // Links unten gleich hoch, damit die Linien darüber auf einer Höhe liegen
+    if (alle && links) alle.style.minHeight = `${links.offsetHeight}px`;
+    grid.classList.add('demn__grid--messen');
+    const ziel = termine.offsetHeight;
+    for (let i = 0; i < mehr.length; i += 2) {
+      const paar = mehr.slice(i, i + 2);
+      if (paar.length < 2) break;
+      paar.forEach((el) => (el.hidden = false));
+      if (news.offsetHeight > ziel) { paar.forEach((el) => (el.hidden = true)); break; }
+    }
+    grid.classList.remove('demn__grid--messen');
+  }
+  angleichen();
+  document.fonts?.ready.then(angleichen);
+  let breite = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== breite) { breite = innerWidth; angleichen(); } });
+</script>
+
 <style>
   .demn { padding: clamp(64px, 8vw, 112px) 0; }
-  .demn__grid { display: flex; flex-wrap: wrap; gap: 64px clamp(40px, 5vw, 80px); align-items: stretch; }
-  .demn__termine { flex: 1.5 1 560px; min-width: 0; display: flex; flex-direction: column; }
-  .demn__journal { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; }
-  .demn__kopf { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 24px; margin-bottom: 24px; }
+  /* Termine schmal links, News breit rechts; wenige Termine lassen so keine große Lücke */
+  .demn__grid { display: flex; flex-wrap: wrap; gap: 56px clamp(40px, 5vw, 80px); align-items: stretch; }
+  .demn__grid--messen { align-items: flex-start; }
+  .demn__termine { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; }
+  .demn__journal { flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; }
+  .demn__kopf { margin-bottom: 24px; }
   .demn__kopf :global(.tag) { margin-bottom: 14px; }
   .demn .h2 { font-size: clamp(36px, 4.4vw, 56px); }
-  .demn__termine :global(.events) { flex: 1; }
-  .demn__links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: auto; padding-top: 22px; }
+  .demn__termine :global(.chips) { margin-bottom: 18px; }
+  .demn__termine :global(.chip) { padding: 8px 12px; }
+  .demn__termine :global(.events) { border-bottom: 1px solid var(--rule); }
+  .demn__links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: auto; padding-top: 20px; }
   .demn__links a { letter-spacing: 0.14em; color: var(--ink-soft); }
   .demn__links a:hover { color: var(--magenta-2); }
   .demn__links a:first-child, .demn__alle { color: var(--magenta-2); }
   .demn__links a:first-child:hover, .demn__alle:hover { color: var(--purple); }
-  .demn__alle { align-self: flex-start; margin-top: auto; padding-top: 22px; letter-spacing: 0.14em; }
+  .demn__alle { align-self: flex-start; margin-top: auto; padding-top: 20px; letter-spacing: 0.14em; }
 
-  .jl { display: flex; flex-direction: column; gap: 10px; padding-bottom: 24px; color: var(--purple); }
+  /* Titelthema links, drei Beiträge daneben, weitere zu zweit darunter */
+  .demn__news {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-auto-flow: row dense;
+    column-gap: clamp(24px, 3vw, 40px); align-items: start; border-bottom: 1px solid var(--rule);
+    flex: 1; align-content: stretch; /* Rest bis zur Höhe der Termine verteilt sich auf die Reihen */
+  }
+  .demn__news .jl { grid-column: 1; grid-row: 1 / span 3; padding-bottom: 24px; }
+  .demn__news .ji--seite { grid-column: 2; }
+  @media (max-width: 760px) {
+    .demn__news { grid-template-columns: minmax(0, 1fr); }
+    .demn__news .jl, .demn__news .ji--seite { grid-column: 1; grid-row: auto; }
+  }
+  .jl { display: flex; flex-direction: column; gap: 10px; color: var(--purple); }
   .jl:hover, .ji:hover { color: var(--magenta-2); }
   .jl__img {
     position: relative; display: block; aspect-ratio: 16 / 9; background: var(--purple); overflow: hidden; margin-bottom: 6px;
@@ -110,8 +159,7 @@ const link = (p: Post) => url(lang, 'news', `${p.id}/`);
   .jl__meta { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-muted); }
   .jl__meta--frist { color: var(--magenta-2); }
   .jl__t { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(22px, 2vw, 28px); line-height: 1.05; letter-spacing: -0.025em; color: inherit; transition: color var(--dur-base); }
-  .ji { display: flex; flex-direction: column; gap: 8px; padding: 18px 0 20px; border-top: 1px solid var(--rule); color: var(--purple); }
-  .ji-liste { border-bottom: 1px solid var(--rule); }
+  .ji { display: flex; flex-direction: column; gap: 8px; padding: 16px 0 18px; border-top: 1px solid var(--rule); color: var(--purple); }
   .ji--erst { border-top: 3px solid var(--magenta); }
-  .ji__t { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.15; letter-spacing: -0.015em; color: inherit; transition: color var(--dur-base); }
+  .ji__t { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 19px; line-height: 1.15; letter-spacing: -0.015em; color: inherit; transition: color var(--dur-base); }
 </style>

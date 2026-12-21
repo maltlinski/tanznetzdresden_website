@@ -118,11 +118,19 @@ test('E-Mail-Adresse steht nicht im HTML und lässt sich per Klick anzeigen', as
 test('Terminfilter zeigt nur die gewählte Kategorie', async ({ page }) => {
   await page.goto('/');
   await keinHinweis(page);
-  await page.getByRole('group', { name: /Termine/ }).getByRole('button', { name: /^Training/ }).click();
   const visible = page.locator('#home-events .event:visible');
+  const filter = page.getByRole('group', { name: /Termine/ });
+  // Kategorien ohne Termine bietet der Filter nicht an; gibt es nur eine, fehlt er ganz
+  if (!(await filter.count())) {
+    expect(new Set(await page.locator('#home-events .event .badge').allTextContents()).size).toBeLessThanOrEqual(1);
+    return;
+  }
+  await expect(filter.getByRole('button', { name: /\(0 / })).toHaveCount(0);
+  await filter.getByRole('button').nth(1).click();
+  const gewaehlt = (await filter.getByRole('button').nth(1).textContent())!.replace(/\(.*$/, '').trim().toLowerCase();
   await expect(visible.first()).toBeVisible();
-  // ausgeblendete Termine gleiten kurz heraus (GSAP Flip), danach stehen nur noch Trainings da
-  await expect.poll(async () => [...new Set(await visible.locator('.badge').allTextContents())]).toEqual(['Training']);
+  // ausgeblendete Termine gleiten kurz heraus (GSAP Flip), danach steht nur noch die gewählte Kategorie da
+  await expect.poll(async () => [...new Set((await visible.locator('.badge').allTextContents()).map((b) => b.trim().toLowerCase()))]).toEqual([gewaehlt]);
 });
 
 test('Kalender-Feed ist gültiges iCalendar', async ({ request }) => {

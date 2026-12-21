@@ -15,19 +15,22 @@ const t = tr(lang, {
   de: { group: 'Termine nach Kategorie filtern', unit: 'Termine', shown: 'Termine angezeigt' },
   en: { group: 'Filter events by category', unit: 'events', shown: 'events shown' },
 });
-const filters: { value: 'Alle' | (typeof eventCategories)[number]; count: number }[] = [
+type Filter = { value: 'Alle' | (typeof eventCategories)[number]; count: number };
+const filters = ([
   { value: 'Alle', count: events.length },
   ...eventCategories.map((c) => ({ value: c, count: events.filter((e) => e.data.category === c).length })),
-];
+] as Filter[]).filter((f) => f.value === 'Alle' || f.count > 0); // Kategorien ohne Termine nicht anbieten
+// nur eine Kategorie: nichts zu filtern
+const zeigen = filters.length > 2;
 ---
-<div class="chips" role="group" aria-label={t.group} aria-controls={target} data-event-filter={target} data-msg-shown={t.shown}>
+{zeigen && <div class="chips" role="group" aria-label={t.group} aria-controls={target} data-event-filter={target} data-msg-shown={t.shown}>
   {filters.map((f, i) => (
     <button type="button" class="chip" data-value={f.value} aria-pressed={i === 0 ? 'true' : 'false'}>
       {categoryLabel[lang][f.value]}<span class="chip__count"><span class="visually-hidden">(</span>{f.count}<span class="visually-hidden"> {t.unit})</span></span>
     </button>
   ))}
-</div>
-<p class="visually-hidden" role="status" data-event-status={target}></p>
+</div>}
+{zeigen && <p class="visually-hidden" role="status" data-event-status={target}></p>}
 
 <script>
   import { Flip } from 'gsap/Flip';
