@@ -3,6 +3,8 @@
  * Ohne Imports, damit Website (Build) und Redaktion → Texte (Browser) dieselben Regeln nutzen.
  */
 
+import { formatPruefen, ohneFormat } from './text-format';
+
 export interface TextEintrag {
   /** wo der Text auf der Seite steht (für die Redaktion) */
   wo: string;
@@ -20,6 +22,8 @@ export interface TextEintrag {
   ausblendbar?: boolean;
   /** ausgeblendet: die Website zeigt den Text (samt seinem Element) nicht */
   aus?: boolean;
+  /** Fließtext mit **fett**, *kursiv* und [Link](Adresse) (src/lib/text-format.ts); die Ansicht gibt ihn mit formatHtml() aus */
+  format?: boolean;
 }
 export interface TextAbschnitt {
   titel: string;
@@ -73,11 +77,15 @@ export function zeilen(text: string): string[] {
  * Prüft eine Fassung gegen die Regeln des Eintrags. Rückgabe: Meldung oder null.
  * `vorlage` = Text, dessen Platzhalter erhalten bleiben müssen (die bisherige Fassung).
  */
-export function textPruefen(e: Pick<TextEintrag, 'zeilen' | 'max'>, text: string, vorlage: string, sprache: 'de' | 'en'): string | null {
+export function textPruefen(e: Pick<TextEintrag, 'zeilen' | 'max' | 'format'>, text: string, vorlage: string, sprache: 'de' | 'en'): string | null {
   const name = sprache === 'de' ? 'Deutsch' : 'Englisch';
   if (sprache === 'de' && !text.trim()) return 'Bitte einen Text eintragen.';
   if (!text.trim()) return null; // Englisch leer = Deutsch wird gezeigt
-  if (e.max && text.length > e.max) return `${name}: ${text.length} Zeichen, erlaubt sind ${e.max}.`;
+  // formatierte Texte: gezählt wird, was auf der Website steht (ohne Sternchen und Adressen)
+  const laenge = e.format ? ohneFormat(text).length : text.length;
+  if (e.max && laenge > e.max) return `${name}: ${laenge} Zeichen, erlaubt sind ${e.max}.`;
+  const format = e.format ? formatPruefen(text) : null;
+  if (format) return `${name}: ${format}`;
   if (e.zeilen && zeilen(text.replace(/\n+$/, '')).length !== e.zeilen) return `${name}: Bitte genau ${e.zeilen} Zeilen (neue Zeile mit der Eingabetaste).`;
   const soll = platzhalter(vorlage);
   const ist = platzhalter(text);

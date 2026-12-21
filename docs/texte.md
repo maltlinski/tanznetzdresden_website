@@ -61,9 +61,9 @@ Seite „Texte“.
 
 | Datei | Inhalt |
 |---|---|
-| `src/settings/texte.json` | alle Texte: Seite (`titel`, `gruppe`, `pfad`, optional `nurVorstand`) → `abschnitte` (`titel`, optional `auch`: Links zu dem, was anderswo gepflegt wird) → `texte`; je Text `wo`, `de`, `en`, optional `zeilen`, `max`; von der Redaktion gesetzt: `ursprung`, `enPruefen` |
+| `src/settings/texte.json` | alle Texte: Seite (`titel`, `gruppe`, `pfad`, optional `nurVorstand`) → `abschnitte` (`titel`, optional `auch`: Links zu dem, was anderswo gepflegt wird) → `texte`; je Text `wo`, `de`, `en`, optional `zeilen`, `max`, `format` (Fließtext mit **fett**, *kursiv*, [Link](Adresse): `src/lib/text-format.ts`, Ausgabe mit `fliesstext()`); von der Redaktion gesetzt: `ursprung`, `enPruefen` |
 | `supabase/functions/inhalte/index.ts` | `textePruefen()`: Seiten mit `nurVorstand` ändert nur Vorstand/Admin |
-| `src/lib/texte.ts` | `texte(lang, seite, abschnitt)` für die Seiten (typisiert: Tippfehler fallen beim Build auf), `zeilen()`, `fuellen()` |
+| `src/lib/texte.ts` | `texte(lang, seite, abschnitt)` für die Seiten (typisiert: Tippfehler fallen beim Build auf), `zeilen()`, `fuellen()`, `fliesstext()` (formatierte Texte als HTML, sicher maskiert) |
 | `src/lib/texte-regeln.ts` | Prüfung (Platzhalter, Zeilen, Länge), Übernahme von Änderungen, Format der Datei (ein Text pro Zeile) |
 | `src/pages/intern/redaktion/texte/` | Seite „Texte“ und `textbuch/` |
 | `tests/redaktion.spec.ts` | Tests „Texte: …“ (prüfen auch, dass jeder Text in der Datei die Regeln einhält) |

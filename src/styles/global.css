@@ -234,3 +234,7 @@ main > .kopf + .kopf-leiste, main > .kopf + :is(script, style) + .kopf-leiste { 
   }
   .js [data-reveal].is-in { opacity: 1; transform: none; }
 }
+
+/* Links in formatierten Fließtexten aus texte.json (src/lib/text-format.ts): Farbe des Texts, Unterstrich in Magenta */
+.text-link { color: inherit; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+.text-link:hover { color: var(--magenta); }

@@ -32,6 +32,12 @@ Hier lässt sich alles ändern, was auf der Seite steht:
   „Mehr Texte → Ganze Abschnitte“ auch wieder einblenden). Texte mit Platzhaltern
   („Acht Formate.“ aus „{zahlwort} Formate.“) zeigen beim Bearbeiten die Vorlage; der Platzhalter muss bleiben.
   Gespeichert wird mit **Alles speichern** oben (schreibt `texte.json` wie unter Texte, online nach 2–3 Minuten).
+  **Fließtexte mit Formatierung** (in `texte.json` `"format": true`, bisher die Einleitungen unter den Überschriften):
+  in der Leiste **F** (fett, Strg+B), **K** (kursiv, Strg+I) und **Link** (Strg+K; Adresse mit `https://` oder eine
+  Seite der Website wie `/termine/`, „Link entfernen“ an einem Link). Gespeichert als `**fett**`, `*kursiv*`,
+  `[Text](Adresse)`; Zeichen zählen ohne diese Zeichen. Die Ansicht gibt den Text mit `fliesstext()` aus
+  (`src/lib/texte.ts`, `set:html`, alles andere maskiert, Regeln `src/lib/text-format.ts`). Neuer formatierbarer Text:
+  `"format": true` setzen und in der Ansicht `set:html={fliesstext(t.x)}` statt `{t.x}`.
 - **Inhalte aus Listen** (Formate, Personen, Partner, Orte, Statements, Vereinsdaten, Chronik …) und **Fotos**: Mit der
   Maus darüber zeigt ein Knopf, was es ist („Format „POP UP“ bearbeiten“). Ein Klick öffnet das Formular daneben in
   einer Seitenleiste, gleich beim angeklickten Feld bzw. Foto. Was man dort tippt, ausblendet oder an Fotos wählt,
@@ -67,7 +73,16 @@ Hier lässt sich alles ändern, was auf der Seite steht:
   Beiträgen kommen, tragen `data-sb-quelle="kalender"` bzw. `"news"` (Kalender, nächstes Training, Chronik) und zeigen
   denselben Knopf. „Listen“ oben öffnet die Listen der Seite ebenfalls in der Seitenleiste. Neuer Baustein mit
   Inhalten, die so nicht zu finden sind → `data-sb-eintrag` oder `data-sb-quelle` setzen.
-- **Fotos formatieren** (Knopf oben): Foto anklicken, Ausschnitt mit der Maus ziehen (oder Pfeiltasten),
+- **Einfach | Erweitert** (Schalter oben, gemerkt in diesem Browser): *Erweitert* ist ein Modus für alles wie in einem
+  Textprogramm – „Markieren“ und „Fotos formatieren“ fallen weg. Texte wie oben; **Fotos**: ein Klick wählt das Foto
+  (Leiste und Griffe wie unter „Fotos formatieren“, dazu **Foto tauschen** bei Fotos mit eigenem Feld: öffnet dessen
+  Formular), erst danach verschiebt Ziehen den Ausschnitt, ein Klick daneben oder Esc hebt die Auswahl auf; **Einträge**:
+  in der Leiste über dem Eintrag der Griff **⠿** – ziehen, eine Linie zeigt, wo er landet (am Rand scrollt die Seite
+  mit, Esc bricht ab), vorgemerkt wie mit den Pfeilen, die für die Tastatur bleiben. Technik: Schalter
+  `data-sb-modus`, im Rahmen `html[data-sb-erweitert]`, Fotos `fotos.modus(an, erweitert)` (`seite-fotos.ts`),
+  Ziehen `ziehen()` in `seite-inhalte.ts` (eigener kleiner Code statt einer Bibliothek: die Reihenfolge stellt der
+  Editor selbst um, `anzeigen()`, eine Bibliothek würde die Elemente selbst verschieben).
+- **Fotos formatieren** (Knopf oben, im einfachen Modus): Foto anklicken, Ausschnitt mit der Maus ziehen (oder Pfeiltasten),
   Zoom 100–300 % (Regler, Strg + Mausrad bzw. Zwei-Finger-Geste am Touchpad, zwei Finger am Tablet, Tasten +/−),
   „Ganz zeigen“ statt die Fläche zu füllen, Zurücksetzen. Gilt für dieses Foto auf dieser Seite (beide
   Sprachen, alle Bildschirmgrößen), gespeichert mit **Alles speichern** oben in `src/settings/bilder.json`

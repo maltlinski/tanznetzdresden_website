@@ -7,6 +7,7 @@ import { test, expect } from '@playwright/test';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { jsonImHtml } from '../src/lib/json-im-html';
+import { formatHtml, formatPruefen, ohneFormat } from '../src/lib/text-format';
 
 const dateien = (dir: string): string[] =>
   readdirSync(dir).flatMap((n) => {
@@ -39,4 +40,21 @@ test('Gebaute Seiten: jeder Datenblock für Suchmaschinen ist gültiges JSON', a
     expect(bloecke.length, pfad).toBeGreaterThan(0);
     for (const b of bloecke) expect(() => JSON.parse(b), pfad).not.toThrow();
   }
+});
+
+test('Formatierte Fließtexte (texte.json): nur Fett, Kursiv und sichere Links, alles andere maskiert', () => {
+  const link = (a: string) => `/basis${a}`;
+  expect(formatHtml('Wir **tanzen** *gern* in [Dresden](/termine/).', link)).toBe(
+    'Wir <strong>tanzen</strong> <em>gern</em> in <a class="text-link" href="/basis/termine/">Dresden</a>.',
+  );
+  expect(formatHtml('[Mehr](https://example.org/a?b=1&c=2)', link)).toBe('<a class="text-link" href="https://example.org/a?b=1&amp;c=2" rel="noopener">Mehr</a>');
+  // eigenes HTML und gefährliche Adressen kommen nie als HTML auf die Seite
+  expect(formatHtml('<script>alert(1)</script> **<img src=x onerror=alert(1)>**', link)).toBe('&lt;script&gt;alert(1)&lt;/script&gt; <strong>&lt;img src=x onerror=alert(1)&gt;</strong>');
+  expect(formatHtml('[Klick](javascript:alert(1))', link)).not.toContain('href');
+  expect(formatHtml('[Klick](//fremd.example/)', link)).not.toContain('href');
+  expect(formatHtml('[x](/a"onmouseover="alert(1))', link)).not.toContain('onmouseover="');
+  expect(formatPruefen('[Klick](javascript:alert(1))')).toContain('Klick');
+  expect(formatPruefen('Text mit [Link](/kontakt/)')).toBeNull();
+  // auf der Seite zu lesen (Suche im Editor, Zeichen zählen)
+  expect(ohneFormat('Wir **tanzen** in [Dresden](/termine/).')).toBe('Wir tanzen in Dresden.');
 });

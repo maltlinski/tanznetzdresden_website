@@ -5,7 +5,7 @@ import ProfilePhoto from '../components/ProfilePhoto.astro';
 import { bioParagraphs, getProfiles } from '../lib/profiles';
 import { demoFuer } from '../lib/demo';
 import { getLang, tr, url } from '../lib/i18n';
-import { texte, zeilen } from '../lib/texte';
+import { fliesstext, texte, zeilen } from '../lib/texte';
 
 const lang = getLang(Astro);
 const profiles = (await getProfiles()).sort((a, b) => a.name.localeCompare(b.name, 'de'));
@@ -24,7 +24,7 @@ const t = {
   <StatementsKopf lang={lang} kicker={t.kicker} title={t.h1} accent={t.accent} stimmen={k.stimmen} foto={k.foto} />
   <section class="section">
     <div class="wrap">
-      {t.lead && <p class="net-lead">{t.lead}</p>}
+      {t.lead && <p class="net-lead" set:html={fliesstext(t.lead)} />}
       <div class="net-tools">
         <div class="chips" role="group" aria-label={t.group} data-net-filter>
           <button type="button" class="chip" data-value="alle" aria-pressed="true">{t.all}</button>

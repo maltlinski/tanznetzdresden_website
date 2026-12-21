@@ -412,6 +412,8 @@ export interface InhalteOptionen {
   commit(sha: string): void;
   /** Seite gesperrt (ändert nur der Vorstand) */
   gesperrt(): boolean;
+  /** erweiterter Modus: Einträge auch am Griff ⠿ mit der Maus verschieben */
+  erweitert(): boolean;
 }
 
 export interface Inhalte {
@@ -620,6 +622,111 @@ export function inhalte(r: Redaktion, opt: InhalteOptionen): Inhalte {
     else ops.reihe[bid] = reihe;
     nachAenderung();
   }
+  /**
+   * Erweiterter Modus: Eintrag am Griff ⠿ an eine andere Stelle seiner Liste ziehen. Eine Linie zeigt, wo er landet,
+   * am Rand der Seite scrollt sie mit; Loslassen verschiebt (vorgemerkt wie mit den Pfeilen), Esc bricht ab.
+   */
+  function ziehen(d: Document, blk: HTMLElement, key: string, titel: string, ev: PointerEvent, fertig: () => void) {
+    const g = gruppen.find((x) => x.bloecke.some((o) => o.contains(blk)));
+    const win = d.defaultView;
+    if (!g || !win) return;
+    const item = g.bloecke.find((o) => o.contains(blk))!;
+    const keyVon = (el: HTMLElement) => g.keys[g.bloecke.indexOf(el)];
+    const quer = nachbarn(blk).quer;
+    ev.preventDefault();
+    ev.stopPropagation();
+    const html = d.documentElement;
+    html.setPointerCapture(ev.pointerId);
+    html.classList.add('sb-ziehen');
+    item.classList.add('sb-zieht');
+    const linie = d.createElement('div');
+    linie.className = 'sb-einfuegen';
+    linie.hidden = true;
+    const marke = d.createElement('div');
+    marke.className = 'sb-zieh-marke';
+    marke.setAttribute('aria-live', 'polite');
+    d.body.append(linie, marke);
+    let ziel: { key: string; davor: boolean } | null = null;
+    let zeiger = { x: ev.clientX, y: ev.clientY };
+    let lauf = 0;
+    const zeichnen = () => {
+      const { x, y } = zeiger;
+      // nächster andere Eintrag der Liste (sichtbar), davor oder dahinter je nach Hälfte
+      let best: HTMLElement | null = null;
+      let abstand = Infinity;
+      for (const o of g.bloecke) {
+        if (keyVon(o) === key || !o.isConnected || !o.getClientRects().length) continue;
+        const r = o.getBoundingClientRect();
+        const dx = Math.max(r.left - x, 0, x - r.right);
+        const dy = Math.max(r.top - y, 0, y - r.bottom);
+        const a = Math.hypot(dx, dy);
+        if (a < abstand) {
+          abstand = a;
+          best = o;
+        }
+      }
+      const sx = win.scrollX;
+      const sy = win.scrollY;
+      marke.style.left = `${sx + x + 14}px`;
+      marke.style.top = `${sy + y + 14}px`;
+      if (!best) {
+        ziel = null;
+        linie.hidden = true;
+        marke.textContent = `⠿ ${titel}`;
+        return;
+      }
+      const r = best.getBoundingClientRect();
+      const davor = quer ? x < r.left + r.width / 2 : y < r.top + r.height / 2;
+      ziel = { key: keyVon(best), davor };
+      linie.hidden = false;
+      Object.assign(linie.style, quer
+        ? { left: `${sx + (davor ? r.left - 7 : r.right + 3)}px`, top: `${sy + r.top}px`, width: '4px', height: `${r.height}px` }
+        : { left: `${sx + r.left}px`, top: `${sy + (davor ? r.top - 7 : r.bottom + 3)}px`, width: `${r.width}px`, height: '4px' });
+      marke.textContent = `⠿ ${titel} · hier ablegen`;
+    };
+    // am oberen und unteren Rand: Seite scrollt mit (lange Listen, große Karten)
+    const rollen = () => {
+      const h = win.innerHeight;
+      const v = zeiger.y < 70 ? -Math.ceil((70 - zeiger.y) / 4) : zeiger.y > h - 70 ? Math.ceil((zeiger.y - (h - 70)) / 4) : 0;
+      if (v) {
+        win.scrollBy(0, v);
+        zeichnen();
+      }
+      lauf = win.requestAnimationFrame(rollen);
+    };
+    const bewegen = (e: PointerEvent) => {
+      zeiger = { x: e.clientX, y: e.clientY };
+      zeichnen();
+    };
+    const ende = (ok: boolean) => {
+      win.cancelAnimationFrame(lauf);
+      html.removeEventListener('pointermove', bewegen);
+      html.removeEventListener('pointerup', los);
+      html.removeEventListener('pointercancel', abbrechen);
+      win.removeEventListener('keydown', taste, true);
+      if (html.hasPointerCapture(ev.pointerId)) html.releasePointerCapture(ev.pointerId);
+      html.classList.remove('sb-ziehen');
+      item.classList.remove('sb-zieht');
+      linie.remove();
+      marke.remove();
+      if (ok && ziel) verschieben(key, ziel.key, ziel.davor);
+      fertig();
+    };
+    const los = () => ende(true);
+    const abbrechen = () => ende(false);
+    const taste = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      e.stopPropagation();
+      ende(false);
+    };
+    html.addEventListener('pointermove', bewegen);
+    html.addEventListener('pointerup', los);
+    html.addEventListener('pointercancel', abbrechen);
+    win.addEventListener('keydown', taste, true);
+    zeichnen();
+    lauf = win.requestAnimationFrame(rollen);
+  }
   function ausUmschalten(x: Inhalt) {
     const k = schluessel(x);
     const bo = basisOps();
@@ -663,6 +770,8 @@ export function inhalte(r: Redaktion, opt: InhalteOptionen): Inhalte {
     d.body.append(box);
     let ziel: HTMLElement | null = null;
     let timer = 0;
+    /** gerade wird ein Eintrag gezogen: Leiste bleibt zu */
+    let zieht = false;
     const weg = () => {
       ziel?.classList.remove('sb-ueber');
       ziel = null;
@@ -692,6 +801,20 @@ export function inhalte(r: Redaktion, opt: InhalteOptionen): Inhalte {
       const blk = aussen(el, k);
       if (!istWeg && sortierbar(b)) {
         const n = nachbarn(blk);
+        // erweitert: Griff zum Ziehen (die Pfeile bleiben für die Tastatur)
+        if (opt.erweitert() && (n.vor || n.nach)) {
+          const g = knopf('⠿', 'Ziehen, um den Eintrag zu verschieben (oder die Pfeile daneben)', () => undefined);
+          g.classList.add('sb-chip--griff');
+          g.addEventListener('pointerdown', (ev) => {
+            if (ev.button !== 0) return;
+            zieht = true;
+            weg();
+            ziehen(d, blk, k, titelVon(x), ev, () => {
+              zieht = false;
+            });
+          });
+          out.push(g);
+        }
         if (n.vor) out.push(knopf(n.quer ? '←' : '↑', n.quer ? 'Nach links (davor)' : 'Nach oben (davor)', () => verschieben(k, n.vor!, true)));
         if (n.nach) out.push(knopf(n.quer ? '→' : '↓', n.quer ? 'Nach rechts (dahinter)' : 'Nach unten (dahinter)', () => verschieben(k, n.nach!, false)));
       }
@@ -725,6 +848,7 @@ export function inhalte(r: Redaktion, opt: InhalteOptionen): Inhalte {
     };
     werkzeugNeu = zeichnen;
     d.addEventListener('mouseover', (ev) => {
+      if (zieht) return;
       const t = ev.target as Element;
       if (box.contains(t)) return window.clearTimeout(timer);
       const el = t.closest('[data-sb-text]') ? null : t.closest<HTMLElement>('[data-sb-inhalt], [data-sb-extern]');

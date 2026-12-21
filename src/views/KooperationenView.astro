@@ -12,7 +12,7 @@ import KeilBar from '../components/ui/KeilBar.astro';
 import ProtectedEmail from '../components/ProtectedEmail.astro';
 import { getVerein } from '../lib/settings';
 import { getLang, loc, tr } from '../lib/i18n';
-import { abschnittZeigen, texte, zeilen } from '../lib/texte';
+import { abschnittZeigen, fliesstext, texte, zeilen } from '../lib/texte';
 
 const lang = getLang(Astro);
 const v = getVerein(lang);
@@ -48,7 +48,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="khero__text">
         <Tag color="cyan" class="khero__tag kopf__kicker">{t.kicker}</Tag>
         <h1 class="khero__title">{t.h1}<br /><em>{t.accent}</em></h1>
-        {t.lead && <p class="khero__lead" data-kopf-folgt>{t.lead}</p>}
+        {t.lead && <p class="khero__lead" data-kopf-folgt set:html={fliesstext(t.lead)} />}
         <h2 class="khero__places-h" id="orte-h" data-kopf-folgt>{t.places}</h2>
         <ul class="venues" aria-labelledby="orte-h" data-venues data-kopf-folgt>
           {orte.map((o, i) => (

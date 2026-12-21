@@ -31,6 +31,7 @@ import type { Eintrag } from './daten';
 import { fotosFormatieren, type Fotos } from './seite-fotos';
 import { vormerker, type Vormerker } from './vormerken';
 import { bildStilPruefen, type BildStil, type BildStile } from '../../../lib/bild-stil';
+import { adresseOk, formatHtml, ohneFormat } from '../../../lib/text-format';
 
 const PFAD = 'src/settings/texte.json';
 /** Fotos frei formatiert (src/lib/bild-stil.ts) */
@@ -109,6 +110,39 @@ function lesen(el: HTMLElement, mehrzeilig: boolean): string {
     ? text.split('\n').map((z) => z.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n')
     : text.replace(/\s+/g, ' ').trim();
 }
+/** Adresse eines Links im Text, wie gespeichert: Seiten der Website ohne den Unterpfad („/termine/“) */
+function linkAdresse(a: Element, basis: string): string {
+  const h = a.getAttribute('href') ?? '';
+  return basis !== '/' && h.startsWith(basis) ? `/${h.slice(basis.length)}` : h;
+}
+/**
+ * Fließtext mit Formatierung (texte.json `format: true`): Fett, Kursiv und Links aus dem Inhalt als **…**, *…* und
+ * [Text](Adresse), wie src/lib/text-format.ts sie liest. `basis`: Anfang der Adressen der Website (Unterpfad).
+ */
+function lesenFormat(el: HTMLElement, basis: string): string {
+  const teile: string[] = [];
+  const flach = (n: Node) => (n.textContent ?? '').replace(/\s+/g, ' ');
+  /** Leerzeichen am Rand gehören vor bzw. hinter die Zeichen („**Tanz** schaffende“) */
+  const um = (text: string, auf: string, zu = auf) => {
+    const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(text)!;
+    return m[2] ? `${m[1]}${auf}${m[2]}${zu}${m[3]}` : text;
+  };
+  const gehen = (n: Node) => {
+    for (const k of n.childNodes) {
+      if (k.nodeType === Node.TEXT_NODE) teile.push(k.textContent ?? '');
+      else if (k.nodeType === Node.ELEMENT_NODE) {
+        const e = k as Element;
+        if (e.tagName === 'BR') teile.push(' ');
+        else if (e.tagName === 'A' && e.getAttribute('href')) teile.push(um(flach(e), '[', `](${linkAdresse(e, basis)})`));
+        else if (/^(STRONG|B)$/.test(e.tagName)) teile.push(um(flach(e), '**'));
+        else if (/^(EM|I)$/.test(e.tagName)) teile.push(um(flach(e), '*'));
+        else gehen(e);
+      }
+    }
+  };
+  gehen(el);
+  return teile.join('').replace(/\s+/g, ' ').trim();
+}
 
 const STIL = `
   [data-sb-text] { cursor: text; outline-offset: 4px; }
@@ -125,6 +159,13 @@ const STIL = `
     font: 600 11px/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
   .sb-chip--klein { background: var(--purple); color: #fff; border-left: 1px solid rgba(255, 255, 255, 0.3); }
   .sb-chip:hover, .sb-chip:focus-visible { background: #fff; color: var(--purple); outline: 2px solid var(--purple); outline-offset: -2px; }
+  .sb-chip--griff { background: var(--magenta); color: #fff; cursor: grab; touch-action: none; font-size: 13px; letter-spacing: 0; }
+  html.sb-ziehen, html.sb-ziehen * { cursor: grabbing !important; user-select: none !important; }
+  .sb-zieht { opacity: 0.35 !important; outline: 2px dashed var(--cyan) !important; outline-offset: -2px; }
+  .sb-einfuegen { position: absolute; z-index: 2147483002; background: var(--magenta); pointer-events: none; }
+  .sb-einfuegen[hidden] { display: none; }
+  .sb-zieh-marke { position: absolute; z-index: 2147483003; padding: 4px 8px; background: var(--magenta); color: #fff; pointer-events: none; white-space: nowrap;
+    font: 600 11px/1.3 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
   [data-sb-e='aus'] { opacity: 0.4; outline: 2px dashed var(--magenta) !important; outline-offset: 2px; }
   [data-sb-e='weg'] { opacity: 0.25; filter: grayscale(1); outline: 2px solid var(--magenta) !important; outline-offset: 2px; }
   [data-sb-abschnitt-aus] { opacity: 0.35; outline: 3px dashed var(--magenta) !important; outline-offset: -3px; }
@@ -137,6 +178,10 @@ const STIL = `
   .sb-leiste button { padding: 5px 8px; border: 0; background: transparent; color: #fff; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
   .sb-leiste button:hover { background: rgba(255, 255, 255, 0.14); }
   .sb-leiste button:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+  .sb-leiste button[aria-pressed='true'] { background: #fff; color: var(--purple); }
+  .sb-leiste__f { font-family: var(--font-body) !important; font-size: 14px !important; letter-spacing: 0 !important; text-transform: none !important; }
+  .sb-leiste input { min-width: 240px; padding: 4px 6px; border: 0; border-radius: 0; background: #fff; color: var(--ink, #1a1033); font: 500 13px/1.3 var(--font-mono); letter-spacing: 0; text-transform: none; }
+  .sb-leiste__fehler { color: var(--magenta); text-transform: none; letter-spacing: 0.02em; }
 `;
 
 export function seiteBearbeiten(r: Redaktion) {
@@ -160,6 +205,7 @@ export function seiteBearbeiten(r: Redaktion) {
     stand: () => stand(),
     commit: (c) => beobachten(c),
     gesperrt: () => root.dataset.gesperrt === 'true',
+    erweitert: () => erweitert,
   });
   const buehne = frame.parentElement as HTMLElement;
   const params = new URLSearchParams(location.search);
@@ -181,6 +227,16 @@ export function seiteBearbeiten(r: Redaktion) {
   let bilderNeu: BildStile = {};
   let fotos: Fotos | null = null;
   let fotoModus = false;
+  /**
+   * Erweiterter Modus (Schalter oben, gemerkt in diesem Browser): ein Modus für alles – Texte mit Formatleiste, Fotos
+   * per Klick formatieren, Einträge am Griff ⠿ ziehen. Einfach: wie bisher mit „Markieren“ und „Fotos formatieren“.
+   */
+  let erweitert = false;
+  try {
+    erweitert = localStorage.getItem('sb-modus') === 'erweitert';
+  } catch {
+    // ohne Speicher im Browser: einfacher Modus
+  }
   /** ganze Abschnitte aus- oder einblenden: „seite.abschnitt“ → aus */
   let abschnitteNeu = new Map<string, boolean>();
   /**
@@ -493,9 +549,13 @@ export function seiteBearbeiten(r: Redaktion) {
     const w = wert(t.id, t.e);
     const text = t.werte ? fuellen(textVon(t), t.werte) : textVon(t);
     const anders = geaendert(t.id, t.e);
+    // Fließtext mit Formatierung: Fett, Kursiv und Links wie auf der Website
+    const html = t.e.format && t.zeile === undefined ? formatHtml(text, (a) => basis + a.replace(/^\//, '')) : null;
     for (const el of t.els) {
       const d = el.ownerDocument;
-      if (d.activeElement !== el && lesen(el, true) !== text) {
+      if (html !== null) {
+        if (d.activeElement !== el && el.innerHTML !== html) el.innerHTML = html;
+      } else if (d.activeElement !== el && lesen(el, true) !== text) {
         // gleicher Text wie vorher: ursprüngliche Auszeichnung zurück; sonst Zeilen als <br> (Auszeichnung erst nach dem Speichern wieder)
         const u = urform.get(el);
         el.replaceChildren(...(u && u.text === text ? u.knoten.map((k) => k.cloneNode(true)) : zeilenKnoten(d, text)));
@@ -526,8 +586,12 @@ export function seiteBearbeiten(r: Redaktion) {
         if (fertig) merken(true);
         stand();
       },
+      tauschen: (img) => {
+        const feld = img.closest<HTMLElement>('[data-sb-foto]');
+        if (feld) inh.oeffnen(feld);
+      },
     });
-    fotos.modus(fotoModus);
+    modusZeigen();
     // Navigieren geht wie auf der Website; ein Klick in einen Text bearbeitet ihn (öffnen: „Link öffnen“ in der Leiste).
     // Externe Links, Dateien und der interne Bereich öffnen in einem neuen Tab.
     d.addEventListener('click', (ev) => {
@@ -680,11 +744,13 @@ export function seiteBearbeiten(r: Redaktion) {
       const id = textId(s, abschnitt, key);
       const b = ortFuer(s, abschnitt);
       const mehrzeilig = (e.zeilen ?? 1) > 1 || e.de.includes('\n');
+      // formatierter Fließtext: auf der Seite steht er ohne Sternchen und Adressen
+      const sichtbar = (v: string | undefined) => (v && e.format ? ohneFormat(v) : v);
       if (platzhalter(e.de).length) {
         // gespeicherter Stand, sonst (fester Testlauf) die ursprüngliche Fassung
         const vorlagen = lang === 'en' ? [e.en || e.de, ...(aufWebsite.get(id) ?? []).map((v) => v.en || v.de), e.ursprung?.en || e.ursprung?.de] : [e.de, ...(aufWebsite.get(id) ?? []).map((v) => v.de), e.ursprung?.de];
         let gruppen: ReturnType<typeof findenMuster> = [];
-        for (const v of vorlagen) if (v && !gruppen.length) gruppen = findenMuster(v, b);
+        for (const v of vorlagen.map(sichtbar)) if (v && !gruppen.length) gruppen = findenMuster(v, b);
         for (const g of gruppen) {
           const t: Treffer = { id, e, els: g.els, werte: g.werte };
           treffer.push(t);
@@ -698,7 +764,7 @@ export function seiteBearbeiten(r: Redaktion) {
       // oder (fester Testlauf) die ursprüngliche Fassung
       const kandidaten = lang === 'en' ? [e.en || e.de, ...(aufWebsite.get(id) ?? []).map((v) => v.en || v.de), e.ursprung?.en || e.ursprung?.de] : [e.de, ...(aufWebsite.get(id) ?? []).map((v) => v.de), e.ursprung?.de];
       const neueTreffer: Treffer[] = [];
-      for (const k of kandidaten) {
+      for (const k of kandidaten.map(sichtbar)) {
         if (!k) continue;
         const els = finden(k, b);
         if (els.length) {
@@ -735,9 +801,14 @@ export function seiteBearbeiten(r: Redaktion) {
   function beschreibbar(el: HTMLElement, t: Treffer, mehrzeilig: boolean, leiste: HTMLElement) {
     if (root.dataset.gesperrt === 'true') return;
     if (!urform.has(el)) urform.set(el, { text: lesen(el, true), knoten: [...el.childNodes].map((k) => k.cloneNode(true)) });
+    // Fließtext mit Formatierung (Fett, Kursiv, Link): nicht nur reiner Text
+    const format = !!t.e.format && t.zeile === undefined;
+    const inhalt = () => (format ? lesenFormat(el, basis) : lesen(el, mehrzeilig));
+    /** Adresse eingeben (Link): solange bleibt die Leiste offen, obwohl der Text den Fokus abgibt */
+    let linkOffen = false;
     const an = () => {
       try {
-        el.contentEditable = mehrzeilig ? 'true' : 'plaintext-only';
+        el.contentEditable = mehrzeilig || format ? 'true' : 'plaintext-only';
       } catch {
         el.contentEditable = 'true';
       }
@@ -760,25 +831,155 @@ export function seiteBearbeiten(r: Redaktion) {
     el.setAttribute('data-sb-text', t.id);
     el.spellcheck = true;
     el.title = imLink ? `${t.e.wo}: Doppelklick zum Bearbeiten, Klick folgt dem Link` : `${t.e.wo}: zum Bearbeiten klicken`;
-    const leisteZeigen = () => {
-      const w = wert(t.id, t.e);
-      const text = lesen(el, mehrzeilig);
-      const knopf = (txt: string, fn: () => void) => {
-        const b = d.createElement('button');
-        b.type = 'button';
-        b.textContent = txt;
-        b.addEventListener('mousedown', (ev) => ev.preventDefault());
-        b.addEventListener('click', fn);
-        return b;
+    const knopf = (txt: string, fn: () => void, label?: string) => {
+      const b = d.createElement('button');
+      b.type = 'button';
+      b.textContent = txt;
+      if (label) {
+        b.setAttribute('aria-label', label);
+        b.title = label;
+      }
+      b.addEventListener('mousedown', (ev) => ev.preventDefault());
+      b.addEventListener('click', fn);
+      return b;
+    };
+    /** Auswahl im Text (für Fett, Kursiv, Link) */
+    const auswahl = () => {
+      const sel = d.getSelection();
+      const r = sel?.rangeCount ? sel.getRangeAt(0) : null;
+      return r && el.contains(r.commonAncestorContainer) ? r : null;
+    };
+    const linkAn = (r: Range | null) => {
+      const n = r?.startContainer;
+      const a = (n?.nodeType === Node.ELEMENT_NODE ? (n as Element) : n?.parentElement)?.closest('a');
+      return a && el.contains(a) ? a : null;
+    };
+    /** Fett oder Kursiv für die Auswahl (wie Strg+B / Strg+I) */
+    const auszeichnen = (art: 'bold' | 'italic') => {
+      if (!auswahl()) return;
+      d.execCommand(art);
+      leisteZeigen();
+    };
+    /** Link setzen, ändern oder entfernen: Adresse in der Leiste eingeben */
+    const linkBearbeiten = () => {
+      const r = auswahl()?.cloneRange() ?? null;
+      const a = linkAn(r);
+      if (!r || (r.collapsed && !a)) {
+        hinweis.textContent = 'Erst die Wörter markieren, dann Link.';
+        return;
+      }
+      linkOffen = true;
+      const feld = d.createElement('input');
+      feld.type = 'text';
+      feld.value = a ? linkAdresse(a, basis) : '';
+      feld.placeholder = 'https://… oder /termine/';
+      feld.setAttribute('aria-label', 'Adresse des Links');
+      const fehler = d.createElement('span');
+      fehler.className = 'sb-leiste__fehler';
+      feld.addEventListener('input', () => {
+        fehler.textContent = '';
+      });
+      const zurueck = () => {
+        linkOffen = false;
+        el.focus();
+        const sel = d.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(r);
       };
+      const fertig = () => {
+        zurueck();
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        leisteZeigen();
+      };
+      const uebernehmenLink = () => {
+        const adresse = feld.value.trim();
+        if (!adresseOk(adresse)) {
+          fehler.textContent = 'Bitte mit https:// beginnen oder eine Seite der Website wie /termine/ angeben.';
+          return;
+        }
+        zurueck();
+        if (a) a.setAttribute('href', adresse);
+        else d.execCommand('createLink', false, adresse);
+        fertig();
+      };
+      const entfernen = () => {
+        zurueck();
+        if (a) {
+          const sel = d.getSelection();
+          const ra = d.createRange();
+          ra.selectNodeContents(a);
+          sel?.removeAllRanges();
+          sel?.addRange(ra);
+          d.execCommand('unlink');
+        }
+        fertig();
+      };
+      feld.addEventListener('keydown', (ev) => {
+        ev.stopPropagation();
+        if (ev.key === 'Enter') {
+          ev.preventDefault();
+          uebernehmenLink();
+        } else if (ev.key === 'Escape') {
+          ev.preventDefault();
+          zurueck();
+          leisteZeigen();
+        }
+      });
+      // woanders hingeklickt: Link nicht gesetzt, Leiste zu
+      feld.addEventListener('blur', (ev) => {
+        if (!linkOffen || leiste.contains(ev.relatedTarget as Node | null)) return;
+        linkOffen = false;
+        leiste.hidden = true;
+        if (imLink) el.removeAttribute('contenteditable');
+        zeigen(t);
+      });
+      const l = d.createElement('label');
+      l.append('Adresse ', feld);
+      leiste.replaceChildren(l, knopf('Übernehmen', uebernehmenLink), ...(a ? [knopf('Link entfernen', entfernen)] : []), knopf('Abbrechen', () => {
+        zurueck();
+        leisteZeigen();
+      }), fehler);
+      platzieren();
+      feld.focus();
+    };
+    const hinweis = d.createElement('span');
+    hinweis.className = 'sb-leiste__fehler';
+    const platzieren = () => {
+      leiste.hidden = false;
+      const rect = el.getBoundingClientRect();
+      // über dem Text, wenn oben Platz ist, sonst darunter (nie über dem Text selbst)
+      const y = d.defaultView?.scrollY ?? 0;
+      const oben = rect.top - leiste.offsetHeight - 8;
+      leiste.style.top = `${y + (oben >= 4 ? oben : rect.bottom + 8)}px`;
+      leiste.style.left = `${Math.max(8, Math.min(rect.left + (d.defaultView?.scrollX ?? 0), (d.defaultView?.innerWidth ?? 800) - leiste.offsetWidth - 8))}px`;
+    };
+    const leisteZeigen = () => {
+      if (linkOffen) return;
+      const w = wert(t.id, t.e);
+      const text = inhalt();
+      const laenge = format ? ohneFormat(text).length : text.length;
       const zahl = d.createElement('span');
       zahl.className = 'sb-leiste__zahl';
-      zahl.textContent = t.e.max ? `${text.length} / ${t.e.max}` : `${text.length} Zeichen`;
-      if (t.e.max && text.length > t.e.max) zahl.setAttribute('data-zu-lang', '');
+      zahl.textContent = t.e.max ? `${laenge} / ${t.e.max}` : `${laenge} Zeichen`;
+      if (t.e.max && laenge > t.e.max) zahl.setAttribute('data-zu-lang', '');
       const wo = d.createElement('span');
       wo.className = 'sb-leiste__wo';
       wo.textContent = `${t.e.wo}${lang === 'en' ? ' · Englisch' : ''}`;
-      leiste.replaceChildren(wo, zahl);
+      leiste.replaceChildren(wo);
+      if (format) {
+        const r = auswahl();
+        const gedrueckt = (b: HTMLButtonElement, an_: boolean) => (b.setAttribute('aria-pressed', String(an_)), b);
+        const fett = gedrueckt(knopf('F', () => auszeichnen('bold'), 'Fett (Strg+B)'), !!r && d.queryCommandState('bold'));
+        const kursiv = gedrueckt(knopf('K', () => auszeichnen('italic'), 'Kursiv (Strg+I)'), !!r && d.queryCommandState('italic'));
+        fett.classList.add('sb-leiste__f');
+        fett.style.fontWeight = '800';
+        kursiv.classList.add('sb-leiste__f');
+        kursiv.style.fontStyle = 'italic';
+        const link = gedrueckt(knopf('Link', linkBearbeiten, 'Link setzen oder ändern (Strg+K)'), !!linkAn(r));
+        hinweis.textContent = '';
+        leiste.append(fett, kursiv, link);
+      }
+      leiste.append(zahl);
       const link = el.closest<HTMLAnchorElement>('a[href]');
       if (link && !(link.getAttribute('href') ?? '').startsWith('#')) {
         leiste.append(knopf('Link öffnen →', () => {
@@ -816,34 +1017,33 @@ export function seiteBearbeiten(r: Redaktion) {
           abschnittSetzen(aid, !aus);
         }));
       }
-      leiste.hidden = false;
-      const rect = el.getBoundingClientRect();
-      // über dem Text, wenn oben Platz ist, sonst darunter (nie über dem Text selbst)
-      const y = d.defaultView?.scrollY ?? 0;
-      const oben = rect.top - leiste.offsetHeight - 8;
-      leiste.style.top = `${y + (oben >= 4 ? oben : rect.bottom + 8)}px`;
-      leiste.style.left = `${Math.max(8, Math.min(rect.left + (d.defaultView?.scrollX ?? 0), (d.defaultView?.innerWidth ?? 800) - leiste.offsetWidth - 8))}px`;
+      if (format) leiste.append(hinweis);
+      platzieren();
     };
     // Leiste nur beim Bearbeiten (ein Link bekommt den Fokus auch beim Anklicken – dort erst nach dem Doppelklick)
     el.addEventListener('focus', () => {
       if (!el.isContentEditable) return;
       // Text mit Platzhaltern: zum Bearbeiten die Vorlage zeigen („{zahl} Formate“), Cursor ans Ende
-      if (t.werte && lesen(el, true) !== textVon(t)) {
-        el.replaceChildren(...zeilenKnoten(d, textVon(t)));
+      // (formatiert: Fett, Kursiv und Links bleiben sichtbar, nicht als Zeichen)
+      if (t.werte && (format ? inhalt() : lesen(el, true)) !== textVon(t)) {
+        if (format) el.innerHTML = formatHtml(textVon(t), (a) => basis + a.replace(/^\//, ''));
+        else el.replaceChildren(...zeilenKnoten(d, textVon(t)));
         const sel = d.getSelection();
         sel?.selectAllChildren(el);
         sel?.collapseToEnd();
       }
       leisteZeigen();
     });
-    el.addEventListener('blur', () => {
+    el.addEventListener('blur', (ev) => {
+      // zur Leiste (Adresse für einen Link): Text bleibt in Bearbeitung
+      if (linkOffen || leiste.contains(ev.relatedTarget as Node | null)) return;
       leiste.hidden = true;
       if (imLink) el.removeAttribute('contenteditable');
       zeigen(t);
     });
     el.addEventListener('input', () => {
       const w = wert(t.id, t.e);
-      const eigen = lesen(el, mehrzeilig);
+      const eigen = inhalt();
       // eine Zeile eines mehrzeiligen Texts: nur diese Zeile ersetzen
       let text = eigen;
       if (t.zeile !== undefined) {
@@ -869,8 +1069,20 @@ export function seiteBearbeiten(r: Redaktion) {
         ev.preventDefault();
         if (mehrzeilig && !ev.shiftKey) d.execCommand('insertLineBreak');
         else if (!mehrzeilig) el.blur();
-      } else if ((ev.ctrlKey || ev.metaKey) && /^[biu]$/i.test(ev.key)) ev.preventDefault(); // keine Auszeichnung
+      } else if ((ev.ctrlKey || ev.metaKey) && /^[biuk]$/i.test(ev.key)) {
+        // Auszeichnung nur in Fließtexten mit Formatierung: Fett, Kursiv, Link (kein Unterstreichen)
+        ev.preventDefault();
+        const k = ev.key.toLowerCase();
+        if (format && k === 'b') auszeichnen('bold');
+        else if (format && k === 'i') auszeichnen('italic');
+        else if (format && k === 'k') linkBearbeiten();
+      }
     });
+    // Auswahl geändert (Maus, Pfeiltasten): F, K und Link zeigen, was an der Stelle gilt
+    if (format) {
+      el.addEventListener('mouseup', () => d.activeElement === el && leisteZeigen());
+      el.addEventListener('keyup', (ev) => d.activeElement === el && /^(Arrow|Home|End)/.test(ev.key) && leisteZeigen());
+    }
     el.addEventListener('paste', (ev) => {
       ev.preventDefault();
       const text = ev.clipboardData?.getData('text/plain') ?? '';
@@ -958,13 +1170,36 @@ export function seiteBearbeiten(r: Redaktion) {
   });
   // Fotos frei formatieren: Ausschnitt, Zoom, ganz zeigen (seite-fotos.ts)
   const fotoKnopf = $<HTMLButtonElement>('[data-sb-fotos]')!;
+  /** Modus auf der Seite und in der Leiste zeigen: Fotos (einfach: nur mit „Fotos formatieren“), Hinweise, Knöpfe */
+  function modusZeigen() {
+    root.querySelectorAll<HTMLButtonElement>('[data-sb-modus]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.sbModus === 'erweitert') === erweitert)));
+    markieren.hidden = erweitert;
+    fotoKnopf.hidden = erweitert;
+    if (erweitert) markieren.setAttribute('aria-pressed', 'false');
+    markierenAn();
+    frame.contentDocument?.documentElement.toggleAttribute('data-sb-erweitert', erweitert);
+    fotos?.modus(erweitert || fotoModus, erweitert);
+    $('[data-sb-hinweis-erweitert]')!.hidden = !erweitert;
+    $('[data-sb-hinweis-fotos]')!.hidden = erweitert || !fotoModus;
+    $('[data-sb-hinweis-text]')!.hidden = erweitert || fotoModus;
+  }
   fotoKnopf.addEventListener('click', () => {
     fotoModus = !fotoModus;
     fotoKnopf.setAttribute('aria-pressed', String(fotoModus));
-    fotos?.modus(fotoModus);
-    $('[data-sb-hinweis-fotos]')!.hidden = !fotoModus;
-    $('[data-sb-hinweis-text]')!.hidden = fotoModus;
+    modusZeigen();
   });
+  root.querySelectorAll<HTMLButtonElement>('[data-sb-modus]').forEach((b) =>
+    b.addEventListener('click', () => {
+      erweitert = b.dataset.sbModus === 'erweitert';
+      try {
+        localStorage.setItem('sb-modus', erweitert ? 'erweitert' : 'einfach');
+      } catch {
+        // nur für diesen Besuch
+      }
+      modusZeigen();
+    }),
+  );
+  modusZeigen();
   $('[data-sb-zurueck]')!.addEventListener('click', zurueck);
   $('[data-sb-vor]')!.addEventListener('click', vor);
   root.querySelectorAll<HTMLButtonElement>('[data-sb-geraet]').forEach((b) =>

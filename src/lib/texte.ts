@@ -15,6 +15,8 @@ import daten from '../settings/texte.json';
 import type { Lang } from './i18n';
 import type { TextAbschnitt } from './texte-regeln';
 import { testlauf } from './testlauf';
+import { formatHtml } from './text-format';
+import { href } from './url';
 
 export { fuellen, zeilen } from './texte-regeln';
 
@@ -46,3 +48,6 @@ export function abschnittZeigen<S extends TextSeiteId>(seite: S, abschnitt: keyo
   if (!a) throw new Error(`texte.json: Abschnitt „${seite}.${abschnitt}“ fehlt.`);
   return testlauf || !a.aus;
 }
+
+/** Fließtext mit Formatierung (**fett**, *kursiv*, [Link](Adresse)) als HTML für `set:html`, alles andere maskiert */
+export const fliesstext = (text: string) => formatHtml(text, href);

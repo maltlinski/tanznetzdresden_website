@@ -1048,6 +1048,106 @@ test('Auf der Seite bearbeiten: Fotos frei formatieren (erweitert)', async ({ pa
   expect(stil.x).toBeLessThan(50);
 });
 
+test('Auf der Seite bearbeiten: erweiterter Modus – Text formatieren, Foto per Klick, Eintrag ziehen', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Vollbild-Bearbeiten ist für große Bildschirme gedacht');
+  const gespeichert = await redaktion(page);
+  await page.goto('/intern/redaktion/seite-bearbeiten/?s=verein');
+  const sb = page.locator('[data-sb]');
+  const f = page.frameLocator('.sb__buehne iframe');
+  const stand = sb.locator('[data-sb-stand]');
+  const lead = f.locator('[data-sb-text="verein.kopf.lead"]');
+  await expect(lead).toBeVisible();
+  // ein Modus für alles: „Markieren“ und „Fotos formatieren“ braucht es nicht mehr
+  await sb.getByRole('button', { name: 'Erweitert' }).click();
+  await expect(sb.getByRole('button', { name: 'Erweitert' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(sb.getByRole('button', { name: 'Fotos formatieren' })).toBeHidden();
+  await expect(sb.getByRole('button', { name: 'Markieren' })).toBeHidden();
+  /** Wort im Text markieren (wie mit der Maus) */
+  const markiere = (wort: string) =>
+    lead.evaluate((el, w) => {
+      const d = el.ownerDocument;
+      const gang = d.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let n = gang.nextNode() as Text | null; n; n = gang.nextNode() as Text | null) {
+        const i = n.data.indexOf(w);
+        if (i < 0) continue;
+        const r = d.createRange();
+        r.setStart(n, i);
+        r.setEnd(n, i + w.length);
+        d.getSelection()!.removeAllRanges();
+        d.getSelection()!.addRange(r);
+        el.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
+        return;
+      }
+    }, wort);
+  // Fließtext: Fett, Kursiv und Link in der Leiste über dem Text
+  await lead.click();
+  const leiste = f.locator('.sb-leiste');
+  await markiere('Tanzschaffende');
+  await leiste.getByRole('button', { name: 'Fett (Strg+B)' }).click();
+  await expect(lead.locator('b, strong')).toHaveText('Tanzschaffende');
+  await expect(stand).toHaveText('1 Änderung');
+  await markiere('Dresden');
+  await leiste.getByRole('button', { name: /^Link setzen/ }).click();
+  const adresse = leiste.getByLabel('Adresse des Links');
+  await adresse.fill('termine');
+  await adresse.press('Enter');
+  await expect(leiste).toContainText('Bitte mit https:// beginnen');
+  await adresse.fill('/termine/');
+  await adresse.press('Enter');
+  await expect(lead.locator('a')).toHaveText('Dresden');
+  // Überschriften bleiben ohne Formatierung
+  await f.locator('[data-sb-text="verein.kopf.titel"]').click();
+  await expect(leiste.getByRole('button', { name: 'Fett (Strg+B)' })).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  // Foto: erster Klick wählt aus (Leiste daneben), erst dann verschiebt Ziehen den Ausschnitt
+  const foto = f.locator('.haltung__photo img').first();
+  await foto.scrollIntoViewIfNeeded();
+  await foto.click();
+  const werkzeug = f.getByRole('group', { name: 'Foto formatieren' });
+  await expect(werkzeug).toBeVisible();
+  await expect(stand).toHaveText('1 Änderung');
+  await expect(werkzeug.getByRole('button', { name: 'Foto tauschen' })).toBeVisible();
+  const box = (await foto.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 80, box.y + box.height / 2, { steps: 5 });
+  await page.mouse.up();
+  await expect(stand).toHaveText('2 Änderungen');
+  // Klick daneben hebt die Auswahl auf
+  await f.locator('h2').first().click();
+  await expect(werkzeug).toBeHidden();
+  // Speichern: der Text mit Zeichen für Fett und Link
+  await sb.getByRole('button', { name: 'Alles speichern' }).click();
+  await expect(sb.locator('[data-sb-meldung]')).toContainText('Gespeichert');
+  const texte = JSON.parse(gespeichert[0].aenderungen.find((a) => a.pfad === 'src/settings/texte.json')!.text!);
+  expect(texte.verein.abschnitte.kopf.texte.lead.de).toMatch(/^Seit \{jahr\} vernetzen sich \*\*Tanzschaffende\*\* der freien Szene in \[Dresden\]\(\/termine\/\) im TanzNetzDresden\./);
+
+  // Einträge am Griff ziehen (Formate auf der Startseite); der Modus bleibt eingeschaltet
+  await page.goto('/intern/redaktion/seite-bearbeiten/?s=startseite');
+  await expect(sb.getByRole('button', { name: 'Erweitert' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(sb.locator('[data-sb-zahl]')).toContainText('Inhalte');
+  const karten = f.locator('a.karte[data-sb-inhalt]');
+  const reihe = () => karten.evaluateAll((els) => els.slice(0, 3).map((e) => e.getAttribute('data-sb-inhalt')!.split('|')[1]));
+  const vorher = await reihe();
+  const dritte = karten.nth(2);
+  await dritte.scrollIntoViewIfNeeded();
+  await dritte.hover({ position: { x: 30, y: 300 } });
+  const griff = f.locator('.sb-werkzeug .sb-chip--griff');
+  await expect(griff).toBeVisible();
+  const g = (await griff.boundingBox())!;
+  const erste = (await karten.first().boundingBox())!;
+  await page.mouse.move(g.x + g.width / 2, g.y + g.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(erste.x + 30, erste.y + erste.height / 2, { steps: 8 });
+  await expect(f.locator('.sb-einfuegen')).toBeVisible();
+  await page.mouse.up();
+  await expect.poll(reihe).toEqual([vorher[2], vorher[0], vorher[1]]);
+  await expect(f.locator('.sb-einfuegen')).toHaveCount(0);
+  await expect(stand).toHaveText('1 Änderung');
+  await sb.getByRole('button', { name: 'Rückgängig' }).click();
+  await expect.poll(reihe).toEqual(vorher);
+});
+
 test('Auf der Seite bearbeiten: Fotorahmen vergrößern, Format ändern, mit dem Text tauschen', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Vollbild-Bearbeiten ist für große Bildschirme gedacht');
   const gespeichert = await redaktion(page);

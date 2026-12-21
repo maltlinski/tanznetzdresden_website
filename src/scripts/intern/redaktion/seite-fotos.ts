@@ -7,15 +7,22 @@
  * Fotorahmen (data-sb-rahmen, nur an einigen Stellen): Griffe am Rahmen ändern Breite (rechts bzw. links), Format
  * (unten, rastet bei den Formaten aus FORMATE ein) und Lage („Verschieben“ oben links: links, mittig, rechts – und mit
  * data-sb-rahmen-tausch auf die andere Seite des Texts). Dasselbe geht über die Leiste und mit der Tastatur an den Griffen.
+ *
+ * Erweiterter Modus des Editors (Schalter oben): kein eigener Modus nötig. Ein Klick wählt das Foto, erst dann
+ * verschiebt Ziehen den Ausschnitt; ein Klick daneben hebt die Auswahl auf. Die Leisten der Einträge bleiben, und
+ * „Foto tauschen“ öffnet das Formular des Fotos.
  */
 import { bildStamm, bildStilCss, bildStilPruefen, FORMATE, formatZahl, LAGEN, RAHMEN_AB, type BildStil } from '../../../lib/bild-stil';
 
 const STIL = `
-  html[data-sb-fotos] img { cursor: move; touch-action: none; outline: 1.5px dashed color-mix(in srgb, var(--magenta) 75%, transparent); outline-offset: -1.5px; }
-  html[data-sb-fotos] [data-sb-rahmen] { outline: 1.5px dashed var(--cyan); outline-offset: 3px; }
+  html[data-sb-fotos]:not([data-sb-erweitert]) img { cursor: move; touch-action: none; outline: 1.5px dashed color-mix(in srgb, var(--magenta) 75%, transparent); outline-offset: -1.5px; }
+  html[data-sb-fotos]:not([data-sb-erweitert]) [data-sb-rahmen] { outline: 1.5px dashed var(--cyan); outline-offset: 3px; }
+  html[data-sb-erweitert] img { cursor: pointer; }
+  html[data-sb-erweitert] img:hover { outline: 1.5px dashed var(--cyan); outline-offset: -1.5px; }
+  html[data-sb-erweitert] .sb-foto-wahl img { cursor: move; touch-action: none; }
   html[data-sb-fotos] .sb-foto-wahl { outline: 3px solid var(--magenta) !important; outline-offset: -3px; }
   html[data-sb-fotos] [data-sb-rahmen].sb-foto-wahl { outline-offset: 0; }
-  html[data-sb-fotos] .sb-chip, html[data-sb-fotos] .sb-werkzeug:not(.sb-werkzeug--foto) { display: none !important; }
+  html[data-sb-fotos]:not([data-sb-erweitert]) .sb-chip, html[data-sb-fotos]:not([data-sb-erweitert]) .sb-werkzeug:not(.sb-werkzeug--foto) { display: none !important; }
   .sb-werkzeug--foto { position: absolute; z-index: 2147483002; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; max-width: min(600px, calc(100vw - 16px));
     padding: 8px 10px; background: var(--purple); color: #fff; font: 600 11px/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
   .sb-werkzeug--foto[hidden], .sb-griff[hidden], .sb-masz[hidden] { display: none; }
@@ -45,11 +52,13 @@ export interface FotoOptionen {
   lesen(): Record<string, BildStil>;
   /** ein Foto bzw. Rahmen geändert (null = zurückgesetzt); fertig = ein Schritt für Rückgängig */
   setzen(stamm: string, s: BildStil | null, fertig: boolean): void;
+  /** anderes Foto wählen (Formular des Fotos), nur im erweiterten Modus und nur bei Fotos mit eigenem Feld */
+  tauschen?(img: HTMLImageElement): void;
 }
 
 export interface Fotos {
-  /** Modus an/aus */
-  modus(an: boolean): void;
+  /** Modus an/aus; erweitert: Teil des erweiterten Modus (Klick wählt, erst dann ziehen) */
+  modus(an: boolean, erweitert?: boolean): void;
   /** Stile neu zeichnen (nach Rückgängig, Verwerfen, Speichern) */
   zeichnen(): void;
 }
@@ -74,6 +83,7 @@ export function fotosFormatieren(d: Document, opt: FotoOptionen): Fotos {
   zeichnen();
 
   let an = false;
+  let erweitert = false;
   let wahl: HTMLImageElement | null = null;
   /** Fotorahmen um das gewählte Foto (nur, wo die Seite ihn vorsieht) */
   let rahmen: HTMLElement | null = null;
@@ -169,6 +179,8 @@ export function fotosFormatieren(d: Document, opt: FotoOptionen): Fotos {
       knopf('Ausschnitt zurücksetzen', () => aendern({}, true)),
     ];
     if (rahmen) teile.push(rahmenTeil(knopf, regler));
+    const img = wahl;
+    if (erweitert && opt.tauschen && img.closest('[data-sb-foto]')) teile.push(knopf('Foto tauschen', () => opt.tauschen!(img)));
     teile.push(knopf('Fertig', () => waehlen(null)), tipp);
     werkzeug.replaceChildren(...teile);
     werkzeug.hidden = false;
@@ -407,12 +419,20 @@ export function fotosFormatieren(d: Document, opt: FotoOptionen): Fotos {
   };
   win.addEventListener('pointerdown', (ev) => {
     // Leisten, Griffe und feste Texte (auch über einem Foto) bleiben bedienbar
-    if (!an || frei(ev.target)) return;
-    const img = fotoBei(ev.clientX, ev.clientY);
-    if (!img) return;
+    if (!an) return;
+    const img = frei(ev.target) ? undefined : fotoBei(ev.clientX, ev.clientY);
+    if (!img) {
+      // erweitert: Klick daneben (auch in einen Text) hebt die Auswahl auf; Leiste und Griffe des Fotos bleiben bedienbar
+      if (erweitert && wahl && !(ev.target as Element | null)?.closest?.('.sb-werkzeug--foto, .sb-griff, .sb-masz')) waehlen(null);
+      return;
+    }
     ev.preventDefault();
     ev.stopPropagation();
-    if (img !== wahl) waehlen(img);
+    if (img !== wahl) {
+      waehlen(img);
+      // erweitert: der erste Klick wählt nur aus, verschoben wird erst danach
+      if (erweitert) return;
+    }
     finger.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
     if (finger.size === 2) {
       zug = null;
@@ -468,7 +488,7 @@ export function fotosFormatieren(d: Document, opt: FotoOptionen): Fotos {
       ev.stopPropagation();
     }
   }, true);
-  win.addEventListener('dragstart', (ev) => an && ev.preventDefault(), true);
+  win.addEventListener('dragstart', (ev) => an && (!erweitert || !!fotoBei(ev.clientX, ev.clientY)) && ev.preventDefault(), true);
   win.addEventListener('scroll', platzieren, { passive: true });
   win.addEventListener('resize', () => (wahl ? leiste() : undefined));
   win.addEventListener('keydown', (ev) => {
@@ -490,8 +510,10 @@ export function fotosFormatieren(d: Document, opt: FotoOptionen): Fotos {
   }, true);
 
   return {
-    modus(x) {
+    modus(x, erw = false) {
+      if (erweitert !== erw) waehlen(null);
       an = x;
+      erweitert = erw;
       d.documentElement.toggleAttribute('data-sb-fotos', x);
       if (!x) waehlen(null);
     },

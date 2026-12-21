@@ -7,7 +7,7 @@ import MitgliedAntrag from '../components/MitgliedAntrag.astro';
 import { getVerein } from '../lib/settings';
 import { href } from '../lib/url';
 import { getLang, url } from '../lib/i18n';
-import { fuellen, texte, zeilen } from '../lib/texte';
+import { fliesstext, fuellen, texte, zeilen } from '../lib/texte';
 
 const lang = getLang(Astro);
 const verein = getVerein(lang);
@@ -69,7 +69,7 @@ const t = {
   <section class="section" id="antrag" aria-labelledby="antrag-h">
     <div class="wrap">
       <div class="section-head"><div data-reveal><Tag>{an.kicker}</Tag><h2 class="h2" id="antrag-h">{an.h}</h2></div></div>
-      {an.lead && <p class="antrag__lead">{an.lead}</p>}
+      {an.lead && <p class="antrag__lead" set:html={fliesstext(an.lead)} />}
       <MitgliedAntrag />
     </div>
   </section>

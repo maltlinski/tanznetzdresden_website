@@ -47,6 +47,10 @@ const gruppen = [...new Set(plan.map((s) => s.gruppe))];
         <button type="button" data-sb-zurueck disabled title="Rückgängig (Strg+Z)" aria-label="Rückgängig">↶</button>
         <button type="button" data-sb-vor disabled title="Wiederholen (Strg+Umschalt+Z)" aria-label="Wiederholen">↷</button>
       </div>
+      <div class="sb__gruppe" role="group" aria-label="Bearbeiten">
+        <button type="button" data-sb-modus="einfach" aria-pressed="true" title="Texte, Inhalte und Fotos getrennt bearbeiten">Einfach</button>
+        <button type="button" data-sb-modus="erweitert" aria-pressed="false" title="Alles an einem Ort wie in einem Textprogramm: Anklicken wählt aus, Fotos direkt formatieren, Einträge mit der Maus verschieben">Erweitert</button>
+      </div>
       <button type="button" data-sb-markieren aria-pressed="false" title="Alles umranden, was sich hier bearbeiten lässt">Markieren</button>
       <button type="button" data-sb-fotos aria-pressed="false" title="Ausschnitt, Zoom und Darstellung jedes Fotos einstellen, an einigen Stellen auch Format, Größe und Lage des Fotos">Fotos formatieren</button>
       <a class="sb__beitrag" data-sb-beitrag hidden href="#">Diesen Beitrag bearbeiten →</a>
@@ -67,6 +71,7 @@ const gruppen = [...new Set(plan.map((s) => s.gruppe))];
     </div>
     <p class="sb__meldung i-msg" data-sb-meldung hidden></p>
     <p class="sb__hinweis"><span data-sb-zahl></span><span data-sb-hinweis-text> · Text anklicken und tippen, Links mit Doppelklick. Über Menü und Links weiter zur nächsten Seite.</span>
+      <span data-sb-hinweis-erweitert hidden> · Erweitert: Anklicken wählt aus, die Leiste darüber zeigt, was geht. Fotos: anklicken, dann ziehen verschiebt den Ausschnitt. Einträge: am Griff ⠿ ziehen. Esc hebt die Auswahl auf.</span>
       <strong data-sb-hinweis-fotos hidden> · Fotos formatieren: Foto anklicken und ziehen, Zoom und Darstellung in der Leiste am Foto. Türkis umrandete Fotos lassen sich auch vergrößern und verschieben (Griffe am Rand).</strong></p>
     <div class="sb__arbeit">
       <div class="sb__buehne" data-geraet="computer">

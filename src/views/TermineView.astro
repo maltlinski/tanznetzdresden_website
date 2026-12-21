@@ -15,7 +15,7 @@ import { FILTER } from '../lib/tanzkalender-modell';
 import { todayKey } from '../lib/keep-up';
 import { href } from '../lib/url';
 import { dateLocale, getLang, tr, url } from '../lib/i18n';
-import { texte, zeilen } from '../lib/texte';
+import { fliesstext, texte, zeilen } from '../lib/texte';
 import { jsonImHtml } from '../lib/json-im-html';
 
 const lang = getLang(Astro);
@@ -65,7 +65,7 @@ const json = jsonImHtml({
       <div class="tk-kopf__text">
         <Tag color="cyan" class="kopf__kicker">{k.kicker}</Tag>
         <h1 class="tk-kopf__h1">{h1}{accent && <><br /><span>{accent}</span></>}</h1>
-        {k.lead && <p class="tk-kopf__lead" data-kopf-folgt>{k.lead}</p>}
+        {k.lead && <p class="tk-kopf__lead" data-kopf-folgt set:html={fliesstext(k.lead)} />}
       </div>
       <div class="tk-next" data-kopf-folgt hidden={!naechste.length} data-tk-next-box>
         <p class="tk-next__k"><span aria-hidden="true"></span>{k.next}</p>
