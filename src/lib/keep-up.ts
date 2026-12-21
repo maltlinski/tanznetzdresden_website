@@ -24,6 +24,7 @@ import { dateLocale, loc, tr, url, type Lang } from './i18n';
 import { texte } from './texte';
 import { monate, type KalenderEintrag, type Tage } from './kalender';
 import { platzhalterFotos } from '../settings/keep-up';
+import { testlauf } from './testlauf';
 import { automatischeDozentinnen, stilAusProfil, textAusProfil } from './keep-up-auto';
 
 export interface Dozentin {
@@ -105,6 +106,19 @@ const addDays = (iso: string, n: number) => {
 };
 const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.{jpg,jpeg,png,webp}', { eager: true });
 
+/**
+ * Testlauf (src/lib/testlauf.ts): Der Platzhalter-Plan in wochen.yaml endet irgendwann; die Tests brauchen aber
+ * Trainingswochen ab dem Build-Tag. Deshalb setzt der Testlauf den Plan Woche für Woche in derselben Reihenfolge
+ * fort, bis acht Wochen nach dem Build. Die Wochen aus der Datei bleiben, wie sie sind; die Website zeigt nur die Datei.
+ */
+function planFortsetzen<W extends { id: string }>(wochen: W[]): W[] {
+  if (!testlauf || !wochen.length) return wochen;
+  const bis = addDays(todayKey(), 56);
+  const alle = [...wochen];
+  for (let i = 0; alle[alle.length - 1].id < bis; i++) alle.push({ ...wochen[i % wochen.length], id: addDays(alle[alle.length - 1].id, 7) });
+  return alle;
+}
+
 /** Heutiges Datum (Dresden) als JJJJ-MM-TT */
 export function todayKey(): string {
   return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
@@ -122,7 +136,7 @@ export async function getKeepUp(lang: Lang) {
   const alleEintraege = await getCollection('keepUpDozentinnen');
   const ausgeblendet = new Set(alleEintraege.filter((e) => !istSichtbar(e)).map((e) => e.id));
   const eintraege = inFileOrder(alleEintraege.filter(istSichtbar), dozentinnenRaw);
-  const wochen = (await getCollection('keepUpWochen', istSichtbar)).sort((a, b) => a.id.localeCompare(b.id));
+  const wochen = planFortsetzen((await getCollection('keepUpWochen', istSichtbar)).sort((a, b) => a.id.localeCompare(b.id)));
   const k = texte(lang, 'profitraining', 'kalender');
   const t = {
     training: k.badgeTraining, workshop: k.badgeWorkshop, toCard: k.toCard, toEvent: k.toEvent,
