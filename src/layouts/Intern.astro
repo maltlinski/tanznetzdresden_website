@@ -16,7 +16,7 @@ import { getLang, tr, url } from '../lib/i18n';
 import { gegenstueck, internPfad, SPRACHE_KEY } from '../lib/intern-sprache';
 import '../styles/intern.css';
 
-type Punkt = 'website' | 'status' | 'profil' | 'opencalls' | 'mitglieder' | 'dokumente' | 'beitraege' | 'medien' | 'inhalte' | 'seiten' | 'texte' | 'freigaben' | 'kalender' | 'keepup-meine' | 'verwaltung' | 'aenderungen' | 'feedback';
+type Punkt = 'website' | 'status' | 'profil' | 'training' | 'opencalls' | 'mitglieder' | 'dokumente' | 'beitraege' | 'medien' | 'inhalte' | 'seiten' | 'texte' | 'freigaben' | 'kalender' | 'keepup-meine' | 'verwaltung' | 'aenderungen' | 'feedback';
 interface Props {
   title: string;
   /** aktiver Menüpunkt */
@@ -57,6 +57,7 @@ const mitglied: { id: Punkt; label: string; path: string; n?: string }[] = [
   { id: 'status', label: t.status, path: '' },
   { id: 'profil', label: t.profil, path: 'profil/' },
   { id: 'opencalls', label: 'Open Calls', path: 'open-calls/', n: 'opencalls' },
+  { id: 'training', label: 'Training', path: 'training/' },
   { id: 'mitglieder', label: t.mitglieder, path: 'mitglieder/' },
   { id: 'dokumente', label: t.dokumente, path: 'dokumente/' },
   { id: 'feedback', label: t.feedback, path: 'feedback/', n: 'feedback' },

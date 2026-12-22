@@ -491,6 +491,28 @@
           "workshops": { "wo": "Rechts: Überschrift der Liste", "de": "Workshops", "en": "Workshops", "max": 30 }
         }
       },
+      "anmeldung": {
+        "titel": "Anmeldung zum Training (neben dem Kalender)",
+        "auch": [{ "text": "Wer angemeldet ist", "ziel": "intern/training/" }],
+        "texte": {
+          "titel": { "wo": "Überschrift über dem Formular", "de": "Komm zum Training", "en": "Join this class", "max": 40 },
+          "intern": { "wo": "Statt des Formulars, wenn jemand im internen Bereich angemeldet ist", "de": "Du bist eingeloggt, ein Tipp genügt.", "en": "You are logged in, one tap is enough.", "max": 80 },
+          "name": { "wo": "Feld", "de": "Dein Name", "en": "Your name", "max": 30 },
+          "email": { "wo": "Feld", "de": "E-Mail (freiwillig)", "en": "Email (optional)", "max": 40 },
+          "emailHilfe": { "wo": "Hinweis unter dem Feld E-Mail", "de": "Nur damit wir dir schreiben können, falls das Training ausfällt.", "en": "Only so we can write to you if the class is cancelled.", "max": 120 },
+          "senden": { "wo": "Knopf", "de": "Anmelden", "en": "Sign up", "max": 24 },
+          "sendet": { "wo": "Knopf, während gesendet wird", "de": "Einen Moment …", "en": "One moment …", "max": 24 },
+          "dabei": { "wo": "Nach der Anmeldung", "de": "Du bist angemeldet. Bis dann!", "en": "You are signed up. See you there!", "max": 80 },
+          "zahlen": { "wo": "Nach der Anmeldung: Hinweis zum Beitrag", "de": "Den Beitrag zahlst du wie immer bar vor Ort.", "en": "You pay the fee in cash on site, as always.", "max": 120 },
+          "abmelden": { "wo": "Knopf nach der Anmeldung", "de": "Doch nicht: abmelden", "en": "Can’t make it: cancel", "max": 30 },
+          "abgemeldet": { "wo": "Meldung nach dem Abmelden", "de": "Du bist abgemeldet.", "en": "Your registration is cancelled.", "max": 60 },
+          "fehlerName": { "wo": "Meldung: Name fehlt", "de": "Bitte trag deinen Namen ein.", "en": "Please enter your name.", "max": 80 },
+          "fehlerEmail": { "wo": "Meldung: E-Mail unvollständig", "de": "Bitte prüfe deine E-Mail-Adresse oder lass das Feld leer.", "en": "Please check your email address or leave the field empty.", "max": 100 },
+          "fehler": { "wo": "Meldung: Anmeldung fehlgeschlagen", "de": "Das hat nicht geklappt. Du kannst auch einfach so zum Training kommen.", "en": "That did not work. You can also just come to class.", "max": 140 },
+          "daten": { "wo": "Kleiner Hinweis unter dem Formular, danach der Link zum Datenschutz", "de": "Deine Angaben sehen nur Dozent:in, Presse und Vorstand. 30 Tage nach dem Training löschen wir sie.", "en": "Only the teacher, the press team and the board see your details. We delete them 30 days after the class.", "max": 200 },
+          "privacy": { "wo": "Link am Ende dieses Hinweises", "de": "Datenschutz", "en": "Privacy", "max": 30 }
+        }
+      },
       "infos": {
         "titel": "Infos",
         "texte": {

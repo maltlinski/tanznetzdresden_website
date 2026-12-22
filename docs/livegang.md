@@ -98,7 +98,8 @@ Maßgeblich ist immer der Wortlaut im jeweiligen Bescheid bzw. dessen Anlage zur
 **Supabase** (docs/intern.md)
 
 - [ ] **Alle Migrationen** aus `supabase/migrations/` der Reihe nach im SQL-Editor ausgeführt
-      (bis `20261208000000_feedback.sql`: Feedback der Mitglieder; davor `20261123000000_pruefung.sql`: Telefonnummer
+      (bis `20261222000000_training_anmeldung.sql`: Anmeldung zum Training; davor `20261208000000_feedback.sql`:
+      Feedback der Mitglieder, `20261123000000_pruefung.sql`: Telefonnummer
       privat, freigegebene Fotos geschützt, KEEP UP-Uhrzeit).
 - [ ] **`supabase/pruefen.sql`** im SQL-Editor ausgeführt: überall „ok“ (prüft die Zugriffsregeln, nimmt alles zurück).
 - [ ] *Authentication*: Selbst-Registrierung aus, Site URL gesetzt, **Redirect URLs** `…/intern/**` und
@@ -124,6 +125,7 @@ Maßgeblich ist immer der Wortlaut im jeweiligen Bescheid bzw. dessen Anlage zur
 - [ ] Texte: einen Text ändern und zurückholen; mit Rolle Presse darf „Rechtliches“ nicht änderbar sein.
 - [ ] Open Calls: als Mitglied einen Call melden, als Presse prüfen und freigeben, merken, Kalenderdatei öffnen.
 - [ ] KEEP UP: Dozent:in einplanen, Beschreibung schreiben und veröffentlichen, im Kalender auf `/profitraining/` sehen.
+- [ ] Training: ohne Konto auf `/profitraining/` anmelden, unter *Intern → Training* in der Liste sehen, wieder abmelden.
 
 ## Offene Platzhalter `[BITTE …]` (Stand dieser Liste)
 

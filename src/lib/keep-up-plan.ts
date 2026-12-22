@@ -35,7 +35,10 @@ export interface KeepUpTermin extends Beschreibung {
 }
 
 /** Zeile der öffentlichen Ansicht public_keepup */
-export type OeffentlicherTermin = Pick<KeepUpTermin, 'id' | 'art' | 'dozent' | 'woche' | 'tage' | 'zeit' | 'ort' | 'veroeffentlicht'>;
+export type OeffentlicherTermin = Pick<KeepUpTermin, 'id' | 'art' | 'dozent' | 'woche' | 'tage' | 'zeit' | 'ort' | 'veroeffentlicht'> & {
+  /** Anmeldung über die Website möglich (ab Migration 20261222000000_training_anmeldung.sql, nur Trainings) */
+  anmeldung?: boolean;
+};
 
 export type Status = 'offen' | 'entwurf' | 'online' | 'geaendert';
 

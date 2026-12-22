@@ -81,6 +81,12 @@ Daten von Mitglieder:innen (Name, Anschrift, Kontakt, Beitragsdaten) verarbeiten
 
 Wenn du das Formular auf der Seite „Mitglied werden“ abschickst, speichern wir deinen Namen, deine E-Mail-Adresse, die gewünschte Art der Mitgliedschaft und deinen Text bei Supabase (Rechenzentrum Frankfurt am Main, siehe „Interner Bereich“). Nur der Vorstand kann die Anträge lesen. Wir nutzen die Angaben ausschließlich, um deinen Antrag zu bearbeiten (Art. 6 Abs. 1 lit. b DSGVO), und löschen sie, sobald der Antrag erledigt ist. Ist der Dienst nicht erreichbar, öffnet sich stattdessen eine vorbereitete E-Mail an den Vorstand; dann gilt der Abschnitt „Kontakt per E-Mail“.
 
+## Anmeldung zum Training
+
+Wenn du dich auf der Seite „Profitraining“ zu einem Training anmeldest, speichern wir deinen Namen, den Trainingstag und, falls du sie angibst, deine E-Mail-Adresse bei Supabase (Rechenzentrum Frankfurt am Main, siehe „Interner Bereich“). Bist du im internen Bereich angemeldet, nehmen wir den Namen aus deinem Profil. Die Angaben sehen nur die Dozent:in des Tages, die Presse und der Vorstand. Wir nutzen sie, um das Training zu planen und dir zu schreiben, falls es ausfällt (Art. 6 Abs. 1 lit. b DSGVO). 30 Tage nach dem Training löschen wir sie. Die Anmeldung ist freiwillig, du kannst auch ohne sie kommen.
+
+Damit du dich wieder abmelden kannst, merkt sich dein Browser die Anmeldung und deinen Namen bis zum Trainingstag (technisch notwendig, § 25 Abs. 2 Nr. 2 TDDDG).
+
 ## Deine Rechte
 
 Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Eine Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3).

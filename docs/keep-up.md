@@ -74,6 +74,29 @@ Seit Migration `20261026000000_kalender.sql` dürfen Presse, Vorstand und Admin 
   internen Bereich). Die Pfeile springen zum vorigen und nächsten Termin, auch über den Monat hinaus.
 - Die Beschreibungen sind nur auf Deutsch; die englische Seite zeigt sie mit `lang="de"`.
 
+## Anmeldung zum Training
+
+Wer zum Training kommt, kann sich vorher online anmelden. Spontan kommen geht weiter; bezahlt wird bar vor Ort, Beleg
+und Kasse laufen wie bisher über das Google-Formular am Eingang.
+
+| Wer | Wo | Was |
+|---|---|---|
+| Gäste ohne Konto | `/profitraining/`, Kasten neben dem Kalender | Tag wählen, Name (E-Mail freiwillig), anmelden; im selben Browser wieder abmelden |
+| Mitglieder | *Intern → Training* oder derselbe Kasten auf der Website | mit einem Tipp an- und abmelden, der Name kommt aus dem Profil |
+| Dozent:in | *Intern → Training* | sieht an den eigenen Trainingstagen, wer kommt |
+| Presse, Vorstand, Admin | *Intern → Training* | sehen alle Anmeldungen und können sie entfernen |
+
+- **Einrichten:** `supabase/migrations/20261222000000_training_anmeldung.sql` im SQL-Editor ausführen, danach
+  `supabase/pruefen.sql`, dann die Website neu bauen lassen. Vorher erscheint auf der Website kein Formular, und
+  *Intern → Training* sagt, dass die Anmeldung noch nicht eingerichtet ist.
+- Anmelden geht nur an Tagen, die unter *Intern → Kalender* als **Training** eingeplant sind. Trainings aus
+  `wochen.yaml` und Workshops haben kein Formular (Workshops weiter über Telegram).
+- Gespeichert wird der Tag: Wechselt die Dozent:in, bleiben die Anmeldungen stehen. Fällt ein Tag weg, stehen die
+  Angemeldeten bei der Redaktion unter „kein Training mehr geplant“, mit E-Mail, wenn sie eine angegeben haben. Die
+  Website schreibt ihnen nicht selbst.
+- Es gibt keine Höchstzahl und keine Warteliste. Zwei Trainings am selben Tag teilen sich eine Liste.
+- 30 Tage nach dem Training werden die Anmeldungen gelöscht (täglich mit `pg_cron`, sonst mit der nächsten Anmeldung).
+
 ## Google Kalender
 
 **Heute schon:** Die Website erzeugt zwei Kalender-Abos, die sich in Google Kalender einbinden lassen
@@ -101,5 +124,9 @@ Schreibrechten und einen Absatz zu Google in der Datenschutzerklärung.
 | `src/lib/keep-up.ts` | Build: Supabase + `wochen.yaml` + Workshops → Kalendertage |
 | `src/pages/intern/kalender/`, `src/pages/intern/keep-up/` | Planung im Kalender; `meine/`, `beschreiben/` |
 | `src/scripts/intern/keep-up.ts`, `src/components/intern/KeepUpDaten.astro` | gemeinsame Helfer, Daten aus dem Build, Meldung |
+| `supabase/migrations/20261222000000_training_anmeldung.sql` | Anmeldungen: Tabelle, Rechte, `training_anmelden()`, `training_abmelden()` |
+| `src/components/keep-up/Anmeldung.astro` | Anmeldung auf `/profitraining/` |
+| `src/views/intern/TrainingView.astro`, `src/scripts/intern/training.ts` | *Intern → Training* |
 | `src/pages/profitraining.ics.ts`, `src/lib/ics.ts` | Kalender-Abo |
+| `tests/training-anmeldung.spec.ts` | Tests der Anmeldung |
 | `tests/keep-up.spec.ts` | Tests mit nachgebautem Supabase |

@@ -25,6 +25,8 @@ export interface KalenderEintrag {
   links: { href: string; text: string }[];
   /** läuft nebenher (Training im Tanzkalender): in der Zelle steht dann der andere Eintrag */
   nebenbei?: boolean;
+  /** KEEP UP: Anmeldung möglich (components/keep-up/Anmeldung.astro) */
+  anmeldung?: boolean;
   /** KEEP UP: Ort (oben neben der Uhrzeit) */
   ort?: string;
   /** KEEP UP: „Name · Stil“ über dem Titel */
