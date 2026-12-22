@@ -1,0 +1,60 @@
+---
+/**
+ * Intern → Training: Mitglieder melden sich mit einem Tipp zum Profitraining an und wieder ab. Dozent:innen sehen
+ * bei ihren Tagen, wer kommt; Presse, Vorstand und Admin bei allen (was jemand sieht, entscheidet die Datenbank).
+ * Trainings aus der Ansicht public_keepup, Anmeldungen aus training_anmeldungen
+ * (Migration 20261222000000_training_anmeldung.sql). Deutsch und Englisch.
+ */
+import Intern from '../../layouts/Intern.astro';
+import { getKeepUp } from '../../lib/keep-up';
+import { getVerein } from '../../lib/settings';
+import { getLang, tr } from '../../lib/i18n';
+import { jsonImHtml } from '../../lib/json-im-html';
+
+const lang = getLang(Astro);
+const verein = getVerein(lang);
+const { dozentinnen } = await getKeepUp(lang);
+const daten = jsonImHtml({ namen: Object.fromEntries(dozentinnen.map((d) => [d.id, d.name])), ort: verein.training.place });
+const t = tr(lang, {
+  de: {
+    titel: 'Training',
+    lead: 'Die nächsten Profitrainings. Melde dich mit einem Tipp an, damit wir wissen, wer kommt. Gezahlt wird bar vor Ort.',
+    nichts: 'Gerade ist kein Training geplant.',
+  },
+  en: {
+    titel: 'Training',
+    lead: 'The next professional training classes. Sign up with one tap so we know who is coming. You pay in cash on site.',
+    nichts: 'No classes scheduled right now.',
+  },
+});
+---
+<Intern title={t.titel} current="training">
+  <h1 class="i-h1">{t.titel}</h1>
+  <p class="i-lead">{t.lead}</p>
+  <p class="i-msg" role="alert" data-tr-msg hidden></p>
+  <p class="tr-nichts" data-tr-nichts hidden>{t.nichts}</p>
+  <ul class="tr-liste" data-tr-liste></ul>
+  <script type="application/json" data-tr-daten set:html={daten} />
+</Intern>
+
+<script>
+  import { initTraining } from '../../scripts/intern/training';
+  void initTraining();
+</script>
+
+<style>
+  .tr-nichts { font-size: 15px; line-height: var(--lh-text); color: var(--ink-soft); }
+  .tr-liste { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 12px; max-width: 860px; }
+  .tr-liste :global(.tr-tag) { background: var(--paper); border-left: 4px solid var(--rule); padding: 18px 20px; display: grid; gap: 14px; }
+  .tr-liste :global(.tr-tag.ist-dabei) { border-left-color: var(--magenta); }
+  .tr-liste :global(.tr-kopf) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+  .tr-liste :global(.tr-wann) { display: block; font-family: var(--font-datum); font-weight: 600; font-size: 17px; line-height: 1.3; color: var(--purple); }
+  .tr-liste :global(.tr-zeit) { white-space: nowrap; }
+  .tr-liste :global(.tr-wer) { display: block; margin-top: 4px; font-size: 15px; line-height: var(--lh-text); color: var(--ink-soft); }
+  .tr-liste :global(.tr-knopf) { min-width: 150px; justify-content: center; }
+  .tr-liste :global(.tr-namen-k) { margin: 0; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--purple); }
+  .tr-liste :global(.tr-namen) { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+  .tr-liste :global(.tr-namen li) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 15px; line-height: var(--lh-text); }
+  .tr-liste :global(.tr-namen a) { color: var(--purple); font-size: 13.5px; overflow-wrap: anywhere; }
+  .tr-liste :global(.tr-namen .ku-linie) { margin-left: auto; }
+</style>

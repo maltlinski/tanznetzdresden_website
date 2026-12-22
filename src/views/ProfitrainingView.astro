@@ -13,6 +13,7 @@ import Button from '../components/ui/Button.astro';
 import KeilBar from '../components/ui/KeilBar.astro';
 import KopfNetz from '../components/KopfNetz.astro';
 import Kalender from '../components/Kalender.astro';
+import Anmeldung from '../components/keep-up/Anmeldung.astro';
 import Mosaik from '../components/keep-up/Mosaik.astro';
 import { getVerein } from '../lib/settings';
 import { getKeepUp, todayKey, weekLabel } from '../lib/keep-up';
@@ -101,6 +102,7 @@ const workshops = Object.entries(days).flatMap(([date, list]) =>
     filter={{ label: t.filter, chips: dozentinnen.map((d) => ({ key: d.id, label: d.first, name: d.name })) }}
     legende={[{ color: 'cyan', label: t.training }, { color: 'magenta', label: t.workshop }]}
   >
+    <Anmeldung slot="anmeldung" />
     <Fragment slot="notiz">
       <span class="kcal__note-k">{t.signup}</span>
       <p>{s.anmeldung}</p>

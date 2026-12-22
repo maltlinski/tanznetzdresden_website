@@ -1,0 +1,233 @@
+---
+/**
+ * Anmeldung zum Training neben dem Kalender der Seite Profitraining. Erscheint nur an Tagen, die unter
+ * Intern → Kalender als Training eingeplant sind (Ereignis `kalender:tag` aus Kalender.astro).
+ *   - ohne Konto: Name, E-Mail freiwillig. Der Browser merkt sich den Schlüssel, damit man sich wieder abmelden kann.
+ *   - im internen Bereich angemeldet: ein Knopf, der Name kommt aus dem Profil. Nur dann wird Supabase geladen.
+ * Datenbank: training_anmelden() / training_abmelden() (supabase/migrations/20261222000000_training_anmeldung.sql).
+ */
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from '../../lib/supabase-config';
+import { getLang, url } from '../../lib/i18n';
+import { texte } from '../../lib/texte';
+
+const lang = getLang(Astro);
+const t = texte(lang, 'profitraining', 'anmeldung');
+const msgs = { senden: t.senden, sendet: t.sendet, dabei: t.dabei, abgemeldet: t.abgemeldet, name: t.fehlerName, email: t.fehlerEmail, fehler: t.fehler };
+---
+{SUPABASE_URL && (
+  <section class="ta" aria-labelledby="ta-h" data-ta data-ziel={`${SUPABASE_URL}/rest/v1/rpc/`} data-schluessel={SUPABASE_ANON_KEY} data-msgs={JSON.stringify(msgs)} hidden>
+    <h3 class="ta__h" id="ta-h">{t.titel}</h3>
+    <form class="ta__form" novalidate data-ta-form>
+      <p class="ta__text" data-ta-intern hidden>{t.intern}</p>
+      <div class="ta__felder" data-ta-felder>
+        <div class="ta__feld">
+          <label for="ta-name">{t.name}</label>
+          <input id="ta-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="ta-msg" />
+        </div>
+        <div class="ta__feld">
+          <label for="ta-email">{t.email}</label>
+          <input id="ta-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="ta-email-h ta-msg" />
+          <span class="ta__klein" id="ta-email-h">{t.emailHilfe}</span>
+        </div>
+        <!-- Honeypot: für Menschen unsichtbar, Bots füllen es aus -->
+        <div class="ta__hp" aria-hidden="true">
+          <label for="ta-website">Website</label>
+          <input id="ta-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+      </div>
+      <button type="submit" class="btn btn--primary btn--marker" data-ta-senden>{t.senden}</button>
+      <p class="ta__klein">{t.daten} <a href={url(lang, 'datenschutz', lang === 'en' ? '#training-registration' : '#anmeldung-zum-training')}>{t.privacy}</a></p>
+    </form>
+    <div class="ta__dabei" data-ta-dabei hidden>
+      <p class="ta__text">{t.zahlen}</p>
+      <button type="button" class="ta__weg" data-ta-weg>{t.abmelden}</button>
+    </div>
+    <p class="ta__msg" id="ta-msg" role="status" data-ta-msg hidden></p>
+  </section>
+)}
+
+<script>
+  import type { SupabaseClient } from '@supabase/supabase-js';
+
+  const root = document.querySelector<HTMLElement>('[data-ta]');
+  if (root) init(root);
+
+  function init(root: HTMLElement) {
+    const KEY = 'tndd-training';
+    type Merk = Record<string, { schluessel: string; name: string }>;
+    const msg = JSON.parse(root.dataset.msgs ?? '{}') as Record<string, string>;
+    const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const form = $<HTMLFormElement>('[data-ta-form]');
+    const knopf = $<HTMLButtonElement>('[data-ta-senden]');
+    const weg = $<HTMLButtonElement>('[data-ta-weg]');
+    const meldung = $('[data-ta-msg]');
+    const feld = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+    const heute = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
+    let tag = '';
+    let konto: { sb: SupabaseClient; id: string } | null = null;
+    let meine = new Set<string>();
+
+    // Anmeldungen ohne Konto, in diesem Browser; vergangene fallen weg
+    let gemerkt: Merk = {};
+    try {
+      gemerkt = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Merk;
+    } catch { /* privates Fenster */ }
+    const merken = () => {
+      gemerkt = Object.fromEntries(Object.entries(gemerkt).filter(([d]) => d >= heute));
+      try {
+        if (Object.keys(gemerkt).length) localStorage.setItem(KEY, JSON.stringify(gemerkt));
+        else localStorage.removeItem(KEY);
+      } catch { /* privates Fenster */ }
+    };
+    merken();
+    const letzterName = Object.values(gemerkt).at(-1)?.name;
+    if (letzterName) feld('name').value = letzterName;
+
+    const dabei = (d: string) => meine.has(d) || d in gemerkt;
+    const melden = (text: string, art: 'ok' | 'fehler' = 'ok') => {
+      meldung.textContent = text;
+      meldung.dataset.art = art;
+      meldung.hidden = !text;
+    };
+    function zeigen() {
+      const da = dabei(tag);
+      form.hidden = da;
+      $('[data-ta-dabei]').hidden = !da;
+      $('[data-ta-intern]').hidden = !konto;
+      $('[data-ta-felder]').hidden = !!konto;
+      melden(da ? msg.dabei : '');
+    }
+    function waehlen(d: string, offen: boolean) {
+      tag = d;
+      root.hidden = !offen;
+      form.querySelectorAll('[aria-invalid]').forEach((e) => e.removeAttribute('aria-invalid'));
+      if (offen) zeigen();
+    }
+    const kal = document.querySelector<HTMLElement>('[data-kcal]');
+    document.addEventListener('kalender:tag', (e) => {
+      const { tag, anmeldung } = (e as CustomEvent<{ tag: string; anmeldung: boolean }>).detail;
+      waehlen(tag, anmeldung);
+    });
+    if (kal?.dataset.tag) waehlen(kal.dataset.tag, kal.dataset.anmeldung === 'ja');
+
+    async function rufen(name: string, daten: Record<string, string>): Promise<unknown> {
+      if (konto) {
+        const { data, error } = await konto.sb.rpc(name, daten);
+        if (error) throw error;
+        return data;
+      }
+      const key = root.dataset.schluessel ?? '';
+      const r = await fetch(`${root.dataset.ziel}${name}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', apikey: key, Authorization: `Bearer ${key}` }, body: JSON.stringify(daten),
+      });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const text = await r.text();
+      return text ? JSON.parse(text) : null;
+    }
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const d = tag;
+      const name = feld('name').value.trim();
+      const email = feld('email').value.trim();
+      const falsch = (n: string, text: string) => {
+        melden(text, 'fehler');
+        feld(n).setAttribute('aria-invalid', 'true');
+        feld(n).focus();
+      };
+      form.querySelectorAll('[aria-invalid]').forEach((e) => e.removeAttribute('aria-invalid'));
+      if (!konto) {
+        if (name.length < 2) return falsch('name', msg.name);
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return falsch('email', msg.email);
+        if (feld('website').value) return;
+      }
+      knopf.disabled = true;
+      knopf.textContent = msg.sendet;
+      try {
+        const schluessel = await rufen('training_anmelden', konto ? { p_datum: d } : { p_datum: d, p_name: name, p_email: email });
+        if (konto) meine.add(d);
+        else {
+          gemerkt[d] = { schluessel: String(schluessel), name };
+          merken();
+        }
+        if (tag === d) {
+          zeigen();
+          weg.focus({ preventScroll: true });
+        }
+      } catch {
+        if (tag === d) melden(msg.fehler, 'fehler');
+      }
+      knopf.disabled = false;
+      knopf.textContent = msg.senden;
+    });
+
+    weg.addEventListener('click', async () => {
+      const d = tag;
+      weg.disabled = true;
+      try {
+        if (d in gemerkt) {
+          await rufen('training_abmelden', { p_schluessel: gemerkt[d].schluessel });
+          delete gemerkt[d];
+          merken();
+        }
+        if (konto && meine.has(d)) {
+          const { error } = await konto.sb.from('training_anmeldungen').delete().eq('datum', d).eq('person', konto.id);
+          if (error) throw error;
+          meine.delete(d);
+        }
+        if (tag === d) {
+          zeigen();
+          melden(msg.abgemeldet);
+          knopf.focus({ preventScroll: true });
+        }
+      } catch {
+        if (tag === d) melden(msg.fehler, 'fehler');
+      }
+      weg.disabled = false;
+    });
+
+    // Im internen Bereich angemeldet? Nur dann Supabase laden (Merkzeichen wie in BearbeitenKnopf.astro)
+    void (async () => {
+      try {
+        if (!Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k))) return;
+        const { getSupabase } = await import('../../lib/supabase');
+        const sb = getSupabase();
+        const id = (await sb?.auth.getSession())?.data.session?.user.id;
+        if (!sb || !id) return;
+        const { data, error } = await sb.from('training_anmeldungen').select('datum').eq('person', id).gte('datum', heute);
+        if (error) throw error;
+        konto = { sb, id };
+        meine = new Set((data as { datum: string }[]).map((z) => z.datum));
+        if (tag) zeigen();
+      } catch { /* dann eben mit Namen */ }
+    })();
+  }
+</script>
+
+<style>
+  .ta { margin-top: 24px; padding: 20px; background: var(--paper); border: 1.5px solid var(--purple); display: flex; flex-direction: column; gap: 14px; }
+  .ta[hidden], .ta [hidden] { display: none; }
+  .ta__h { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1.1; letter-spacing: -0.02em; color: var(--purple); }
+  .ta__form, .ta__felder, .ta__dabei { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .ta__felder { align-self: stretch; align-items: stretch; }
+  .ta__feld { display: flex; flex-direction: column; gap: 6px; }
+  .ta__feld label { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--purple); }
+  .ta__feld input {
+    width: 100%; font-family: var(--font-body); font-size: 16px; color: var(--ink); background: var(--paper);
+    border: 1.5px solid var(--rule); border-radius: 0; padding: 11px 13px; outline: none; transition: border-color var(--dur-base) var(--ease-out);
+  }
+  .ta__feld input:focus { border-color: var(--magenta); box-shadow: inset 0 -2px 0 var(--magenta); }
+  .ta__feld input[aria-invalid='true'] { border-color: var(--magenta); }
+  .ta__text { margin: 0; font-size: 15px; line-height: var(--lh-text); color: var(--ink); }
+  .ta__klein { margin: 0; font-size: 13px; line-height: var(--lh-text); color: var(--ink-soft); }
+  .ta__klein a { color: var(--purple); text-decoration: underline; text-decoration-color: var(--magenta); text-underline-offset: 3px; }
+  .ta__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .ta__weg {
+    padding: 0 0 3px; border: 0; border-bottom: 1.5px solid var(--magenta); background: none; cursor: pointer; color: var(--purple);
+    font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .ta__weg:hover { color: var(--magenta-2); }
+  .ta__msg { order: -1; margin: 0; padding: 10px 14px; background: var(--purple); color: #fff; font-size: 14.5px; line-height: var(--lh-text); border-left: 4px solid var(--cyan); }
+  .ta__msg[data-art='fehler'] { border-left-color: var(--magenta); }
+  .ta__h { order: -2; }
+</style>

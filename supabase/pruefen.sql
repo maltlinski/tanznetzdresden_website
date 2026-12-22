@@ -72,6 +72,8 @@ begin
       ('profilbilder', b || '/neu-verworfen.jpg', b);
     insert into public.mitgliedschaften (person, nummer, bezahlt_bis) values (b, 'PRUEFUNG-B', extract(year from current_date)::int);
     perform public.mitgliedsantrag_stellen('Prüfung Antrag', 'pruefung-antrag@example.invalid');
+    insert into public.training_anmeldungen (datum, person, name) values (current_date, b, 'Prüfung B');
+    insert into public.training_anmeldungen (datum, name, email) values (current_date, 'Prüfung Gast', 'pruefung-gast@example.invalid');
     insert into public.feedback (person, art, seite, text, foto) values (b, 'fehler', 'termine/', 'Prüfung: Rückmeldung von B', b || '/bildschirm.jpg');
     insert into storage.objects (bucket_id, name, owner) values ('feedback', b || '/bildschirm.jpg', b);
 
@@ -124,6 +126,10 @@ begin
     select count(*) into n from public.mitgliedsantraege;
     liste := liste || text 'Mitgliedsanträge sieht nur der Vorstand';
     ergebnisse := ergebnisse || case when n = 0 then 'ok' else 'FEHLER: ' || n || ' Anträge lesbar' end;
+
+    select count(*) into n from public.training_anmeldungen;
+    liste := liste || text 'Anmeldungen zum Training: ein Mitglied sieht keine fremden';
+    ergebnisse := ergebnisse || case when n = 0 then 'ok' else 'FEHLER: ' || n || ' Anmeldungen lesbar' end;
 
     select count(*) into n from public.news_posts;
     liste := liste || text 'Beiträge im internen Bereich sieht nur die Redaktion';
@@ -225,6 +231,13 @@ begin
     end;
     liste := liste || text 'Ohne Anmeldung: kein Feedback lesbar';
     ergebnisse := ergebnisse || case when n = 0 then 'ok' else 'FEHLER: ' || n || ' Rückmeldungen lesbar' end;
+
+    begin
+      select count(*) into n from public.training_anmeldungen;
+    exception when insufficient_privilege then n := 0;
+    end;
+    liste := liste || text 'Ohne Anmeldung: keine Trainings-Anmeldungen lesbar';
+    ergebnisse := ergebnisse || case when n = 0 then 'ok' else 'FEHLER: ' || n || ' Anmeldungen lesbar' end;
 
     -- KEEP UP-Uhrzeit (Migration 20261123000000) ------------------------------
     perform set_config('role', 'postgres', true);

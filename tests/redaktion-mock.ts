@@ -48,6 +48,8 @@ export interface Mock {
   /** Tabelle feedback (aktueller Stand) und jede Änderung daran */
   feedback: Record<string, unknown>[];
   feedbackAenderungen: { methode: string; body: Record<string, unknown> | null; query: string }[];
+  /** Tabelle training_anmeldungen (aktueller Stand) */
+  anmeldungen: Record<string, unknown>[];
 }
 
 export interface MockOptionen {
@@ -90,6 +92,8 @@ export interface MockOptionen {
   personen?: Record<string, unknown>[];
   /** Zeilen in feedback (Intern → Feedback); undefined = Tabelle fehlt (Migration 20261208) */
   feedback?: Record<string, unknown>[];
+  /** Zeilen in training_anmeldungen, die die Person sehen darf; undefined = Tabelle fehlt (Migration 20261222) */
+  anmeldungen?: Record<string, unknown>[];
 }
 
 /** Rückmeldung mit den Standardwerten der Tabelle */
@@ -122,7 +126,8 @@ export async function redaktion(page: Page, o: MockOptionen = {}): Promise<Mock>
   const ref = new URL(SB).hostname.split('.')[0];
   const m: Mock = { gespeichert: [], hochgeladen: [], geloescht: [], medien: new Map((o.medien ?? []).map((r) => [String(r.datei), r])), hochgeladenDaten: [], neubau: 0, profilGespeichert: [], privatGespeichert: [], galerieFreigaben: [], mitgliedschaftGespeichert: [], wallet: 0, einladen: [], keepup: (o.keepup ?? []).map(keepupZeile), keepupAenderungen: [], kalender: [...(o.kalender ?? [])], kalenderAenderungen: [],
     openCalls: (o.openCalls ?? []).map(openCallZeile), ocStand: [...(o.ocStand ?? [])], ocNetz: [...(o.ocNetz ?? [])], ocAenderungen: [],
-    feedback: (o.feedback ?? []).map(feedbackZeile), feedbackAenderungen: [] };
+    feedback: (o.feedback ?? []).map(feedbackZeile), feedbackAenderungen: [],
+    anmeldungen: [...(o.anmeldungen ?? [])] };
   const mitglieder = new Map<string, Record<string, unknown>>([...(o.mitgliedschaft ? [o.mitgliedschaft] : []), ...(o.mitgliedschaften ?? [])].map((z) => [String(z.person), z]));
   let privat = o.privat;
   let profil: Record<string, unknown> = { id: 'u1', display_name: 'Pia Presse', role: 'presse', verified: false, public_listing: false, tags: [], ags: [], ...o.profil };
@@ -291,6 +296,22 @@ export async function redaktion(page: Page, o: MockOptionen = {}): Promise<Mock>
       m.kalender = m.kalender.map((z) => (z.id === id ? { ...z, ...body } : z));
       const neu = m.kalender.find((z) => z.id === id);
       return json(einzeln ? neu : [neu]);
+    }
+    if (url.pathname === '/rest/v1/public_keepup') return json(m.keepup.filter((z) => z.art === 'training'));
+    if (url.pathname === '/rest/v1/rpc/training_anmelden') {
+      if (!o.anmeldungen) return json({ message: 'function training_anmelden does not exist', code: 'PGRST202' }, 404);
+      const b = req.postDataJSON() as { p_datum: string };
+      m.anmeldungen.push({ id: `a${m.anmeldungen.length + 1}`, datum: b.p_datum, person: 'u1', name: profil.display_name, email: '' });
+      return json('00000000-0000-4000-8000-000000000001');
+    }
+    if (url.pathname === '/rest/v1/training_anmeldungen') {
+      if (!o.anmeldungen) return json({ message: 'relation "public.training_anmeldungen" does not exist', code: '42P01' }, 404);
+      const passt = (z: Record<string, unknown>) => ['id', 'datum', 'person'].every((k) => {
+        const f = url.searchParams.get(k);
+        return !f?.startsWith('eq.') || String(z[k]) === f.slice(3);
+      });
+      if (req.method() === 'DELETE') m.anmeldungen = m.anmeldungen.filter((z) => !passt(z));
+      return json(req.method() === 'GET' ? m.anmeldungen.filter(passt) : []);
     }
     if (url.pathname === '/rest/v1/keepup_termine') {
       if (!o.keepup) return json({ message: 'relation "public.keepup_termine" does not exist', code: '42P01' }, 404);

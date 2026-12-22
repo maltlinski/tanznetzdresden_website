@@ -180,7 +180,7 @@ export async function getKeepUp(lang: Lang) {
 
   const t2 = { folgt: k.folgt, bring: k.bring };
   /** Ein Tag mit Dozent:in, als Training (cyan) oder Workshop (magenta) */
-  const tagEintragen = (date: string, d: Dozentin, time: string, where: string, art: 'training' | 'workshop', beschreibung: KalenderEintrag['beschreibung']) => {
+  const tagEintragen = (date: string, d: Dozentin, time: string, where: string, art: 'training' | 'workshop', beschreibung: KalenderEintrag['beschreibung'], anmeldung = false) => {
     const badge = art === 'workshop' ? t.workshop : t.training;
     trainings.push({ date, time, dozentin: d, where, art, titel: beschreibung?.titel || undefined, kurz: beschreibung?.kurz || undefined });
     add(date, {
@@ -196,6 +196,7 @@ export async function getKeepUp(lang: Lang) {
       ort: where,
       wer: [d.name, d.stil].filter(Boolean).join(' · '),
       beschreibung,
+      anmeldung: anmeldung || undefined,
     });
   };
 
@@ -223,7 +224,7 @@ export async function getKeepUp(lang: Lang) {
     const tage = [...p.tage].sort((a, b) => a - b);
     const time = zeitNorm(p.zeit);
     const where = p.ort || verein.training.place;
-    for (const tag of tage) tagEintragen(tagDatum(p.woche, tag), d, time, where, p.art, beschreibung);
+    for (const tag of tage) tagEintragen(tagDatum(p.woche, tag), d, time, where, p.art, beschreibung, p.anmeldung === true);
     if (p.art === 'training') d.weeks.push([tagDatum(p.woche, tage[0]), tagDatum(p.woche, tage[tage.length - 1])]);
   }
 

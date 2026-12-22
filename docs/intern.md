@@ -27,7 +27,8 @@ sorgt dafür, dass nur angemeldete Mitglieder:innen Daten sehen. Der öffentlich
    `supabase/migrations/20261115000000_mitgliedsantraege.sql` (Anträge aus dem Formular „Mitglied werden“, siehe unten),
    `supabase/migrations/20261123000000_pruefung.sql` (Telefonnummer nur für die Person selbst und den
    Vorstand, freigegebene Fotos nicht mehr austauschbar, KEEP UP-Uhrzeit nur „von–bis“),
-   zuletzt `supabase/migrations/20261208000000_feedback.sql` (Feedback der Mitglieder, siehe unten).
+   `supabase/migrations/20261208000000_feedback.sql` (Feedback der Mitglieder, siehe unten),
+   zuletzt `supabase/migrations/20261222000000_training_anmeldung.sql` (Anmeldung zum Training, siehe [keep-up.md](keep-up.md#anmeldung-zum-training)).
    Oben rechts im SQL-Editor muss als Rolle `postgres` stehen. Alle Dateien dürfen erneut ausgeführt werden.
 4. **Danach und nach jeder neuen Migration:** `supabase/pruefen.sql` im SQL-Editor ausführen. Es spielt ein normales
    Mitglied, ein zweites Mitglied und einen Besuch ohne Anmeldung durch und zeigt eine Tabelle; in der Spalte
@@ -172,7 +173,7 @@ sehen nur ihre eigenen, höchstens 20 je Stunde; Prüfungen in `supabase/pruefen
 ## Auf Englisch
 
 Die Seiten für Mitglieder gibt es auch auf Englisch unter `/en/intern/`: Anmelden, Mein Status mit Ausweis, Passwort,
-Mein Profil, Open Calls, Feedback und KEEP UP (Meine Trainings, Training beschreiben). Wer auf der englischen Website auf „Login“ klickt,
+Mein Profil, Open Calls, Training, Feedback und KEEP UP (Meine Trainings, Training beschreiben). Wer auf der englischen Website auf „Login“ klickt,
 landet dort. Oben in der Seitenleiste schaltet **DE | EN** um; der interne Bereich merkt sich die Wahl im Browser und
 öffnet beim nächsten Mal in dieser Sprache.
 
