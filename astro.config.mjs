@@ -2,6 +2,7 @@
 import { defineConfig, envField } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { readFileSync } from 'node:fs';
+import fotoSpeicher from './scripts/foto-speicher.mjs';
 
 // SITE_URL / BASE_PATH are set by the deploy workflow (GitHub Pages serves the
 // site under /<repo>/). For a custom domain, set SITE_URL=https://tanznetzdresden.de
@@ -17,7 +18,7 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'ignore',
-  integrations: [sitemap({ filter: (page) => !/\/(intern|admin|mitglied\/pruefen|news\/weitere)\//.test(page) && !page.endsWith('/404/') && !istWeiterleitung(page) })],
+  integrations: [sitemap({ filter: (page) => !/\/(intern|admin|mitglied\/pruefen|news\/weitere)\//.test(page) && !page.endsWith('/404/') && !istWeiterleitung(page) }), fotoSpeicher()],
   // Seiten schon beim Überfahren oder Antippen eines Links holen: der Wechsel fühlt sich sofort an
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   // Deutsch ohne Präfix (/termine/), Englisch unter /en/ (/en/events/)

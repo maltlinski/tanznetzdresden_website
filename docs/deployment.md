@@ -42,6 +42,21 @@ in Supabase die Redirect URLs und die Site URL sowie `SITE_URL` der Funktion `au
 `src/content/seiten/datenschutz.md` unter „Hosting“ eintragen und den Vertrag zur Auftragsverarbeitung im Dashboard
 abschließen; danach „Deploy (GitHub Pages)“ abschalten.
 
+## Fotos aus Supabase
+
+Beim Bauen holt Astro die Fotos aus Supabase Storage (Porträts, Galerien, News) und legt verkleinerte Fassungen in die
+Website; Besucher:innen laden nichts von Supabase. Bis Dezember 2026 hat jeder Build jedes Foto mehrfach geladen, rund
+90 MB. Bei zwei Websites und mehreren Builds am Tag war so das Limit „Cached Egress“ des Free Plan (5 GB im Monat)
+erreicht. Seitdem gilt:
+
+- `scripts/foto-speicher.mjs` lädt jedes Foto höchstens einmal und legt es in `.cache/supabase-fotos/`.
+- Beide Deploy-Workflows heben diesen Ordner zwischen den Builds auf (Schritt „Fotos aus Supabase vom letzten Build“).
+- Voraussetzung: Fotos im Speicher nie überschreiben, jeder Upload bekommt einen neuen Dateinamen (`upsert: false`).
+- Gelöschte und ersetzte Fotos entfernt der nächste Build aus dem Ordner; alte Stände löscht GitHub nach 7 Tagen.
+
+Prüfen: Im Log des Deploy-Laufs steht „… Fotos aus Supabase, davon … neu geladen“, der Verbrauch unter
+Supabase → *Usage → Cached Egress*.
+
 ## Datenschutz-Hinweis zum Hosting
 
 GitHub Pages wird von GitHub Inc. (USA) betrieben. Das ist über das EU-US Data Privacy Framework zulässig, muss aber
