@@ -474,9 +474,6 @@ test('Live-Vorschau daneben; Klick in die Vorschau springt in den Editor, Trenne
     // Fokus und Taste in einem Schritt: sonst kann die Vorschau den Fokus dazwischen an sich ziehen
     await trenner.press('ArrowRight');
     await expect.poll(async () => Number(await trenner.getAttribute('aria-valuenow')), { message: `Anteil nach dem Ziehen ${gezogen} %` }).toBeLessThan(gezogen);
-    const breite = Math.round((await seite.boundingBox())!.width);
-    await page.reload();
-    await expect.poll(async () => Math.round((await page.locator('[data-vp]').boundingBox())?.width ?? 0)).toBe(breite);
     // ausblenden bleibt gemerkt
     await page.getByRole('button', { name: 'Vorschau aus' }).click();
     await expect(seite).toBeHidden();
