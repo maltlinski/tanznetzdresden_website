@@ -47,7 +47,8 @@ Maßgeblich ist immer der Wortlaut im jeweiligen Bescheid bzw. dessen Anlage zur
 
 - [ ] **Mitgliedsbeitrag** (`verein.json` → `membership.fee`, auch englisch), **Mitgliedsantrag** und **Satzung**
       als PDF (*Redaktion → Website-Inhalte → Verein*). Klären, ob die Satzung Fördermitglieder vorsieht.
-- [ ] **Spenden** (`verein.json` → `donation`): IBAN/BIC – erst dann erscheinen Bankverbindung und GiroCode.
+- [ ] **Spenden** (`verein.json` → `donation`): Die IBAN ist eingetragen, Bankverbindung und GiroCode erscheinen.
+      BIC und Name der Bank bei Bedarf ergänzen (für Überweisungen im SEPA-Raum nicht nötig).
       Texte zu den Formaten (`donation.formate`) und die Zusage „fließt vollständig dorthin“ abstimmen.
 - [ ] **Freistellungsbescheid** (`verein.json` → `taxExemption`: Finanzamt, Steuernummer, Datum, Zeitraum). Ohne ihn
       ist der vereinfachte Spendennachweis (`/spenden/nachweis/`) ungültig und der Hinweis auf die

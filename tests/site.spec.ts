@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { marked } from 'marked';
 import AxeBuilder from '@axe-core/playwright';
-import { giroCodeSvg, isValidIban } from '../src/lib/girocode';
+import { formatIban, giroCodeSvg, isValidIban } from '../src/lib/girocode';
 import { text } from './texte';
 import { supabase } from '../src/settings/supabase';
 import { suchmaschinen } from '../src/settings/suchmaschinen';
@@ -535,12 +535,16 @@ test('Demo-Ansicht: Beispielinhalte nur mit Schalter, Echtes bleibt', async ({ p
   await expect(page.getByRole('note')).toBeHidden();
 });
 
-test('Spendenseite: ohne IBAN kein GiroCode, dafür Kontaktweg; Formate, andere Wege, Fragen', async ({ page }) => {
+test('Spendenseite: Bankverbindung mit GiroCode; Formate, andere Wege, Fragen', async ({ page }) => {
   await page.goto('/spenden/');
   await keinHinweis(page);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Tanz braucht\s*Rückhalt\./);
-  await expect(page.locator('.konto__code')).toHaveCount(0);
-  await expect(page.locator('#spende').getByRole('button', { name: /Bankverbindung anfragen/ })).toBeVisible();
+  // Bankverbindung aus verein.json; ohne gültige IBAN stünde dort nur der Kontaktweg
+  const verein = JSON.parse(readFileSync('src/settings/verein.json', 'utf8'));
+  await expect(page.locator('#spende')).toContainText(formatIban(verein.donation.iban));
+  await expect(page.locator('.konto__code svg')).toBeVisible();
+  await expect(page.locator('#spende').getByRole('button', { name: 'IBAN kopieren' })).toBeVisible();
+  await expect(page.locator('#spende').getByRole('button', { name: /Bankverbindung anfragen/ })).toHaveCount(0);
   await expect(page.locator('.bw__t')).toHaveText(['KEEP UP', 'Studio Round', 'Welttanztag']);
   await expect(page.getByRole('link', { name: 'Mehr zu KEEP UP →' })).toHaveAttribute('href', /\/profitraining\/$/);
   await expect(page.getByRole('link', { name: 'Zum Mitgliedsantrag →' })).toHaveAttribute('href', /\/mitglied-werden\/$/);
