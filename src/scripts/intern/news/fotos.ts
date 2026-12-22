@@ -3,7 +3,7 @@
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { newsPhotoUrl } from '../../../lib/supabase';
-import { endung, verkleinern } from '../foto-datei';
+import { endung, FOTO_CACHE, verkleinern } from '../foto-datei';
 
 export const BUCKET = 'newsbilder';
 
@@ -15,7 +15,7 @@ export async function hochladen(sb: SupabaseClient, file: Blob, slug: string, dr
   if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error('Bitte ein Foto als JPG, PNG oder WebP wählen.');
   const blob = await verkleinern(file, drehen);
   const path = name(slug, blob);
-  const { error } = await sb.storage.from(BUCKET).upload(path, blob, { contentType: blob.type, upsert: false });
+  const { error } = await sb.storage.from(BUCKET).upload(path, blob, { contentType: blob.type, cacheControl: FOTO_CACHE, upsert: false });
   if (error) throw error;
   return path;
 }

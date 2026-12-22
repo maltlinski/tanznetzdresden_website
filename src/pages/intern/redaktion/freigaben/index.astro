@@ -48,6 +48,7 @@ const personen = jsonImHtml((await getPersonen()).map((p) => ({ id: p.id, name: 
 <script>
   import { initIntern, errorText, nochNichtEingerichtet } from '../../../../scripts/intern/session';
   import { neuBauenLassen } from '../../../../scripts/intern/redaktion/api';
+  import { fotosLoeschen, kleinAnlegen, kleinZeigen } from '../../../../scripts/intern/kleines-foto';
   import { photoUrl, slugify, type GalerieEintrag } from '../../../../lib/supabase';
   import { meldung, websiteUrl } from '../../../../scripts/intern/redaktion/seite';
   import { href } from '../../../../lib/url';
@@ -121,14 +122,15 @@ const personen = jsonImHtml((await getPersonen()).map((p) => ({ id: p.id, name: 
     return el;
   }
 
-  function foto(path: string | null, label: string) {
+  /** `klein`: schon freigegeben, die kleine Fassung genügt; zu prüfende Fotos immer im Original */
+  function foto(path: string | null, label: string, klein = false) {
     const fig = h('figure', 'fg__foto');
-    const url = photoUrl(path);
-    if (url) {
+    if (path) {
       const img = h('img');
-      img.src = url;
       img.alt = `${label} (Vorschau)`;
       img.loading = 'lazy';
+      if (klein) kleinZeigen(img, path, ctx!.sb);
+      else img.src = photoUrl(path) ?? '';
       fig.append(img);
     } else {
       fig.append(h('span', 'fg__ohne', 'Kein Foto'));
@@ -155,10 +157,10 @@ const personen = jsonImHtml((await getPersonen()).map((p) => ({ id: p.id, name: 
     const li = h('li', 'fg__karte');
     const fotos = h('div', 'fg__fotos');
     if (offen && z.photo_pending) {
-      if (z.photo_path && z.verified) fotos.append(foto(z.photo_path, 'Bisher'));
+      if (z.photo_path && z.verified) fotos.append(foto(z.photo_path, 'Bisher', true));
       fotos.append(foto(z.photo_pending, 'Neues Foto'));
     } else {
-      fotos.append(foto(z.photo_path, z.verified ? 'Auf der Website' : 'Foto'));
+      fotos.append(foto(z.photo_path, z.verified ? 'Auf der Website' : 'Foto', z.verified));
     }
     const body = h('div', 'fg__body');
     const top = h('div', 'fg__top');
@@ -304,8 +306,9 @@ const personen = jsonImHtml((await getPersonen()).map((p) => ({ id: p.id, name: 
         ? nochNichtEingerichtet('Die Freigabe ist noch nicht eingerichtet. Bitte gib dem Vorstand Bescheid.', 'Migration 20261013000000_freigaben.sql im SQL-Editor ausführen.')
         : errorText(error));
     }
-    // ersetztes oder abgelehntes Foto aufräumen
-    if (typeof data === 'string' && data) await ctx!.sb.storage.from('profilbilder').remove([data]);
+    // ersetztes oder abgelehntes Foto aufräumen, vom freigegebenen die kleine Fassung für den internen Bereich anlegen
+    if (typeof data === 'string' && data) await fotosLoeschen(ctx!.sb, [data]);
+    if ((aktion === 'foto' || aktion === 'profil') && z.photo_pending) await kleinAnlegen(ctx!.sb, z.photo_pending);
     // ein neues Profil geht mit seinen Galeriefotos online
     if (aktion === 'profil' && wartend(z).length) {
       const fehler = await galerieRpc(z, null, true);

@@ -154,7 +154,7 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
   import { freigabenHinweis } from '../../../scripts/intern/freigaben';
   import type { DirectoryEntry } from '../../../lib/supabase';
   import { status, type Mitgliedschaft } from '../../../lib/mitgliedschaft';
-  import { photoUrl } from '../../../lib/supabase';
+  import { kleinZeigen } from '../../../scripts/intern/kleines-foto';
 
   const ctx = await initIntern(true);
   const list = document.querySelector<HTMLUListElement>('[data-dir]');
@@ -267,8 +267,8 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
       const foto = fotos.get(m.id);
       const img = li.querySelector<HTMLImageElement>('.dir__foto img')!;
       if (foto) {
-        img.src = photoUrl(foto.pfad) ?? '';
         img.loading = 'lazy';
+        kleinZeigen(img, foto.pfad, ctx.isRedaktion ? ctx.sb : undefined);
         if (foto.fokus) img.style.objectPosition = foto.fokus;
         img.hidden = false;
       }

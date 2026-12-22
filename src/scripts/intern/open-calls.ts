@@ -13,7 +13,7 @@ import { h } from './news/dom';
 import { sprache, t } from './sprache';
 import { badge, initialen, toast } from './keep-up';
 import { gsap, EASE, motionOk } from '../gsap';
-import { photoUrl } from '../../lib/supabase';
+import { kleinZeigen } from './kleines-foto';
 import {
   ARTEN, REICHWEITEN, STAENDE, SPALTEN, FILTER_LEER, abgelaufen, datumKurz, datumLang, datumMittel, fristenIcs, jetztDresden,
   monatKurz, monatName, nachFrist, neuesteZuerst, passt, restText, tageBis, ton, uhr, zeitleiste,
@@ -442,8 +442,7 @@ dlg.addEventListener('click', (e) => { if (e.target === dlg) detailSchliessen();
 function person(id: string) {
   const p = leute.get(id);
   const name = p?.name ?? t('Mitglied', 'Member');
-  const foto = photoUrl(p?.photo_path ?? null);
-  const avatar = h('span', { class: 'ku-avatar', 'aria-hidden': 'true' }, foto ? h('img', { src: foto, alt: '' }) : initialen(name));
+  const avatar = h('span', { class: 'ku-avatar', 'aria-hidden': 'true' }, p?.photo_path ? kleinZeigen(h('img', { alt: '' }) as HTMLImageElement, p.photo_path) : initialen(name));
   if (p?.verified && p.slug) return h('a', { class: 'oc-person', href: `${netzwerkUrl}${p.slug}/`, target: '_blank', rel: 'noopener' }, avatar, name);
   return h('span', { class: 'oc-person' }, avatar, name);
 }

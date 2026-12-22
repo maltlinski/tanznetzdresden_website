@@ -167,9 +167,17 @@ Liste `gallery` mit Merker `frei`, den nur die Redaktion setzt (Trigger `profile
 des Porträts `photo_focus`, in der öffentlichen Ansicht) und `supabase/migrations/20261108000000_links_pruefen.sql`
 (Website und Video nur als `http(s)`-Link; bereinigt alte Einträge – dieselbe Regel prüft `webLink()` in
 `src/lib/profil-ansicht.ts` beim Bauen) und `supabase/migrations/20261109000000_portraet_ordner.sql` (ein wartendes
-Porträt nur aus dem eigenen Ordner – sonst könnte „Ablehnen“ das Foto einer anderen Person löschen). Alle im SQL-Editor ausführen. Ohne die Ausschnitt-Migration
+Porträt nur aus dem eigenen Ordner – sonst könnte „Ablehnen“ das Foto einer anderen Person löschen). und
+`supabase/migrations/20261223000000_kleine_fotos.sql` (kleine Porträts, siehe unten). Alle im SQL-Editor ausführen. Ohne die Ausschnitt-Migration
 fehlt nur „Ausschnitt wählen“ beim Porträt. Ohne die letzte Migration bleibt
 *Mein Profil* wie bisher, die neuen Bereiche sind verborgen.
+
+**Kleine Porträts:** Mitgliederliste, Seitenleiste, Ausweis und Open Calls zeigen das Porträt klein. Dafür liegt neben dem
+Original eine Fassung mit 480 px (`…-klein.jpg`, rund 40 KB statt 2–3 MB, 30 Tage im Browser). Sie entsteht bei der
+Freigabe; fehlt sie, legt die Redaktion sie beim Öffnen der Mitgliederliste oder der Freigaben von selbst an, alle
+anderen sehen so lange das Original. Mitglieder dürfen sie nicht selbst hochladen, sonst stünde dort ein anderes Foto als
+das freigegebene. Code: `src/scripts/intern/kleines-foto.ts`. Porträts immer mit `kleinZeigen()` anzeigen und mit
+`fotosLoeschen()` löschen.
 
 Wartende Fotos liegen schon im öffentlichen Bucket, unter einem nicht erratbaren Namen. Verlinkt sind sie erst nach
 der Freigabe.

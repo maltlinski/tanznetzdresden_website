@@ -206,7 +206,7 @@ const LEISTE_STANDARD = leisteZu ? 'zu' : 'auf';
   import { bereit, ROLLEN } from '../scripts/intern/session';
   import { offeneFreigaben } from '../scripts/intern/freigaben';
   import { blendeAus } from '../scripts/blende';
-  import { photoUrl } from '../lib/supabase';
+  import { kleinZeigen } from '../scripts/intern/kleines-foto';
   import { SPRACHE_KEY } from '../lib/intern-sprache';
   import { t } from '../scripts/intern/sprache';
 
@@ -255,9 +255,8 @@ const LEISTE_STANDARD = leisteZu ? 'zu' : 'auf';
   // Person unten in der Leiste: Foto oder Initialen, „Mitglied seit …“ und Rolle
   const name = ctx.profile?.display_name || ctx.user.email || '';
   const foto = document.querySelector<HTMLImageElement>('[data-intern-foto]');
-  const url = photoUrl(ctx.profile?.photo_path ?? null);
-  if (foto && url) {
-    foto.src = url;
+  if (foto && ctx.profile?.photo_path) {
+    kleinZeigen(foto, ctx.profile.photo_path);
     foto.hidden = false;
   }
   const ini = document.querySelector<HTMLElement>('[data-intern-initialen]');

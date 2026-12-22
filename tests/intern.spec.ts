@@ -95,7 +95,7 @@ test('Mitglieder: Profilbild auf der Karte, Training und Arbeitsgruppen zum Filt
   await page.goto('/intern/mitglieder/');
   const karten = page.locator('.dir__card');
   await expect(karten).toHaveCount(3);
-  // freigegebenes Profilbild, sonst Initialen
+  // freigegebenes Profilbild (kleine Fassung, hier fehlt sie: Original), sonst Initialen
   const max = karten.filter({ hasText: 'Max Muster' });
   await expect(max.locator('.dir__foto img')).toHaveAttribute('src', /profilbilder\/m2\/portrait-1\.jpg$/);
   await expect(max.locator('.dir__foto img')).toHaveCSS('object-position', '30% 20%');
@@ -222,4 +222,22 @@ test.describe('Funktion „ausweis“ (Google Wallet)', () => {
     expect((await handle(req(), { ...env, saKey: '' }, supa(ms()))).status).toBe(503);
     expect((await handle(new Request('https://fn.test/ausweis', { method: 'POST' }), env, supa(ms()))).status).toBe(401);
   });
+});
+
+test('Porträts intern klein laden; fehlt die kleine Fassung, legt die Redaktion sie an', async ({ page }) => {
+  const m = await redaktion(page, {
+    profil: { ...lea, role: 'presse' },
+    verzeichnis: [{ id: 'm1', display_name: 'Mia Muster', role: 'mitglied', ags: [] }, { id: 'm2', display_name: 'Max Muster', role: 'mitglied', ags: [] }],
+    personen: [{ id: 'm1', photo_path: 'm1/portrait-1.jpg' }, { id: 'm2', photo_path: 'm2/portrait-1.jpg' }],
+  });
+  // m1: kleine Fassung da; m2: nur das Original
+  await page.route(/profilbilder\/m2\/portrait-1\.jpg$/, (r) => r.fulfill({ path: 'src/assets/photos/duo-orange-blue.jpg', contentType: 'image/jpeg', headers: { 'Access-Control-Allow-Origin': '*' } }));
+  await page.goto('/intern/mitglieder/');
+  const bild = (name: string) => page.locator('.dir__card').filter({ hasText: name }).locator('.dir__foto img');
+  await expect(bild('Mia Muster')).toHaveAttribute('src', /m1\/portrait-1-klein\.jpg$/);
+  await expect(bild('Max Muster')).toHaveAttribute('src', /m2\/portrait-1\.jpg$/);
+  await expect.poll(() => m.hochgeladen).toEqual(['m2/portrait-1-klein.jpg']);
+  const daten = m.hochgeladenDaten[0].toString('latin1');
+  expect(daten).toContain('2592000');
+  expect(daten.length, 'klein statt Original').toBeLessThan(120_000);
 });

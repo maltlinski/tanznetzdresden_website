@@ -119,6 +119,14 @@ begin
     liste := liste || text 'Fremde Fotos lassen sich nicht löschen';
     ergebnisse := ergebnisse || case when n = 0 then 'ok' else 'FEHLER: fremdes Foto löschbar' end;
 
+    ok := false;
+    begin
+      insert into storage.objects (bucket_id, name, owner) values ('profilbilder', a || '/portraet-klein.jpg', a);
+    exception when others then ok := true;
+    end;
+    liste := liste || text 'Kleine Fassung des Porträts legt nur die Redaktion an';
+    ergebnisse := ergebnisse || case when ok then 'ok' else 'FEHLER: Mitglied kann sie selbst hochladen (Migration 20261223000000 fehlt)' end;
+
     select count(*) into n from public.mitgliedschaften where person <> a;
     liste := liste || text 'Fremde Mitgliedschaften sind nicht lesbar';
     ergebnisse := ergebnisse || case when n = 0 then 'ok' else 'FEHLER: ' || n || ' fremde Mitgliedschaften lesbar' end;
