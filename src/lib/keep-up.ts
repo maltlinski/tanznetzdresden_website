@@ -89,10 +89,10 @@ function fetchPlan(): Promise<OeffentlicherTermin[]> {
   return planCache;
 }
 
-/** Bild einer Beschreibung: Foto der Website (verkleinert) oder Adresse im Bucket */
+/** Bild einer Beschreibung, beim Build verkleinert: Besucher:innen laden nichts von Supabase */
 async function bildSrc(bild: string | null): Promise<string | undefined> {
   if (!bild) return undefined;
-  if (!istWebsiteFoto(bild)) return bucketUrl(SUPABASE_URL, bild);
+  if (!istWebsiteFoto(bild)) return (await getImage({ src: bucketUrl(SUPABASE_URL, bild), inferSize: true, width: 960, format: 'webp', quality: 80 })).src;
   const f = fotos[`../${bild}`]?.default;
   return f ? (await getImage({ src: f, width: 960 })).src : undefined;
 }

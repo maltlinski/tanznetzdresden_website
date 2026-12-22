@@ -505,14 +505,14 @@ test('Freigaben: Profil mit Foto freigeben, neues Foto ablehnen, Hinweis auf dop
 
   await rika.getByRole('button', { name: 'Profil und Foto freigeben' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Profil freigegeben.' })).toContainText('in 2–3 Minuten');
-  expect(aufrufe).toEqual(['freigabe {"person":"u2","aktion":"profil"}', 'löschen ["alt/foto.jpg"]', 'neu bauen']);
+  expect(aufrufe).toEqual(['freigabe {"person":"u2","aktion":"profil"}', 'löschen ["alt/foto.jpg","alt/foto-klein.jpg"]', 'neu bauen']);
 
   aufrufe.length = 0;
   page.once('dialog', (d) => d.accept());
   await offen.filter({ hasText: 'Alina Lucifero' }).getByRole('button', { name: 'Foto ablehnen' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Foto abgelehnt.' })).toBeVisible();
   // ein abgelehntes Foto war nie online: kein Neubau
-  expect(aufrufe).toEqual(['freigabe {"person":"u3","aktion":"foto_ablehnen"}', 'löschen ["alt/foto.jpg"]']);
+  expect(aufrufe).toEqual(['freigabe {"person":"u3","aktion":"foto_ablehnen"}', 'löschen ["alt/foto.jpg","alt/foto-klein.jpg"]']);
 });
 
 test('Freigaben: Profilbild ohne öffentliches Profil (nur intern) freigeben, ohne Neubau der Website', async ({ page }) => {
@@ -531,7 +531,7 @@ test('Freigaben: Profilbild ohne öffentliches Profil (nur intern) freigeben, oh
   await ida.getByRole('button', { name: 'Foto freigeben' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Foto freigegeben.' })).toBeVisible();
   await expect(page.getByRole('status')).not.toContainText('Website');
-  expect(aufrufe).toEqual(['freigabe {"person":"u5","aktion":"foto"}', 'löschen ["alt/foto.jpg"]']);
+  expect(aufrufe).toEqual(['freigabe {"person":"u5","aktion":"foto"}', 'löschen ["alt/foto.jpg","alt/foto-klein.jpg"]']);
 });
 
 test('Freigaben: Zahl der offenen Freigaben auf Übersicht und in der Redaktion', async ({ page }) => {

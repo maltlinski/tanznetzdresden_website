@@ -215,7 +215,7 @@ const t = tr(lang, {
   import { initIntern, errorText, showMessage, internUrl, type InternContext } from '../../scripts/intern/session';
   import { freigabenHinweis } from '../../scripts/intern/freigaben';
   import { istDatum } from '../../lib/datum-schrift';
-  import { photoUrl } from '../../lib/supabase';
+  import { kleinZeigen } from '../../scripts/intern/kleines-foto';
   import { status, gueltigBis, ausweisJahr, kurz as kurzDe, lang as langDe, monat as monatDe, pruefUrl, artName, BEITRAG_FAELLIG, type Mitgliedschaft, type Status } from '../../lib/mitgliedschaft';
   import { sprache, t, locale } from '../../scripts/intern/sprache';
 
@@ -275,9 +275,8 @@ const t = tr(lang, {
     text('[data-ms-gueltig-kurz]', bis ? `${t('Gültig bis', 'Valid until')} ${kurz(bis)}` : '');
     text('[data-ms-gueltig-roh]', bis ? kurz(bis) : '–');
     const foto = q<HTMLImageElement>('[data-ms-foto]');
-    const url = photoUrl(ctx.profile?.photo_path ?? null);
-    if (foto && url) {
-      foto.src = url;
+    if (foto && ctx.profile?.photo_path) {
+      kleinZeigen(foto, ctx.profile.photo_path);
       foto.alt = t(`Porträt ${name}`, `Portrait of ${name}`);
       foto.hidden = false;
     }

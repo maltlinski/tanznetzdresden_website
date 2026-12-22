@@ -11,7 +11,7 @@ import { GALERIE_MAX, ARBEITEN_MAX, type GalerieLayout } from '../../lib/profil-
 import { fokusText, formatWaehlbar, galerieFormat, GALERIE_FORMATE, rahmenGalerie, rahmenPortraet } from '../../lib/bild-zuschnitt';
 import { vorschlagBerechnen, zuschnittWaehlen } from './zuschnitt';
 import { h } from './news/dom';
-import { endung, verkleinern } from './foto-datei';
+import { endung, FOTO_CACHE, verkleinern } from './foto-datei';
 import { t } from './sprache';
 
 const BUCKET = 'profilbilder';
@@ -142,7 +142,7 @@ export function galerieEditor(o: {
         continue;
       }
       const path = `${o.userId}/galerie-${Date.now()}-${k}.${endung(file)}`;
-      const { error } = await o.sb.storage.from(BUCKET).upload(path, file, { contentType: file.type, upsert: false });
+      const { error } = await o.sb.storage.from(BUCKET).upload(path, file, { contentType: file.type, cacheControl: FOTO_CACHE, upsert: false });
       if (error) {
         o.melden(error.message);
         continue;
