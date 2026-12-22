@@ -7,7 +7,10 @@ import { test, expect } from '@playwright/test';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { jsonImHtml } from '../src/lib/json-im-html';
+import { hatEigenesHtml, ohneTags } from '../src/lib/eigenes-html';
+import { sichereAdresse } from '../src/lib/sichere-adresse';
 import { formatHtml, formatPruefen, ohneFormat } from '../src/lib/text-format';
+import { textPruefen } from '../supabase/functions/inhalte/index';
 
 const dateien = (dir: string): string[] =>
   readdirSync(dir).flatMap((n) => {
@@ -57,4 +60,38 @@ test('Formatierte Fließtexte (texte.json): nur Fett, Kursiv und sichere Links, 
   expect(formatPruefen('Text mit [Link](/kontakt/)')).toBeNull();
   // auf der Seite zu lesen (Suche im Editor, Zeichen zählen)
   expect(ohneFormat('Wir **tanzen** in [Dresden](/termine/).')).toBe('Wir tanzen in Dresden.');
+});
+
+test('Eigenes HTML in Texten: Formular und Funktion „inhalte“ lehnen auch versteckte Tags und Links ab', () => {
+  const html = [
+    '<script>alert(1)</script>',
+    '<svg/onload=alert(1)>',
+    '<div onmouseover=alert(1)\n',
+    // der Browser beendet diese Kommentare früher, als es aussieht
+    '<!--><script>alert(1)</script> -->',
+    '<!---><script>alert(1)</script> -->',
+    '<!-- a --!><img src=x onerror=alert(1)> -->',
+    '<!-- ohne Ende',
+    // nach dem Entfernen der Notiz bliebe ein neues Tag übrig
+    '<scr<!-- a -->ipt>alert(1)</script>',
+  ];
+  for (const t of html) {
+    expect(hatEigenesHtml(t), t).toBe(true);
+    expect(textPruefen('a.md', t), t).toContain('Eigenes HTML');
+  }
+  for (const t of ['a < b und <3', 'Text\n<!-- Notiz mit <b>Tag</b> -->\nmehr', 'x <- y', '[Mehr](https://example.org/?a=1&b=2)']) {
+    expect(hatEigenesHtml(t), t).toBe(false);
+    expect(textPruefen('a.md', t), t).toBeNull();
+  }
+  for (const t of ['[x](javascript:alert(1))', '[x](java&#115;cript:alert(1))', '[x](java&#x73;cript&colon;alert(1))', '[x](javascript\\:alert(1))', '[x](<java&Tab;script:alert(1)>)']) {
+    expect(textPruefen('a.md', t), t).toContain('nicht erlaubt');
+  }
+});
+
+test('ohneTags und sichereAdresse', () => {
+  expect(ohneTags('<b>Tanz</b> & <i>Netz</i>')).toBe('Tanz & Netz');
+  expect(ohneTags('<b<i>>x')).not.toContain('<');
+  for (const a of ['/termine/', '/profitraining/#kalender', 'https://example.org/a?b=1&c=2', 'mailto:a@example.org', 'blob:https://example.org/1']) expect(sichereAdresse(a)).toBe(a);
+  for (const a of ['javascript:alert(1)', ' java\nscript:alert(1)', 'data:text/html,x', 'https://']) expect(sichereAdresse(a), a).toBe('#');
+  expect(sichereAdresse('/a"onmouseover="x')).toBe('/a%22onmouseover=%22x');
 });

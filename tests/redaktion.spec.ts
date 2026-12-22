@@ -553,7 +553,7 @@ test('Freigaben: ohne Rolle Presse/Vorstand kein Zugang', async ({ page }) => {
 const textSeite = async (page: Page, isMobile: boolean, titel: string) =>
   isMobile
     ? page.getByLabel('Seite der Website').selectOption({ label: titel })
-    : page.getByRole('navigation', { name: 'Seiten der Website' }).getByRole('button', { name: new RegExp(`^${titel.replace(/[()]/g, '\\$&')}`) }).click();
+    : page.getByRole('navigation', { name: 'Seiten der Website' }).getByRole('button', { name: new RegExp(`^${titel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`) }).click();
 
 test('Texte: ändern, Englisch prüfen, Regeln, ursprünglicher Text', async ({ page, isMobile }) => {
   const gespeichert = await redaktion(page);

@@ -3,6 +3,7 @@
  * Name über dem Porträt und Bewegung (Intro des Namens, Wörter des Pitch, Filmstreifen, Parallaxe).
  * Bei „Bewegung reduzieren“ bleibt alles still und der Filmstreifen ist eine wischbare Reihe.
  */
+import { sichereAdresse } from '../lib/sichere-adresse';
 import { kopfAuftritt, KOPF } from './kopf-auftritt';
 
 interface VollbildFoto {
@@ -168,7 +169,7 @@ function vollbild(box: HTMLElement) {
   const zeigen = (n: number) => {
     i = (n + daten.length) % daten.length;
     const f = daten[i];
-    img.src = f.gross;
+    img.src = sichereAdresse(f.gross);
     img.alt = f.alt || f.cap;
     nr.textContent = f.nr;
     cap.textContent = f.cap;

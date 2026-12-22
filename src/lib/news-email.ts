@@ -3,6 +3,7 @@
  * beim Build zu verschlüsselten Knöpfen; erst ein Klick zeigt die Adresse (src/scripts/protected-email.ts).
  * Stile: src/styles/artikel.css (.protected-email).
  */
+import { ohneTags } from './eigenes-html';
 import { escapeHtml as esc } from './news-format';
 import { protectEmail } from './protect-email';
 import type { Lang } from './i18n';
@@ -40,7 +41,7 @@ async function ersetzen(s: string, re: RegExp, f: (m: RegExpExecArray) => Promis
 
 export async function emailsSchuetzen(html: string, lang: Lang): Promise<string> {
   if (!html.includes('@')) return html;
-  const ohneLinks = await ersetzen(html, ANKER, (m) => knopf(decodeURIComponent(m[1]), m[2].replace(/<[^>]+>/g, '').trim(), lang));
+  const ohneLinks = await ersetzen(html, ANKER, (m) => knopf(decodeURIComponent(m[1]), ohneTags(m[2]).trim(), lang));
   // Adressen im Text (nicht in Tags oder Attributen)
   const teile = ohneLinks.split(/(<[^>]+>)/);
   for (let i = 0; i < teile.length; i += 2) {

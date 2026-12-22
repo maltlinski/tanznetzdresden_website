@@ -103,12 +103,23 @@ const b64 = {
   },
 };
 
+/** Kommentar, wie der Browser ihn liest: `<!-->` ist schon zu Ende, `--!>` beendet ihn auch (wie src/lib/eigenes-html.ts) */
+const KOMMENTAR = /<!--(?!-?>)[\s\S]*?--!?>/g;
+/** Anfang eines Tags, auch unvollständig oder ohne Leerzeichen (`<svg/onload=…>`); „a < b“ und „<3“ sind Text */
+const TAG = /<[a-z/!?]/i;
+/** Verschlüsselte Zeichen (`&#115;`, `&colon;`) auflösen, Leerraum und `\` weglassen: so liest der Browser eine Adresse */
+const adresseKlar = (text: string) =>
+  text
+    .replace(/&#(?:x([0-9a-f]+)|(\d+));?/gi, (_, hex, dez) => String.fromCharCode(hex ? parseInt(hex, 16) : Number(dez)))
+    .replace(/&colon;/gi, ':')
+    .replace(/&(?:tab|newline);|[\s\\]/gi, '');
+
 /** Prüft Texte: keine Skripte, kein eigenes HTML (Kommentare <!-- … --> sind erlaubt). */
 export function textPruefen(pfad: string, text: string): string | null {
   if (text.length > MAX_TEXT) return `${pfad}: Der Text ist zu lang.`;
-  if (/javascript:|vbscript:|data:text\/html/i.test(text)) return `${pfad}: Links mit „javascript:“ oder „data:“ sind nicht erlaubt.`;
-  const ohneKommentare = text.replace(/<!--[\s\S]*?-->/g, '');
-  if (/<\/?[a-z][a-z0-9-]*(\s[^>]*)?\/?>/i.test(ohneKommentare)) return `${pfad}: Eigenes HTML ist im Text nicht erlaubt. Bitte die Knöpfe für Fett, Liste oder Link nutzen.`;
+  if (/javascript:|vbscript:|data:text\/html/i.test(adresseKlar(text))) return `${pfad}: Links mit „javascript:“ oder „data:“ sind nicht erlaubt.`;
+  // Leerzeichen statt nichts: sonst könnten die Reste daneben zusammen ein neues Tag ergeben
+  if (TAG.test(text.replace(KOMMENTAR, ' '))) return `${pfad}: Eigenes HTML ist im Text nicht erlaubt. Bitte die Knöpfe für Fett, Liste oder Link nutzen.`;
   if (pfad.endsWith('.json')) {
     try {
       JSON.parse(text);

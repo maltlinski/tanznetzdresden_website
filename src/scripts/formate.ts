@@ -10,6 +10,7 @@ import { knuepfen, verteilen, type Kante, type Lage, type Rechteck } from '../li
 import { ueberschriften } from './split-text';
 import { kopfAuftritt, KOPF } from './kopf-auftritt';
 import { heuteDresden, naechster, terminText, type FormatTermin } from '../lib/formate-termin';
+import { sichereAdresse } from '../lib/sichere-adresse';
 
 interface Daten {
   locale: string;
@@ -51,7 +52,7 @@ function termineAktualisieren(d: Daten) {
     ALLE<HTMLElement>(document, `[data-fo-termin="${id}"]`).forEach((el) => (el.textContent = text));
     const cta = document.querySelector<HTMLAnchorElement>(`[data-fo-cta="${id}"]`);
     if (!cta) continue;
-    cta.href = n?.link ?? d.newsletter;
+    cta.href = sichereAdresse(n?.link ?? d.newsletter);
     const t = cta.querySelector('[data-t]')!;
     t.textContent = text;
     // Termin in der Datumsschrift (src/lib/datum-schrift.ts), „Termin folgt“ nicht

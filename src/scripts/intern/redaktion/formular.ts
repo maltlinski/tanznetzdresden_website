@@ -2,6 +2,7 @@
  * Formulare der Redaktion: baut aus den Felddefinitionen (bereiche.ts) die Eingabefelder,
  * bindet sie an den Eintrag und prüft sie vor dem Speichern.
  */
+import { hatEigenesHtml, ohneNotizen } from '../../../lib/eigenes-html';
 import { renderMarkdown } from '../../../lib/markdown';
 import { zuMarkdown } from '../../../lib/news-bloecke';
 import { slugify } from '../../../lib/supabase';
@@ -114,7 +115,7 @@ function textPruefen(f: Feld, v: string): string | null {
   if (f.typ === 'email' && !MAIL_OK(v)) return 'Das sieht nicht wie eine E-Mail-Adresse aus.';
   if ((f.typ === 'text' || f.typ === 'textlang') && f.max && v.length > f.max) return `Höchstens ${f.max} Zeichen (jetzt ${v.length}).`;
   if (f.typ === 'text' && f.muster && !f.muster[0].test(v)) return f.muster[1];
-  if (/<\/?[a-z][a-z0-9-]*(\s[^>]*)?\/?>/i.test(v.replace(/<!--[\s\S]*?-->/g, ''))) return 'Eigenes HTML ist nicht erlaubt.';
+  if (hatEigenesHtml(v)) return 'Eigenes HTML ist nicht erlaubt.';
   return null;
 }
 
@@ -252,7 +253,7 @@ function markdownFeld(f: Feld, bind: Bindung, k: FormKontext, en: boolean, gespe
     if (tabs.includes(b)) {
       const zeige = b === tabs[1];
       tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === b)));
-      if (zeige) vorschau.innerHTML = renderMarkdown(ta.value.replace(/<!--[\s\S]*?-->/g, ''), import.meta.env.BASE_URL) || '<p class="i-hint">Noch kein Text.</p>';
+      if (zeige) vorschau.innerHTML = renderMarkdown(ohneNotizen(ta.value), import.meta.env.BASE_URL) || '<p class="i-hint">Noch kein Text.</p>';
       vorschau.hidden = !zeige;
       ta.hidden = zeige;
     }

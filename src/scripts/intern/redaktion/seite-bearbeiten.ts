@@ -31,6 +31,7 @@ import type { Eintrag } from './daten';
 import { fotosFormatieren, type Fotos } from './seite-fotos';
 import { vormerker, type Vormerker } from './vormerken';
 import { bildStilPruefen, type BildStil, type BildStile } from '../../../lib/bild-stil';
+import { sichereAdresse } from '../../../lib/sichere-adresse';
 import { adresseOk, formatHtml, ohneFormat } from '../../../lib/text-format';
 
 const PFAD = 'src/settings/texte.json';
@@ -898,7 +899,7 @@ export function seiteBearbeiten(r: Redaktion) {
           return;
         }
         zurueck();
-        if (a) a.setAttribute('href', adresse);
+        if (a) a.setAttribute('href', sichereAdresse(adresse));
         else d.execCommand('createLink', false, adresse);
         fertig();
       };

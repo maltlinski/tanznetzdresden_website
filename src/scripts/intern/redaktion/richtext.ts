@@ -18,6 +18,7 @@
 import { Editor, Node, mergeAttributes, type JSONContent } from '@tiptap/core';
 import StarterKit from '@tiptap/starter-kit';
 import { Marked } from 'marked';
+import { ohneNotizen } from '../../../lib/eigenes-html';
 import { DIREKTIVE } from '../../../lib/news-bloecke';
 import { renderMarkdown } from '../../../lib/markdown';
 
@@ -162,7 +163,7 @@ export const zuMarkdown = (doc: JSONContent) => bloecke(doc.content).replace(/\n
 const gleich = (a: string, b: string) => {
   // Notizen (<!-- … -->) zählen mit: sie müssen erhalten bleiben
   const notizen = (md: string) => (md.match(/<!--[\s\S]*?-->/g) ?? []).join('|');
-  const norm = (md: string) => renderMarkdown(md.replace(/<!--[\s\S]*?-->/g, ''), '/').replace(/\s+/g, ' ').replace(/> </g, '><').trim();
+  const norm = (md: string) => renderMarkdown(ohneNotizen(md), '/').replace(/\s+/g, ' ').replace(/> </g, '><').trim();
   return norm(a) === norm(b) && notizen(a) === notizen(b);
 };
 

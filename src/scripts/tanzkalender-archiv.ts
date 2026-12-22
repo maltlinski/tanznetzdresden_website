@@ -3,6 +3,7 @@
  * Großansicht zum Blättern (Pfeile, Pfeiltasten, Esc) innerhalb des gewählten Jahrgangs.
  * Ohne JavaScript: alle Ausgaben, „PDF“ öffnet die Datei.
  */
+import { sichereAdresse } from '../lib/sichere-adresse';
 import { fuellen } from '../lib/texte-regeln';
 
 interface Ausgabe { nr: string; label: string; gross: string; pdf: string; alt: string; jahr: number }
@@ -52,11 +53,11 @@ export function initTanzkalenderArchiv() {
     const a = ausgaben[k];
     const l = liste();
     const pos = l.indexOf(k);
-    img.src = a.gross;
+    img.src = sichereAdresse(a.gross);
     img.alt = a.alt;
     kopf.textContent = fuellen(texte.kopf, { nr: a.nr, gesamt: texte.gesamt });
     label.textContent = a.label;
-    pdf.href = a.pdf;
+    pdf.href = sichereAdresse(a.pdf);
     vor.disabled = pos <= 0;
     nach.disabled = pos >= l.length - 1;
     if (!ruhig()) img.animate?.([{ opacity: 0, transform: `translateX(${richtung * -60}px)` }, { opacity: 1, transform: 'none' }], { duration: 500, easing: EASE });

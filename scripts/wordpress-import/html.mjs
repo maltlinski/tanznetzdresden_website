@@ -31,6 +31,16 @@ export function wpautop(html) {
   return s;
 }
 
+/** Nur der Text; wiederholt, bis kein Tag mehr übrig ist (wie src/lib/eigenes-html.ts) */
+function ohneTags(html) {
+  let vorher;
+  do {
+    vorher = html;
+    html = html.replace(/<[^>]+>/g, '');
+  } while (html !== vorher);
+  return html;
+}
+
 const rot13 = (s) => s.replace(/[a-z]/gi, (c) => String.fromCharCode(((c.toLowerCase().charCodeAt(0) - 97 + 13) % 26) + (c === c.toLowerCase() ? 97 : 65)));
 const EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
 const VIDEO = /^(https?:\/\/(?:www\.)?(?:youtube\.com|youtu\.be|vimeo\.com|player\.vimeo\.com)\/\S+)$/i;
@@ -44,13 +54,13 @@ export function vorbereiten(html, hinweise) {
   let s = html;
   // Email Encoder: <a class="mail-link" data-enc-email="name[at]domain">…</a>
   s = s.replace(/<a\b[^>]*data-enc-email="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (_, enc, inner) => {
-    const klar = inner.replace(/<[^>]+>/g, '').trim();
+    const klar = ohneTags(inner).trim();
     const adr = EMAIL.test(klar) ? klar.match(EMAIL)[0] : rot13(enc.replace('[at]', '@'));
     return `<a href="mailto:${adr}">${EMAIL.test(klar) ? adr : klar || adr}</a>`;
   });
   s = s.replace(/\[caption\b[^\]]*\]([\s\S]*?)\[\/caption\]/gi, (_, inner) => {
     const img = inner.match(/<img\b[^>]*>/i)?.[0] ?? '';
-    const text = inner.replace(/<a\b[^>]*>\s*(<img\b[^>]*>)\s*<\/a>/gi, '').replace(/<img\b[^>]*>/gi, '').replace(/<[^>]+>/g, '').trim();
+    const text = ohneTags(inner.replace(/<a\b[^>]*>\s*(<img\b[^>]*>)\s*<\/a>/gi, '')).trim();
     return img ? `\n\n<figure data-caption="${attr(text)}">${img}</figure>\n\n` : text;
   });
   s = s.replace(/\[gallery\b([^\]]*)\]/gi, (_, a) => {
@@ -79,7 +89,7 @@ export function foerderhinweis(html) {
   const teile = html.split(/<hr\b[^>]*>/i);
   if (teile.length < 2) return { html, hinweis: '' };
   const letzter = teile[teile.length - 1];
-  const reinText = letzter.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim();
+  const reinText = ohneTags(letzter).replace(/&nbsp;/g, ' ').trim();
   if (!FOERDER.test(reinText) || reinText.length > 1400) return { html, hinweis: '' };
   return { html: teile.slice(0, -1).join('<hr />'), hinweis: letzter };
 }

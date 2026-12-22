@@ -345,7 +345,9 @@ löschen.
 - Schreiben darf sie nur Inhalte: `src/content/**` (Markdown, YAML), `src/settings/*.json`, Fotos in
   `src/assets/{photos,personen,foerderer}/` und PDFs in `public/downloads/`. Code, Workflows und Konfiguration sind
   ausgeschlossen.
-- Eigenes HTML, `javascript:`-Links und Dateien, deren Inhalt nicht zur Endung passt, lehnt sie ab.
+- Eigenes HTML, `javascript:`-Links und Dateien, deren Inhalt nicht zur Endung passt, lehnt sie ab. Das gilt
+  auch für versteckte Fassungen (`<svg/onload=…>`, `<!-->`, `java&#115;cript:`). Dieselbe Regel für Tags und Notizen
+  prüft das Formular (`src/lib/eigenes-html.ts`); wer sie ändert, ändert beide (geprüft von `tests/sicherheit.spec.ts`).
 - Impressum, Datenschutz und die rechtlichen Angaben in `verein.json` (Anschrift, E-Mail-Adressen, Register, Steuer,
   Bankverbindung) ändert nur Vorstand/Admin. Das prüft die Funktion, nicht nur das Formular.
 - Konflikte: Jede Änderung trägt den Stand mit, auf dem sie beruht. Hat sich die Datei inzwischen geändert, wird

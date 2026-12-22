@@ -13,7 +13,7 @@ export interface KcalTag {
   label: string;
 }
 
-const entities = (s: string) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const entities = (s: string) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
 /** Tage mit Einträgen im Kalender einer gebauten Seite (Standard: Profitraining) */
 export function kcalTage(datei = 'dist/profitraining/index.html'): KcalTag[] {

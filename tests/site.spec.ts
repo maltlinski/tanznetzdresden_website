@@ -2,6 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { marked } from 'marked';
 import AxeBuilder from '@axe-core/playwright';
+import { ohneTags } from '../src/lib/eigenes-html';
 import { formatIban, giroCodeSvg, isValidIban } from '../src/lib/girocode';
 import { text } from './texte';
 import { supabase } from '../src/settings/supabase';
@@ -465,7 +466,7 @@ test('News: übernommene Beiträge ohne Sternchen auf der Seite, Adressen als Li
   for (const lang of ['de', 'en'] as const) {
     for (const p of newsDateien(lang)) {
       const md = p.body.replace(/^::: ?\w+[\s\S]*?\n:::[ \t]*$/gm, '');
-      const text = (marked.parse(md) as string).replace(/<br\s*\/?>|<\/(p|li|h\d)>/g, '\n').replace(/<[^>]+>/g, '');
+      const text = ohneTags((marked.parse(md) as string).replace(/<br\s*\/?>|<\/(p|li|h\d)>/g, '\n'));
       for (const z of text.split('\n')) if (/\*\*/.test(z)) fehler.push(`${lang}/${p.id}: Sternchen „${z.trim().slice(0, 80)}“`);
       for (const [, t, ziel] of md.matchAll(/(?<!!)\[([^\]\n]+)\]\(([^)\s]+)\)/g)) {
         const roh = t.replace(/\\(.)/g, '$1');

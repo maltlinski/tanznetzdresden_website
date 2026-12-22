@@ -23,6 +23,9 @@
   auf. Lokal baut die Website dann mit Warnung ohne diese Daten weiter; auf GitHub (`CI`) bricht der Build ab, damit
   der letzte gute Stand online bleibt statt einer Website ohne Profile, News oder Termine. Neuer Lader → genauso.
 - **Text in eigenem HTML** (Beiträge, Feed, Vorschau) immer mit `escapeHtml()` aus `src/lib/news-format.ts`.
+- **HTML aus Text entfernen** nur mit `ohneTags()` und `ohneNotizen()` aus `src/lib/eigenes-html.ts`, Adressen aus Daten
+  der Seite für `href`/`src` im Browser nur über `sichereAdresse()` aus `src/lib/sichere-adresse.ts`. CodeQL (GitHub →
+  Security → Code scanning) meldet andere Wege.
 - **Links aus Profilen** nur mit `webLink()` aus `src/lib/profil-ansicht.ts` (nur `http(s)`).
 - **Fotos hochladen** (News, Redaktion, KEEP UP, Mein Profil) immer über `verkleinern()` aus
   `src/scripts/intern/foto-datei.ts`: höchstens 2400 px, neu gespeichert, ohne Aufnahmeort und Kamera-Angaben.
