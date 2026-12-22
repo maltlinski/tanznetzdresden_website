@@ -26,7 +26,7 @@ export default defineConfig({
       use: { ...devices['Pixel 7'] },
       testIgnore: [
         'redaktion-funktion.spec.ts', 'sichtbar.spec.ts', 'sicherheit.spec.ts',
-        'redaktion.spec.ts', 'news-editor.spec.ts', 'kalender.spec.ts', 'bearbeiten-einstieg.spec.ts',
+        'redaktion.spec.ts', 'news-editor.spec.ts', 'kalender.spec.ts', 'bearbeiten-einstieg.spec.ts', 'foto-speicher.spec.ts',
       ],
     },
   ],

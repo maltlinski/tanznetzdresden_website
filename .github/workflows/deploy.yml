@@ -33,6 +33,13 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - run: npm ci
+      - name: Fotos aus Supabase vom letzten Build
+        # sonst lädt jeder Build alle Fotos neu (docs/deployment.md#fotos-aus-supabase)
+        uses: actions/cache@v4
+        with:
+          path: .cache/supabase-fotos
+          key: supabase-fotos-${{ github.run_id }}
+          restore-keys: supabase-fotos-
       - name: Build
         run: npm run build
         env:
