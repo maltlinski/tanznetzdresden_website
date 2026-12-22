@@ -46,6 +46,14 @@ jobs:
           cache: npm
       - if: steps.da.outputs.ok == 'true'
         run: npm ci
+      - name: Fotos aus Supabase vom letzten Build
+        if: steps.da.outputs.ok == 'true'
+        # sonst lädt jeder Build alle Fotos neu (docs/deployment.md#fotos-aus-supabase)
+        uses: actions/cache@v4
+        with:
+          path: .cache/supabase-fotos
+          key: supabase-fotos-${{ github.run_id }}
+          restore-keys: supabase-fotos-
       - name: Build
         if: steps.da.outputs.ok == 'true'
         run: npm run build
