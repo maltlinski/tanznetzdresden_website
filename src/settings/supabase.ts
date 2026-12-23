@@ -36,5 +36,5 @@ export const supabase = {
    * eingerichtet ist (docs/mitgliederregister.md). Der Schalter ändert den Dank nach dem Mitgliedsantrag (die Zahlungsmail
    * kommt dann von selbst) und zeigt unter Intern → Mitglieder den Knopf zum Abgleichen.
    */
-  register: false,
+  register: true,
 };

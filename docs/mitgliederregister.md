@@ -71,6 +71,16 @@ Reihenfolge einhalten; bis Schritt 6 läuft die Website weiter wie bisher.
    „Anmeldungen“, die Zahlungsmail kommt. Danach im Register *Anmeldung ablehnen / zurückziehen …* und den Antrag unter
    *Intern → Mitglieder* löschen.
 
+## Einfache Ansicht
+
+`78_Register_Ansicht.gs` ergänzt das Blatt „Übersicht“ (was ist zu tun, wie ist der Stand), räumt die Blätter auf und
+bringt die Seitenleiste „Aufgaben“ mit: Zahlungen abhaken, Hinweise klären, aufnehmen, Austritte eintragen, ohne Nummern
+abzutippen. Gebucht wird weiter mit den Funktionen aus 70–75; Blattnamen, Kopfzeilen und Spaltenfolge bleiben gleich.
+
+Einrichten: Datei `78_Register_Ansicht` anlegen, `76_Register_Einstieg` durch die Fassung 1.2 ersetzen, speichern, Tabelle neu
+laden, dann *Mitgliederregister → Einrichtung → Ansicht einrichten*. Das ändert nur Aussehen und Sichtbarkeit, keine
+Datenzeile. Zurück zum alten Stand des Menüs: Datei 78 löschen und Tabelle neu laden.
+
 ## Wenn es nicht klappt
 
 Der Grund steht beim Antrag unter *Intern → Mitglieder* und beim Knopf zum Abgleichen.
@@ -79,6 +89,7 @@ Der Grund steht beim Antrag unter *Intern → Mitglieder* und beim Knopf zum Abg
 |---|---|
 | „… ist noch nicht eingerichtet“ | Secrets `REGISTER_URL` und `REGISTER_SCHLUESSEL` fehlen (Schritt 5). |
 | „antwortet nicht“ | Web-App nicht bereitgestellt oder Zugriff nicht auf „Jeder“ (Schritt 3). Fehlt „Jeder“ in der Auswahl, erlaubt es die Admin-Konsole von Google Workspace nicht. |
+| 401 „im Vault gilt nicht für dieses Projekt“ | Unter `service_role_key` im Vault den `service_role`-Schlüssel dieses Projekts eintragen (*Project Settings → API Keys*, „Legacy“, beginnt mit `eyJ`). |
 | „nicht berechtigt“ | Schlüssel in Supabase passt nicht zu dem im Menü *Website*. |
 | „unbekannter Dienst“ oder alte Antworten | Nach einer Änderung am Skript fehlt die neue Version der Bereitstellung. |
 | „Stammdaten unvollständig“ | Schritt 1; die Meldung nennt, was fehlt. |
