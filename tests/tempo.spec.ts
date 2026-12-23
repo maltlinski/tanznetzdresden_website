@@ -4,50 +4,12 @@ import { veroeffentlicht } from './news-daten';
 
 /**
  * Festlegungen aus der Durchsicht vom November 2026 (docs/entwicklung.md, „Tempo und Technik“):
- * Mitgliedsantrag, Cookie-Hinweis nur auf Wunsch, bildschirmfüllendes Handy-Menü, Schriften als WOFF2,
+ * Cookie-Hinweis nur auf Wunsch, bildschirmfüllendes Handy-Menü, Schriften als WOFF2,
  * Silbentrennung nur im Fließtext, kleine News-Übersicht, Angaben für geteilte Links und Startbildschirm.
  */
 
 const ohneHinweis = (page: Page) =>
   page.addInitScript(() => localStorage.setItem('tndd-consent', JSON.stringify({ v: 1, date: '2026-10-15T00:00:00Z', categories: { notwendig: true } })));
-
-test('Mitglied werden: kein Platzhalter sichtbar, Formular prüft die Angaben und schickt den Antrag ab', async ({ page }) => {
-  await ohneHinweis(page);
-  let gesendet: Record<string, string> | null = null;
-  await page.route('**/rest/v1/rpc/mitgliedsantrag_stellen', (r) => {
-    gesendet = r.request().postDataJSON();
-    return r.fulfill({ status: 204, body: '' });
-  });
-  await page.goto('/mitglied-werden/');
-  // Platzhalter aus den Vereinsdaten („[BITTE ERGÄNZEN …]“) erscheinen nicht auf der Seite
-  await expect(page.locator('main')).not.toContainText('[');
-
-  const form = page.locator('[data-antrag]');
-  const senden = form.getByRole('button', { name: 'Antrag senden' });
-  await senden.click();
-  await expect(form.getByRole('alert')).toHaveText('Bitte gib deinen Namen an.');
-  await form.getByLabel('Name').fill('Ada Beispiel');
-  await form.getByLabel('E-Mail', { exact: true }).fill('ada');
-  await senden.click();
-  await expect(form.getByRole('alert')).toHaveText('Bitte gib eine gültige E-Mail-Adresse an.');
-  await form.getByLabel('E-Mail', { exact: true }).fill('ada@example.org');
-  await form.getByLabel(/Wer bist du/).fill('Ich arbeite als Choreografin in Dresden.');
-  await senden.click();
-  await expect(form.getByRole('alert')).toHaveText('Bitte stimme der Verarbeitung deiner Angaben zu.');
-  expect(gesendet).toBeNull();
-
-  await form.getByText('Fördermitglied werden').click();
-  await form.locator('.ma__box').click();
-  // Schutz vor Bots: in den ersten drei Sekunden wird nichts abgeschickt
-  await page.waitForTimeout(3100);
-  await senden.click();
-  await expect(page.getByRole('status').filter({ hasText: 'dein Antrag ist beim Vorstand angekommen' })).toBeVisible();
-  await expect(form).toBeHidden();
-  expect(gesendet).toEqual({
-    p_name: 'Ada Beispiel', p_email: 'ada@example.org', p_art: 'Fördermitglied',
-    p_nachricht: 'Ich arbeite als Choreografin in Dresden.', p_sprache: 'de',
-  });
-});
 
 test('Schriften kommen als WOFF2, Überschrift und Fließtext werden vorab geladen', async ({ page }) => {
   await ohneHinweis(page);

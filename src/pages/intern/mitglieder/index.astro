@@ -6,6 +6,7 @@
 import Intern from '../../../layouts/Intern.astro';
 import { alleArbeitsgruppen } from '../../../settings/arbeitsgruppen';
 import { jsonImHtml } from '../../../lib/json-im-html';
+import { supabase } from '../../../settings/supabase';
 
 // Reihenfolge der AGs wie im eigenen Profil (auch ausgeblendete: Mitglieder können sie noch gewählt haben)
 const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
@@ -81,6 +82,17 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
       </div>
     </details>
   </section>
+
+  <!-- Mitgliederregister (nur Vorstand, Funktion „register“, docs/mitgliederregister.md) -->
+  {supabase.register && (
+    <section class="ei rg" data-register hidden>
+      <p class="ei__hilfe">
+        Nummer, Beitrag und Austritt kommen einmal am Tag aus dem Mitgliederregister. Bitte dort ändern: Der nächste Abgleich
+        überschreibt, was hier auf den Karten steht.
+      </p>
+      <button type="button" class="btn btn--secondary" data-register-knopf>Mit dem Register abgleichen</button>
+    </section>
+  )}
 
   <!-- Anträge aus dem Formular „Mitglied werden“ (nur Vorstand, Tabelle mitgliedsantraege) -->
   <section class="ei at" aria-labelledby="at-h" data-antraege hidden>
@@ -394,8 +406,8 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
   type Offen = { id: string; email: string; name: string; eingeladen_am: string };
   class Fehlt extends Error {}
 
-  async function funktion<T>(body: Record<string, unknown>): Promise<T> {
-    const { data, error } = await ctx!.sb.functions.invoke<T>('einladen', { body });
+  async function funktion<T>(body: Record<string, unknown>, name = 'einladen'): Promise<T> {
+    const { data, error } = await ctx!.sb.functions.invoke<T>(name, { body });
     if (!error) return data as T;
     const antwort = (error as { context?: Response }).context;
     let j: { fehler?: string } | null = null;
@@ -513,6 +525,8 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
             .upsert({ person: id, art: feld('art').value.trim() || 'Ordentliches Mitglied', seit: feld('seit').value || null });
           if (error) nachher.push(`Mitgliedschaft: ${errorText(error)}`);
         }
+        // Nummer und Beitrag gleich aus dem Register holen; klappt es nicht, macht es der tägliche Lauf
+        if (document.querySelector('[data-register]')) await funktion({ aktion: 'abgleich' }, 'register').catch(() => {});
         showMessage(
           msg,
           nachher.length
@@ -534,7 +548,28 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
   }
 
   // ---------- Anträge von der Website (Vorstand, supabase/migrations/…_mitgliedsantraege.sql) ----------
-  interface Antrag { id: string; name: string; email: string; art: string; nachricht: string; sprache: string; created_at: string }
+  interface Antrag {
+    id: string; name: string; email: string; art: string; nachricht: string; sprache: string; created_at: string;
+    /** ab Migration 20261225000000_antrag_register.sql */
+    angaben?: Record<string, string | boolean>; register_nr?: string | null; register_status?: string | null; register_fehler?: string | null;
+  }
+  const REGISTER_STAND: Record<string, string> = {
+    offen: 'wartet auf Zahlung', bezahlt: 'bezahlt, wartet auf Freigabe', freigegeben: 'aufgenommen', doppelt: 'doppelte Anmeldung',
+    prüfen: 'bitte im Register prüfen', abgelehnt: 'abgelehnt oder zurückgezogen', gelöscht: 'im Register gelöscht',
+  };
+  /** Weitere Angaben und Stand im Register, je eine Zeile */
+  function antragZeilen(a: Antrag): string[] {
+    const g = a.angaben ?? {};
+    const text = (k: string) => (typeof g[k] === 'string' ? (g[k] as string) : '');
+    return [
+      text('organisation') && `Organisation: ${text('organisation')}`,
+      g.art === 'bisher' && ['schon Mitglied', text('seit') && `seit ${text('seit')}`, text('nummer') && `Nummer ${text('nummer')}`].filter(Boolean).join(', '),
+      [text('strasse'), [text('plz'), text('ort')].filter(Boolean).join(' '), text('telefon')].filter(Boolean).join(', '),
+      a.angaben && Object.keys(g).length > 0 && `Fotos: ${g.fotos ? 'ja' : 'nein'} · Newsletter: ${g.newsletter ? 'ja' : 'nein'}`,
+      a.register_nr && `Im Register: ${a.register_nr}, ${REGISTER_STAND[a.register_status ?? ''] ?? a.register_status}`,
+      !a.register_nr && a.register_fehler && `Noch nicht im Register: ${a.register_fehler}`,
+    ].filter((z): z is string => !!z);
+  }
   async function antraege() {
     if (!ctx?.isVorstand) return;
     const box = document.querySelector<HTMLElement>('[data-antraege]')!;
@@ -567,7 +602,16 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
         const text = document.createElement('span');
         text.className = 'at__text';
         text.textContent = a.nachricht;
-        wer.append(name, zeile, text);
+        wer.append(
+          name,
+          zeile,
+          ...antragZeilen(a).map((z) => {
+            const s = document.createElement('span');
+            s.textContent = z;
+            return s;
+          }),
+        );
+        if (a.nachricht) wer.append(text);
         li.append(
           wer,
           knopf('Einladen', () => {
@@ -602,9 +646,37 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
     box.hidden = false;
   }
 
+  // ---------- Mitgliederregister (Vorstand, Funktion supabase/functions/register) ----------
+  function register() {
+    const box = document.querySelector<HTMLElement>('[data-register]');
+    const knopf = box?.querySelector<HTMLButtonElement>('[data-register-knopf]');
+    if (!ctx?.isVorstand || !box || !knopf) return;
+    box.hidden = false;
+    knopf.addEventListener('click', async () => {
+      knopf.disabled = true;
+      try {
+        const r = await funktion<{ uebergeben: number; gefunden: number; geaendert: number; nichtGespeichert: string[] }>({ aktion: 'abgleich' }, 'register');
+        const n = (z: number, eins: string, viele: string) => `${z} ${z === 1 ? eins : viele}`;
+        showMessage(
+          msg,
+          `Abgeglichen: ${n(r.gefunden, 'Konto', 'Konten')} im Register gefunden, ${n(r.geaendert, 'Karte', 'Karten')} geändert, ${n(r.uebergeben, 'Antrag', 'Anträge')} übergeben.` +
+            (r.nichtGespeichert.length ? ` Nicht gespeichert: ${r.nichtGespeichert.join(', ')}. Steht die Nummer schon bei jemand anderem?` : ''),
+          r.nichtGespeichert.length ? 'error' : 'ok',
+        );
+        await laden();
+      } catch (e) {
+        showMessage(msg, e instanceof Fehlt ? 'Die Funktion „register“ ist in Supabase noch nicht eingerichtet (docs/mitgliederregister.md).' : e instanceof Error ? e.message : errorText(e));
+      } finally {
+        knopf.disabled = false;
+        void antraege();
+      }
+    });
+  }
+
   if (ctx) {
     await laden();
     einladen();
+    register();
     void antraege();
     if (ctx.isRedaktion) void freigabenHinweis(ctx.sb, document.querySelector('[data-dir-pending]'));
     search?.addEventListener('input', filtern);
@@ -674,6 +746,8 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
   /* Einladen */
   .ei { margin: 0 0 28px; background: var(--paper); border-top: 3px solid var(--purple); }
   .ei[hidden] { display: none; }
+  .rg { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; padding: 18px 22px; }
+  .rg[hidden] { display: none; }
   .ei__klapp summary { display: flex; align-items: baseline; gap: 14px; padding: 18px 22px; cursor: pointer; }
   .ei__h { font-family: var(--font-display); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: var(--purple); }
   .ei__klapp summary:hover .ei__h { color: var(--magenta-2); }

@@ -77,9 +77,15 @@ Der GiroCode (QR-Code) auf der Spendenseite wird auf unserem Server erzeugt. Bei
 
 Daten von Mitglieder:innen (Name, Anschrift, Kontakt, Beitragsdaten) verarbeiten wir zur Durchführung der Mitgliedschaft (Art. 6 Abs. 1 lit. b DSGVO) und bewahren sie nach Austritt so lange auf, wie es steuer- und vereinsrechtlich vorgeschrieben ist.
 
+Unsere Mitgliederliste führen wir in Google Workspace (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) als Auftragsverarbeiter. Dabei können Daten in die USA gelangen; Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Hast du ein Konto im internen Bereich, gleichen wir dort anhand deiner E-Mail-Adresse Mitgliedsnummer, Art der Mitgliedschaft, Eintritt, Austritt und das zuletzt bezahlte Beitragsjahr mit der Mitgliederliste ab, damit dein Mitgliedsausweis stimmt.
+
 ## Mitgliedsantrag
 
-Wenn du das Formular auf der Seite „Mitglied werden“ abschickst, speichern wir deinen Namen, deine E-Mail-Adresse, die gewünschte Art der Mitgliedschaft und deinen Text bei Supabase (Rechenzentrum Frankfurt am Main, siehe „Interner Bereich“). Nur der Vorstand kann die Anträge lesen. Wir nutzen die Angaben ausschließlich, um deinen Antrag zu bearbeiten (Art. 6 Abs. 1 lit. b DSGVO), und löschen sie, sobald der Antrag erledigt ist. Ist der Dienst nicht erreichbar, öffnet sich stattdessen eine vorbereitete E-Mail an den Vorstand; dann gilt der Abschnitt „Kontakt per E-Mail“.
+Wenn du das Formular auf der Seite „Mitglied werden“ abschickst, speichern wir deine Angaben bei Supabase (Rechenzentrum Frankfurt am Main, siehe „Interner Bereich“): Name, E-Mail-Adresse, Anschrift, Art der Mitgliedschaft, deine Bestätigungen und, falls du sie angibst, Telefon, bisherige Mitgliedsnummer, Eintrittsjahr, Organisation und deinen Text. Nur der Vorstand kann die Anträge lesen. Wir nutzen die Angaben, um deinen Antrag zu bearbeiten, und übernehmen sie dafür ohne deinen Text in unsere Mitgliederliste (Art. 6 Abs. 1 lit. b DSGVO, siehe „Mitgliederverwaltung“). Du bekommst eine E-Mail mit Beitrag und Kontodaten. Anschrift und Telefon löschen wir bei Supabase, sobald sie in der Mitgliederliste stehen, die übrigen Angaben, sobald der Antrag erledigt ist.
+
+Ob wir Fotos von dir zeigen und dir den Newsletter schicken dürfen, entscheidest du freiwillig (Art. 6 Abs. 1 lit. a DSGVO). Beides kannst du jederzeit per E-Mail widerrufen.
+
+Ist der Dienst nicht erreichbar, öffnet sich stattdessen eine vorbereitete E-Mail an den Vorstand; dann gilt der Abschnitt „Kontakt per E-Mail“.
 
 ## Anmeldung zum Training
 

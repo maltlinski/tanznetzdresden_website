@@ -31,4 +31,10 @@ export const supabase = {
    * ändert nur den Hinweis am Feld E-Mail und gibt die Sprache der Seite mit.
    */
   trainingMails: false,
+  /**
+   * Verbindung zum TNDD Mitgliederregister (Google-Tabelle). Erst auf true setzen, wenn die Funktion „register“
+   * eingerichtet ist (docs/mitgliederregister.md). Der Schalter ändert den Dank nach dem Mitgliedsantrag (die Zahlungsmail
+   * kommt dann von selbst) und zeigt unter Intern → Mitglieder den Knopf zum Abgleichen.
+   */
+  register: false,
 };

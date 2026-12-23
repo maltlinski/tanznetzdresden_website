@@ -45,8 +45,11 @@ Maßgeblich ist immer der Wortlaut im jeweiligen Bescheid bzw. dessen Anlage zur
 
 ## 3. Vereinsdaten und Geld (Vorstand)
 
-- [ ] **Mitgliedsbeitrag** (`verein.json` → `membership.fee`, auch englisch), **Mitgliedsantrag** und **Satzung**
-      als PDF (*Redaktion → Website-Inhalte → Verein*). Klären, ob die Satzung Fördermitglieder vorsieht.
+- [x] **Mitgliedsbeitrag** (ab 40 €, Organisationen ab 80 €, Beitragsordnung vom 08.09.2020) und **Satzung**
+      (`public/downloads/satzung.pdf`, Fassung vom 07.05.2020 von der alten Website; § 4 sieht Fördermitglieder vor).
+      Ändert sich etwas: *Redaktion → Website-Inhalte → Verein*, Beträge am Antrag unter *Texte → Mitglied werden*.
+- [ ] **Mitgliederregister verbinden** ([mitgliederregister.md](mitgliederregister.md)), damit Anträge von selbst in der
+      Mitgliederliste landen und die Zahlungsmail kommt.
 - [ ] **Spenden** (`verein.json` → `donation`): Die IBAN ist eingetragen, Bankverbindung und GiroCode erscheinen.
       BIC und Name der Bank bei Bedarf ergänzen (für Überweisungen im SEPA-Raum nicht nötig).
       Texte zu den Formaten (`donation.formate`) und die Zusage „fließt vollständig dorthin“ abstimmen.

@@ -1,48 +1,108 @@
 ---
 /**
- * Mitgliedsantrag auf der Seite „Mitglied werden“.
- * Der Antrag geht an Supabase (Funktion mitgliedsantrag_stellen, supabase/migrations/…_mitgliedsantraege.sql);
- * der Vorstand sieht ihn unter Intern → Mitglieder. Ist Supabase nicht eingerichtet oder nicht erreichbar,
- * öffnet sich eine vorbereitete E-Mail an den Vorstand (wie beim Newsletter).
+ * Mitgliedsantrag auf der Seite „Mitglied werden“. Fragt dasselbe wie das Google-Formular des TNDD Mitgliederregisters.
+ * Der Antrag geht an Supabase (Funktion mitgliedsantrag_stellen, supabase/migrations/…_antrag_register.sql); der
+ * Vorstand sieht ihn unter Intern → Mitglieder, und die Funktion „register“ gibt ihn an das Register weiter
+ * (docs/mitgliederregister.md). Ist Supabase nicht eingerichtet oder nicht erreichbar, öffnet sich eine vorbereitete
+ * E-Mail an den Vorstand (wie beim Newsletter).
  */
-import { verein } from '../lib/settings';
+import { getVerein, verein } from '../lib/settings';
 import { protectEmail } from '../lib/protect-email';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '../lib/supabase-config';
+import { supabase } from '../settings/supabase';
 import { getLang, url } from '../lib/i18n';
+import { href } from '../lib/url';
 import { texte } from '../lib/texte';
 
 const lang = getLang(Astro);
 const t = texte(lang, 'mitglied', 'antrag');
 const p = await protectEmail(verein.emails.vorstand);
+const satzung = getVerein(lang).membership.statutesPdf;
 const msgs = {
-  name: t.fehlerName, email: t.fehlerEmail, nachricht: t.fehlerNachricht, consent: t.fehlerConsent, fehler: t.fehler,
-  fertig: t.fertig, mail: t.mail, betreff: t.betreff, senden: t.senden, sendet: t.sendet,
-  felder: { name: t.name, email: t.email, art: t.art, nachricht: t.nachricht },
+  pflicht: t.fehlerPflicht, email: t.fehlerEmail, plz: t.fehlerPlz, consent: t.fehlerConsent, fehler: t.fehler,
+  fertig: supabase.register ? t.fertigMail : t.fertig, mail: t.mail, betreff: t.betreff, senden: t.senden, sendet: t.sendet,
 };
+/** Mitgliedschaften wie im Register (MR_BEITRAGSARTEN); nur: sichtbar je nach Antwort auf die erste Frage */
+const arten = [
+  { wert: 'regulär', text: t.ordentlich },
+  { wert: 'fördernd', text: t.foerder },
+  { wert: 'juristisch', text: t.juristisch },
+  { wert: 'ehrenmitglied', text: t.ehren, nur: 'bisher' },
+];
 ---
 <form
   class="ma" novalidate data-antrag data-lang={lang} data-msgs={JSON.stringify(msgs)}
   data-ziel={SUPABASE_URL ? `${SUPABASE_URL}/rest/v1/rpc/mitgliedsantrag_stellen` : undefined} data-schluessel={SUPABASE_URL ? SUPABASE_ANON_KEY : undefined}
   data-salt={p.salt} data-challenge={p.challenge} data-max={p.max} data-iv={p.iv} data-data={p.data}
 >
+  <fieldset class="ma__art">
+    <legend>{t.schon}</legend>
+    <label class="ma__wahl"><input type="radio" name="art" value="neu" checked /><span class="ma__punkt" aria-hidden="true"></span><span>{t.neu}</span></label>
+    <label class="ma__wahl"><input type="radio" name="art" value="bisher" /><span class="ma__punkt" aria-hidden="true"></span><span>{t.bisher}</span></label>
+  </fieldset>
+  <div class="ma__reihe" data-nur="art:bisher" hidden>
+    <div class="ma__feld">
+      <label for="ma-nummer">{t.nummer}</label>
+      <input id="ma-nummer" name="nummer" type="text" maxlength="20" autocomplete="off" />
+    </div>
+    <div class="ma__feld">
+      <label for="ma-seit">{t.seit}</label>
+      <input id="ma-seit" name="seit" type="text" inputmode="numeric" pattern="(19|20)[0-9][0-9]" maxlength="4" autocomplete="off" />
+    </div>
+  </div>
+
+  <fieldset class="ma__art ma__art--liste">
+    <legend>{t.art}</legend>
+    {arten.map((a, i) => (
+      <label class="ma__wahl" data-nur={a.nur && `art:${a.nur}`} hidden={!!a.nur}>
+        <input type="radio" name="beitragsart" value={a.wert} checked={i === 0} /><span class="ma__punkt" aria-hidden="true"></span><span>{a.text}</span>
+      </label>
+    ))}
+    {t.artHilfe && <p class="ma__hilfe">{t.artHilfe}</p>}
+  </fieldset>
+  <div class="ma__feld" data-nur="beitragsart:juristisch" hidden>
+    <label for="ma-organisation">{t.organisation}</label>
+    <input id="ma-organisation" name="organisation" type="text" autocomplete="organization" maxlength="120" required aria-describedby="ma-org-hilfe ma-fehler" />
+    {t.organisationHilfe && <span class="ma__hilfe" id="ma-org-hilfe">{t.organisationHilfe}</span>}
+  </div>
+
   <div class="ma__reihe">
     <div class="ma__feld">
-      <label for="ma-name">{t.name}</label>
-      <input id="ma-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="ma-fehler" />
+      <label for="ma-vorname">{t.vorname}</label>
+      <input id="ma-vorname" name="vorname" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="ma-fehler" />
     </div>
+    <div class="ma__feld">
+      <label for="ma-nachname">{t.nachname}</label>
+      <input id="ma-nachname" name="nachname" type="text" autocomplete="family-name" maxlength="60" required aria-describedby="ma-fehler" />
+    </div>
+  </div>
+  <div class="ma__reihe">
     <div class="ma__feld">
       <label for="ma-email">{t.email}</label>
       <input id="ma-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="ma-fehler" />
     </div>
+    <div class="ma__feld">
+      <label for="ma-telefon">{t.telefon}</label>
+      <input id="ma-telefon" name="telefon" type="tel" autocomplete="tel" maxlength="40" />
+    </div>
   </div>
-  <fieldset class="ma__art">
-    <legend>{t.art}</legend>
-    <label class="ma__wahl"><input type="radio" name="art" value="Ordentliches Mitglied" checked /><span class="ma__punkt" aria-hidden="true"></span><span>{t.ordentlich}</span></label>
-    <label class="ma__wahl"><input type="radio" name="art" value="Fördermitglied" /><span class="ma__punkt" aria-hidden="true"></span><span>{t.foerder}</span></label>
-  </fieldset>
+  <div class="ma__feld">
+    <label for="ma-strasse">{t.strasse}</label>
+    <input id="ma-strasse" name="strasse" type="text" autocomplete="street-address" minlength="3" maxlength="120" required aria-describedby="ma-fehler" />
+  </div>
+  <div class="ma__reihe ma__reihe--ort">
+    <div class="ma__feld">
+      <label for="ma-plz">{t.plz}</label>
+      <input id="ma-plz" name="plz" type="text" autocomplete="postal-code" maxlength="14" required aria-describedby="ma-fehler" />
+    </div>
+    <div class="ma__feld">
+      <label for="ma-ort">{t.ort}</label>
+      <input id="ma-ort" name="ort" type="text" autocomplete="address-level2" minlength="2" maxlength="80" required aria-describedby="ma-fehler" />
+    </div>
+  </div>
   <div class="ma__feld">
     <label for="ma-nachricht">{t.nachricht}</label>
-    <textarea id="ma-nachricht" name="nachricht" rows="5" maxlength="2000" required aria-describedby="ma-hilfe ma-fehler"></textarea>
+    <textarea id="ma-nachricht" name="nachricht" rows="4" maxlength="2000" aria-describedby="ma-hilfe"></textarea>
     {t.nachrichtHilfe && <span class="ma__hilfe" id="ma-hilfe">{t.nachrichtHilfe}</span>}
   </div>
   <!-- Honeypot: für Menschen unsichtbar, Bots füllen es aus -->
@@ -50,11 +110,33 @@ const msgs = {
     <label for="ma-website">Website</label>
     <input id="ma-website" name="website" type="text" tabindex="-1" autocomplete="off" />
   </div>
-  <label class="ma__check">
-    <input type="checkbox" name="consent" required aria-describedby="ma-fehler" />
-    <span class="ma__box" aria-hidden="true"></span>
-    <span>{t.consent1} <a href={url(lang, 'datenschutz', lang === 'en' ? '#membership-application' : '#mitgliedsantrag')}>{t.privacy}</a>{t.consent2}</span>
-  </label>
+  <div class="ma__checks">
+    <label class="ma__check">
+      <input type="checkbox" name="satzung" value="true" required aria-describedby="ma-fehler" />
+      <span class="ma__box" aria-hidden="true"></span>
+      <span>{t.satzung1} {satzung ? <a href={href(satzung)} target="_blank" rel="noopener">{t.satzungLink}</a> : t.satzungLink}{t.satzung2}</span>
+    </label>
+    <label class="ma__check">
+      <input type="checkbox" name="datenschutz" value="true" required aria-describedby="ma-fehler" />
+      <span class="ma__box" aria-hidden="true"></span>
+      <span>{t.consent1} <a href={url(lang, 'datenschutz', lang === 'en' ? '#membership-application' : '#mitgliedsantrag')} target="_blank">{t.privacy}</a>{t.consent2}</span>
+    </label>
+    <label class="ma__check">
+      <input type="checkbox" name="volljaehrig" value="true" required aria-describedby="ma-fehler" />
+      <span class="ma__box" aria-hidden="true"></span>
+      <span>{t.volljaehrig}</span>
+    </label>
+    <label class="ma__check">
+      <input type="checkbox" name="fotos" value="true" />
+      <span class="ma__box" aria-hidden="true"></span>
+      <span>{t.fotos}</span>
+    </label>
+    <label class="ma__check">
+      <input type="checkbox" name="newsletter" value="true" />
+      <span class="ma__box" aria-hidden="true"></span>
+      <span>{t.newsletter}</span>
+    </label>
+  </div>
   <p class="ma__fehler" id="ma-fehler" role="alert" hidden></p>
   <div><button type="submit" class="btn btn--primary btn--marker" data-antrag-senden>{t.senden}</button></div>
 </form>
@@ -66,12 +148,16 @@ const msgs = {
   const form = document.querySelector<HTMLFormElement>('[data-antrag]');
   const fertig = document.querySelector<HTMLElement>('[data-antrag-fertig]');
   if (form && fertig) {
-    const msg = JSON.parse(form.dataset.msgs ?? '{}') as Record<string, string> & { felder: Record<string, string> };
+    const msg = JSON.parse(form.dataset.msgs ?? '{}') as Record<string, string>;
     const fehler = form.querySelector<HTMLElement>('#ma-fehler')!;
     const knopf = form.querySelector<HTMLButtonElement>('[data-antrag-senden]')!;
     const start = Date.now();
-    const feld = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement;
+    const wert = (name: string) => String(new FormData(form).get(name) ?? '').trim();
+    /** Beschriftung eines Feldes, wie sie im Formular steht */
+    const label = (el: Element) => form.querySelector(`label[for="${el.id}"]`)?.textContent ?? '';
     const melden = (text: string, bei?: HTMLElement) => {
+      // gleich unter dem Feld: Das Formular ist auf dem Handy länger als der Bildschirm
+      (bei?.closest('.ma__reihe') ?? bei?.closest('.ma__feld, .ma__check') ?? knopf.parentElement!.previousElementSibling!).after(fehler);
       fehler.textContent = text;
       fehler.hidden = false;
       bei?.setAttribute('aria-invalid', 'true');
@@ -84,31 +170,52 @@ const msgs = {
       fertig.focus({ preventScroll: true });
     };
 
+    // Felder, die nur zu einer Antwort gehören; ausgeblendete sind abgeschaltet und werden nicht mitgeschickt
+    const zeigen = () => {
+      form.querySelectorAll<HTMLElement>('[data-nur]').forEach((el) => {
+        const [name, soll] = el.dataset.nur!.split(':');
+        const an = wert(name) === soll;
+        el.hidden = !an;
+        el.querySelectorAll('input').forEach((i) => {
+          i.disabled = !an;
+          if (!an && i.type === 'radio' && i.checked) form.querySelector<HTMLInputElement>(`[name="${i.name}"]`)!.checked = true;
+        });
+      });
+    };
+    form.addEventListener('change', zeigen);
+    zeigen();
+
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
       form.querySelectorAll('[aria-invalid]').forEach((e) => e.removeAttribute('aria-invalid'));
-      const fd = new FormData(form);
-      const name = String(fd.get('name') ?? '').trim();
-      const email = String(fd.get('email') ?? '').trim();
-      const nachricht = String(fd.get('nachricht') ?? '').trim();
-      const art = String(fd.get('art') ?? 'Ordentliches Mitglied');
-      if (name.length < 2) return melden(msg.name, feld('name'));
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return melden(msg.email, feld('email'));
-      if (nachricht.length < 3) return melden(msg.nachricht, feld('nachricht'));
-      if (!fd.get('consent')) return melden(msg.consent);
+      for (const el of form.querySelectorAll<HTMLInputElement>('.ma__feld input:enabled')) {
+        const v = el.value.trim();
+        if (el.required && v.length < Math.max(1, el.minLength)) return melden(msg.pflicht.replace('{feld}', label(el)), el);
+        if (el.name === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return melden(msg.email, el);
+        // dieselbe Regel wie im Register: fünf Ziffern oder mit Länderkürzel
+        if (el.name === 'plz' && !/^(\d{5}|[A-Z]{1,3}[ -]?[0-9A-Z][0-9A-Z -]{2,8})$/i.test(v)) return melden(msg.plz, el);
+        if (el.name === 'seit' && v && !el.checkValidity()) return melden(msg.pflicht.replace('{feld}', label(el)), el);
+      }
+      const offen = form.querySelector<HTMLInputElement>('.ma__check input:required:not(:checked)');
+      if (offen) return melden(msg.consent, offen);
       // Bots: Honeypot ausgefüllt oder Formular in unter 3 Sekunden abgeschickt
-      if (fd.get('website') || Date.now() - start < 3000) return;
+      if (wert('website') || Date.now() - start < 3000) return;
       fehler.hidden = true;
       knopf.disabled = true;
       knopf.textContent = msg.sendet;
 
       const { ziel, schluessel, lang = 'de' } = form.dataset;
+      const antrag: Record<string, string | boolean> = { sprache: lang };
+      for (const [name, v] of new FormData(form)) {
+        const text = String(v).trim();
+        if (text && name !== 'website') antrag[name] = text === 'true' ? true : text;
+      }
       if (ziel && schluessel) {
         try {
           const r = await fetch(ziel, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', apikey: schluessel, Authorization: `Bearer ${schluessel}` },
-            body: JSON.stringify({ p_name: name, p_email: email, p_art: art, p_nachricht: nachricht, p_sprache: lang }),
+            body: JSON.stringify({ antrag }),
           });
           if (r.ok) return danke(msg.fertig);
         } catch {
@@ -120,7 +227,10 @@ const msgs = {
       knopf.disabled = false;
       knopf.textContent = msg.senden;
       if (!an) return melden(msg.fehler);
-      const text = [`${msg.felder.name}: ${name}`, `${msg.felder.email}: ${email}`, `${msg.felder.art}: ${art}`, '', nachricht].join('\n');
+      const text = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input:enabled, textarea')]
+        .filter((el) => el.name !== 'website' && (el.type === 'radio' || el.type === 'checkbox' ? (el as HTMLInputElement).checked : el.value.trim()))
+        .map((el) => (el.type === 'radio' || el.type === 'checkbox' ? `[x] ${el.closest('label')!.textContent!.replace(/\s+/g, ' ').trim()}` : `${label(el)}: ${el.value.trim()}`))
+        .join('\n');
       location.href = `mailto:${an}?subject=${encodeURIComponent(msg.betreff)}&body=${encodeURIComponent(text)}`;
       danke(msg.mail);
     });
@@ -130,6 +240,7 @@ const msgs = {
 <style>
   .ma { display: grid; gap: 20px; max-width: 720px; }
   .ma__reihe { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; }
+  .ma__reihe--ort { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
   .ma__feld { display: flex; flex-direction: column; gap: 7px; }
   .ma__feld label, .ma__art legend {
     padding: 0; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.16em;
@@ -145,6 +256,10 @@ const msgs = {
   .ma__hilfe { font-size: 13.5px; line-height: var(--lh-text); color: var(--ink-soft); }
   .ma__art { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; }
   .ma__art legend { margin-bottom: 10px; }
+  .ma__art--liste { flex-direction: column; }
+  .ma__art .ma__hilfe { margin: 2px 0 0; }
+  .ma__checks { display: grid; gap: 14px; }
+  .ma [hidden] { display: none; }
   .ma__wahl, .ma__check { position: relative; display: flex; gap: 11px; align-items: flex-start; font-size: 15px; line-height: var(--lh-text); cursor: pointer; }
   .ma__check { font-size: 14px; }
   .ma__wahl input, .ma__check input { position: absolute; opacity: 0; width: 20px; height: 20px; margin: 0; cursor: pointer; }

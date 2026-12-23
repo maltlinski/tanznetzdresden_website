@@ -50,10 +50,10 @@
     "placeAddress": "Pfotenhauerstraße 59 · 01307 Dresden"
   },
   "membership": {
-    "fee": "[BITTE ERGÄNZEN, z. B. 36 € / Jahr]",
-    "feeNote": "ermäßigt auf Anfrage",
+    "fee": "ab 40 € im Jahr",
+    "feeNote": "Vereine, Firmen und Einrichtungen ab 80 €",
     "applicationPdf": "",
-    "statutesPdf": ""
+    "statutesPdf": "/downloads/satzung.pdf"
   },
   "partners": [
     "Landeshauptstadt Dresden, Amt für Kultur und Denkmalschutz",
@@ -144,8 +144,8 @@
       "feeNote": "regular / members · cash on site"
     },
     "membership": {
-      "fee": "[PLEASE ADD, e.g. €36 / year]",
-      "feeNote": "reduced on request"
+      "fee": "from €40 a year",
+      "feeNote": "associations, companies and institutions from €80"
     },
     "register": {
       "representationNote": "The association is represented by the board in accordance with its statutes. [PLEASE CHECK]",
