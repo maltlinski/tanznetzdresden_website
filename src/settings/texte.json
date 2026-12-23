@@ -500,6 +500,7 @@
           "name": { "wo": "Feld", "de": "Dein Name", "en": "Your name", "max": 30 },
           "email": { "wo": "Feld", "de": "E-Mail (freiwillig)", "en": "Email (optional)", "max": 40 },
           "emailHilfe": { "wo": "Hinweis unter dem Feld E-Mail", "de": "Nur damit wir dir schreiben können, falls das Training ausfällt.", "en": "Only so we can write to you if the class is cancelled.", "max": 120 },
+          "emailHilfeMails": { "wo": "Derselbe Hinweis, sobald Bestätigung und Erinnerung per Mail eingerichtet sind", "de": "Für eine Bestätigung, eine Erinnerung am Vortag und falls das Training ausfällt.", "en": "For a confirmation, a reminder the day before and in case the class is cancelled.", "max": 120 },
           "senden": { "wo": "Knopf", "de": "Anmelden", "en": "Sign up", "max": 24 },
           "sendet": { "wo": "Knopf, während gesendet wird", "de": "Einen Moment …", "en": "One moment …", "max": 24 },
           "dabei": { "wo": "Nach der Anmeldung", "de": "Du bist angemeldet. Bis dann!", "en": "You are signed up. See you there!", "max": 80 },
@@ -508,6 +509,7 @@
           "abgemeldet": { "wo": "Meldung nach dem Abmelden", "de": "Du bist abgemeldet.", "en": "Your registration is cancelled.", "max": 60 },
           "fehlerName": { "wo": "Meldung: Name fehlt", "de": "Bitte trag deinen Namen ein.", "en": "Please enter your name.", "max": 80 },
           "fehlerEmail": { "wo": "Meldung: E-Mail unvollständig", "de": "Bitte prüfe deine E-Mail-Adresse oder lass das Feld leer.", "en": "Please check your email address or leave the field empty.", "max": 100 },
+          "fehlerVoll": { "wo": "Meldung: alle Plätze sind vergeben", "de": "Dieses Training ist leider schon voll. Such dir gern einen anderen Tag aus.", "en": "Sorry, this class is full. Please pick another day.", "max": 140 },
           "fehler": { "wo": "Meldung: Anmeldung fehlgeschlagen", "de": "Das hat nicht geklappt. Du kannst auch einfach so zum Training kommen.", "en": "That did not work. You can also just come to class.", "max": 140 },
           "daten": { "wo": "Kleiner Hinweis unter dem Formular, danach der Link zum Datenschutz", "de": "Deine Angaben sehen nur Dozent:in, Presse und Vorstand. 30 Tage nach dem Training löschen wir sie.", "en": "Only the teacher, the press team and the board see your details. We delete them 30 days after the class.", "max": 200 },
           "privacy": { "wo": "Link am Ende dieses Hinweises", "de": "Datenschutz", "en": "Privacy", "max": 30 }

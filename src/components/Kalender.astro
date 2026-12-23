@@ -413,6 +413,12 @@ const hId = `${id}-h`;
     const vorwahl = location.hash.match(/^#kategorie-([\w-]+)/)?.[1];
     const chip = vorwahl ? chips.find((c) => c.dataset.key && norm(c.dataset.key) === norm(vorwahl)) : undefined;
     setFilter(chip?.dataset.key ?? '', false);
+    // #abmelden=<Tag>_… (Link aus der Mail, Anmeldung.astro) wählt den Tag
+    const ausMail = /^#abmelden=(\d{4}-\d{2}-\d{2})_/.exec(location.hash)?.[1];
+    if (ausMail && days[ausMail]) {
+      showMonthOf(ausMail);
+      select(ausMail, false);
+    }
 
     // Auftritt: Tage laufen ein, sobald der Kalender ins Bild kommt
     if (motion) {

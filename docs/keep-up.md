@@ -83,19 +83,48 @@ und Kasse laufen wie bisher über das Google-Formular am Eingang.
 |---|---|---|
 | Gäste ohne Konto | `/profitraining/`, Kasten neben dem Kalender | Tag wählen, Name (E-Mail freiwillig), anmelden; im selben Browser wieder abmelden |
 | Mitglieder | *Intern → Training* oder derselbe Kasten auf der Website | mit einem Tipp an- und abmelden, der Name kommt aus dem Profil |
-| Dozent:in | *Intern → Training* | sieht an den eigenen Trainingstagen, wer kommt |
-| Presse, Vorstand, Admin | *Intern → Training* | sehen alle Anmeldungen und können sie entfernen |
+| Dozent:in | *Intern → Training* | sieht an den eigenen Trainingstagen, wer kommt, und hakt ab, wer da war |
+| Presse, Vorstand, Admin | *Intern → Training* | sehen alle Anmeldungen, können sie entfernen und die Anwesenheit abhaken |
 
-- **Einrichten:** `supabase/migrations/20261222000000_training_anmeldung.sql` im SQL-Editor ausführen, danach
-  `supabase/pruefen.sql`, dann die Website neu bauen lassen. Vorher erscheint auf der Website kein Formular, und
+- **Einrichten:** `supabase/migrations/20261222000000_training_anmeldung.sql` und danach
+  `supabase/migrations/20261224000000_training_ausbau.sql` im SQL-Editor ausführen, dann `supabase/pruefen.sql`, dann die Website neu bauen lassen. Vorher erscheint auf der Website kein Formular, und
   *Intern → Training* sagt, dass die Anmeldung noch nicht eingerichtet ist.
 - Anmelden geht nur an Tagen, die unter *Intern → Kalender* als **Training** eingeplant sind. Trainings aus
   `wochen.yaml` und Workshops haben kein Formular (Workshops weiter über Telegram).
 - Gespeichert wird der Tag: Wechselt die Dozent:in, bleiben die Anmeldungen stehen. Fällt ein Tag weg, stehen die
   Angemeldeten bei der Redaktion unter „kein Training mehr geplant“, mit E-Mail, wenn sie eine angegeben haben. Die
   Website schreibt ihnen nicht selbst.
-- Es gibt keine Höchstzahl und keine Warteliste. Zwei Trainings am selben Tag teilen sich eine Liste.
+- **Höchstzahl:** 14 je Training; danach meldet das Formular, dass es voll ist. Eine Warteliste gibt es bewusst nicht
+  (die Zahl wird praktisch nie erreicht). Zwei Trainings am selben Tag teilen sich eine Liste mit 28 Plätzen. Andere
+  Zahl: im SQL-Editor `create or replace function public.training_plaetze() returns int language sql immutable set
+  search_path = public as $$ select 20 $$;` (`null` = ohne Höchstzahl).
+- **Anwesenheit:** Häkchen neben dem Namen, am Trainingstag und bis zu 7 Tage danach. Sie wird mit der Anmeldung nach
+  30 Tagen gelöscht; Kasse und Teilnahmezahlen führt weiter die Google-Tabelle.
 - 30 Tage nach dem Training werden die Anmeldungen gelöscht (täglich mit `pg_cron`, sonst mit der nächsten Anmeldung).
+
+### Mails zur Anmeldung (optional)
+
+Wer sich ohne Konto anmeldet und eine E-Mail angibt, bekommt gleich eine Bestätigung und am Vortag eine Erinnerung,
+beide mit einem Link zum Abmelden. Mitglieder mit Konto bekommen keine Mails, sie sehen ihre Anmeldung unter
+*Intern → Training*. Verschickt wird mit der Funktion `erinnerungen`, die auch an die Fristen der Open Calls erinnert.
+
+1. Funktion, Secrets und täglichen Aufruf einrichten wie in [open-calls.md](open-calls.md#erinnerungen-per-mail-optional)
+   (Schritte 1 bis 3). Läuft die Funktion schon: den neuen Inhalt von `supabase/functions/erinnerungen/index.ts`
+   hineinkopieren und neu veröffentlichen.
+2. Damit die Bestätigung sofort kommt, im SQL-Editor die Adresse der Funktion hinterlegen (der Schlüssel
+   `service_role_key` liegt seit Schritt 1 im Vault):
+
+   ```sql
+   select vault.create_secret('https://<projekt>.supabase.co/functions/v1/erinnerungen', 'erinnerungen_url');
+   ```
+
+   Ohne diesen Eintrag kommt die Bestätigung mit dem nächsten täglichen Lauf.
+3. `trainingMails: true` in `src/settings/supabase.ts` setzen. Dann nennt das Formular die Mails, und Anmeldungen auf
+   der englischen Seite bekommen sie auf Englisch.
+
+Der tägliche Lauf ist morgens; wer sich am selben Tag für den nächsten anmeldet, bekommt nur die Bestätigung. Fällt ein
+Training weg, geht keine Mail raus: Die Redaktion schreibt den Angemeldeten selbst.
+Schutz vor Missbrauch: höchstens 10 Anmeldungen je Adresse und 60 insgesamt pro Stunde, kein eingetippter Text in der Mail.
 
 ## Google Kalender
 
@@ -125,6 +154,8 @@ Schreibrechten und einen Absatz zu Google in der Datenschutzerklärung.
 | `src/pages/intern/kalender/`, `src/pages/intern/keep-up/` | Planung im Kalender; `meine/`, `beschreiben/` |
 | `src/scripts/intern/keep-up.ts`, `src/components/intern/KeepUpDaten.astro` | gemeinsame Helfer, Daten aus dem Build, Meldung |
 | `supabase/migrations/20261222000000_training_anmeldung.sql` | Anmeldungen: Tabelle, Rechte, `training_anmelden()`, `training_abmelden()` |
+| `supabase/migrations/20261224000000_training_ausbau.sql` | Höchstzahl `training_plaetze()`, Anwesenheit, Anstoß der Bestätigung |
+| `supabase/functions/erinnerungen/index.ts` | Bestätigung und Erinnerung per Mail |
 | `src/components/keep-up/Anmeldung.astro` | Anmeldung auf `/profitraining/` |
 | `src/views/intern/TrainingView.astro`, `src/scripts/intern/training.ts` | *Intern → Training* |
 | `src/pages/profitraining.ics.ts`, `src/lib/ics.ts` | Kalender-Abo |

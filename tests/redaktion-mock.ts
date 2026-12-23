@@ -94,6 +94,8 @@ export interface MockOptionen {
   feedback?: Record<string, unknown>[];
   /** Zeilen in training_anmeldungen, die die Person sehen darf; undefined = Tabelle fehlt (Migration 20261222) */
   anmeldungen?: Record<string, unknown>[];
+  /** alle Plätze vergeben: training_anmelden() lehnt ab */
+  trainingVoll?: boolean;
 }
 
 /** Rückmeldung mit den Standardwerten der Tabelle */
@@ -300,6 +302,7 @@ export async function redaktion(page: Page, o: MockOptionen = {}): Promise<Mock>
     if (url.pathname === '/rest/v1/public_keepup') return json(m.keepup.filter((z) => z.art === 'training'));
     if (url.pathname === '/rest/v1/rpc/training_anmelden') {
       if (!o.anmeldungen) return json({ message: 'function training_anmelden does not exist', code: 'PGRST202' }, 404);
+      if (o.trainingVoll) return json({ message: 'Dieses Training ist voll.', code: 'P0001', hint: 'voll', details: null }, 400);
       const b = req.postDataJSON() as { p_datum: string };
       m.anmeldungen.push({ id: `a${m.anmeldungen.length + 1}`, datum: b.p_datum, person: 'u1', name: profil.display_name, email: '' });
       return json('00000000-0000-4000-8000-000000000001');
@@ -311,6 +314,7 @@ export async function redaktion(page: Page, o: MockOptionen = {}): Promise<Mock>
         return !f?.startsWith('eq.') || String(z[k]) === f.slice(3);
       });
       if (req.method() === 'DELETE') m.anmeldungen = m.anmeldungen.filter((z) => !passt(z));
+      if (req.method() === 'PATCH') m.anmeldungen = m.anmeldungen.map((z) => (passt(z) ? { ...z, ...req.postDataJSON() } : z));
       return json(req.method() === 'GET' ? m.anmeldungen.filter(passt) : []);
     }
     if (url.pathname === '/rest/v1/keepup_termine') {

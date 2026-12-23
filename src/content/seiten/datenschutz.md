@@ -83,7 +83,7 @@ Wenn du das Formular auf der Seite „Mitglied werden“ abschickst, speichern w
 
 ## Anmeldung zum Training
 
-Wenn du dich auf der Seite „Profitraining“ zu einem Training anmeldest, speichern wir deinen Namen, den Trainingstag und, falls du sie angibst, deine E-Mail-Adresse bei Supabase (Rechenzentrum Frankfurt am Main, siehe „Interner Bereich“). Bist du im internen Bereich angemeldet, nehmen wir den Namen aus deinem Profil. Die Angaben sehen nur die Dozent:in des Tages, die Presse und der Vorstand. Wir nutzen sie, um das Training zu planen und dir zu schreiben, falls es ausfällt (Art. 6 Abs. 1 lit. b DSGVO). 30 Tage nach dem Training löschen wir sie. Die Anmeldung ist freiwillig, du kannst auch ohne sie kommen.
+Wenn du dich auf der Seite „Profitraining“ zu einem Training anmeldest, speichern wir deinen Namen, den Trainingstag und, falls du sie angibst, deine E-Mail-Adresse bei Supabase (Rechenzentrum Frankfurt am Main, siehe „Interner Bereich“). Bist du im internen Bereich angemeldet, nehmen wir den Namen aus deinem Profil. Die Angaben sehen nur die Dozent:in des Tages, die Presse und der Vorstand. Wir nutzen sie, um das Training zu planen und dir zu schreiben, falls es ausfällt (Art. 6 Abs. 1 lit. b DSGVO). Gibst du eine E-Mail-Adresse an, können wir dir außerdem eine Bestätigung und am Vortag eine Erinnerung schicken. Beim Training haken wir ab, wer da war. 30 Tage nach dem Training löschen wir sie. Die Anmeldung ist freiwillig, du kannst auch ohne sie kommen.
 
 Damit du dich wieder abmelden kannst, merkt sich dein Browser die Anmeldung und deinen Namen bis zum Trainingstag (technisch notwendig, § 25 Abs. 2 Nr. 2 TDDDG).
 

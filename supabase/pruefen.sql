@@ -139,6 +139,11 @@ begin
     liste := liste || text 'Anmeldungen zum Training: ein Mitglied sieht keine fremden';
     ergebnisse := ergebnisse || case when n = 0 then 'ok' else 'FEHLER: ' || n || ' Anmeldungen lesbar' end;
 
+    update public.training_anmeldungen set anwesend = true where person is distinct from a;
+    get diagnostics n = row_count;
+    liste := liste || text 'Anwesenheit beim Training hakt ein Mitglied nicht ab';
+    ergebnisse := ergebnisse || case when n = 0 then 'ok' else 'FEHLER: ' || n || ' Anmeldungen geändert' end;
+
     select count(*) into n from public.news_posts;
     liste := liste || text 'Beiträge im internen Bereich sieht nur die Redaktion';
     ergebnisse := ergebnisse || case when n = 0 then 'ok' else 'FEHLER: ' || n || ' Beiträge lesbar' end;

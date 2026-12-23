@@ -29,7 +29,8 @@ sorgt dafür, dass nur angemeldete Mitglieder:innen Daten sehen. Der öffentlich
    Vorstand, freigegebene Fotos nicht mehr austauschbar, KEEP UP-Uhrzeit nur „von–bis“),
    `supabase/migrations/20261208000000_feedback.sql` (Feedback der Mitglieder, siehe unten),
    `supabase/migrations/20261222000000_training_anmeldung.sql` (Anmeldung zum Training, siehe [keep-up.md](keep-up.md#anmeldung-zum-training)),
-   zuletzt `supabase/migrations/20261223000000_kleine_fotos.sql` (kleine Porträts im internen Bereich, siehe [profile.md](profile.md#datenbank)).
+   `supabase/migrations/20261223000000_kleine_fotos.sql` (kleine Porträts im internen Bereich, siehe [profile.md](profile.md#datenbank)),
+   zuletzt `supabase/migrations/20261224000000_training_ausbau.sql` (Training: Höchstzahl, Anwesenheit, Mails).
    Oben rechts im SQL-Editor muss als Rolle `postgres` stehen. Alle Dateien dürfen erneut ausgeführt werden.
 4. **Danach und nach jeder neuen Migration:** `supabase/pruefen.sql` im SQL-Editor ausführen. Es spielt ein normales
    Mitglied, ein zweites Mitglied und einen Besuch ohne Anmeldung durch und zeigt eine Tabelle; in der Spalte

@@ -4,18 +4,21 @@
  * Intern → Kalender als Training eingeplant sind (Ereignis `kalender:tag` aus Kalender.astro).
  *   - ohne Konto: Name, E-Mail freiwillig. Der Browser merkt sich den Schlüssel, damit man sich wieder abmelden kann.
  *   - im internen Bereich angemeldet: ein Knopf, der Name kommt aus dem Profil. Nur dann wird Supabase geladen.
- * Datenbank: training_anmelden() / training_abmelden() (supabase/migrations/20261222000000_training_anmeldung.sql).
+ * Abmelden aus der Mail: `#abmelden=<Tag>_<Schlüssel>` wählt den Tag (Kalender.astro) und zeigt den Knopf dazu.
+ * Datenbank: training_anmelden() / training_abmelden() (supabase/migrations/20261222000000_training_anmeldung.sql,
+ * Höchstzahl und Mails 20261224000000_training_ausbau.sql).
  */
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '../../lib/supabase-config';
+import { supabase } from '../../settings/supabase';
 import { getLang, url } from '../../lib/i18n';
 import { texte } from '../../lib/texte';
 
 const lang = getLang(Astro);
 const t = texte(lang, 'profitraining', 'anmeldung');
-const msgs = { senden: t.senden, sendet: t.sendet, dabei: t.dabei, abgemeldet: t.abgemeldet, name: t.fehlerName, email: t.fehlerEmail, fehler: t.fehler };
+const msgs = { senden: t.senden, sendet: t.sendet, dabei: t.dabei, abgemeldet: t.abgemeldet, name: t.fehlerName, email: t.fehlerEmail, voll: t.fehlerVoll, fehler: t.fehler };
 ---
 {SUPABASE_URL && (
-  <section class="ta" aria-labelledby="ta-h" data-ta data-ziel={`${SUPABASE_URL}/rest/v1/rpc/`} data-schluessel={SUPABASE_ANON_KEY} data-msgs={JSON.stringify(msgs)} hidden>
+  <section class="ta" aria-labelledby="ta-h" data-ta data-ziel={`${SUPABASE_URL}/rest/v1/rpc/`} data-schluessel={SUPABASE_ANON_KEY} data-msgs={JSON.stringify(msgs)} data-mails={supabase.trainingMails ? lang : undefined} hidden>
     <h3 class="ta__h" id="ta-h">{t.titel}</h3>
     <form class="ta__form" novalidate data-ta-form>
       <p class="ta__text" data-ta-intern hidden>{t.intern}</p>
@@ -27,7 +30,7 @@ const msgs = { senden: t.senden, sendet: t.sendet, dabei: t.dabei, abgemeldet: t
         <div class="ta__feld">
           <label for="ta-email">{t.email}</label>
           <input id="ta-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="ta-email-h ta-msg" />
-          <span class="ta__klein" id="ta-email-h">{t.emailHilfe}</span>
+          <span class="ta__klein" id="ta-email-h">{supabase.trainingMails ? t.emailHilfeMails : t.emailHilfe}</span>
         </div>
         <!-- Honeypot: für Menschen unsichtbar, Bots füllen es aus -->
         <div class="ta__hp" aria-hidden="true">
@@ -79,6 +82,10 @@ const msgs = { senden: t.senden, sendet: t.sendet, dabei: t.dabei, abgemeldet: t
         else localStorage.removeItem(KEY);
       } catch { /* privates Fenster */ }
     };
+    // Link „abmelden“ aus der Mail: wie eine Anmeldung aus diesem Browser
+    const ausMail = /^#abmelden=(\d{4}-\d{2}-\d{2})_([0-9a-f-]{36})$/.exec(location.hash);
+    if (ausMail) gemerkt[ausMail[1]] = { schluessel: ausMail[2], name: gemerkt[ausMail[1]]?.name ?? '' };
+    let hin = !!ausMail;
     merken();
     const letzterName = Object.values(gemerkt).at(-1)?.name;
     if (letzterName) feld('name').value = letzterName;
@@ -102,6 +109,13 @@ const msgs = { senden: t.senden, sendet: t.sendet, dabei: t.dabei, abgemeldet: t
       root.hidden = !offen;
       form.querySelectorAll('[aria-invalid]').forEach((e) => e.removeAttribute('aria-invalid'));
       if (offen) zeigen();
+      if (offen && hin && d === ausMail?.[1]) {
+        hin = false;
+        // erst nach dem Laden: vorher verschieben Schriften und Bilder die Seite noch
+        const rollen = () => setTimeout(() => root.scrollIntoView({ block: 'center', behavior: 'instant' }), 100);
+        if (document.readyState === 'complete') rollen();
+        else window.addEventListener('load', rollen, { once: true });
+      }
     }
     const kal = document.querySelector<HTMLElement>('[data-kcal]');
     document.addEventListener('kalender:tag', (e) => {
@@ -120,7 +134,7 @@ const msgs = { senden: t.senden, sendet: t.sendet, dabei: t.dabei, abgemeldet: t
       const r = await fetch(`${root.dataset.ziel}${name}`, {
         method: 'POST', headers: { 'Content-Type': 'application/json', apikey: key, Authorization: `Bearer ${key}` }, body: JSON.stringify(daten),
       });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      if (!r.ok) throw (await r.json().catch(() => null)) ?? new Error(`HTTP ${r.status}`);
       const text = await r.text();
       return text ? JSON.parse(text) : null;
     }
@@ -144,7 +158,7 @@ const msgs = { senden: t.senden, sendet: t.sendet, dabei: t.dabei, abgemeldet: t
       knopf.disabled = true;
       knopf.textContent = msg.sendet;
       try {
-        const schluessel = await rufen('training_anmelden', konto ? { p_datum: d } : { p_datum: d, p_name: name, p_email: email });
+        const schluessel = await rufen('training_anmelden', konto ? { p_datum: d } : { p_datum: d, p_name: name, p_email: email, ...(root.dataset.mails && { p_sprache: root.dataset.mails }) });
         if (konto) meine.add(d);
         else {
           gemerkt[d] = { schluessel: String(schluessel), name };
@@ -154,8 +168,8 @@ const msgs = { senden: t.senden, sendet: t.sendet, dabei: t.dabei, abgemeldet: t
           zeigen();
           weg.focus({ preventScroll: true });
         }
-      } catch {
-        if (tag === d) melden(msg.fehler, 'fehler');
+      } catch (e) {
+        if (tag === d) melden((e as { hint?: string } | null)?.hint === 'voll' ? msg.voll : msg.fehler, 'fehler');
       }
       knopf.disabled = false;
       knopf.textContent = msg.senden;
@@ -169,6 +183,7 @@ const msgs = { senden: t.senden, sendet: t.sendet, dabei: t.dabei, abgemeldet: t
           await rufen('training_abmelden', { p_schluessel: gemerkt[d].schluessel });
           delete gemerkt[d];
           merken();
+          if (ausMail?.[1] === d) history.replaceState(null, '', location.pathname + location.search);
         }
         if (konto && meine.has(d)) {
           const { error } = await konto.sb.from('training_anmeldungen').delete().eq('datum', d).eq('person', konto.id);
