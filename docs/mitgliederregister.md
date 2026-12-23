@@ -89,6 +89,7 @@ Der Grund steht beim Antrag unter *Intern → Mitglieder* und beim Knopf zum Abg
 |---|---|
 | „… ist noch nicht eingerichtet“ | Secrets `REGISTER_URL` und `REGISTER_SCHLUESSEL` fehlen (Schritt 5). |
 | „antwortet nicht“ | Web-App nicht bereitgestellt oder Zugriff nicht auf „Jeder“ (Schritt 3). Fehlt „Jeder“ in der Auswahl, erlaubt es die Admin-Konsole von Google Workspace nicht. |
+| 401 „im Vault gilt nicht für dieses Projekt“ | Unter `service_role_key` im Vault den `service_role`-Schlüssel dieses Projekts eintragen (*Project Settings → API Keys*, „Legacy“, beginnt mit `eyJ`). |
 | „nicht berechtigt“ | Schlüssel in Supabase passt nicht zu dem im Menü *Website*. |
 | „unbekannter Dienst“ oder alte Antworten | Nach einer Änderung am Skript fehlt die neue Version der Bereitstellung. |
 | „Stammdaten unvollständig“ | Schritt 1; die Meldung nennt, was fehlt. |

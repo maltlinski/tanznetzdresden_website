@@ -92,6 +92,15 @@ export function neueZeile(m: Mitglied, person: string, alt: Zeile | undefined): 
   return alt && (Object.keys(neu) as (keyof Zeile)[]).every((k) => neu[k] === alt[k]) ? null : neu;
 }
 
+/** Rolle, die ein Schlüssel angibt; ungeprüft, nur um Personen und Dienst zu unterscheiden */
+function rolleImSchluessel(schluessel: string): string {
+  try {
+    return (JSON.parse(atob(schluessel.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))) as { role?: string }).role ?? '';
+  } catch {
+    return '';
+  }
+}
+
 export async function handle(req: Request, env: Env, f: typeof fetch = fetch): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   if (req.method !== 'POST') return json({ fehler: 'Nur POST.' }, 405);
@@ -180,10 +189,23 @@ export async function handle(req: Request, env: Env, f: typeof fetch = fetch): P
     return { gefunden: s.mitglieder.length, geaendert, nichtGespeichert: fehler };
   }
 
+  /**
+   * Täglicher Lauf und Trigger schicken den service_role-Schlüssel aus dem Vault. Er muss nicht Zeichen für Zeichen der
+   * sein, den Supabase der Funktion mitgibt (neue Schlüsselarten, neu ausgestellt): Dann prüft ihn Supabase selbst, denn
+   * die Liste der Konten öffnet nur ein gültiger Service-Schlüssel dieses Projekts.
+   */
+  async function vomDienst(auth: string): Promise<boolean> {
+    const schluessel = auth.replace(/^Bearer /, '');
+    if (rolleImSchluessel(schluessel) !== 'service_role') return false;
+    const r = await f(`${env.supabaseUrl}/auth/v1/admin/users?page=1&per_page=1`, { headers: { apikey: schluessel, Authorization: `Bearer ${schluessel}` } });
+    if (!r.ok) throw new Fehler(401, 'Der Schlüssel „service_role_key“ im Vault gilt nicht für dieses Projekt.');
+    return true;
+  }
+
   try {
     if (!env.serviceKey) throw new Fehler(503, 'Die Verbindung zum Mitgliederregister ist noch nicht eingerichtet.');
     const auth = req.headers.get('Authorization') ?? '';
-    if (auth !== `Bearer ${env.serviceKey}`) {
+    if (auth !== `Bearer ${env.serviceKey}` && !(await vomDienst(auth))) {
       // Vorstand oder Admin, geprüft mit der eigenen Anmeldung
       const eigene = { apikey: env.anonKey, Authorization: auth };
       const u = await f(`${env.supabaseUrl}/auth/v1/user`, { headers: eigene });
