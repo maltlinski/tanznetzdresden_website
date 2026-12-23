@@ -111,6 +111,12 @@ export const zeitNorm = (z: string) => z.trim().replace(/\s*[–-]\s*/, '–').r
 /** Uhrzeit von–bis, wie sie Kalender-Abo und Website brauchen (gleiche Regel wie wochen.yaml und die Datenbank) */
 export const zeitGueltig = (z: string) => /^\d{2}:\d{2}–\d{2}:\d{2}$/.test(zeitNorm(z));
 
+/** Ist das Training vorbei (Ende von „10:00–11:30“, Dresdner Zeit)? Danach ist keine Anmeldung mehr möglich. */
+export function istVorbei(datum: string, zeit: string, jetzt = new Date()): boolean {
+  const ende = /–(\d{2}:\d{2})$/.exec(zeitNorm(zeit))?.[1] ?? '24:00';
+  return `${datum} ${ende}` <= new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', dateStyle: 'short', timeStyle: 'short' }).format(jetzt);
+}
+
 /** Adresse eines Bildes im Bucket „keepup“ */
 export const bucketUrl = (supabaseUrl: string, pfad: string) => `${supabaseUrl}/storage/v1/object/public/keepup/${pfad.split('/').map(encodeURIComponent).join('/')}`;
 export const istWebsiteFoto = (bild: string) => bild.startsWith('assets/photos/');

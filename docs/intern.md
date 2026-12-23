@@ -32,7 +32,8 @@ sorgt dafür, dass nur angemeldete Mitglieder:innen Daten sehen. Der öffentlich
    `supabase/migrations/20261223000000_kleine_fotos.sql` (kleine Porträts im internen Bereich, siehe [profile.md](profile.md#datenbank)),
    `supabase/migrations/20261223100000_advisor.sql` (öffentliche Ansichten nur lesbar, siehe [Supabase-Advisor](#supabase-advisor)),
    `supabase/migrations/20261224000000_training_ausbau.sql` (Training: Höchstzahl, Anwesenheit, Mails, siehe [keep-up.md](keep-up.md#anmeldung-zum-training)),
-   zuletzt `supabase/migrations/20261224100000_absichern.sql` (sichert Neues von selbst ab, siehe [Supabase-Advisor](#supabase-advisor)).
+   `supabase/migrations/20261224100000_absichern.sql` (sichert Neues von selbst ab, siehe [Supabase-Advisor](#supabase-advisor)),
+   zuletzt `supabase/migrations/20261225000000_ausweis_frist.sql` (Mitgliedsausweis gilt nach Neujahr bis 31. März weiter).
    Oben rechts im SQL-Editor muss als Rolle `postgres` stehen. Alle Dateien dürfen erneut ausgeführt werden; nach einer älteren danach auch alle
    jüngeren, sonst gilt wieder der alte Stand.
 4. **Danach und nach jeder neuen Migration:** `supabase/pruefen.sql` im SQL-Editor ausführen. Es spielt ein normales
@@ -179,8 +180,8 @@ den Antrag. Erledigte Anträge bitte löschen, so steht es in der Datenschutzerk
 
 Besucher:innen können die Tabelle weder lesen noch direkt beschreiben; die Funktion nimmt höchstens 30 Anträge je
 Stunde an. Ist die Migration nicht eingespielt oder Supabase nicht erreichbar, öffnet das Formular stattdessen eine
-vorbereitete E-Mail an den Vorstand. Eine Benachrichtigung per E-Mail bei neuen Anträgen gibt es noch nicht: bitte
-regelmäßig nachsehen.
+vorbereitete E-Mail an den Vorstand. Eine Benachrichtigung per E-Mail bei neuen Anträgen gibt es noch nicht; wie
+viele offen sind, steht für den Vorstand als Zahl neben „Mitglieder“ im Menü.
 
 ## Feedback
 
@@ -240,8 +241,12 @@ Austritt: „Mitglied bis“ eintragen.
 | Status | wann | was das Mitglied sieht |
 |---|---|---|
 | aktiv | Beitrag für das laufende Jahr bezahlt | Ausweis, PDF (und Google Wallet) |
-| Beitrag offen | sonst | grauer Ausweis mit Stempel, Hinweis mit E-Mail „Zahlungsinfos anfragen“; fällig bis 31. März (`BEITRAG_FAELLIG` in `src/lib/mitgliedschaft.ts`) |
+| aktiv, Übergangsfrist | Beitrag für das Vorjahr bezahlt, bis 31. März | Ausweis des Vorjahres „gültig bis 31.03.“, dazu Hinweis auf den offenen Beitrag |
+| Beitrag offen | sonst | grauer Ausweis mit Stempel, Hinweis mit E-Mail „Zahlungsinfos anfragen“; fällig bis 31. März |
 | abgelaufen | „Mitglied bis“ liegt in der Vergangenheit | grauer Ausweis, Hinweis „Mitgliedschaft verlängern“ |
+
+Die Frist steht an drei Stellen und muss überall gleich sein: `BEITRAG_FAELLIG` in `src/lib/mitgliedschaft.ts`,
+`privat.ausweis_stand()` in der Datenbank (`20261225000000_ausweis_frist.sql`) und `inFrist()` in der Funktion `ausweis`.
 
 **Prüfen:** Der QR-Code auf der Rückseite führt auf `/mitglied/pruefen/?c=<Prüfcode>`. Die Seite zeigt Name, Nummer,
 Art, Status und „gültig bis“, ohne Anmeldung, aber nur mit dem zufälligen Code. Ausweis verloren: im SQL-Editor

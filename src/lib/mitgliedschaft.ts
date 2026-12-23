@@ -1,6 +1,7 @@
 /**
  * Mitgliedschaft und Mitgliedsausweis (Intern → Mein Status, Migration 20261022000000_mitgliedschaft.sql).
- * Dieselbe Status-Regel steht in der Datenbankfunktion ausweis_pruefen().
+ * Dieselbe Regel steht in der Datenbank (privat.ausweis_stand(), Migration 20261225000000_ausweis_frist.sql) und in
+ * der Funktion für Google Wallet (supabase/functions/ausweis).
  */
 
 /** Zeile der Tabelle mitgliedschaften */
@@ -20,25 +21,36 @@ export interface Mitgliedschaft {
 
 export type Status = 'aktiv' | 'offen' | 'abgelaufen';
 
-/** Bis wann der Jahresbeitrag bezahlt sein soll (Monat-Tag); danach heißt es „fällig seit“ */
+/** Bis wann der Jahresbeitrag bezahlt sein soll (Monat-Tag); so lange gilt der Ausweis des Vorjahres weiter */
 export const BEITRAG_FAELLIG = '03-31';
 
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
-export function status(m: Pick<Mitgliedschaft, 'bezahlt_bis' | 'ende'>, heute = new Date()): Status {
+type Stand = Pick<Mitgliedschaft, 'bezahlt_bis' | 'ende'>;
+
+export function status(m: Stand, heute = new Date()): Status {
   if (m.ende && m.ende < iso(heute)) return 'abgelaufen';
   if (m.bezahlt_bis != null && m.bezahlt_bis >= heute.getFullYear()) return 'aktiv';
-  return 'offen';
+  return inFrist(m, heute) ? 'aktiv' : 'offen';
 }
 
-/** Gültig bis: Ende der Mitgliedschaft oder 31.12. des bezahlten Jahres */
-export function gueltigBis(m: Pick<Mitgliedschaft, 'bezahlt_bis' | 'ende'>): string | null {
-  return m.ende ?? (m.bezahlt_bis != null ? `${m.bezahlt_bis}-12-31` : null);
+/** Übergangsfrist: Beitrag für das Vorjahr bezahlt, der neue ist noch nicht fällig; der Ausweis gilt weiter */
+export function inFrist(m: Stand, heute = new Date()): boolean {
+  const jahr = heute.getFullYear();
+  return !(m.ende && m.ende < iso(heute)) && m.bezahlt_bis === jahr - 1 && iso(heute) <= `${jahr}-${BEITRAG_FAELLIG}`;
 }
 
-/** Jahr, das der Ausweis zeigt: laufendes Jahr, nach dem Ende das letzte Jahr der Mitgliedschaft */
-export function ausweisJahr(m: Pick<Mitgliedschaft, 'bezahlt_bis' | 'ende'>, heute = new Date()): number {
-  if (status(m, heute) === 'abgelaufen') return Number((gueltigBis(m) ?? iso(heute)).slice(0, 4));
+/** Gültig bis: 31.12. des bezahlten Jahres, danach Ende der Übergangsfrist; ein früheres Ende der Mitgliedschaft geht vor */
+export function gueltigBis(m: Stand, heute = new Date()): string | null {
+  if (m.bezahlt_bis == null || (m.ende && m.ende < iso(heute))) return m.ende;
+  const bis = m.bezahlt_bis >= heute.getFullYear() ? `${m.bezahlt_bis}-12-31` : `${m.bezahlt_bis + 1}-${BEITRAG_FAELLIG}`;
+  return m.ende && m.ende < bis ? m.ende : bis;
+}
+
+/** Jahr, das der Ausweis zeigt: laufendes Jahr, in der Übergangsfrist das bezahlte, nach dem Ende das letzte der Mitgliedschaft */
+export function ausweisJahr(m: Stand, heute = new Date()): number {
+  if (inFrist(m, heute)) return heute.getFullYear() - 1;
+  if (status(m, heute) === 'abgelaufen') return Number((gueltigBis(m, heute) ?? iso(heute)).slice(0, 4));
   return heute.getFullYear();
 }
 

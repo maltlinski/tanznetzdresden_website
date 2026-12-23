@@ -153,13 +153,20 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
   import { initIntern, errorText, showMessage } from '../../../scripts/intern/session';
   import { freigabenHinweis } from '../../../scripts/intern/freigaben';
   import type { DirectoryEntry } from '../../../lib/supabase';
-  import { status, type Mitgliedschaft } from '../../../lib/mitgliedschaft';
+  import { inFrist, status, type Mitgliedschaft } from '../../../lib/mitgliedschaft';
   import { kleinZeigen } from '../../../scripts/intern/kleines-foto';
 
   const ctx = await initIntern(true);
   const list = document.querySelector<HTMLUListElement>('[data-dir]');
   const tpl = document.querySelector<HTMLTemplateElement>('[data-dir-item]');
   const msg = document.querySelector<HTMLElement>('[data-dir-msg]');
+  /** Meldung oben, bleibt beim Scrollen sichtbar; Bestätigungen verschwinden nach ein paar Sekunden wieder */
+  let meldeZeit = 0;
+  const melden = (text: string, kind: 'error' | 'ok' = 'error') => {
+    clearTimeout(meldeZeit);
+    showMessage(msg, text, kind);
+    if (kind === 'ok') meldeZeit = window.setTimeout(() => showMessage(msg, ''), 8000);
+  };
   const search = document.querySelector<HTMLInputElement>('[data-dir-search]');
   const agBox = document.querySelector<HTMLElement>('[data-dir-ags]');
   const agWahl = document.querySelector<HTMLElement>('[data-dir-ag-wahl]');
@@ -182,6 +189,13 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
   const ms = new Map<string, Mitgliedschaft>();
   let msFehlt = false;
   let cards: HTMLLIElement[] = [];
+  /** Rückfrage, bevor sich eine Rolle ändert: was darf die Person danach? */
+  const ROLLE_DARF: Record<string, string> = {
+    mitglied: 'Sie sieht dann nur noch den Bereich für Mitglieder.',
+    presse: 'Sie kann dann Texte, Termine und Beiträge der Website ändern.',
+    vorstand: 'Sie kann dann die Website ändern, alle Mitgliedsdaten sehen und Rollen vergeben.',
+    admin: 'Sie kann dann alles ändern, auch die Rolle Admin vergeben.',
+  };
   const STATUS_TEXT = { aktiv: 'aktiv', offen: 'Beitrag offen', abgelaufen: 'abgelaufen' } as const;
 
   /** Bereich „Mitgliedschaft“ auf einer Karte (nur Vorstand) */
@@ -204,7 +218,7 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
       feld('bezahlt_bis').value = z?.bezahlt_bis != null ? String(z.bezahlt_bis) : '';
       feld('bezahlt_am').value = z?.bezahlt_am ?? '';
       feld('ende').value = z?.ende ?? '';
-      anzeige.textContent = z ? `${z.nummer ?? ''} · ${STATUS_TEXT[status(z)]}` : 'noch nicht angelegt';
+      anzeige.textContent = z ? `${z.nummer ?? ''} · ${STATUS_TEXT[status(z)]}${inFrist(z) ? `, Beitrag ${jahr} offen` : ''}` : 'noch nicht angelegt';
       anzeige.dataset.status = z ? status(z) : '';
       bezahlt.hidden = !!z && z.bezahlt_bis != null && z.bezahlt_bis >= jahr;
     };
@@ -221,10 +235,10 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
         ...extra,
       };
       const { data: neu, error: fehler } = await ctx.sb.from('mitgliedschaften').upsert(zeile).select().single<Mitgliedschaft>();
-      if (fehler) return showMessage(msg, /duplicate|unique/i.test(fehler.message) ? 'Diese Mitgliedsnummer ist schon vergeben.' : errorText(fehler));
+      if (fehler) return melden(/duplicate|unique/i.test(fehler.message) ? 'Diese Mitgliedsnummer ist schon vergeben.' : errorText(fehler));
       ms.set(person, neu);
       zeigen();
-      showMessage(msg, `${name || 'Mitgliedschaft'}: gespeichert (${neu.nummer}).`, 'ok');
+      melden(`${name || 'Mitgliedschaft'}: gespeichert (${neu.nummer}).`, 'ok');
     };
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -239,7 +253,7 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
   async function laden() {
     if (!ctx || !list || !tpl) return;
     const { data, error } = await ctx.sb.rpc('member_directory');
-    if (error) showMessage(msg, errorText(error));
+    if (error) melden(errorText(error));
     const entries = (data ?? []) as DirectoryEntry[];
     // freigegebene Profilbilder (profiles lesen alle Angemeldeten; photo_focus ab Migration 20261106000000)
     const fotos = new Map<string, { pfad: string; fokus?: string }>();
@@ -257,7 +271,7 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
       const r = await ctx.sb.from('mitgliedschaften').select('*');
       if (r.error) msFehlt = true;
       else (r.data as Mitgliedschaft[]).forEach((z) => ms.set(z.person, z));
-      if (msFehlt) showMessage(msg, 'Mitgliedschaften lassen sich pflegen, sobald die Migration 20261022000000_mitgliedschaft.sql eingespielt ist (docs/intern.md).');
+      if (msFehlt) melden('Mitgliedschaften lassen sich pflegen, sobald die Migration 20261022000000_mitgliedschaft.sql eingespielt ist (docs/intern.md).');
     }
     cards = entries.map((m) => {
       const li = tpl.content.firstElementChild!.cloneNode(true) as HTMLLIElement;
@@ -315,16 +329,21 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
         if (sel.disabled) sel.title = 'Die eigene Rolle ändert jemand anderes aus dem Vorstand.';
         sel.addEventListener('change', async () => {
           const prev = m.role;
+          const neu = sel.selectedOptions[0].text.replace(/ \(.*/, '');
+          if (!confirm(`${m.display_name || 'Diese Person'} bekommt die Rolle „${neu}“. ${ROLLE_DARF[sel.value]}\n\nRolle ändern?`)) {
+            sel.value = prev;
+            return;
+          }
           const { error } = await ctx.sb.from('profiles').update({ role: sel.value }).eq('id', m.id);
           if (error) {
             sel.value = prev;
-            return showMessage(msg, errorText(error));
+            return melden(errorText(error));
           }
           m.role = sel.value as typeof m.role;
           const r = [roleName[m.role], m.is_trainer ? 'Training' : ''].filter(Boolean);
           badge.textContent = r.join(' · ');
           badge.hidden = !r.length;
-          showMessage(msg, `${m.display_name || 'Rolle'}: jetzt ${sel.selectedOptions[0].text}.`, 'ok');
+          melden(`${m.display_name || 'Rolle'}: jetzt ${sel.selectedOptions[0].text}.`, 'ok');
         });
         box.hidden = false;
       }
@@ -427,7 +446,7 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
 
     const fehler = (e: unknown) => {
       if (e instanceof Fehlt) fehlt.hidden = false;
-      else showMessage(msg, e instanceof Error ? e.message : errorText(e));
+      else melden(e instanceof Error ? e.message : errorText(e));
     };
 
     async function offeneLaden() {
@@ -469,12 +488,12 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
               wer,
               knopf('Erneut senden', 'Einladung erneut senden', async () => {
                 await funktion({ aktion: 'erneut', id: o.id });
-                showMessage(msg, `Einladung an ${o.email} noch einmal verschickt.`, 'ok');
+                melden(`Einladung an ${o.email} noch einmal verschickt.`, 'ok');
               }),
               knopf('Zurücknehmen', 'Einladung zurücknehmen', async () => {
                 if (!confirm(`Einladung an ${o.email} zurücknehmen? Der Link in der E-Mail funktioniert dann nicht mehr.`)) return;
                 await funktion({ aktion: 'zuruecknehmen', id: o.id });
-                showMessage(msg, `Einladung an ${o.email} zurückgenommen.`, 'ok');
+                melden(`Einladung an ${o.email} zurückgenommen.`, 'ok');
                 await Promise.all([offeneLaden(), laden()]);
               }),
             );
@@ -513,8 +532,7 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
             .upsert({ person: id, art: feld('art').value.trim() || 'Ordentliches Mitglied', seit: feld('seit').value || null });
           if (error) nachher.push(`Mitgliedschaft: ${errorText(error)}`);
         }
-        showMessage(
-          msg,
+        melden(
           nachher.length
             ? `Einladung an ${email} verschickt. Bitte auf der Karte nachtragen – ${nachher.join(' ')}`
             : `Einladung an ${email} verschickt. ${name} steht jetzt in der Liste.`,
@@ -541,6 +559,9 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
     const liste = box.querySelector<HTMLUListElement>('[data-at-liste]')!;
     const zahl = box.querySelector<HTMLElement>('[data-at-zahl]')!;
     const { data, error } = await ctx.sb.from('mitgliedsantraege').select('*').is('erledigt_am', null).order('created_at', { ascending: false });
+    // Zahl im Menü (beim Öffnen setzt sie layouts/Intern.astro)
+    const imMenue = document.querySelector('[data-nav-n="mitglieder"]');
+    if (imMenue && !error) imMenue.textContent = data?.length ? String(data.length) : '';
     // Tabelle noch nicht eingespielt oder nichts da: Bereich bleibt weg
     if (error || !Array.isArray(data) || !data.length) {
       box.hidden = true;
@@ -590,7 +611,7 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
             const { error: fehler } = await ctx.sb.from('mitgliedsantraege').delete().eq('id', a.id);
             if (fehler) {
               b.disabled = false;
-              return showMessage(msg, errorText(fehler), 'error');
+              return melden(errorText(fehler), 'error');
             }
             await antraege();
           }),
@@ -612,6 +633,7 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
 </script>
 
 <style>
+  p.i-msg[data-dir-msg] { position: sticky; top: 0; z-index: 5; margin-bottom: 20px; }
   .dir-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; margin-bottom: 28px; }
   .dir-head .i-lead { margin-bottom: 0; }
   .dir-search { min-width: min(100%, 300px); }

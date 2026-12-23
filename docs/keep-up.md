@@ -89,6 +89,7 @@ und Kasse laufen wie bisher über das Google-Formular am Eingang.
 - **Einrichten:** `supabase/migrations/20261222000000_training_anmeldung.sql` und danach
   `supabase/migrations/20261224000000_training_ausbau.sql` im SQL-Editor ausführen, dann `supabase/pruefen.sql`, dann die Website neu bauen lassen. Vorher erscheint auf der Website kein Formular, und
   *Intern → Training* sagt, dass die Anmeldung noch nicht eingerichtet ist.
+- Am Trainingstag schließt die Anmeldung mit dem Ende des Trainings (`istVorbei()` in `src/lib/keep-up-plan.ts`).
 - Anmelden geht nur an Tagen, die unter *Intern → Kalender* als **Training** eingeplant sind. Trainings aus
   `wochen.yaml` und Workshops haben kein Formular (Workshops weiter über Telegram).
 - Gespeichert wird der Tag: Wechselt die Dozent:in, bleiben die Anmeldungen stehen. Fällt ein Tag weg, stehen die

@@ -4,7 +4,8 @@
  * Für die angemeldete Person: liest Profil und Mitgliedschaft (mit deren eigener Anmeldung, also unter
  * Row Level Security), baut daraus einen Google-Wallet-Pass („Generic Pass“) und gibt den Link
  * „Zu Google Wallet hinzufügen“ zurück. Der Pass enthält Name, Mitgliedsnummer, „gültig bis“ und als
- * QR-Code die öffentliche Prüfseite (/mitglied/pruefen/?c=…). Nur bei bezahltem Beitrag.
+ * QR-Code die öffentliche Prüfseite (/mitglied/pruefen/?c=…). Nur bei bezahltem Beitrag; bis 31. März gilt
+ * der Beitrag des Vorjahres weiter (Regel wie in src/lib/mitgliedschaft.ts).
  *
  * Der Link ist ein mit dem Dienstkonto signiertes JWT (RS256); der private Schlüssel liegt nur hier
  * (Supabase-Secret). An Google geht der Pass erst, wenn die Person den Link öffnet und speichert.
@@ -70,13 +71,19 @@ export async function signieren(payload: Record<string, unknown>, pem: string): 
 }
 
 const heute = () => new Date().toISOString().slice(0, 10);
-export const aktiv = (m: Pick<Mitgliedschaft, 'bezahlt_bis' | 'ende'>, jetzt = new Date()) =>
-  !(m.ende && m.ende < jetzt.toISOString().slice(0, 10)) && m.bezahlt_bis != null && m.bezahlt_bis >= jetzt.getUTCFullYear();
+type Stand = Pick<Mitgliedschaft, 'bezahlt_bis' | 'ende'>;
+/** Übergangsfrist: Beitrag für das Vorjahr bezahlt, der neue ist erst bis 31. März fällig */
+const inFrist = (m: Stand, jetzt: Date) =>
+  m.bezahlt_bis === jetzt.getUTCFullYear() - 1 && jetzt.toISOString().slice(0, 10) <= `${jetzt.getUTCFullYear()}-03-31`;
+export const aktiv = (m: Stand, jetzt = new Date()) =>
+  !(m.ende && m.ende < jetzt.toISOString().slice(0, 10)) && m.bezahlt_bis != null && (m.bezahlt_bis >= jetzt.getUTCFullYear() || inFrist(m, jetzt));
 
 /** Inhalt des Passes (Google Wallet API, genericClasses/genericObjects) */
 export function pass(env: Env, name: string, m: Mitgliedschaft, jetzt = new Date()) {
-  const jahr = jetzt.getUTCFullYear();
-  const bis = m.ende && m.ende < `${jahr}-12-31` ? m.ende : `${jahr}-12-31`;
+  const frist = inFrist(m, jetzt);
+  const jahr = jetzt.getUTCFullYear() - (frist ? 1 : 0);
+  const spaetestens = frist ? `${jahr + 1}-03-31` : `${jahr}-12-31`;
+  const bis = m.ende && m.ende < spaetestens ? m.ende : spaetestens;
   const [y, mo, d] = bis.split('-');
   const site = env.siteUrl.replace(/\/?$/, '/');
   const classId = `${env.issuerId}.tndd-mitglied`;
@@ -91,7 +98,7 @@ export function pass(env: Env, name: string, m: Mitgliedschaft, jetzt = new Date
       genericClasses: [{ id: classId }],
       genericObjects: [
         {
-          id: `${env.issuerId}.m-${m.person.replace(/[^a-zA-Z0-9]/g, '')}-${jahr}`,
+          id: `${env.issuerId}.m-${m.person.replace(/[^a-zA-Z0-9]/g, '')}-${jahr}${frist ? '-frist' : ''}`,
           classId,
           state: 'ACTIVE',
           cardTitle: t('TanzNetzDresden e.V.'),

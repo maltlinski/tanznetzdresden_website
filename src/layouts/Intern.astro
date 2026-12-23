@@ -58,7 +58,7 @@ const mitglied: { id: Punkt; label: string; path: string; n?: string }[] = [
   { id: 'profil', label: t.profil, path: 'profil/' },
   { id: 'opencalls', label: 'Open Calls', path: 'open-calls/', n: 'opencalls' },
   { id: 'training', label: 'Training', path: 'training/' },
-  { id: 'mitglieder', label: t.mitglieder, path: 'mitglieder/' },
+  { id: 'mitglieder', label: t.mitglieder, path: 'mitglieder/', n: 'mitglieder' },
   { id: 'dokumente', label: t.dokumente, path: 'dokumente/' },
   { id: 'feedback', label: t.feedback, path: 'feedback/', n: 'feedback' },
 ];
@@ -308,6 +308,11 @@ const LEISTE_STANDARD = leisteZu ? 'zu' : 'auf';
   void ctx.sb.from('open_calls').select('id', { count: 'exact', head: true }).eq('status', 'frei')
     .gte('frist', new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date()))
     .then(({ count }) => setzen('opencalls', count), () => {});
+
+  // Vorstand: offene Mitgliedsanträge von der Website (Tabelle fehlt, solange Migration 20261115000000 nicht eingespielt ist)
+  if (ctx.isVorstand) {
+    void ctx.sb.from('mitgliedsantraege').select('id', { count: 'exact', head: true }).is('erledigt_am', null).then(({ count }) => setzen('mitglieder', count), () => {});
+  }
 
   if (ctx.isRedaktion) {
     const zaehlen = async (tabelle: string) => (await ctx.sb.from(tabelle).select('*', { count: 'exact', head: true })).count;
