@@ -30,7 +30,8 @@ sorgt dafür, dass nur angemeldete Mitglieder:innen Daten sehen. Der öffentlich
    `supabase/migrations/20261208000000_feedback.sql` (Feedback der Mitglieder, siehe unten),
    `supabase/migrations/20261222000000_training_anmeldung.sql` (Anmeldung zum Training, siehe [keep-up.md](keep-up.md#anmeldung-zum-training)),
    `supabase/migrations/20261223000000_kleine_fotos.sql` (kleine Porträts im internen Bereich, siehe [profile.md](profile.md#datenbank)),
-   zuletzt `supabase/migrations/20261223100000_advisor.sql` (öffentliche Ansichten nur lesbar, siehe [Supabase-Advisor](#supabase-advisor)).
+   `supabase/migrations/20261223100000_advisor.sql` (öffentliche Ansichten nur lesbar, siehe [Supabase-Advisor](#supabase-advisor)),
+   zuletzt `supabase/migrations/20261223110000_keepup_rechte.sql` (KEEP UP plant die ganze Redaktion; nach jedem erneuten Ausführen von `20261025000000_keepup.sql` noch einmal).
    Oben rechts im SQL-Editor muss als Rolle `postgres` stehen. Alle Dateien dürfen erneut ausgeführt werden.
 4. **Danach und nach jeder neuen Migration:** `supabase/pruefen.sql` im SQL-Editor ausführen. Es spielt ein normales
    Mitglied, ein zweites Mitglied und einen Besuch ohne Anmeldung durch und zeigt eine Tabelle; in der Spalte
@@ -57,6 +58,9 @@ Funktionen auf, und jede gibt nur heraus, was sie soll.
 | `member_directory` | Angemeldete | E-Mail und Telefon nur mit Häkchen im Profil |
 | `freigabe`, `galerie_freigabe`, `keepup_kontakte` | Angemeldete | prüfen selbst, ob die Person zur Redaktion gehört |
 | `foto_freigegeben`, `training_am` | Angemeldete | antworten nur mit Ja oder Nein, gebraucht in den Zugriffsregeln |
+
+„Leaked Password Protection Disabled“ bleibt im kostenlosen Tarif ebenfalls stehen: Den Abgleich mit bekannten
+Passwort-Leaks gibt es erst ab dem Pro-Tarif.
 
 ## 2. Login konfigurieren
 

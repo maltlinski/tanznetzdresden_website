@@ -269,6 +269,12 @@ begin
     liste := liste || text 'Ohne Anmeldung: nur die vorgesehenen Funktionen aufrufbar';
     ergebnisse := ergebnisse || case when n = 0 then 'ok' else 'FEHLER: auch ' || wert end;
 
+    select count(*) into n from pg_policies
+      where schemaname = 'public' and tablename = 'keepup_termine'
+        and (policyname in ('Vorstand plant KEEP UP', 'Vorstand löscht KEEP UP') or concat(qual, with_check) like '%is_vorstand()%');
+    liste := liste || text 'KEEP UP: Presse, Vorstand und Admin planen';
+    ergebnisse := ergebnisse || case when n = 0 then 'ok' else 'FEHLER: alte Regeln nur für den Vorstand (Migration 20261223110000 ausführen)' end;
+
     -- KEEP UP-Uhrzeit (Migration 20261123000000) ------------------------------
     perform set_config('role', 'postgres', true);
     ok := false;
