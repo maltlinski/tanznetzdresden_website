@@ -13,7 +13,7 @@
 -- stehen und pg_net eingeschaltet ist (docs/mitgliederregister.md). Ohne das bleibt der Antrag einfach unter
 -- Intern → Mitglieder stehen; der tägliche Lauf holt Liegengebliebenes nach.
 --
--- Einspielen: nach 20261224100000_absichern.sql im SQL-Editor ausführen (Rolle oben rechts: postgres), danach
+-- Einspielen: nach allen älteren Migrationen im SQL-Editor ausführen (Rolle oben rechts: postgres), danach
 -- supabase/pruefen.sql. Mehrfaches Ausführen schadet nicht.
 -- =====================================================================
 
