@@ -72,10 +72,10 @@ begin
   new.updated_at := now();
   new.updated_by := auth.uid();
   new.schwerpunkte := array(select distinct trim(s) from unnest(new.schwerpunkte) s where trim(s) <> '');
-  if tg_op = 'UPDATE' and not public.is_vorstand() and auth.uid() is not null then
+  if tg_op = 'UPDATE' and not public.is_redaktion() and auth.uid() is not null then
     if (new.art, new.dozent, new.woche, new.tage, new.zeit, new.ort, new.notiz, new.erinnert_am, new.google_event_id)
        is distinct from (old.art, old.dozent, old.woche, old.tage, old.zeit, old.ort, old.notiz, old.erinnert_am, old.google_event_id) then
-      raise exception 'Nur der Vorstand ändert die Einplanung (Woche, Tage, Zeit, Ort, Notiz).';
+      raise exception 'Nur Redaktion und Vorstand ändern die Einplanung (Woche, Tage, Zeit, Ort, Notiz).';
     end if;
   end if;
   -- Veröffentlichen: immer den gespeicherten Text übernehmen, nicht das, was der Browser schickt
@@ -104,19 +104,21 @@ drop policy if exists "KEEP UP lesen" on public.keepup_termine;
 drop policy if exists "Vorstand plant KEEP UP" on public.keepup_termine;
 drop policy if exists "KEEP UP bearbeiten" on public.keepup_termine;
 drop policy if exists "Vorstand löscht KEEP UP" on public.keepup_termine;
+drop policy if exists "Redaktion plant KEEP UP" on public.keepup_termine;
+drop policy if exists "Redaktion löscht KEEP UP" on public.keepup_termine;
 create policy "KEEP UP lesen"
   on public.keepup_termine for select to authenticated
-  using (public.is_vorstand() or dozent = public.keepup_ich());
-create policy "Vorstand plant KEEP UP"
+  using (public.is_redaktion() or dozent = public.keepup_ich());
+create policy "Redaktion plant KEEP UP"
   on public.keepup_termine for insert to authenticated
-  with check (public.is_vorstand());
+  with check (public.is_redaktion());
 create policy "KEEP UP bearbeiten"
   on public.keepup_termine for update to authenticated
-  using (public.is_vorstand() or dozent = public.keepup_ich())
-  with check (public.is_vorstand() or dozent = public.keepup_ich());
-create policy "Vorstand löscht KEEP UP"
+  using (public.is_redaktion() or dozent = public.keepup_ich())
+  with check (public.is_redaktion() or dozent = public.keepup_ich());
+create policy "Redaktion löscht KEEP UP"
   on public.keepup_termine for delete to authenticated
-  using (public.is_vorstand());
+  using (public.is_redaktion());
 
 grant select, insert, update, delete on public.keepup_termine to authenticated;
 
@@ -127,7 +129,7 @@ language sql stable security definer set search_path = public
 as $$
   select p.slug, p.display_name, u.email::text
   from public.profiles p join auth.users u on u.id = p.id
-  where public.is_vorstand() and p.verified and p.slug in (select distinct k.dozent from public.keepup_termine k);
+  where public.is_redaktion() and p.verified and p.slug in (select distinct k.dozent from public.keepup_termine k);
 $$;
 revoke all on function public.keepup_kontakte() from anon, public;
 grant execute on function public.keepup_kontakte() to authenticated;
@@ -150,10 +152,10 @@ drop policy if exists "KEEP UP-Bild ersetzen" on storage.objects;
 drop policy if exists "KEEP UP-Bild löschen" on storage.objects;
 create policy "KEEP UP-Bild hochladen"
   on storage.objects for insert to authenticated
-  with check (bucket_id = 'keepup' and (public.is_vorstand() or (storage.foldername(name))[1] = public.keepup_ich()));
+  with check (bucket_id = 'keepup' and (public.is_redaktion() or (storage.foldername(name))[1] = public.keepup_ich()));
 create policy "KEEP UP-Bild ersetzen"
   on storage.objects for update to authenticated
-  using (bucket_id = 'keepup' and (public.is_vorstand() or (storage.foldername(name))[1] = public.keepup_ich()));
+  using (bucket_id = 'keepup' and (public.is_redaktion() or (storage.foldername(name))[1] = public.keepup_ich()));
 create policy "KEEP UP-Bild löschen"
   on storage.objects for delete to authenticated
-  using (bucket_id = 'keepup' and (public.is_vorstand() or (storage.foldername(name))[1] = public.keepup_ich()));
+  using (bucket_id = 'keepup' and (public.is_redaktion() or (storage.foldername(name))[1] = public.keepup_ich()));

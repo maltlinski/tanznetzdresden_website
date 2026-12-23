@@ -30,12 +30,40 @@ sorgt dafür, dass nur angemeldete Mitglieder:innen Daten sehen. Der öffentlich
    `supabase/migrations/20261208000000_feedback.sql` (Feedback der Mitglieder, siehe unten),
    `supabase/migrations/20261222000000_training_anmeldung.sql` (Anmeldung zum Training, siehe [keep-up.md](keep-up.md#anmeldung-zum-training)),
    `supabase/migrations/20261223000000_kleine_fotos.sql` (kleine Porträts im internen Bereich, siehe [profile.md](profile.md#datenbank)),
-   zuletzt `supabase/migrations/20261224000000_training_ausbau.sql` (Training: Höchstzahl, Anwesenheit, Mails).
-   Oben rechts im SQL-Editor muss als Rolle `postgres` stehen. Alle Dateien dürfen erneut ausgeführt werden.
+   `supabase/migrations/20261223100000_advisor.sql` (öffentliche Ansichten nur lesbar, siehe [Supabase-Advisor](#supabase-advisor)),
+   `supabase/migrations/20261224000000_training_ausbau.sql` (Training: Höchstzahl, Anwesenheit, Mails, siehe [keep-up.md](keep-up.md#anmeldung-zum-training)),
+   zuletzt `supabase/migrations/20261224100000_absichern.sql` (sichert Neues von selbst ab, siehe [Supabase-Advisor](#supabase-advisor)).
+   Oben rechts im SQL-Editor muss als Rolle `postgres` stehen. Alle Dateien dürfen erneut ausgeführt werden; nach einer älteren danach auch alle
+   jüngeren, sonst gilt wieder der alte Stand.
 4. **Danach und nach jeder neuen Migration:** `supabase/pruefen.sql` im SQL-Editor ausführen. Es spielt ein normales
    Mitglied, ein zweites Mitglied und einen Besuch ohne Anmeldung durch und zeigt eine Tabelle; in der Spalte
    „ergebnis“ muss überall „ok“ stehen. Der Lauf nimmt alles wieder zurück. Neue Tabelle mit privaten Daten → dort
    eine Prüfung ergänzen.
+
+### Supabase-Advisor
+
+Der Advisor (Dashboard → *Advisors*) prüft die Datenbank von selbst. Nach `20261223100000_advisor.sql` darf unter
+*Security* kein „Critical“ mehr stehen. Die öffentlichen Ansichten `public_*` reichen nur weiter, was die gleichnamige
+Ansicht im Schema `privat` auswählt; `privat` nie unter *Settings → API → Exposed schemas* eintragen. Neue
+Ansichten, Trigger-Funktionen und Zugriffsregeln sichert die Datenbank seit `20261224100000_absichern.sql` von selbst ab
+(Event-Trigger `absichern`, Funktion `privat.absichern()`). Klappt das einmal nicht, meldet es `pruefen.sql`; dann diese
+Datei erneut ausführen. Eine neue Ansicht bekommt trotzdem erst mit `grant select … to anon` Leser:innen.
+
+Diese Warnungen „… Can Execute SECURITY DEFINER Function“ bleiben mit Absicht: Website und interner Bereich rufen die
+Funktionen auf, und jede gibt nur heraus, was sie soll.
+
+| Funktion | Wer | Warum unbedenklich |
+|---|---|---|
+| `ausweis_pruefen` | alle | nur mit dem Prüfcode vom Ausweis (zufällige UUID) |
+| `mitgliedsantrag_stellen` | alle | legt nur einen Antrag an, höchstens 30 je Stunde |
+| `training_anmelden`, `training_abmelden` | alle | nur an Trainingstagen, höchstens 60 ohne Konto je Stunde; abmelden nur mit eigenem Schlüssel |
+| `is_vorstand`, `is_redaktion`, `keepup_ich` | Angemeldete | sagen nur etwas über die eigene Person |
+| `member_directory` | Angemeldete | E-Mail und Telefon nur mit Häkchen im Profil |
+| `freigabe`, `galerie_freigabe`, `keepup_kontakte` | Angemeldete | prüfen selbst, ob die Person zur Redaktion gehört |
+| `foto_freigegeben`, `training_am` | Angemeldete | antworten nur mit Ja oder Nein, gebraucht in den Zugriffsregeln |
+
+„Leaked Password Protection Disabled“ bleibt im kostenlosen Tarif ebenfalls stehen: Den Abgleich mit bekannten
+Passwort-Leaks gibt es erst ab dem Pro-Tarif.
 
 ## 2. Login konfigurieren
 
