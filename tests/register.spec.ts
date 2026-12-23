@@ -57,7 +57,7 @@ test('Mitglied werden: Formular prüft die Angaben und schickt den Antrag ab', a
   // Schutz vor Bots: in den ersten drei Sekunden wird nichts abgeschickt
   await page.waitForTimeout(3100);
   await senden.click();
-  await expect(page.getByRole('status').filter({ hasText: 'dein Antrag ist beim Vorstand angekommen' })).toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: 'Du bekommst in Kürze eine E-Mail mit Beitrag' })).toBeVisible();
   await expect(form).toBeHidden();
   expect(gesendet).toEqual([{
     antrag: {
