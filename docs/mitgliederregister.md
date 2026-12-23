@@ -71,6 +71,16 @@ Reihenfolge einhalten; bis Schritt 6 läuft die Website weiter wie bisher.
    „Anmeldungen“, die Zahlungsmail kommt. Danach im Register *Anmeldung ablehnen / zurückziehen …* und den Antrag unter
    *Intern → Mitglieder* löschen.
 
+## Einfache Ansicht
+
+`78_Register_Ansicht.gs` ergänzt das Blatt „Übersicht“ (was ist zu tun, wie ist der Stand), räumt die Blätter auf und
+bringt die Seitenleiste „Aufgaben“ mit: Zahlungen abhaken, Hinweise klären, aufnehmen, Austritte eintragen, ohne Nummern
+abzutippen. Gebucht wird weiter mit den Funktionen aus 70–75; Blattnamen, Kopfzeilen und Spaltenfolge bleiben gleich.
+
+Einrichten: Datei `78_Register_Ansicht` anlegen, `76_Register_Einstieg` durch die Fassung 1.2 ersetzen, speichern, Tabelle neu
+laden, dann *Mitgliederregister → Einrichtung → Ansicht einrichten*. Das ändert nur Aussehen und Sichtbarkeit, keine
+Datenzeile. Zurück zum alten Stand des Menüs: Datei 78 löschen und Tabelle neu laden.
+
 ## Wenn es nicht klappt
 
 Der Grund steht beim Antrag unter *Intern → Mitglieder* und beim Knopf zum Abgleichen.

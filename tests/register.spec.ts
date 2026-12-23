@@ -220,4 +220,31 @@ test.describe('ohne Browser', () => {
       mitglieder: [{ email: 'ada@example.org', nummer: 'M-0001', beitragsart: 'regulär', seit: '2027-01-02', austritt: '', bis: 2027 }],
     });
   });
+
+  test('Seitenleiste „Aufgaben“ im Register: Suche mit Verwendungszweck, Texte aus der Tabelle nie als HTML', async ({ page }) => {
+    const ctx = vm.createContext({});
+    vm.runInContext(readFileSync('google/mitgliederregister/78_Register_Ansicht.gs', 'utf8'), ctx);
+    const zeile = { was: 'Anmeldung', offen: 20, soll: '40,00 €', ist: '20,00 €', seit: '01.12.2026', spaet: true };
+    const daten = {
+      zahlungen: [{ ...zeile, nr: 'AN-2027-0042', name: '<img src=x onerror=alert(1)>' }, { ...zeile, nr: 'AN-2027-0043', name: 'Bo Beispiel' }],
+      klaeren: [], aufnehmen: [], mitglieder: [], nachtragen: 0, mehr: 0, erinnern: 0, heute: '2026-12-23',
+    };
+    const rufe: unknown[] = [];
+    await page.exposeFunction('ruf', (name: string, werte: unknown[]) => { rufe.push([name, ...werte]); return name === 'mrAufgabenDaten' ? daten : { meldung: '✓ bezahlt', daten: { ...daten, zahlungen: [] } }; });
+    await page.addInitScript(() => {
+      const lauf = (ok: (a: unknown) => void): unknown => new Proxy({}, { get: (_, k) => k === 'withSuccessHandler' ? lauf : k === 'withFailureHandler' ? () => lauf(ok) : (...a: unknown[]) => (window as any).ruf(k, a).then(ok) });
+      (window as any).google = { script: { run: lauf(() => {}) } };
+    });
+    await page.route('**/leiste', (r) => r.fulfill({ contentType: 'text/html', body: (ctx as any).MR_AUFGABEN_HTML }));
+    await page.goto('leiste');
+    await expect(page.getByText('<img src=x')).toBeVisible();
+    await expect(page.locator('img')).toHaveCount(0);
+    await page.getByRole('searchbox').fill('AN20270043 Beispiel');
+    await expect(page.locator('.name')).toHaveText(['Bo Beispiel']);
+    await page.getByRole('button', { name: 'Zahlung ist da' }).click();
+    await expect(page.getByLabel('Eingegangen in €')).toHaveValue('20,00');
+    await page.getByRole('button', { name: 'Speichern' }).click();
+    await expect(page.getByRole('status')).toHaveText('✓ bezahlt');
+    expect(rufe.at(-1)).toEqual(['mrAufgabeZahlung', 'AN-2027-0043', '20,00', '2026-12-23']);
+  });
 });
