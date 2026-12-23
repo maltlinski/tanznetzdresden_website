@@ -19,8 +19,7 @@
 -- interner Bereich aufrufen. Jede prüft selbst, wer was darf (Liste in docs/intern.md#supabase-advisor).
 --
 -- Einspielen: nach den anderen Migrationen im SQL-Editor ausführen (Rolle oben rechts: postgres), danach
--- supabase/pruefen.sql. Mehrfaches Ausführen schadet nicht. Legt eine Migration (auch eine ältere, noch einmal
--- ausgeführte) eine öffentliche Ansicht neu an, danach diese Datei erneut ausführen.
+-- supabase/pruefen.sql. Mehrfaches Ausführen schadet nicht. Neue Ansichten sichert 20261224100000_absichern.sql ab.
 -- =====================================================================
 
 begin;

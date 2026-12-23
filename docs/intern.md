@@ -31,8 +31,9 @@ sorgt dafür, dass nur angemeldete Mitglieder:innen Daten sehen. Der öffentlich
    `supabase/migrations/20261222000000_training_anmeldung.sql` (Anmeldung zum Training, siehe [keep-up.md](keep-up.md#anmeldung-zum-training)),
    `supabase/migrations/20261223000000_kleine_fotos.sql` (kleine Porträts im internen Bereich, siehe [profile.md](profile.md#datenbank)),
    `supabase/migrations/20261223100000_advisor.sql` (öffentliche Ansichten nur lesbar, siehe [Supabase-Advisor](#supabase-advisor)),
-   zuletzt `supabase/migrations/20261223110000_keepup_rechte.sql` (KEEP UP plant die ganze Redaktion; nach jedem erneuten Ausführen von `20261025000000_keepup.sql` noch einmal).
-   Oben rechts im SQL-Editor muss als Rolle `postgres` stehen. Alle Dateien dürfen erneut ausgeführt werden.
+   zuletzt `supabase/migrations/20261224100000_absichern.sql` (sichert Neues von selbst ab, siehe [Supabase-Advisor](#supabase-advisor)).
+   Oben rechts im SQL-Editor muss als Rolle `postgres` stehen. Alle Dateien dürfen erneut ausgeführt werden; nach einer älteren danach auch alle
+   jüngeren, sonst gilt wieder der alte Stand.
 4. **Danach und nach jeder neuen Migration:** `supabase/pruefen.sql` im SQL-Editor ausführen. Es spielt ein normales
    Mitglied, ein zweites Mitglied und einen Besuch ohne Anmeldung durch und zeigt eine Tabelle; in der Spalte
    „ergebnis“ muss überall „ok“ stehen. Der Lauf nimmt alles wieder zurück. Neue Tabelle mit privaten Daten → dort
@@ -42,9 +43,10 @@ sorgt dafür, dass nur angemeldete Mitglieder:innen Daten sehen. Der öffentlich
 
 Der Advisor (Dashboard → *Advisors*) prüft die Datenbank von selbst. Nach `20261223100000_advisor.sql` darf unter
 *Security* kein „Critical“ mehr stehen. Die öffentlichen Ansichten `public_*` reichen nur weiter, was die gleichnamige
-Ansicht im Schema `privat` auswählt; `privat` nie unter *Settings → API → Exposed schemas* eintragen. Neue öffentliche
-Ansicht oder `public_*` neu angelegt (auch durch eine ältere Migration) → `20261223100000_advisor.sql` erneut
-ausführen, eine neue vorher dort in die Liste aufnehmen; `pruefen.sql` meldet es sonst.
+Ansicht im Schema `privat` auswählt; `privat` nie unter *Settings → API → Exposed schemas* eintragen. Neue
+Ansichten, Trigger-Funktionen und Zugriffsregeln sichert die Datenbank seit `20261224100000_absichern.sql` von selbst ab
+(Event-Trigger `absichern`, Funktion `privat.absichern()`). Klappt das einmal nicht, meldet es `pruefen.sql`; dann diese
+Datei erneut ausführen. Eine neue Ansicht bekommt trotzdem erst mit `grant select … to anon` Leser:innen.
 
 Diese Warnungen „… Can Execute SECURITY DEFINER Function“ bleiben mit Absicht: Website und interner Bereich rufen die
 Funktionen auf, und jede gibt nur heraus, was sie soll.

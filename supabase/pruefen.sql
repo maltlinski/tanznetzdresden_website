@@ -262,6 +262,10 @@ begin
     liste := liste || text 'Öffentliche Ansichten umgehen keine Zugriffsregeln';
     ergebnisse := ergebnisse || case when n = 0 then 'ok' else 'FEHLER: ' || wert || ' (Migration 20261223100000 ausführen)' end;
 
+    select count(*) into n from pg_event_trigger where evtname = 'absichern' and evtenabled <> 'D';
+    liste := liste || text 'Neue Ansichten und Regeln werden von selbst abgesichert';
+    ergebnisse := ergebnisse || case when n = 1 then 'ok' else 'FEHLER: Schutz fehlt oder ist aus (Migration 20261224100000 ausführen)' end;
+
     select count(*), string_agg(p.proname, ', ') into n, wert
       from pg_proc p
       where p.pronamespace = 'public'::regnamespace and p.prosecdef and has_function_privilege('anon', p.oid, 'EXECUTE')
@@ -273,7 +277,7 @@ begin
       where schemaname = 'public' and tablename = 'keepup_termine'
         and (policyname in ('Vorstand plant KEEP UP', 'Vorstand löscht KEEP UP') or concat(qual, with_check) like '%is_vorstand()%');
     liste := liste || text 'KEEP UP: Presse, Vorstand und Admin planen';
-    ergebnisse := ergebnisse || case when n = 0 then 'ok' else 'FEHLER: alte Regeln nur für den Vorstand (Migration 20261223110000 ausführen)' end;
+    ergebnisse := ergebnisse || case when n = 0 then 'ok' else 'FEHLER: alte Regeln nur für den Vorstand (Migration 20261224100000 ausführen)' end;
 
     -- KEEP UP-Uhrzeit (Migration 20261123000000) ------------------------------
     perform set_config('role', 'postgres', true);
