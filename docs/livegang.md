@@ -98,7 +98,7 @@ Maßgeblich ist immer der Wortlaut im jeweiligen Bescheid bzw. dessen Anlage zur
 **Supabase** (docs/intern.md)
 
 - [ ] **Alle Migrationen** aus `supabase/migrations/` der Reihe nach im SQL-Editor ausgeführt
-      (bis `20261224100000_absichern.sql`: sichert Neues von selbst ab; davor `20261223100000_advisor.sql`: öffentliche Ansichten nur lesbar, `20261223000000_kleine_fotos.sql`,
+      (bis `20261224100000_absichern.sql`: sichert Neues von selbst ab; davor `20261224000000_training_ausbau.sql`: Training mit Höchstzahl, Anwesenheit und Mails, `20261223100000_advisor.sql`: öffentliche Ansichten nur lesbar, `20261223000000_kleine_fotos.sql`,
       `20261222000000_training_anmeldung.sql`: Anmeldung zum Training, `20261208000000_feedback.sql`:
       Feedback der Mitglieder, `20261123000000_pruefung.sql`: Telefonnummer
       privat, freigegebene Fotos geschützt, KEEP UP-Uhrzeit).
@@ -112,8 +112,9 @@ Maßgeblich ist immer der Wortlaut im jeweiligen Bescheid bzw. dessen Anlage zur
         Nach jeder Änderung an `supabase/functions/inhalte/index.ts` neu einspielen (zuletzt: Schutz der
         Rechtstexte für Nicht-Vorstand).
   - [ ] `einladen` – Mitglieder einladen (`SITE_URL`; docs/intern.md → „Mitglieder einladen“).
-  - [ ] optional `erinnerungen` – Fristen der Open Calls per Mail (SMTP-Secrets, täglicher Cron, dann
-        `erinnerungen: true` in `src/settings/supabase.ts`; docs/open-calls.md).
+  - [ ] optional `erinnerungen` – Fristen der Open Calls und Anmeldung zum Training per Mail (SMTP-Secrets, täglicher
+        Cron, dann `erinnerungen: true` und `trainingMails: true` in `src/settings/supabase.ts`; docs/open-calls.md,
+        docs/keep-up.md).
   - [ ] optional `ausweis` – Google Wallet (Google-Schlüssel, dann `wallet: true` in `src/settings/supabase.ts`).
 - [ ] Ersten Vorstand im *Table Editor → profiles* ernennen, danach alles unter *Intern → Mitglieder*.
 

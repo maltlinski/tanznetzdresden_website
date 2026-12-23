@@ -79,7 +79,7 @@ When you submit the form on the “Membership” page, we store your name, your 
 
 ## Training registration
 
-When you sign up for a class on the “Professional training” page, we store your name, the day of the class and, if you provide it, your email address with Supabase (data centre in Frankfurt am Main, see “Members area”). If you are logged in to the members area, we take the name from your profile. Only the teacher of that day, the press team and the board can see the details. We use them to plan the class and to write to you if it is cancelled (Art. 6(1)(b) GDPR). We delete them 30 days after the class. Registration is optional, you can also come without it.
+When you sign up for a class on the “Professional training” page, we store your name, the day of the class and, if you provide it, your email address with Supabase (data centre in Frankfurt am Main, see “Members area”). If you are logged in to the members area, we take the name from your profile. Only the teacher of that day, the press team and the board can see the details. We use them to plan the class and to write to you if it is cancelled (Art. 6(1)(b) GDPR). If you provide an email address, we may also send you a confirmation and a reminder the day before. At the class we tick off who attended. We delete them 30 days after the class. Registration is optional, you can also come without it.
 
 So that you can cancel again, your browser remembers the registration and your name until the day of the class (technically necessary, Section 25(2) no. 2 TDDDG).
 

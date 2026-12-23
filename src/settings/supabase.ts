@@ -25,4 +25,10 @@ export const supabase = {
    * Bis dahin gibt es die Erinnerung über die Kalenderdatei („In Kalender“).
    */
   erinnerungen: false,
+  /**
+   * Bestätigung und Erinnerung per Mail für die Anmeldung zum Training (Seite Profitraining). Erst auf true setzen,
+   * wenn die Funktion „erinnerungen“ dafür eingerichtet ist (docs/keep-up.md, „Mails zur Anmeldung“). Der Schalter
+   * ändert nur den Hinweis am Feld E-Mail und gibt die Sprache der Seite mit.
+   */
+  trainingMails: false,
 };

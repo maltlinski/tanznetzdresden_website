@@ -1,9 +1,10 @@
 ---
 /**
  * Intern → Training: Mitglieder melden sich mit einem Tipp zum Profitraining an und wieder ab. Dozent:innen sehen
- * bei ihren Tagen, wer kommt; Presse, Vorstand und Admin bei allen (was jemand sieht, entscheidet die Datenbank).
+ * bei ihren Tagen, wer kommt, und haken ab, wer da war; Presse, Vorstand und Admin bei allen (was jemand sieht,
+ * entscheidet die Datenbank).
  * Trainings aus der Ansicht public_keepup, Anmeldungen aus training_anmeldungen
- * (Migration 20261222000000_training_anmeldung.sql). Deutsch und Englisch.
+ * (Migrationen 20261222000000_training_anmeldung.sql und 20261224000000_training_ausbau.sql). Deutsch und Englisch.
  */
 import Intern from '../../layouts/Intern.astro';
 import { getKeepUp } from '../../lib/keep-up';
@@ -20,11 +21,15 @@ const t = tr(lang, {
     titel: 'Training',
     lead: 'Die nächsten Profitrainings. Melde dich mit einem Tipp an, damit wir wissen, wer kommt. Gezahlt wird bar vor Ort.',
     nichts: 'Gerade ist kein Training geplant.',
+    vorbei: 'Letzte 7 Tage',
+    vorbeiText: 'Hake ab, wer da war.',
   },
   en: {
     titel: 'Training',
     lead: 'The next professional training classes. Sign up with one tap so we know who is coming. You pay in cash on site.',
     nichts: 'No classes scheduled right now.',
+    vorbei: 'Last 7 days',
+    vorbeiText: 'Tick who attended.',
   },
 });
 ---
@@ -34,6 +39,11 @@ const t = tr(lang, {
   <p class="i-msg" role="alert" data-tr-msg hidden></p>
   <p class="tr-nichts" data-tr-nichts hidden>{t.nichts}</p>
   <ul class="tr-liste" data-tr-liste></ul>
+  <section class="tr-vorbei" aria-labelledby="tr-vorbei-h" data-tr-vorbei hidden>
+    <h2 class="tr-h2" id="tr-vorbei-h">{t.vorbei}</h2>
+    <p class="tr-nichts">{t.vorbeiText}</p>
+    <ul class="tr-liste" data-tr-vorbei-liste></ul>
+  </section>
   <script type="application/json" data-tr-daten set:html={daten} />
 </Intern>
 
@@ -44,6 +54,11 @@ const t = tr(lang, {
 
 <style>
   .tr-nichts { font-size: 15px; line-height: var(--lh-text); color: var(--ink-soft); }
+  .tr-vorbei { margin-top: 48px; }
+  .tr-vorbei[hidden] { display: none; }
+  .tr-h2 { margin: 0 0 6px; font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em; color: var(--purple); }
+  .tr-liste :global(.tr-da) { display: inline-flex; align-items: center; gap: 10px; min-height: 28px; cursor: pointer; }
+  .tr-liste :global(.tr-da input) { width: 20px; height: 20px; margin: 0; accent-color: var(--purple); }
   .tr-liste { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 12px; max-width: 860px; }
   .tr-liste :global(.tr-tag) { background: var(--paper); border-left: 4px solid var(--rule); padding: 18px 20px; display: grid; gap: 14px; }
   .tr-liste :global(.tr-tag.ist-dabei) { border-left-color: var(--magenta); }
