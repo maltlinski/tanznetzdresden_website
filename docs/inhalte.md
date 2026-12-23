@@ -43,7 +43,7 @@ Alternativ geht der Login auch mit einem persönlichen GitHub-Token (Option „S
 | Impressum-Zusatztext, Datenschutz, Transparenz … | `src/content/seiten/*.md` (englisch: `seiten/en/`) | |
 | Fotos | `src/assets/photos/` | werden automatisch verkleinert |
 | Fotos im Hero der Startseite | `src/settings/hero.ts` | Ausschnitt und Position je Foto, eines pro Besuch |
-| PDFs (Antrag, Satzung) | `public/downloads/` | Pfad in `verein.json` eintragen |
+| PDFs (Antrag, Satzung) | `public/downloads/` | Pfad in `verein.json` eintragen (Satzung: `satzung.pdf`) |
 
 ### Beispiel: neuer Termin
 

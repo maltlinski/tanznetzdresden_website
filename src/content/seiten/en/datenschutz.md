@@ -73,9 +73,15 @@ The EPC QR code on the donation page is generated on our server. Scanning it doe
 
 We process members’ data (name, address, contact details, fee data) to administer the membership (Art. 6(1)(b) GDPR) and keep it after leaving for as long as required by tax and association law.
 
+We keep our members’ list in Google Workspace (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland) as a processor. Data may be transferred to the USA; Google LLC is certified under the EU-US Data Privacy Framework (Art. 45 GDPR). If you have an account in the members area, we use your email address to match your membership number, type of membership, joining and leaving dates and the last year paid with the members’ list, so that your membership card is correct.
+
 ## Membership application
 
-When you submit the form on the “Membership” page, we store your name, your email address, the type of membership you would like and your text with Supabase (data centre in Frankfurt am Main, see “Members area”). Only the board can read the applications. We use the details solely to process your application (Art. 6(1)(b) GDPR) and delete them as soon as the application is settled. If the service cannot be reached, a prepared email to the board opens instead; in that case the section “Contact by email” applies.
+When you submit the form on the “Membership” page, we store your details with Supabase (data centre in Frankfurt am Main, see “Members area”): name, email address, postal address, type of membership, your confirmations and, if you provide them, phone number, current membership number, year of joining, organisation and your text. Only the board can read the applications. We use the details to process your application and, without your text, add them to our members’ list for this purpose (Art. 6(1)(b) GDPR, see “Membership administration”). You receive an email with the fee and our bank details. We delete address and phone number from Supabase once they are in the members’ list, and the remaining details as soon as the application is settled.
+
+Whether we may show photos of you and send you the newsletter is your free choice (Art. 6(1)(a) GDPR). You can withdraw either at any time by email.
+
+If the service cannot be reached, a prepared email to the board opens instead; in that case the section “Contact by email” applies.
 
 ## Training registration
 

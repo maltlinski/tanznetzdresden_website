@@ -71,7 +71,8 @@ begin
       ('profilbilder', b || '/galerie-frei.jpg', b),
       ('profilbilder', b || '/neu-verworfen.jpg', b);
     insert into public.mitgliedschaften (person, nummer, bezahlt_bis) values (b, 'PRUEFUNG-B', extract(year from current_date)::int);
-    perform public.mitgliedsantrag_stellen('Prüfung Antrag', 'pruefung-antrag@example.invalid');
+    perform public.mitgliedsantrag_stellen('{"art": "neu", "vorname": "Prüfung", "nachname": "Antrag", "email": "pruefung-antrag@example.invalid",
+      "strasse": "Prüfweg 1", "plz": "01099", "ort": "Dresden", "beitragsart": "regulär", "satzung": true, "datenschutz": true, "volljaehrig": true}');
     insert into public.training_anmeldungen (datum, person, name) values (current_date, b, 'Prüfung B');
     insert into public.training_anmeldungen (datum, name, email) values (current_date, 'Prüfung Gast', 'pruefung-gast@example.invalid');
     insert into public.feedback (person, art, seite, text, foto) values (b, 'fehler', 'termine/', 'Prüfung: Rückmeldung von B', b || '/bildschirm.jpg');

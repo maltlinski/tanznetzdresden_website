@@ -33,7 +33,8 @@ sorgt dafür, dass nur angemeldete Mitglieder:innen Daten sehen. Der öffentlich
    `supabase/migrations/20261223100000_advisor.sql` (öffentliche Ansichten nur lesbar, siehe [Supabase-Advisor](#supabase-advisor)),
    `supabase/migrations/20261224000000_training_ausbau.sql` (Training: Höchstzahl, Anwesenheit, Mails, siehe [keep-up.md](keep-up.md#anmeldung-zum-training)),
    `supabase/migrations/20261224100000_absichern.sql` (sichert Neues von selbst ab, siehe [Supabase-Advisor](#supabase-advisor)),
-   zuletzt `supabase/migrations/20261225000000_ausweis_frist.sql` (Mitgliedsausweis gilt nach Neujahr bis 31. März weiter).
+   `supabase/migrations/20261225000000_ausweis_frist.sql` (Mitgliedsausweis gilt nach Neujahr bis 31. März weiter),
+   zuletzt `supabase/migrations/20261226000000_antrag_register.sql` (Mitgliedsantrag mit allen Angaben, Übergabe ans Register, siehe [mitgliederregister.md](mitgliederregister.md)).
    Oben rechts im SQL-Editor muss als Rolle `postgres` stehen. Alle Dateien dürfen erneut ausgeführt werden; nach einer älteren danach auch alle
    jüngeren, sonst gilt wieder der alte Stand.
 4. **Danach und nach jeder neuen Migration:** `supabase/pruefen.sql` im SQL-Editor ausführen. Es spielt ein normales
@@ -56,7 +57,7 @@ Funktionen auf, und jede gibt nur heraus, was sie soll.
 | Funktion | Wer | Warum unbedenklich |
 |---|---|---|
 | `ausweis_pruefen` | alle | nur mit dem Prüfcode vom Ausweis (zufällige UUID) |
-| `mitgliedsantrag_stellen` | alle | legt nur einen Antrag an, höchstens 30 je Stunde |
+| `mitgliedsantrag_stellen` | alle | legt nur einen Antrag an, höchstens 30 je Stunde und 3 je Adresse am Tag |
 | `training_anmelden`, `training_abmelden` | alle | nur an Trainingstagen, höchstens 60 ohne Konto je Stunde; abmelden nur mit eigenem Schlüssel |
 | `is_vorstand`, `is_redaktion`, `keepup_ich` | Angemeldete | sagen nur etwas über die eigene Person |
 | `member_directory` | Angemeldete | E-Mail und Telefon nur mit Häkchen im Profil |
@@ -172,16 +173,20 @@ Danach vergibt der Vorstand Rollen direkt unter *Intern → Mitglieder*:
 
 ### Anträge von der Website
 
-Das Formular auf „Mitglied werden“ (`src/components/MitgliedAntrag.astro`) schickt Name, E-Mail, Art der
-Mitgliedschaft und ein paar Sätze an die Supabase-Funktion `mitgliedsantrag_stellen`
-(`supabase/migrations/20261115000000_mitgliedsantraege.sql`). Der Vorstand sieht offene Anträge unter
+Das Formular auf „Mitglied werden“ (`src/components/MitgliedAntrag.astro`) fragt dasselbe wie das Google-Formular des
+Mitgliederregisters und schickt den Antrag an die Supabase-Funktion `mitgliedsantrag_stellen`
+(`supabase/migrations/20261226000000_antrag_register.sql`). Der Vorstand sieht offene Anträge unter
 *Intern → Mitglieder* im Bereich „Anträge von der Website“: „Einladen“ füllt die Einladung aus, „Löschen“ entfernt
 den Antrag. Erledigte Anträge bitte löschen, so steht es in der Datenschutzerklärung.
 
-Besucher:innen können die Tabelle weder lesen noch direkt beschreiben; die Funktion nimmt höchstens 30 Anträge je
-Stunde an. Ist die Migration nicht eingespielt oder Supabase nicht erreichbar, öffnet das Formular stattdessen eine
-vorbereitete E-Mail an den Vorstand. Eine Benachrichtigung per E-Mail bei neuen Anträgen gibt es noch nicht; wie
-viele offen sind, steht für den Vorstand als Zahl neben „Mitglieder“ im Menü.
+Ist die Verbindung zum Register eingerichtet ([mitgliederregister.md](mitgliederregister.md)), geht jeder Antrag von
+selbst dorthin, und die Zahlungsmail kommt aus dem Register. Der Bereich zeigt dann die Anmeldenummer und den Stand
+(„wartet auf Zahlung“ …), und Mitgliedsnummer, Beitrag und Austritt auf den Karten kommen aus dem Register.
+
+Besucher:innen können die Tabelle weder lesen noch direkt beschreiben; die Funktion prüft die Angaben und nimmt
+höchstens 30 Anträge je Stunde an. Ist die Migration nicht eingespielt oder Supabase nicht erreichbar, öffnet das
+Formular stattdessen eine vorbereitete E-Mail an den Vorstand. Wie viele Anträge offen sind, steht für den
+Vorstand als Zahl neben „Mitglieder“ im Menü.
 
 ## Feedback
 
