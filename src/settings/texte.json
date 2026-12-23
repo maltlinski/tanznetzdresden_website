@@ -1077,7 +1077,7 @@
           "gueltig": { "wo": "Status, wenn alles stimmt", "de": "Gültig", "en": "", "max": 30 },
           "offen": { "wo": "Status, wenn der Beitrag offen ist", "de": "Beitrag offen", "en": "", "max": 30 },
           "abgelaufen": { "wo": "Status, wenn die Mitgliedschaft beendet ist", "de": "Abgelaufen", "en": "", "max": 30 },
-          "textGueltig": { "wo": "Text bei „Gültig“", "de": "{name} ist Mitglied im TanzNetzDresden e.V. Der Beitrag für dieses Jahr ist bezahlt.", "en": "", "max": 200 },
+          "textGueltig": { "wo": "Text bei „Gültig“", "de": "{name} ist Mitglied im TanzNetzDresden e.V. Der Ausweis ist gültig.", "en": "", "max": 200 },
           "textOffen": { "wo": "Text bei „Beitrag offen“", "de": "{name} ist Mitglied, der Beitrag für dieses Jahr ist aber noch offen. Der Ausweis gilt erst mit bezahltem Beitrag.", "en": "", "max": 200 },
           "textAbgelaufen": { "wo": "Text bei „Abgelaufen“", "de": "Die Mitgliedschaft von {name} ist beendet.", "en": "", "max": 200 },
           "fehlt": { "wo": "Kein Ausweis zum Code: Status", "de": "Nicht gefunden", "en": "", "max": 40 },

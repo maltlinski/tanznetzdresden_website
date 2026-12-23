@@ -8,7 +8,7 @@ import { errorText, initIntern, nochNichtEingerichtet, showMessage } from './ses
 import { h } from './news/dom';
 import { locale, t } from './sprache';
 import { heute, ich } from './keep-up';
-import { montag, plusTage, tagDatum, type OeffentlicherTermin } from '../../lib/keep-up-plan';
+import { istVorbei, montag, plusTage, tagDatum, type OeffentlicherTermin } from '../../lib/keep-up-plan';
 
 interface Anmeldung {
   id: string;
@@ -93,7 +93,7 @@ export async function initTraining() {
     const da = liste.filter((a) => a.datum === datum);
     const meine = da.find((a) => a.person === user.id);
     const siehtAlle = siehtListe(trainings);
-    const vorbei = datum < h0;
+    const vorbei = datum < h0 || (trainings.length > 0 && trainings.every((x) => istVorbei(datum, x.zeit)));
     const warDa = da.filter((a) => a.anwesend).length;
     const knopf = h('button', {
       type: 'button', class: `${meine ? 'ku-ghost' : 'btn btn--primary btn--marker'} tr-knopf`,
@@ -110,7 +110,7 @@ export async function initTraining() {
       h('div', { class: 'tr-kopf' },
         h('div', {},
           h('span', { class: 'tr-wann' }, datumText(datum), ...trainings.flatMap((x) => [' · ', h('span', { class: 'tr-zeit', text: x.zeit })])),
-          h('span', { class: 'tr-wer', text: `${wer}${meine && !vorbei ? t(' · Du bist angemeldet', ' · You are signed up') : ''}` })),
+          h('span', { class: 'tr-wer', text: `${wer}${vorbei && datum === h0 ? t(' · vorbei', ' · finished') : meine && !vorbei ? t(' · Du bist angemeldet', ' · You are signed up') : ''}` })),
         !vorbei && (trainings.length || meine) ? knopf : null),
       siehtAlle && h('div', {},
         h('p', { class: 'tr-namen-k', text: da.length ? t(`${da.length} angemeldet`, `${da.length} signed up`) + (warDa ? t(` · ${warDa} da`, ` · ${warDa} attended`) : '') : t('Noch niemand angemeldet', 'Nobody signed up yet') }),

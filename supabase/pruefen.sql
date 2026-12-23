@@ -285,6 +285,16 @@ begin
     liste := liste || text 'KEEP UP: Presse, Vorstand und Admin planen';
     ergebnisse := ergebnisse || case when n = 0 then 'ok' else 'FEHLER: alte Regeln nur für den Vorstand (Migration 20261224100000 ausführen)' end;
 
+    -- Mitgliedsausweis zum Jahreswechsel (Migration 20261225000000) ------------
+    begin
+      select string_agg(s.status || ' ' || s.gueltig_bis, ', ' order by t.tag) into wert
+        from (values (date '2026-12-31'), (date '2027-01-02'), (date '2027-03-31'), (date '2027-04-01')) t(tag),
+             lateral privat.ausweis_stand(2026, null, t.tag) s;
+    exception when undefined_function then wert := 'Regel fehlt (Migration 20261225000000 ausführen)';
+    end;
+    liste := liste || text 'Mitgliedsausweis gilt nach Neujahr bis 31. März weiter';
+    ergebnisse := ergebnisse || case when wert = 'aktiv 2026-12-31, aktiv 2027-03-31, aktiv 2027-03-31, offen 2027-03-31' then 'ok' else 'FEHLER: ' || coalesce(wert, '?') end;
+
     -- KEEP UP-Uhrzeit (Migration 20261123000000) ------------------------------
     perform set_config('role', 'postgres', true);
     ok := false;

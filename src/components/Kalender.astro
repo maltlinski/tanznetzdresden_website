@@ -151,6 +151,7 @@ const hId = `${id}-h`;
 <script>
   import { gsap, EASE, motionOk } from '../scripts/gsap';
   import type { KalenderEintrag } from '../lib/kalender';
+  import { istVorbei } from '../lib/keep-up-plan';
 
   const root = document.querySelector<HTMLElement>('[data-kcal]');
   if (root?.querySelector('[data-kcal-grid]')) initKalender(root);
@@ -332,7 +333,7 @@ const hId = `${id}-h`;
       allDays.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.date === d)));
       render(animate);
       roving();
-      const anmeldung = !!d && d >= today && (days[d] ?? []).some((e) => e.anmeldung);
+      const anmeldung = !!d && (days[d] ?? []).some((e) => e.anmeldung && !istVorbei(d, e.time));
       root.dataset.tag = d ?? '';
       root.dataset.anmeldung = anmeldung ? 'ja' : '';
       document.dispatchEvent(new CustomEvent('kalender:tag', { detail: { tag: d ?? '', anmeldung } }));

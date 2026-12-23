@@ -101,7 +101,7 @@ Maßgeblich ist immer der Wortlaut im jeweiligen Bescheid bzw. dessen Anlage zur
 **Supabase** (docs/intern.md)
 
 - [ ] **Alle Migrationen** aus `supabase/migrations/` der Reihe nach im SQL-Editor ausgeführt
-      (bis `20261224100000_absichern.sql`: sichert Neues von selbst ab; davor `20261224000000_training_ausbau.sql`: Training mit Höchstzahl, Anwesenheit und Mails, `20261223100000_advisor.sql`: öffentliche Ansichten nur lesbar, `20261223000000_kleine_fotos.sql`,
+      (bis `20261225000000_ausweis_frist.sql`: Ausweis gilt bis 31. März weiter; davor `20261224100000_absichern.sql`: sichert Neues von selbst ab, `20261224000000_training_ausbau.sql`: Training mit Höchstzahl, Anwesenheit und Mails, `20261223100000_advisor.sql`: öffentliche Ansichten nur lesbar, `20261223000000_kleine_fotos.sql`,
       `20261222000000_training_anmeldung.sql`: Anmeldung zum Training, `20261208000000_feedback.sql`:
       Feedback der Mitglieder, `20261123000000_pruefung.sql`: Telefonnummer
       privat, freigegebene Fotos geschützt, KEEP UP-Uhrzeit).
