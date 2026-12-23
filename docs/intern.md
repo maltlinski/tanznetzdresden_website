@@ -33,7 +33,7 @@ sorgt dafür, dass nur angemeldete Mitglieder:innen Daten sehen. Der öffentlich
    `supabase/migrations/20261223100000_advisor.sql` (öffentliche Ansichten nur lesbar, siehe [Supabase-Advisor](#supabase-advisor)),
    `supabase/migrations/20261224000000_training_ausbau.sql` (Training: Höchstzahl, Anwesenheit, Mails, siehe [keep-up.md](keep-up.md#anmeldung-zum-training)),
    `supabase/migrations/20261224100000_absichern.sql` (sichert Neues von selbst ab, siehe [Supabase-Advisor](#supabase-advisor)),
-   zuletzt `supabase/migrations/20261225000000_antrag_register.sql` (Mitgliedsantrag mit allen Angaben, Übergabe ans Register, siehe [mitgliederregister.md](mitgliederregister.md)).
+   zuletzt `supabase/migrations/20261226000000_antrag_register.sql` (Mitgliedsantrag mit allen Angaben, Übergabe ans Register, siehe [mitgliederregister.md](mitgliederregister.md)).
    Oben rechts im SQL-Editor muss als Rolle `postgres` stehen. Alle Dateien dürfen erneut ausgeführt werden; nach einer älteren danach auch alle
    jüngeren, sonst gilt wieder der alte Stand.
 4. **Danach und nach jeder neuen Migration:** `supabase/pruefen.sql` im SQL-Editor ausführen. Es spielt ein normales
@@ -174,7 +174,7 @@ Danach vergibt der Vorstand Rollen direkt unter *Intern → Mitglieder*:
 
 Das Formular auf „Mitglied werden“ (`src/components/MitgliedAntrag.astro`) fragt dasselbe wie das Google-Formular des
 Mitgliederregisters und schickt den Antrag an die Supabase-Funktion `mitgliedsantrag_stellen`
-(`supabase/migrations/20261225000000_antrag_register.sql`). Der Vorstand sieht offene Anträge unter
+(`supabase/migrations/20261226000000_antrag_register.sql`). Der Vorstand sieht offene Anträge unter
 *Intern → Mitglieder* im Bereich „Anträge von der Website“: „Einladen“ füllt die Einladung aus, „Löschen“ entfernt
 den Antrag. Erledigte Anträge bitte löschen, so steht es in der Datenschutzerklärung.
 

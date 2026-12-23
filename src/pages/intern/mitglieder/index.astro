@@ -550,7 +550,7 @@ const agNamen = jsonImHtml(alleArbeitsgruppen.map((a) => a.name));
   // ---------- Anträge von der Website (Vorstand, supabase/migrations/…_mitgliedsantraege.sql) ----------
   interface Antrag {
     id: string; name: string; email: string; art: string; nachricht: string; sprache: string; created_at: string;
-    /** ab Migration 20261225000000_antrag_register.sql */
+    /** ab Migration 20261226000000_antrag_register.sql */
     angaben?: Record<string, string | boolean>; register_nr?: string | null; register_status?: string | null; register_fehler?: string | null;
   }
   const REGISTER_STAND: Record<string, string> = {

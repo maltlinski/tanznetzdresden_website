@@ -43,7 +43,7 @@ Reihenfolge einhalten; bis Schritt 6 läuft die Website weiter wie bisher.
    dem die Tabelle gehört), „Zugriff: Jeder“. Die Adresse (`…/exec`) kopieren. Nach jeder Änderung am Skript:
    *Bereitstellungen verwalten → Stift → Version: Neue Version*; die Adresse bleibt gleich.
 4. **Schlüssel:** Tabelle neu laden, Menü *Website → Dienstschlüssel anzeigen …*.
-5. **Supabase:** Migration `20261225000000_antrag_register.sql` im SQL-Editor ausführen, danach `supabase/pruefen.sql`.
+5. **Supabase:** Migration `20261226000000_antrag_register.sql` im SQL-Editor ausführen, danach `supabase/pruefen.sql`.
    *Edge Functions → Deploy a new function → Via Editor*, Name `register`, Inhalt von
    `supabase/functions/register/index.ts`. Unter *Secrets* `REGISTER_URL` (Adresse aus Schritt 3) und
    `REGISTER_SCHLUESSEL` (aus Schritt 4) eintragen.
