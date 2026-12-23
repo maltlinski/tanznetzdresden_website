@@ -79,7 +79,7 @@ const t = tr(lang, {
   <p class="i-lead">{t.lead}</p>
   <div class="r-split">
   <div class="i-card">
-    <form class="i-form profile" data-profile-form>
+    <form class="i-form profile" id="profil-form" data-profile-form>
       <div class="photo">
         <div class="photo__box">
           <div class="photo__preview" data-photo-preview><span>{t.keinFoto}</span></div>
@@ -250,13 +250,19 @@ const t = tr(lang, {
         </div>
       </fieldset>
 
+    </form>
+    <!-- bleibt beim Scrollen unten stehen: Knopf, Meldung und „nicht gespeichert“ immer im Blick -->
+    <div class="speichern">
       <p class="i-msg" role="status" data-profile-msg hidden></p>
       <div class="profile__actions">
-        <button type="submit" class="btn btn--primary btn--marker">{t.speichern}</button>
-        <a class="i-linkbtn" href={href(internPfad(lang, 'passwort/'))}>{t.passwort}</a>
-        <a class="i-linkbtn" data-public-link hidden target="_blank" rel="noopener">{t.ansehen}</a>
+        <button type="submit" form="profil-form" class="btn btn--primary btn--marker">{t.speichern}</button>
+        <span class="speichern__offen" role="status" data-profile-offen></span>
       </div>
-    </form>
+    </div>
+    <div class="profile__actions">
+      <a class="i-linkbtn" href={href(internPfad(lang, 'passwort/'))}>{t.passwort}</a>
+      <a class="i-linkbtn" data-public-link hidden target="_blank" rel="noopener">{t.ansehen}</a>
+    </div>
   </div>
   <VorschauPanel markieren={false} info={t.vorschau} />
   </div>
@@ -469,6 +475,25 @@ const t = tr(lang, {
     zusammenfassen();
     form.addEventListener('change', zusammenfassen);
 
+    // Nicht gespeicherte Änderungen: Hinweis neben „Speichern“, Rückfrage beim Verlassen der Seite
+    const stand = () => JSON.stringify([[...new FormData(form)].filter(([, v]) => typeof v === 'string'), arbeiten?.wert(), galerie?.wert()]);
+    let gespeichert = stand();
+    const GESPEICHERT = t('Gespeichert.', 'Saved.');
+    const offenEl = document.querySelector<HTMLElement>('[data-profile-offen]');
+    const offenZeigen = () => {
+      const offen = stand() !== gespeichert;
+      if (offenEl) offenEl.textContent = offen ? t('Noch nicht gespeichert', 'Not saved yet') : '';
+      // „Gespeichert.“ stimmt nicht mehr, sobald sich etwas ändert
+      if (offen && msg?.textContent === GESPEICHERT) showMessage(msg, '');
+    };
+    form.addEventListener('input', offenZeigen);
+    form.addEventListener('change', offenZeigen);
+    const listen = new MutationObserver(offenZeigen);
+    document.querySelectorAll('[data-galerie], [data-arbeiten]').forEach((el) => listen.observe(el, { childList: true, subtree: true }));
+    addEventListener('beforeunload', (e) => {
+      if (stand() !== gespeichert) e.preventDefault();
+    });
+
     photoInput?.addEventListener('change', async () => {
       const original = photoInput.files?.[0];
       if (!original) return;
@@ -625,6 +650,7 @@ const t = tr(lang, {
       e.preventDefault();
       if (!form.reportValidity()) return;
       const fd = new FormData(form);
+      const gesendet = stand();
       const clean = (v: FormDataEntryValue | null) => String(v ?? '').trim() || null;
       const update = {
         display_name: String(fd.get('display_name') ?? '').trim(),
@@ -667,11 +693,15 @@ const t = tr(lang, {
       }
       document.querySelectorAll<HTMLElement>('[data-intern-name]').forEach((el) => (el.textContent = update.display_name));
       verified = data.verified;
+      // die Datenbank gibt die Galerie mit Freigaben zurück: das ist keine neue Änderung
+      const unveraendert = stand() === gesendet;
       if (data.gallery) galerie?.setzen(data.gallery);
+      gespeichert = unveraendert ? stand() : gesendet;
       showStatus(data.verified, data.public_listing, data.slug);
       trainingZeigen(data.verified);
       zusammenfassen();
-      showMessage(msg, t('Gespeichert.', 'Saved.'), 'ok');
+      offenZeigen();
+      showMessage(msg, GESPEICHERT, 'ok');
     });
   }
 </script>
@@ -744,6 +774,8 @@ const t = tr(lang, {
     :global(.pa__z) { grid-template-columns: 80px minmax(0, 1fr) auto; }
     :global(.pa__z input[data-k='place']) { grid-column: 1 / 3; grid-row: 2; }
   }
+  .speichern { position: sticky; bottom: 0; z-index: 2; display: grid; gap: 12px; max-width: 560px; margin: 22px 0 18px; padding: 14px 0; background: var(--paper); border-top: 1px solid var(--rule); }
+  .speichern__offen { font-size: 14px; color: var(--magenta-2); }
   .profile__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
   @media (max-width: 560px) { .photo { grid-template-columns: 1fr; } .photo__box { max-width: 200px; } }
 </style>

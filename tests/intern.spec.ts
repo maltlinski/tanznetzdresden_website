@@ -6,7 +6,8 @@
 import { test, expect } from '@playwright/test';
 import { generateKeyPairSync, createVerify } from 'node:crypto';
 import { redaktion, menue } from './redaktion-mock';
-import { handle, type Env } from '../supabase/functions/ausweis/index';
+import { handle, pass, type Env } from '../supabase/functions/ausweis/index';
+import { ausweisJahr, gueltigBis, inFrist, status } from '../src/lib/mitgliedschaft';
 
 const J = new Date().getFullYear();
 const CODE = '6f1c2b3a-0000-4000-8000-000000000001';
@@ -63,7 +64,8 @@ test('Mein Status: aktiver Ausweis zum Umdrehen, Angaben, PDF', async ({ page })
 });
 
 test('Mein Status: Beitrag offen, ohne Daten und ohne Tabelle', async ({ page }) => {
-  await redaktion(page, { profil: lea, mitgliedschaft: ms({ bezahlt_bis: J - 1, bezahlt_am: null }) });
+  // vorletztes Jahr: offen, egal an welchem Tag der Test läuft (bis 31. März gilt das Vorjahr weiter)
+  await redaktion(page, { profil: lea, mitgliedschaft: ms({ bezahlt_bis: J - 2, bezahlt_am: null }) });
   await page.goto('/intern/');
   await expect(page.locator('[data-ms-badge]')).toHaveText('Beitrag offen');
   await expect(page.locator('[data-ms-stempel]')).toHaveText('Beitrag offen');
@@ -80,6 +82,71 @@ test('Mein Status: Beitrag offen, ohne Daten und ohne Tabelle', async ({ page })
     await expect(page.locator('[data-ms-badge]')).toHaveText('In Vorbereitung');
     await expect(page.locator('.ms-lead')).toContainText('Deine Mitgliedsdaten trägt der Vorstand noch ein.');
   }
+});
+
+test('Ausweis: Regel der Übergangsfrist (wie privat.ausweis_stand in der Datenbank)', async () => {
+  const am = (tag: string, z: { bezahlt_bis: number | null; ende: string | null }) => {
+    const d = new Date(`${tag}T12:00:00`);
+    return [status(z, d), inFrist(z, d), gueltigBis(z, d), ausweisJahr(z, d)];
+  };
+  const z = { bezahlt_bis: 2026, ende: null };
+  expect(am('2026-12-31', z)).toEqual(['aktiv', false, '2026-12-31', 2026]);
+  expect(am('2027-01-01', z)).toEqual(['aktiv', true, '2027-03-31', 2026]);
+  expect(am('2027-03-31', z)).toEqual(['aktiv', true, '2027-03-31', 2026]);
+  expect(am('2027-04-01', z)).toEqual(['offen', false, '2027-03-31', 2027]);
+  // ausgetreten: keine Frist; Austritt mitten in der Frist: gilt bis dahin; nie bezahlt: offen
+  expect(am('2027-01-02', { bezahlt_bis: 2026, ende: '2026-12-31' })).toEqual(['abgelaufen', false, '2026-12-31', 2026]);
+  expect(am('2027-01-02', { bezahlt_bis: 2026, ende: '2027-02-15' })).toEqual(['aktiv', true, '2027-02-15', 2026]);
+  expect(am('2027-01-02', { bezahlt_bis: null, ende: null })).toEqual(['offen', false, null, 2027]);
+});
+
+test('Mein Status nach Neujahr: Ausweis gilt bis 31. März weiter, der neue Beitrag steht als offen da', async ({ page }) => {
+  await page.clock.install({ time: new Date('2027-01-02T10:00:00+01:00') });
+  await redaktion(page, { profil: lea, mitgliedschaft: ms({ bezahlt_bis: 2026, bezahlt_am: '2026-02-14' }) });
+  await page.goto('/intern/');
+  await expect(page.locator('[data-ms-badge]')).toHaveText('Aktiv');
+  await expect(page.locator('.ms-lead')).toHaveText('Hallo Lea. Dein Ausweis gilt bis 31. März 2027. Dein Beitrag für 2027 ist noch offen.');
+  await expect(page.locator('.av__titel [data-ms-jahr]')).toHaveText('2026');
+  await expect(page.locator('[data-ms-stempel]')).toBeHidden();
+  await expect(page.locator('[data-ms-daten] dt')).toHaveText(['Mitgliedsnummer', 'Art', 'Mitglied seit', 'Beitrag 2027', 'Gültig bis']);
+  await expect(page.locator('[data-ms-daten] dd').nth(3)).toHaveText('Offen · fällig bis 31. März 2027');
+  await expect(page.locator('[data-ms-daten] dd').nth(4)).toHaveText('31.03.2027');
+  await expect(page.locator('[data-ms-cta]')).toContainText('Bitte überweise deinen Beitrag für 2027 bis 31. März 2027.');
+  await expect(page.locator('[data-ms-cta]').getByRole('button', { name: /Zahlungsinfos anfragen/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Als PDF speichern' })).toBeEnabled();
+});
+
+test('Mitglieder: Rückfrage bei Rollen, Meldung auch weit unten sichtbar, Zahl offener Anträge im Menü', async ({ page }) => {
+  const m = await redaktion(page, {
+    profil: { display_name: 'Vera Vorstand', role: 'vorstand' },
+    antraege: [{ id: 'a1', name: 'Nora Neu', email: 'nora@example.org', art: 'Ordentliches Mitglied', nachricht: '', sprache: 'de', created_at: '2026-12-20T10:00:00Z' }],
+    verzeichnis: Array.from({ length: 24 }, (_, i) => ({ id: `m${i}`, display_name: `Mitglied ${i}`, role: 'mitglied', ags: [] })),
+  });
+  const fragen: string[] = [];
+  let ja = false;
+  page.on('dialog', (d) => {
+    fragen.push(d.message());
+    void (ja ? d.accept() : d.dismiss());
+  });
+  await page.goto('/intern/mitglieder/');
+  await expect(page.locator('[data-nav-n="mitglieder"]')).toHaveText('1');
+  const rolle = page.locator('.dir__card').last().getByLabel('Rolle');
+  await rolle.scrollIntoViewIfNeeded();
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(300);
+  await rolle.selectOption('vorstand');
+  expect(fragen[0]).toContain('Mitglied 23 bekommt die Rolle „Vorstand“. Sie kann dann die Website ändern, alle Mitgliedsdaten sehen');
+  await expect(rolle).toHaveValue('mitglied');
+  expect(m.profilGespeichert).toEqual([]);
+  ja = true;
+  await rolle.selectOption('presse');
+  await expect(page.locator('[data-dir-msg]')).toHaveText('Mitglied 23: jetzt Presse (darf News schreiben).');
+  await expect(page.locator('[data-dir-msg]')).toBeInViewport({ ratio: 1 });
+  await expect(rolle).toBeInViewport();
+  expect(m.profilGespeichert).toEqual([{ id: 'm23', role: 'presse' }]);
+  // Antrag gelöscht: die Zahl verschwindet
+  await page.getByRole('button', { name: 'Löschen' }).click();
+  await expect(page.locator('[data-antraege]')).toBeHidden();
+  await expect(page.locator('[data-nav-n="mitglieder"]')).toHaveText('');
 });
 
 test('Mitglieder: Profilbild auf der Karte, Training und Arbeitsgruppen zum Filtern', async ({ page }) => {
@@ -126,7 +193,7 @@ test('Mitglieder: Profilbild auf der Karte, Training und Arbeitsgruppen zum Filt
 test('Mitglieder: Vorstand pflegt die Mitgliedschaft und bucht den Beitrag', async ({ page }) => {
   const m = await redaktion(page, {
     profil: { display_name: 'Vera Vorstand', role: 'vorstand' },
-    mitgliedschaften: [ms({ person: 'm2', bezahlt_bis: J - 1, bezahlt_am: null })],
+    mitgliedschaften: [ms({ person: 'm2', bezahlt_bis: J - 2, bezahlt_am: null })],
     verzeichnis: [
       { id: 'u1', display_name: 'Vera Vorstand', role: 'vorstand', ags: [] },
       { id: 'm2', display_name: 'Lea Sommer', role: 'mitglied', ags: [] },
@@ -216,8 +283,15 @@ test.describe('Funktion „ausweis“ (Google Wallet)', () => {
     expect(o.barcode.value).toBe(`https://tanznetzdresden.de/mitglied/pruefen/?c=${CODE}`);
   });
 
+  test('Übergangsfrist: Pass mit dem Beitrag des Vorjahres bis 31. März, unter eigener Kennung', async () => {
+    const o = pass(env, 'Lea', { ...ms({ bezahlt_bis: 2026 }) }, new Date('2027-01-02T10:00:00Z')).payload.genericObjects[0];
+    expect(o.id).toMatch(/-2026-frist$/);
+    expect(o.textModulesData).toContainEqual({ id: 'gueltig', header: 'Gültig bis', body: '31.03.2027' });
+    expect(pass(env, 'Lea', { ...ms({ bezahlt_bis: 2027 }) }, new Date('2027-01-02T10:00:00Z')).payload.genericObjects[0].id).toMatch(/-2027$/);
+  });
+
   test('nur mit bezahltem Beitrag, eingerichtet und angemeldet', async () => {
-    expect((await handle(req(), env, supa(ms({ bezahlt_bis: J - 1 })))).status).toBe(409);
+    expect((await handle(req(), env, supa(ms({ bezahlt_bis: J - 2 })))).status).toBe(409);
     expect((await handle(req(), env, supa(null))).status).toBe(404);
     expect((await handle(req(), { ...env, saKey: '' }, supa(ms()))).status).toBe(503);
     expect((await handle(new Request('https://fn.test/ausweis', { method: 'POST' }), env, supa(ms()))).status).toBe(401);

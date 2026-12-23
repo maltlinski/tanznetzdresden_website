@@ -6,7 +6,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { redaktion, menue, SB } from './redaktion-mock';
-import { montag, plusTage } from '../src/lib/keep-up-plan';
+import { istVorbei, montag, plusTage } from '../src/lib/keep-up-plan';
 import { text } from './texte';
 import { handle, trainingFaellig, type Env, type Leitung } from '../supabase/functions/erinnerungen/index';
 
@@ -17,6 +17,8 @@ const SCHLUESSEL = '00000000-0000-4000-8000-00000000000a';
 /** Kalenderdaten der fertigen Seite: am nächsten Trainingstag (tag) ist die Anmeldung offen, danach nicht */
 async function mitAnmeldung(page: Page, pfad = '/profitraining/', hash = (_tag: string) => '') {
   const o = { tag: '' };
+  // früh am Tag: nach dem Ende des Trainings wäre die Anmeldung für heute zu
+  await page.clock.setFixedTime(new Date(`${heute}T07:00:00+01:00`));
   await page.route(`**${pfad}`, async (route) => {
     const res = await route.fetch();
     const html = (await res.text()).replace(/(<script type="application\/json" data-kcal-data>)([\s\S]*?)(<\/script>)/, (_, a: string, json: string, c: string) => {
@@ -221,6 +223,26 @@ test('Intern → Training: Dozent:in hakt heute und an vergangenen Tagen ab, wer
   await vorbei.getByRole('checkbox', { name: 'Gast Gestern war da' }).check();
   await expect(vorbei).toContainText('1 da');
   expect(await schwer(page)).toEqual([]);
+});
+
+test('Intern → Training: nach dem Ende des Trainings keine Anmeldung mehr', async ({ page }) => {
+  // Sommer- und Winterzeit, unklare Uhrzeit gilt bis Mitternacht
+  expect(istVorbei('2027-01-11', '10:00–11:30', new Date('2027-01-11T10:29:00Z'))).toBe(false);
+  expect(istVorbei('2027-01-11', '10:00–11:30', new Date('2027-01-11T10:30:00Z'))).toBe(true);
+  expect(istVorbei('2027-07-12', '9:00 - 10:30', new Date('2027-07-12T08:30:00Z'))).toBe(true);
+  expect(istVorbei('2027-01-11', 'abends', new Date('2027-01-11T22:00:00Z'))).toBe(false);
+
+  await page.clock.install({ time: new Date('2027-01-11T11:00:00+01:00') }); // Montag, mitten im Training
+  const o = { profil: { display_name: 'Lea Sommer', role: 'mitglied' }, keepup: [{ id: 'k1', dozent: 'aurora-fradella', woche: '2027-01-11', tage: [1, 2] }], keepupIch: null, anmeldungen: [] };
+  await redaktion(page, o);
+  await page.goto('/intern/training/');
+  await expect(page.locator('.tr-tag').getByRole('button', { name: /^Anmelden/ })).toHaveCount(2);
+  await page.clock.setFixedTime(new Date('2027-01-11T18:00:00+01:00'));
+  await page.reload();
+  await expect(page.locator('.tr-tag')).toHaveCount(2);
+  await expect(page.locator('[data-tag="2027-01-11"]')).toContainText('vorbei');
+  await expect(page.locator('[data-tag="2027-01-11"] .tr-knopf')).toHaveCount(0);
+  await expect(page.locator('[data-tag="2027-01-12"] .tr-knopf')).toHaveCount(1);
 });
 
 test.describe('Mails zur Anmeldung (Funktion „erinnerungen“)', () => {

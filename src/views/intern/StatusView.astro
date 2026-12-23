@@ -216,7 +216,7 @@ const t = tr(lang, {
   import { freigabenHinweis } from '../../scripts/intern/freigaben';
   import { istDatum } from '../../lib/datum-schrift';
   import { kleinZeigen } from '../../scripts/intern/kleines-foto';
-  import { status, gueltigBis, ausweisJahr, kurz as kurzDe, lang as langDe, monat as monatDe, pruefUrl, artName, BEITRAG_FAELLIG, type Mitgliedschaft, type Status } from '../../lib/mitgliedschaft';
+  import { status, inFrist, gueltigBis, ausweisJahr, kurz as kurzDe, lang as langDe, monat as monatDe, pruefUrl, artName, BEITRAG_FAELLIG, type Mitgliedschaft, type Status } from '../../lib/mitgliedschaft';
   import { sprache, t, locale } from '../../scripts/intern/sprache';
 
   const kurz = (s: string) => kurzDe(s, locale);
@@ -244,22 +244,25 @@ const t = tr(lang, {
     const st: Status | 'leer' = m ? status(m) : 'leer';
     const jahr = m ? ausweisJahr(m) : new Date().getFullYear();
     const bis = m ? gueltigBis(m) : null;
+    // Januar bis März: Ausweis vom Vorjahr gilt weiter, der neue Beitrag steht noch aus
+    const frist = !!m && inFrist(m);
+    const beitragsjahr = frist ? jahr + 1 : jahr;
     const name = ctx.profile?.display_name || ctx.user.email || '';
     const [vorname, ...rest] = name.split(/\s+/);
     root.dataset.status = st;
 
-    text('[data-ms-tag]', `${t('Mitgliedschaft', 'Membership')} · ${jahr}`);
+    text('[data-ms-tag]', `${t('Mitgliedschaft', 'Membership')} · ${beitragsjahr}`);
     text('[data-ms-jahr]', String(jahr));
     text('[data-ms-hallo]', t(`Hallo ${vorname}.`, `Hello ${vorname}.`));
-    const faellig = `${jahr}-${BEITRAG_FAELLIG}`;
+    const faellig = `${beitragsjahr}-${BEITRAG_FAELLIG}`;
     const heute = new Date().toISOString().slice(0, 10);
     text('[data-ms-lead]', t({
-      aktiv: `Deine Mitgliedschaft ist aktiv bis ${bis ? lang(bis) : `Ende ${jahr}`}.`,
+      aktiv: frist ? `Dein Ausweis gilt bis ${lang(bis!)}. Dein Beitrag für ${beitragsjahr} ist noch offen.` : `Deine Mitgliedschaft ist aktiv bis ${bis ? lang(bis) : `Ende ${jahr}`}.`,
       offen: `Dein Beitrag für ${jahr} ist noch offen. Sobald er da ist, schalten wir deinen Ausweis frei.`,
       abgelaufen: `Deine Mitgliedschaft ist am ${bis ? lang(bis) : '–'} ausgelaufen.`,
       leer: 'Deine Mitgliedsdaten trägt der Vorstand noch ein. Danach erscheint hier dein Ausweis.',
     }, {
-      aktiv: `Your membership is active until ${bis ? lang(bis) : `the end of ${jahr}`}.`,
+      aktiv: frist ? `Your card is valid until ${lang(bis!)}. Your fee for ${beitragsjahr} is still open.` : `Your membership is active until ${bis ? lang(bis) : `the end of ${jahr}`}.`,
       offen: `Your fee for ${jahr} is still open. As soon as it arrives, we will activate your card.`,
       abgelaufen: `Your membership ended on ${bis ? lang(bis) : '–'}.`,
       leer: 'The board is still entering your membership details. Your card will appear here afterwards.',
@@ -305,8 +308,8 @@ const t = tr(lang, {
     badge.textContent = bText;
     badge.className = `badge${bArt === 'magenta' ? '' : ` badge--${bArt}`}`;
     const beitrag =
-      st === 'aktiv' ? (m?.bezahlt_am ? t(`Bezahlt am ${lang(m.bezahlt_am)}`, `Paid on ${lang(m.bezahlt_am)}`) : t('Bezahlt', 'Paid'))
-      : st === 'offen' ? (heute > faellig ? t(`Offen · fällig seit ${lang(faellig)}`, `Open · due since ${lang(faellig)}`) : t(`Offen · fällig bis ${lang(faellig)}`, `Open · due by ${lang(faellig)}`))
+      st === 'aktiv' && !frist ? (m?.bezahlt_am ? t(`Bezahlt am ${lang(m.bezahlt_am)}`, `Paid on ${lang(m.bezahlt_am)}`) : t('Bezahlt', 'Paid'))
+      : st === 'offen' || frist ? (heute > faellig ? t(`Offen · fällig seit ${lang(faellig)}`, `Open · due since ${lang(faellig)}`) : t(`Offen · fällig bis ${lang(faellig)}`, `Open · due by ${lang(faellig)}`))
       : st === 'abgelaufen' ? (m?.bezahlt_bis ? t(`Zuletzt bezahlt für ${m.bezahlt_bis}`, `Last paid for ${m.bezahlt_bis}`) : t('Nicht bezahlt', 'Not paid'))
       : '–';
     const beitragK = t('Beitrag', 'Fee');
@@ -314,7 +317,7 @@ const t = tr(lang, {
       [t('Mitgliedsnummer', 'Membership number'), m?.nummer ?? t('wird vergeben', 'being assigned')],
       [t('Art', 'Type'), m ? artName(m.art, sprache) : '–'],
       [t('Mitglied seit', 'Member since'), m?.seit ? monat(m.seit) : '–'],
-      [st === 'abgelaufen' ? beitragK : `${beitragK} ${jahr}`, beitrag, st === 'offen' || st === 'abgelaufen'],
+      [st === 'abgelaufen' ? beitragK : `${beitragK} ${beitragsjahr}`, beitrag, frist || st === 'offen' || st === 'abgelaufen'],
       [t('Gültig bis', 'Valid until'), bis ? kurz(bis) : '–', st === 'offen' || st === 'abgelaufen'],
     ];
     q('[data-ms-daten]')!.replaceChildren(
@@ -332,12 +335,14 @@ const t = tr(lang, {
 
     // Hinweis mit E-Mail (Betreff mit Mitgliedsnummer)
     const cta = q('[data-ms-cta]')!;
-    if (st === 'offen' || st === 'abgelaufen') {
-      text('[data-ms-cta-text]', st === 'offen'
+    if (st === 'offen' || st === 'abgelaufen' || frist) {
+      text('[data-ms-cta-text]', frist
+        ? t(`Bitte überweise deinen Beitrag für ${beitragsjahr} bis ${lang(faellig)}. Sobald er da ist, gilt dein Ausweis für das neue Jahr.`, `Please transfer your fee for ${beitragsjahr} by ${lang(faellig)}. As soon as it arrives, your card is valid for the new year.`)
+        : st === 'offen'
         ? t('Der Ausweis gilt erst mit bezahltem Jahresbeitrag.', 'The card is only valid once the annual fee is paid.')
         : t('Verlängere deine Mitgliedschaft und wir erstellen dir einen neuen Ausweis.', 'Renew your membership and we will issue you a new card.'));
       alle('[data-ms-cta-mail]', (el) => {
-        el.hidden = el.dataset.msCtaMail !== st;
+        el.hidden = el.dataset.msCtaMail !== (frist ? 'offen' : st);
         const pe = el.querySelector<HTMLElement>('[data-protected-email]');
         if (pe && m?.nummer) pe.dataset.subject = `${pe.dataset.subject} ${m.nummer}`;
       });

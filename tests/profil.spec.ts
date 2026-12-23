@@ -191,6 +191,36 @@ test.describe('Mein Profil und Freigaben', () => {
     await expect.poll(() => m.geloescht.at(-1)).toEqual([m.hochgeladen[1]]);
   });
 
+  test('Nicht gespeichert: Hinweis neben „Speichern“, Rückfrage beim Verlassen, nach dem Speichern nicht mehr', async ({ page }) => {
+    await redaktion(page, { profil });
+    const fragen: string[] = [];
+    page.on('dialog', (d) => {
+      fragen.push(d.type());
+      void d.accept();
+    });
+    await page.goto('/intern/profil/');
+    const offen = page.locator('[data-profile-offen]');
+    const name = page.getByLabel('Name', { exact: true });
+    await expect(name).toHaveValue(/./);
+    await expect(offen).toHaveText('');
+    // der Knopf ist ohne Scrollen zu sehen
+    await expect(page.getByRole('button', { name: 'Speichern', exact: true })).toBeInViewport({ ratio: 1 });
+    await name.fill('Pia Neu');
+    await expect(offen).toHaveText('Noch nicht gespeichert');
+    await page.getByRole('button', { name: 'Speichern', exact: true }).click();
+    await expect(page.locator('[data-profile-msg]')).toHaveText('Gespeichert.');
+    await expect(page.locator('[data-profile-msg]')).toBeInViewport({ ratio: 1 });
+    await expect(offen).toHaveText('');
+    await page.goto('/intern/passwort/');
+    expect(fragen).toEqual([]);
+
+    await page.goto('/intern/profil/');
+    await name.fill('Pia Anders');
+    await expect(offen).toHaveText('Noch nicht gespeichert');
+    await page.goto('/intern/passwort/');
+    expect(fragen).toEqual(['beforeunload']);
+  });
+
   test('Vorschau neben dem Formular: zeigt den Stand beim Tippen, auch neue Fotos und Einträge', async ({ page }) => {
     await page.setViewportSize({ width: 1600, height: 1000 });
     await redaktion(page, { profil: { ...profil, display_name: 'Pia Presse', pitch: 'Ich tanze: draußen.', tags: ['Floorwork'], instagram: 'pia' } });

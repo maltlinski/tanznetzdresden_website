@@ -94,6 +94,8 @@ export interface MockOptionen {
   feedback?: Record<string, unknown>[];
   /** Zeilen in training_anmeldungen, die die Person sehen darf; undefined = Tabelle fehlt (Migration 20261222) */
   anmeldungen?: Record<string, unknown>[];
+  /** offene Mitgliedsanträge (nur Vorstand); undefined = Tabelle fehlt (Migration 20261115) */
+  antraege?: Record<string, unknown>[];
   /** alle Plätze vergeben: training_anmelden() lehnt ab */
   trainingVoll?: boolean;
 }
@@ -276,6 +278,12 @@ export async function redaktion(page: Page, o: MockOptionen = {}): Promise<Mock>
       const code = (req.postDataJSON() as { code: string }).code;
       const z = [...mitglieder.values()].find((x) => x.pruefcode === code);
       return json(z ? [{ name: profil.display_name, nummer: z.nummer, art: z.art, status: Number(z.bezahlt_bis) >= new Date().getFullYear() ? 'aktiv' : 'offen', gueltig_bis: `${z.bezahlt_bis}-12-31` }] : []);
+    }
+    if (url.pathname === '/rest/v1/mitgliedsantraege') {
+      if (!o.antraege) return json({ message: 'relation "public.mitgliedsantraege" does not exist', code: '42P01' }, 404);
+      if (req.method() === 'HEAD') return route.fulfill({ status: 200, headers: { ...cors, 'Content-Range': `0-0/${o.antraege.length}` } });
+      if (req.method() === 'DELETE') o.antraege = o.antraege.filter((z) => `eq.${z.id}` !== url.searchParams.get('id'));
+      return json(req.method() === 'GET' ? o.antraege : []);
     }
     if (url.pathname === '/rest/v1/rpc/member_directory') return json(o.verzeichnis ?? []);
     if (url.pathname === '/rest/v1/rpc/keepup_ich') return o.keepup ? json(o.keepupIch ?? null) : json({ message: 'function keepup_ich does not exist', code: 'PGRST202' }, 404);
