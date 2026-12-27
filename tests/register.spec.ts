@@ -257,4 +257,30 @@ test.describe('ohne Browser', () => {
     await expect(page.getByRole('status')).toHaveText('✓ bezahlt');
     expect(rufe.at(-1)).toEqual(['mrAufgabeZahlung', 'AN-2027-0043', '20,00', '2026-12-23']);
   });
+
+  test('Mails des Registers: Kopfbild hängt an, Verwendungszweck und Mitgliedsnummer im Feld, Angaben nie als HTML', async ({ page }) => {
+    const ctx: any = vm.createContext({
+      mrK_: (k: string, sonst: string) => ({ 'verein.website': 'https://tanznetzdresden.de', 'verein.datenschutz_url': 'javascript:alert(1)' })[k] ?? sonst,
+      mrHtml_: (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), mrHeute_: () => '',
+      Utilities: { base64Decode: (s: string) => Buffer.from(s, 'base64'), newBlob: (daten: Buffer, typ: string) => ({ daten, typ }) },
+    });
+    vm.runInContext(readFileSync('google/mitgliederregister/79_Register_Mails.gs', 'utf8'), ctx);
+    const bild = ctx.mrLogoBlob_();
+    expect([bild.typ, bild.daten.subarray(1, 4).toString()]).toEqual(['image/png', 'PNG']);
+
+    ctx.mrMailtextBestaetigung_ = () => ctx.mrMailBauen_('Deine Anmeldung · AN-2027-0001', 'Deine Anmeldung ist da', ['Hallo Ada,', 'danke!', 'Deine Mitgliedsnummer: M-0012'],
+      [['Beitrag 2027', '40,00 € (mindestens – gern auch mehr)'], ['IBAN', 'DE89 3704 0044 0532 0130 00'], ['Verwendungszweck', 'AN-2027-0001 Beispiel'], ['Bitte bis', '10.01.2027']],
+      ['Fragen?'], [['Name', '<img src=x onerror=alert(1)>']]);
+    const mail = ctx.mrMailtextErinnerungAnmeldung_([]);
+    expect(mail.betreff).toBe('Erinnerung: Deine Anmeldung · AN-2027-0001');
+    expect(mail.text).toContain('Verwendungszweck: AN-2027-0001 Beispiel\nBitte bis: 10.01.2027\n\nFragen?');
+
+    await page.setViewportSize({ width: 360, height: 700 });
+    await page.setContent(mail.html.replace('cid:tnddlogo', `data:image/png;base64,${bild.daten.toString('base64')}`));
+    await expect(page.locator('img')).toHaveCount(1);
+    for (const text of ['Kleine Erinnerung', '40,00 €', '10.01.2027', 'AN-2027-0001 Beispiel', '<img src=x']) await expect(page.getByText(text).last()).toBeVisible();
+    await expect(page.getByText('M-0012', { exact: true })).toBeVisible();
+    await expect(page.getByRole('link')).toHaveText(['tanznetzdresden.de']);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  });
 });
