@@ -18,7 +18,7 @@ export const supabase = {
    * „Zu Google Wallet hinzufügen“ unter Intern → Mein Status zeigen. Erst auf true setzen, wenn die
    * Supabase-Funktion „ausweis“ mit der Tabelle „TNDD Vereinsausweise“ verbunden ist (docs/intern.md, „Google Wallet“).
    */
-  wallet: false,
+  wallet: true,
   /**
    * „Zu Apple Wallet hinzufügen“ unter Intern → Mein Status zeigen, nur auf iPhones. Erst auf true setzen, wenn die
    * Supabase-Funktion „ausweis-apple“ mit den Zertifikaten eines Apple-Entwicklerkontos läuft (docs/intern.md, „Apple Wallet“).
