@@ -180,6 +180,17 @@ begin
     liste := liste || text 'Feedback: Status setzt nur die Redaktion';
     ergebnisse := ergebnisse || case when n = 0 then 'ok' else 'FEHLER: Mitglied hat den Status gesetzt' end;
 
+    -- Adminpanel (Migration 20261227000000) -----------------------------------
+    begin
+      perform public.funktionspruefung();
+      wert := 'FEHLER: Mitglied kann sie aufrufen';
+    exception
+      when undefined_function then wert := 'FEHLER: Funktion fehlt (Migration 20261227000000 ausführen)';
+      when insufficient_privilege then wert := 'ok';
+    end;
+    liste := liste || text 'Funktionsprüfung im Adminpanel: nur Vorstand und Admin';
+    ergebnisse := ergebnisse || wert;
+
     -- als Mitglied B (freigegebenes Foto) -----------------------------------
     perform set_config('role', 'postgres', true);
     perform set_config('request.jwt.claim.sub', b::text, true);

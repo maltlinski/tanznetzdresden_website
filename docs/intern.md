@@ -34,7 +34,8 @@ sorgt dafür, dass nur angemeldete Mitglieder:innen Daten sehen. Der öffentlich
    `supabase/migrations/20261224000000_training_ausbau.sql` (Training: Höchstzahl, Anwesenheit, Mails, siehe [keep-up.md](keep-up.md#anmeldung-zum-training)),
    `supabase/migrations/20261224100000_absichern.sql` (sichert Neues von selbst ab, siehe [Supabase-Advisor](#supabase-advisor)),
    `supabase/migrations/20261225000000_ausweis_frist.sql` (Mitgliedsausweis gilt nach Neujahr bis 31. März weiter),
-   zuletzt `supabase/migrations/20261226000000_antrag_register.sql` (Mitgliedsantrag mit allen Angaben, Übergabe ans Register, siehe [mitgliederregister.md](mitgliederregister.md)).
+   `supabase/migrations/20261226000000_antrag_register.sql` (Mitgliedsantrag mit allen Angaben, Übergabe ans Register, siehe [mitgliederregister.md](mitgliederregister.md)),
+   zuletzt `supabase/migrations/20261227000000_funktionspruefung.sql` (Funktionsprüfung im [Adminpanel](#adminpanel)).
    Oben rechts im SQL-Editor muss als Rolle `postgres` stehen. Alle Dateien dürfen erneut ausgeführt werden; nach einer älteren danach auch alle
    jüngeren, sonst gilt wieder der alte Stand.
 4. **Danach und nach jeder neuen Migration:** `supabase/pruefen.sql` im SQL-Editor ausführen. Es spielt ein normales
@@ -62,6 +63,7 @@ Funktionen auf, und jede gibt nur heraus, was sie soll.
 | `is_vorstand`, `is_redaktion`, `keepup_ich` | Angemeldete | sagen nur etwas über die eigene Person |
 | `member_directory` | Angemeldete | E-Mail und Telefon nur mit Häkchen im Profil |
 | `freigabe`, `galerie_freigabe`, `keepup_kontakte` | Angemeldete | prüfen selbst, ob die Person zur Redaktion gehört |
+| `funktionspruefung` | Angemeldete | antwortet nur Vorstand und Admin, liest nur, gibt keine Schlüssel oder Personen heraus |
 | `foto_freigegeben`, `training_am` | Angemeldete | antworten nur mit Ja oder Nein, gebraucht in den Zugriffsregeln |
 
 „Leaked Password Protection Disabled“ bleibt im kostenlosen Tarif ebenfalls stehen: Den Abgleich mit bekannten
@@ -97,6 +99,8 @@ Werte lokal per `.env` (`PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`) oder 
 mit denselben Namen überschreiben.
 
 ## Wenn es nicht klappt
+
+Zuerst ins [Adminpanel](#adminpanel) schauen: Es nennt je Funktion, was fehlt.
 
 | Was passiert | Ursache und Lösung |
 |---|---|
@@ -205,6 +209,33 @@ Technik: Tabelle `feedback` und Bucket `feedback` aus `supabase/migrations/20261
 sehen nur ihre eigenen, höchstens 20 je Stunde; Prüfungen in `supabase/pruefen.sql`), Seite
 `src/views/intern/FeedbackView.astro` (auch englisch), Skript `src/scripts/intern/feedback.ts`, Arten und Status in
 `src/lib/feedback.ts`, Tests `tests/feedback.spec.ts`. Ohne die Migration zeigt die Seite „noch nicht eingerichtet“.
+
+## Adminpanel
+
+*Intern → Adminpanel → Funktionen* (`/intern/funktionen/`, nur Vorstand und Admin) prüft beim Öffnen live, ob jede Funktion
+der Website läuft. Oben steht das Fazit, darunter je Funktion eine Zeile mit einem Satz und, wo nötig, dem nächsten Schritt.
+
+| Zustand | heißt |
+|---|---|
+| Läuft | geprüft und in Ordnung |
+| Klappt nicht | war eingerichtet und antwortet falsch oder gar nicht |
+| Einrichten | ein Schritt fehlt noch (Migration, Supabase-Funktion, Secret, täglicher Lauf) |
+| Beachten | läuft, aber etwas fällt auf (z. B. kein Training eingeplant) |
+| Aus | Schalter in `src/settings/supabase.ts` steht auf `false` |
+| Nicht prüfbar | die Angabe fehlt, meist weil die Migration `20261227000000_funktionspruefung.sql` noch nicht eingespielt ist |
+
+- Die Prüfung verändert nichts: Sie liest, oder sie schickt bewusst unvollständige Angaben, die der Dienst ablehnt, bevor er
+  etwas speichert (leerer Mitgliedsantrag, Training am 1.1.2000, Funktion `register` ohne Aktion). **Jetzt abgleichen**
+  beim Mitgliederregister ist die Ausnahme: Das ist derselbe Abgleich wie nachts und zeigt, ob die Google-Tabelle antwortet.
+- **Bericht kopieren** legt alles als Text in die Zwischenablage, ohne Namen von Mitgliedern, z. B. für die Entwicklung.
+- Was die Seite nicht prüft: ob Mails ankommen, ob eine Karte in Google Wallet entsteht, ob GitHub Schreibrechte hat (das
+  zeigt die nächste Speicherung) und die Zugriffsregeln im Einzelnen (`supabase/pruefen.sql`). Sie läuft nur, wenn jemand sie
+  öffnet; von selbst meldet sie sich nicht.
+
+Technik: Prüfungen in `src/scripts/intern/funktionen.ts`, Seite `src/pages/intern/funktionen/index.astro`, Datenbankfunktion
+`funktionspruefung()` für alles, was der Browser nicht sieht (tägliche Läufe, Einträge im Vault nur dem Namen nach,
+Schutzregeln), Tests `tests/funktionen.spec.ts`. Neue Funktion → `pruefungen()`; neue Migration → `MIGRATIONEN` (ein Test
+erinnert daran).
 
 ## Auf Englisch
 

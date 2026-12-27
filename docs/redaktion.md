@@ -16,8 +16,10 @@ Website-Inhalte
 ├─ Termine          Kalender: Termine und KEEP UP (docs/kalender.md); ältere Termine sind dort verlinkt
 ├─ Medien           Fotos hochladen, beschreiben, sehen, wo sie verwendet werden
 └─ Freigaben        Profile und Fotos der Mitglieder
-Verwaltung (nur Vorstand/Admin, ganz unten): Impressum, Datenschutz, rechtliche Vereinsdaten, Mitglieder und Rollen,
-Zustand und Verlauf, Demo-Ansicht, Datenbank
+Adminpanel (nur Vorstand/Admin, ganz unten)
+├─ Funktionen       läuft alles? Live-Prüfung jeder Funktion (docs/intern.md#adminpanel)
+└─ Verwaltung       Impressum, Datenschutz, rechtliche Vereinsdaten, Mitglieder und Rollen,
+                    Zustand und Verlauf, Demo-Ansicht, Datenbank
 ```
 
 Auf schmalen Bildschirmen klappt der Knopf „Menü“ die Leiste auf.
