@@ -81,6 +81,18 @@ Einrichten: Datei `78_Register_Ansicht` anlegen, `76_Register_Einstieg` durch di
 laden, dann *Mitgliederregister → Einrichtung → Ansicht einrichten*. Das ändert nur Aussehen und Sichtbarkeit, keine
 Datenzeile. Zurück zum alten Stand des Menüs: Datei 78 löschen und Tabelle neu laden.
 
+## Mails im aktuellen Design
+
+`79_Register_Mails.gs` gibt allen Mails des Registers (Zahlungsdaten, Erinnerung, Willkommen, Jahresbeitrag …) das Aussehen
+der Website, mit Logo und Netz im Kopf. Das Bild steckt in der Datei; `mail.logo_url` hat dann keine Wirkung mehr. Texte und
+Beträge kommen weiter aus 72 und 73.
+
+Einrichten: Datei `79_Register_Mails` anlegen (muss in der Dateiliste unter 72 stehen), speichern, oben `mrProbeMails` auswählen
+und *Ausführen*: Zwei Beispiele gehen an `mail.verwaltung`. Danach *Bereitstellen → Bereitstellungen verwalten → Stift → Version:
+Neue Version*, sonst bekommen Anträge von der Website weiter die alte Mail. Zurück: Datei 79 löschen, wieder neue Version.
+
+Anderes Kopfbild: `mail-kopf.svg` im selben Ordner, als PNG mit 1200 × 328 Pixeln in `MR_MAIL_KOPF` (Base64).
+
 ## Wenn es nicht klappt
 
 Der Grund steht beim Antrag unter *Intern → Mitglieder* und beim Knopf zum Abgleichen.
