@@ -16,9 +16,14 @@ export const supabase = {
     'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5md2JvdGdrdnl5c2ZlbWp3dGVtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE0Njc5MzIsImV4cCI6MjEwNzA0MzkzMn0.mCStH2bwMFjdfG_1sZzWThWF-HdGdeQPwwjizo7Bgus',
   /**
    * „Zu Google Wallet hinzufügen“ unter Intern → Mein Status zeigen. Erst auf true setzen, wenn die
-   * Supabase-Funktion „ausweis“ mit den Google-Schlüsseln eingerichtet ist (docs/intern.md, „Google Wallet“).
+   * Supabase-Funktion „ausweis“ mit der Tabelle „TNDD Vereinsausweise“ verbunden ist (docs/intern.md, „Google Wallet“).
    */
   wallet: false,
+  /**
+   * „Zu Apple Wallet hinzufügen“ unter Intern → Mein Status zeigen, nur auf iPhones. Erst auf true setzen, wenn die
+   * Supabase-Funktion „ausweis-apple“ mit den Zertifikaten eines Apple-Entwicklerkontos läuft (docs/intern.md, „Apple Wallet“).
+   */
+  appleWallet: false,
   /**
    * „Erinnere mich per Mail“ bei Intern → Open Calls zeigen. Erst auf true setzen, wenn die Supabase-Funktion
    * „erinnerungen“ mit dem Mailserver und dem täglichen Aufruf eingerichtet ist (docs/open-calls.md).

@@ -13,7 +13,7 @@ Vieles lässt sich ohne Code ändern: *Intern → Redaktion → Website-Inhalte*
       Hoster und Löschfrist der Logfiles, Newsletter-Dienst, ggf. Statistik. Neu seit dem Muster und zu erwähnen:
       Supabase (interner Bereich, Profile, Fotos, Mitgliedschaften, Open Calls, E-Mail-Versand der Einladungen und
       Erinnerungen), GitHub Pages,
-      optional Google Wallet (nur wenn eingeschaltet). Bitte prüfen lassen, z. B. über den Dachverband oder eine
+      optional Google Wallet (nur wenn eingeschaltet, Entwurf in docs/intern.md). Bitte prüfen lassen, z. B. über den Dachverband oder eine
       Datenschutzberatung für Vereine.
 - [ ] **Auftragsverarbeitungsverträge** (Art. 28 DSGVO) mit Hoster, Supabase (DPA im Dashboard bei den
       Organisationseinstellungen) und Newsletter-Dienst abschließen. Supabase-Projekt in der Region EU (Frankfurt) prüfen.
@@ -118,7 +118,9 @@ Maßgeblich ist immer der Wortlaut im jeweiligen Bescheid bzw. dessen Anlage zur
   - [ ] optional `erinnerungen` – Fristen der Open Calls und Anmeldung zum Training per Mail (SMTP-Secrets, täglicher
         Cron, dann `erinnerungen: true` und `trainingMails: true` in `src/settings/supabase.ts`; docs/open-calls.md,
         docs/keep-up.md).
-  - [ ] optional `ausweis` – Google Wallet (Google-Schlüssel, dann `wallet: true` in `src/settings/supabase.ts`).
+  - [ ] optional `ausweis` – Google Wallet (`AUSWEISE_URL`, `AUSWEISE_SCHLUESSEL` aus der Ausweistabelle, dann `wallet: true`
+        in `src/settings/supabase.ts`; docs/intern.md → „Google Wallet“).
+  - [ ] optional `ausweis-apple` – Apple Wallet, braucht ein Apple-Entwicklerkonto (docs/intern.md → „Apple Wallet“).
 - [ ] Ersten Vorstand im *Table Editor → profiles* ernennen, danach alles unter *Intern → Mitglieder*.
 
 **Einmal mit echten Personen durchspielen**

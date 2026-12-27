@@ -4,9 +4,14 @@
  * von „Login“ auf der Website. Supabase ist nachgebaut (tests/redaktion-mock.ts).
  */
 import { test, expect } from '@playwright/test';
-import { generateKeyPairSync, createVerify } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import vm from 'node:vm';
 import { redaktion, menue } from './redaktion-mock';
-import { handle, pass, type Env } from '../supabase/functions/ausweis/index';
+import { handle, aktiv, type Env } from '../supabase/functions/ausweis/index';
+import { handle as apple, type Env as AppleEnv } from '../supabase/functions/ausweis-apple/index';
 import { ausweisJahr, gueltigBis, inFrist, status } from '../src/lib/mitgliedschaft';
 
 const J = new Date().getFullYear();
@@ -248,54 +253,154 @@ test('Login auf der Website: Blende in den internen Bereich, ohne Blende bei „
   await expect(page.locator('html')).not.toHaveClass(/blende/);
 });
 
-test.describe('Funktion „ausweis“ (Google Wallet)', () => {
-  test.beforeEach(({}, info) => test.skip(info.project.name !== 'desktop', 'ohne Browser, einmal reicht'));
-  const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
-  const env: Env = {
-    issuerId: '3388000000012345678', saEmail: 'wallet@tndd.iam.gserviceaccount.com',
-    saKey: privateKey.export({ type: 'pkcs8', format: 'pem' }).toString(), siteUrl: 'https://tanznetzdresden.de/',
-    supabaseUrl: 'https://sb.test', anonKey: 'anon',
-  };
-  const supa = (zeile: Record<string, unknown> | null) =>
-    (async (input: RequestInfo | URL) => {
+test.describe('Google Wallet ohne Browser', () => {
+  test.beforeEach(({}, info) => test.skip(info.project.name !== 'desktop', 'einmal reicht'));
+  const env: Env = { supabaseUrl: 'https://sb.test', anonKey: 'anon', ausweiseUrl: 'https://aw.test/exec', ausweiseSchluessel: 'geheim' };
+  const karte = 'https://pay.google.com/gp/v/save/a.b.c';
+  const ruf = async (zeile: Record<string, unknown> | null, dienst: unknown = { ok: true, url: karte }, e = env, kopf: Record<string, string> = { Authorization: 'Bearer t' }, sprache = 'de') => {
+    const anfragen: unknown[] = [];
+    const f = (async (input: RequestInfo | URL, init?: RequestInit) => {
       const u = new URL(String(input));
-      const j = (b: unknown) => new Response(JSON.stringify(b), { headers: { 'Content-Type': 'application/json' } });
-      if (u.pathname === '/auth/v1/user') return j({ id: 'u1' });
-      if (u.pathname === '/rest/v1/profiles') return j([{ display_name: 'Lea Sommer' }]);
-      if (u.pathname === '/rest/v1/mitgliedschaften') return j(zeile ? [zeile] : []);
+      if (u.host === 'aw.test') {
+        anfragen.push(JSON.parse(String(init?.body)));
+        return typeof dienst === 'string' ? new Response(dienst) : Response.json(dienst);
+      }
+      if (u.pathname === '/auth/v1/user') return Response.json({ id: 'u1', email: 'lea@example.org' });
+      if (u.pathname === '/rest/v1/mitgliedschaften') return Response.json(zeile ? [zeile] : []);
       return new Response('?', { status: 404 });
     }) as typeof fetch;
-  const req = () => new Request('https://fn.test/ausweis', { method: 'POST', headers: { Authorization: 'Bearer t' }, body: '{}' });
+    const r = await handle(new Request('https://fn.test/ausweis', { method: 'POST', headers: kopf, body: JSON.stringify({ sprache }) }), e, f);
+    return { status: r.status, body: (await r.json()) as { url?: string; fehler?: string }, anfragen };
+  };
+  const lea1 = ms({ nummer: 'M-0001' });
 
-  test('signierter Link mit Name, Nummer und Prüf-QR', async () => {
-    const res = await handle(req(), env, supa(ms()));
-    expect(res.status).toBe(200);
-    const { url } = (await res.json()) as { url: string };
-    expect(url).toMatch(/^https:\/\/pay\.google\.com\/gp\/v\/save\//);
-    const jwt = url.split('/').pop()!;
-    const [kopf, inhalt, sig] = jwt.split('.');
-    expect(createVerify('RSA-SHA256').update(`${kopf}.${inhalt}`).verify(publicKey, Buffer.from(sig, 'base64url'))).toBe(true);
-    const p = JSON.parse(Buffer.from(inhalt, 'base64url').toString());
-    expect(p).toMatchObject({ iss: env.saEmail, aud: 'google', typ: 'savetowallet', origins: ['https://tanznetzdresden.de'] });
-    const o = p.payload.genericObjects[0];
-    expect(o.header.defaultValue.value).toBe('Lea Sommer');
-    expect(o.textModulesData).toContainEqual({ id: 'nummer', header: 'Mitgliedsnummer', body: 'TNDD-2019-047' });
-    expect(o.barcode.value).toBe(`https://tanznetzdresden.de/mitglied/pruefen/?c=${CODE}`);
+  test('Funktion „ausweis“ holt den Link mit Nummer und Adresse aus der Ausweistabelle', async () => {
+    expect(await ruf(lea1)).toEqual({ status: 200, body: { url: karte }, anfragen: [{ dienst: 'link', k: 'geheim', mitglied: 'M-0001', email: 'lea@example.org' }] });
   });
 
-  test('Übergangsfrist: Pass mit dem Beitrag des Vorjahres bis 31. März, unter eigener Kennung', async () => {
-    const o = pass(env, 'Lea', { ...ms({ bezahlt_bis: 2026 }) }, new Date('2027-01-02T10:00:00Z')).payload.genericObjects[0];
-    expect(o.id).toMatch(/-2026-frist$/);
-    expect(o.textModulesData).toContainEqual({ id: 'gueltig', header: 'Gültig bis', body: '31.03.2027' });
-    expect(pass(env, 'Lea', { ...ms({ bezahlt_bis: 2027 }) }, new Date('2027-01-02T10:00:00Z')).payload.genericObjects[0].id).toMatch(/-2027$/);
+  test('ohne Anmeldung, Daten, Beitrag, Registernummer oder Einrichtung wird die Tabelle nicht gefragt', async () => {
+    const faelle: [Awaited<ReturnType<typeof ruf>>, number][] = [
+      [await ruf(lea1, undefined, env, {}), 401],
+      [await ruf(null), 404],
+      [await ruf(ms({ nummer: 'M-0001', bezahlt_bis: J - 2 })), 409],
+      [await ruf(ms({ nummer: 'TNDD-2026-001' })), 409],
+      [await ruf(ms({ nummer: null })), 409],
+      [await ruf(lea1, undefined, { ...env, ausweiseSchluessel: '' }), 503],
+    ];
+    for (const [r, status] of faelle) expect([r.status, r.anfragen]).toEqual([status, []]);
+    // Übergangsfrist wie in src/lib/mitgliedschaft.ts
+    const vorjahr = { bezahlt_bis: 2026, ende: null };
+    expect(aktiv(vorjahr, new Date('2027-03-31T10:00:00Z'))).toBe(true);
+    expect(aktiv(vorjahr, new Date('2027-04-01T10:00:00Z'))).toBe(false);
+    expect(aktiv({ ...vorjahr, ende: '2027-01-31' }, new Date('2027-02-01T10:00:00Z'))).toBe(false);
   });
 
-  test('nur mit bezahltem Beitrag, eingerichtet und angemeldet', async () => {
-    expect((await handle(req(), env, supa(ms({ bezahlt_bis: J - 2 })))).status).toBe(409);
-    expect((await handle(req(), env, supa(null))).status).toBe(404);
-    expect((await handle(req(), { ...env, saKey: '' }, supa(ms()))).status).toBe(503);
-    expect((await handle(new Request('https://fn.test/ausweis', { method: 'POST' }), env, supa(ms()))).status).toBe(401);
+  test('Gründe der Tabelle als verständlicher Satz, in der Sprache der Seite; fremde Adressen nie weitergeben', async () => {
+    expect((await ruf(lea1, { ok: true, grund: 'email' })).body.fehler).toContain('andere E-Mail-Adresse');
+    expect((await ruf(lea1, { ok: true, grund: 'gesperrt' }, env, undefined, 'en')).body.fehler).toBe('Your card is blocked. The board can issue you a new one.');
+    for (const antwort of ['<html>Anmelden</html>', { ok: false, fehler: 'nicht berechtigt' }, { ok: true, grund: 'toString' }, { ok: true, url: 'https://pay.google.com.example.org/gp/v/save/x' }]) {
+      expect(await ruf(lea1, antwort)).toMatchObject({ status: 502, body: { fehler: expect.stringContaining('in ein paar Minuten') } });
+    }
   });
+
+  test('Dienst „link“ der Ausweistabelle: nur mit Schlüssel und passender Adresse, jede Karte einmal', () => {
+    // Die Dateien 50–54 liegen nur in der Tabelle; hier stehen ihre Bausteine vereinfacht
+    const mitglieder: Record<string, any> = { 'M-0001': { id: 'M-0001', name: 'Lea', email: 'Lea@example.org', gueltig: true }, 'M-0002': { id: 'M-0002', name: 'Bo', email: 'bo@example.org', gueltig: false } };
+    const karten: any[] = [];
+    const konfig: Record<string, string[]> = { 'ausweis.test_mitglieder': [], 'ausweis.ohne_ausweis': [] };
+    let test = false, gestoert = false, uebertragen = 0;
+    const ctx = vm.createContext({
+      WA_FASSUNG: '', WA_STATUS_ENDGUELTIG: ['gesperrt', 'ersetzt', 'anonymisiert'], console,
+      PropertiesService: { getScriptProperties: () => ({ getProperty: () => 'geheim' }) },
+      ContentService: { MimeType: {}, createTextOutput: (t: string) => ({ t, setMimeType() { return this; } }) },
+      waNeuerLauf_() {}, waLog_() {}, waGleich_: (a: string, b: string) => a === b, waMitSperre_: (fn: () => unknown) => fn(), waKlasseSicherstellen_() {},
+      waKJa_: () => test, waKListe_: (k: string) => konfig[k], waIstEmail_: (s: string) => s.includes('@'),
+      waMitglieder_: () => ({ quelleGestoert: gestoert, nachId: mitglieder }), waLage_: (m: any) => ({ gueltig: m.gueltig }),
+      waAusweiseLesen_: () => karten.map((k) => ({ ...k })), waAktuelleAusweise_: (l: any[]) => Object.fromEntries(l.map((k) => [k.mitglied, k])),
+      waNaechsteVersion_: (l: any[]) => l.length + 1, waSpeicherLink_: (id: string) => `save/${id}`,
+      waSoll_: (_: unknown, m: any) => ({ status: 'aktiv', wallet: 'ACTIVE', name: m.name, art: '', pruefsumme: m.name, koerper: {} }),
+      waObjektUebertragen_: () => uebertragen++, waAusweisSchreiben_: (a: any) => (karten[karten.findIndex((k) => k.id === a.id)] = a),
+      waNeuerAusweis_: (m: any, v: number) => { const a = { id: `${m.id}_v${v}`, mitglied: m.id, version: v, status: 'aktiv', wallet: 'ACTIVE', pruefsumme: m.name, hinweis: '' }; karten.push(a); return a; },
+    });
+    for (const datei of ['55_Ausweise_Dienst', '56_Ausweise_Einstieg']) vm.runInContext(readFileSync(`google/vereinsausweise/${datei}.gs`, 'utf8'), ctx);
+    const link = (mitglied: string, email = 'lea@example.org', k = 'geheim') => JSON.parse((ctx as any).doPost({ postData: { contents: JSON.stringify({ dienst: 'link', k, mitglied, email }) } }).t);
+
+    expect(link('M-0001', undefined, 'falsch')).toEqual({ ok: false, fehler: 'nicht berechtigt' });
+    expect(link('M-0009').grund).toBe('unbekannt');
+    expect(link('constructor').grund).toBe('unbekannt');
+    expect(link('M-0001', 'bo@example.org').grund).toBe('email');
+    expect(link('M-0002', 'bo@example.org').grund).toBe('ungueltig');
+    test = true;
+    expect(link('M-0001').grund).toBe('test');
+    test = false;
+    expect(karten).toEqual([]);
+
+    for (let i = 0; i < 2; i++) expect(link('M-0001')).toEqual({ ok: true, url: 'save/M-0001_v1' });
+    expect([karten.length, uebertragen]).toEqual([1, 0]);
+    // geänderter Name: erst auffrischen, dann der Link zur selben Karte
+    mitglieder['M-0001'].name = 'Lea Sommer';
+    expect(link('M-0001').url).toBe('save/M-0001_v1');
+    expect([karten.length, uebertragen]).toEqual([1, 1]);
+    karten[0].status = 'gesperrt';
+    expect(link('M-0001').grund).toBe('gesperrt');
+    karten[0].status = 'ersetzt';
+    expect(link('M-0001').url).toBe('save/M-0001_v2');
+    gestoert = true;
+    expect(link('M-0001').grund).toBe('gestoert');
+  });
+});
+
+test('Apple Wallet: unterschriebene Karte nur über einen frischen Link, geprüft mit openssl und unzip', async ({}, info) => {
+  test.skip(info.project.name !== 'desktop', 'ohne Browser, einmal reicht');
+  const ordner = mkdtempSync(`${tmpdir()}/pkpass-`);
+  const ssl = (...a: string[]) => execFileSync('openssl', a, { cwd: ordner, stdio: 'pipe' }).toString();
+  ssl('req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-subj', '/CN=WWDR', '-keyout', 'ca.key', '-out', 'ca.pem');
+  ssl('req', '-newkey', 'rsa:2048', '-nodes', '-subj', '/CN=Pass Type ID', '-keyout', 'pass.key', '-out', 'pass.csr');
+  ssl('x509', '-req', '-in', 'pass.csr', '-CA', 'ca.pem', '-CAkey', 'ca.key', '-set_serial', '0x00f1c2b3a4', '-days', '2', '-out', 'pass.pem');
+  const pem = (datei: string) => readFileSync(`${ordner}/${datei}`, 'utf8');
+  const e: AppleEnv = {
+    supabaseUrl: 'https://sb.test', anonKey: 'anon', siteUrl: 'https://tanznetzdresden.de', passTypeId: 'pass.de.test', teamId: 'TEAM',
+    zertifikat: pem('pass.pem'), schluessel: pem('pass.key').replace(/\n/g, '\\n'), wwdr: pem('ca.pem'),
+  };
+  let status = 'aktiv';
+  const f = (async (input: RequestInfo | URL) => {
+    const u = new URL(String(input));
+    if (u.host === 'tanznetzdresden.de') return new Response(`Bild ${u.pathname}`);
+    if (u.pathname === '/auth/v1/user') return Response.json({ id: 'u1' });
+    if (u.pathname === '/rest/v1/mitgliedschaften') return Response.json([{ pruefcode: CODE }]);
+    return Response.json([{ name: 'Zoë Müller', nummer: 'M-0001', art: 'Ordentliches Mitglied', status, gueltig_bis: `${J}-12-31` }]);
+  }) as typeof fetch;
+  const post = (kopf: Record<string, string> = { Authorization: 'Bearer t' }, env = e) => apple(new Request('https://sb.test/x', { method: 'POST', headers: kopf, body: '{"sprache":"en"}' }), env, f);
+
+  const { url } = (await (await post()).json()) as { url: string };
+  const r = await apple(new Request(url), e, f);
+  expect([r.status, r.headers.get('Content-Type')]).toEqual([200, 'application/vnd.apple.pkpass']);
+  writeFileSync(`${ordner}/a.pkpass`, Buffer.from(await r.arrayBuffer()));
+  execFileSync('unzip', ['-q', 'a.pkpass', '-d', 'karte'], { cwd: ordner });
+  // wie Apple prüft: Signatur über manifest.json, Kette bis zum Zwischenzertifikat, SHA-1 jeder Datei
+  ssl('cms', '-verify', '-inform', 'DER', '-in', 'karte/signature', '-content', 'karte/manifest.json', '-binary', '-CAfile', 'ca.pem', '-purpose', 'any', '-out', '/dev/null');
+  const manifest = JSON.parse(pem('karte/manifest.json')) as Record<string, string>;
+  expect(Object.keys(manifest)).toEqual(['pass.json', 'icon.png', 'icon@2x.png', 'icon@3x.png', 'logo.png', 'logo@2x.png']);
+  for (const [datei, summe] of Object.entries(manifest)) expect(createHash('sha1').update(readFileSync(`${ordner}/karte/${datei}`)).digest('hex')).toBe(summe);
+  const p = JSON.parse(pem('karte/pass.json'));
+  expect(p).toMatchObject({ passTypeIdentifier: 'pass.de.test', teamIdentifier: 'TEAM', expirationDate: `${J}-12-31T23:59:59+01:00`, barcodes: [{ message: `https://tanznetzdresden.de/mitglied/pruefen/?c=${CODE}` }] });
+  expect(p.generic.primaryFields[0].value).toBe('Zoë Müller');
+
+  // verfälschter oder abgelaufener Link, offener Beitrag, ohne Anmeldung, nicht eingerichtet
+  expect((await apple(new Request(url.replace(/bis=\d+/, `bis=${Date.now() + 9e8}`)), e, f)).status).toBe(403);
+  expect((await apple(new Request(url.replace(/s=\w+/, 's=')), e, f)).status).toBe(403);
+  const jetzt = Date.now;
+  Date.now = () => jetzt() + 6 * 60_000;
+  try {
+    expect((await apple(new Request(url), e, f)).status).toBe(403);
+  } finally {
+    Date.now = jetzt;
+  }
+  status = 'offen';
+  expect((await apple(new Request(url), e, f)).status).toBe(409);
+  expect(await (await post()).json()).toEqual({ fehler: 'The card is only valid once your fee is paid.' });
+  expect((await post({})).status).toBe(401);
+  expect((await post(undefined, { ...e, wwdr: '' })).status).toBe(503);
 });
 
 test('Porträts intern klein laden; fehlt die kleine Fassung, legt die Redaktion sie an', async ({ page }) => {

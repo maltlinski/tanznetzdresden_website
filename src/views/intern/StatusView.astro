@@ -2,7 +2,9 @@
 /**
  * Interner Bereich: Anmelden und danach „Mein Status“ (Entwurf Mitgliedsstatus, design/entwuerfe/2026-10-intern):
  * Mitgliedsausweis zum Umdrehen (Rückseite mit QR-Code zur Prüfseite), Angaben zur Mitgliedschaft,
- * Hinweis bei offenem Beitrag, Ausweis als PDF und – wenn eingerichtet – in Google Wallet.
+ * Hinweis bei offenem Beitrag, Ausweis als PDF und – wenn eingerichtet – in Google Wallet (die Karte stellt die Tabelle
+ * „TNDD Vereinsausweise“ aus, supabase/functions/ausweis holt den Link) und auf dem iPhone in
+ * Apple Wallet (supabase/functions/ausweis-apple).
  * Daten: Tabelle mitgliedschaften (supabase/migrations/20261022000000_mitgliedschaft.sql), gepflegt vom Vorstand.
  * Deutsch (/intern/) und Englisch (/en/intern/); Texte im Skript mit t() aus scripts/intern/sprache.ts.
  */
@@ -20,6 +22,7 @@ import buehne from '../../assets/photos/duo-silhouette-stage.jpg';
 const lang = getLang(Astro);
 const v = getVerein(lang);
 const wallet = supabase.wallet;
+const appleWallet = supabase.appleWallet;
 const domain = new URL(Astro.site ?? 'https://tanznetzdresden.de').hostname.replace(/^www\./, '');
 const t = tr(lang, {
   de: {
@@ -29,12 +32,12 @@ const t = tr(lang, {
     vorstand: 'Vorstand kontaktieren →', mitgliedschaft: 'Mitgliedschaft', ausweis: 'Mitgliedsausweis', umdrehen: 'Ausweis umdrehen',
     istMitglied: 'ist Mitglied im', pruefen: 'Zum Prüfen den Code scannen. Er zeigt den aktuellen Status der Mitgliedschaft.',
     seite: 'Seite des Ausweises', vorne: 'Vorderseite', hinten: 'Rückseite', zahlung: 'Zahlungsinfos anfragen', zahlungBetreff: 'Mitgliedsbeitrag',
-    verlaengern: 'Mitgliedschaft verlängern', handy: 'Auf dem Handy', walletAdd: 'Zu Google Wallet hinzufügen', pdf: 'Als PDF speichern',
-    walletDrin: 'In Google Wallet hinzugefügt', walletText: 'Nach deiner nächsten Beitragszahlung holst du dir hier den Ausweis für das neue Jahr.',
+    verlaengern: 'Mitgliedschaft verlängern', handy: 'Auf dem Handy', walletAdd: 'Zu Google Wallet hinzufügen', appleAdd: 'Zu Apple Wallet hinzufügen', pdf: 'Als PDF speichern',
+    walletDrin: 'In Google Wallet hinzugefügt', walletText: 'Deine Karte bleibt von selbst aktuell, auch im neuen Jahr. Neues Handy? Mit demselben Google-Konto ist sie wieder da.',
     walletOeffnen: 'In Google Wallet öffnen →', zuruecksetzen: 'Zurücksetzen', falsch: 'Name oder Foto falsch?', profil: 'Profil bearbeiten',
     oder: 'oder', schreiben: 'Mitgliederverwaltung schreiben', ausweisBetreff: 'Mitgliedsausweis', vorschau: 'Vorschau · Google Wallet',
     vorschauH1: 'So erscheint dein Ausweis', vorschauH2: 'auf dem Handy.', vorschauText: 'Der Ausweis liegt offline in deiner Wallet. Vorzeigen, scannen lassen, fertig.',
-    nummer: 'Mitgliedsnummer', gueltig: 'Gültig bis',
+    nummer: 'Mitgliedsnr.', seit: 'Mitglied seit',
   },
   en: {
     titel: 'My status', anmelden: 'Log in', loginLead: 'For members of TanzNetzDresden. Access is granted by the board by invitation.',
@@ -43,12 +46,12 @@ const t = tr(lang, {
     vorstand: 'Contact the board →', mitgliedschaft: 'Membership', ausweis: 'Membership card', umdrehen: 'Flip the card',
     istMitglied: 'is a member of', pruefen: 'Scan the code to check. It shows the current status of the membership.',
     seite: 'Side of the card', vorne: 'Front', hinten: 'Back', zahlung: 'Ask for payment details', zahlungBetreff: 'Membership fee',
-    verlaengern: 'Renew membership', handy: 'On your phone', walletAdd: 'Add to Google Wallet', pdf: 'Save as PDF',
-    walletDrin: 'Added to Google Wallet', walletText: 'After your next fee payment, get the card for the new year here.',
+    verlaengern: 'Renew membership', handy: 'On your phone', walletAdd: 'Add to Google Wallet', appleAdd: 'Add to Apple Wallet', pdf: 'Save as PDF',
+    walletDrin: 'Added to Google Wallet', walletText: 'Your card stays up to date by itself, also in the new year. New phone? With the same Google account it is there again.',
     walletOeffnen: 'Open Google Wallet →', zuruecksetzen: 'Reset', falsch: 'Wrong name or photo?', profil: 'Edit your profile',
     oder: 'or', schreiben: 'write to the membership team', ausweisBetreff: 'Membership card', vorschau: 'Preview · Google Wallet',
     vorschauH1: 'This is how your card', vorschauH2: 'looks on your phone.', vorschauText: 'The card is stored offline in your wallet. Show it, have it scanned, done.',
-    nummer: 'Membership number', gueltig: 'Valid until',
+    nummer: 'Member no.', seit: 'Member since',
   },
 });
 ---
@@ -155,6 +158,11 @@ const t = tr(lang, {
                 <span class="ms-wallet__icon" aria-hidden="true"></span><span data-ms-wallet-label>{t.walletAdd}</span>
               </button>
             )}
+            {appleWallet && (
+              <button type="button" class="ms-wallet" data-ms-apple hidden>
+                <span class="ms-wallet__icon" aria-hidden="true"></span><span data-ms-wallet-label>{t.appleAdd}</span>
+              </button>
+            )}
             <button type="button" class="ms-pdf" data-ms-pdf>{t.pdf}</button>
           </div>
           {wallet && (
@@ -189,12 +197,12 @@ const t = tr(lang, {
         <div class="wp" data-ms-wp>
           <div class="wp__kopf"><span class="wp__logo"><Logo part="mark" /></span><span>{v.legalName}</span></div>
           <div class="wp__wer">
-            <span class="wp__k">{t.ausweis} <span data-ms-jahr></span></span>
+            <span class="wp__k" data-ms-art></span>
             <span class="wp__name" data-ms-name></span>
           </div>
           <div class="wp__daten">
             <div><span>{t.nummer}</span><strong data-ms-nr-roh></strong></div>
-            <div><span>{t.gueltig}</span><strong class="datum" data-ms-gueltig-roh></strong></div>
+            <div><span>{t.seit}</span><strong class="datum" data-ms-seit-roh></strong></div>
           </div>
           <div class="wp__qr"><span data-ms-qr></span></div>
           <div class="wp__bild">
@@ -276,7 +284,9 @@ const t = tr(lang, {
     text('[data-ms-nr]', m?.nummer ? `${t('Nr.', 'No.')} ${m.nummer}` : t('Nr. folgt', 'No. to follow'));
     text('[data-ms-nr-roh]', m?.nummer ?? '–');
     text('[data-ms-gueltig-kurz]', bis ? `${t('Gültig bis', 'Valid until')} ${kurz(bis)}` : '');
-    text('[data-ms-gueltig-roh]', bis ? kurz(bis) : '–');
+    // Vorschau der Karte: dieselben Angaben wie in Google Wallet (waSoll_ in der Tabelle „TNDD Vereinsausweise“)
+    text('[data-ms-art]', m?.art.startsWith('Fördermitglied') ? t('Fördermitglied', 'Supporting member') : t('Mitglied', 'Member'));
+    text('[data-ms-seit-roh]', m?.seit ? `${m.seit.slice(5, 7)}/${m.seit.slice(0, 4)}` : '–');
     const foto = q<HTMLImageElement>('[data-ms-foto]');
     if (foto && ctx.profile?.photo_path) {
       kleinZeigen(foto, ctx.profile.photo_path);
@@ -405,7 +415,7 @@ const t = tr(lang, {
     alle('[data-ms-pdf]', (el) => el.addEventListener('click', pdf));
 
     // Google Wallet (supabase/functions/ausweis, nur wenn in settings/supabase.ts eingeschaltet)
-    const merkKey = `tndd-wallet-${ctx.user.id}-${jahr}`;
+    const merkKey = `tndd-wallet-${ctx.user.id}`;
     const start = q('[data-ms-handy-start]')!;
     const gespeichert = q('[data-ms-gespeichert]');
     const zeigeGespeichert = (wann: string | null) => {
@@ -419,38 +429,52 @@ const t = tr(lang, {
       gemerkt = localStorage.getItem(merkKey);
     } catch {}
     if (ok) zeigeGespeichert(gemerkt);
-    wallet?.addEventListener('click', async () => {
-      const label = q('[data-ms-wallet-label]')!;
-      wallet.disabled = true;
+    /** Adresse der Karte holen; null = hat nicht geklappt, die Meldung steht dann da */
+    const holen = async (knopf: HTMLButtonElement, funktion: string) => {
+      const label = knopf.querySelector('[data-ms-wallet-label]')!;
+      const vorher = label.textContent;
+      knopf.disabled = true;
       label.textContent = t('Wird vorbereitet …', 'Preparing …');
-      const { data: antwort, error } = await ctx.sb.functions.invoke<{ url?: string }>('ausweis', { body: {} });
-      if (error || !antwort?.url) {
-        let meldung = t('Das hat nicht geklappt. Bitte versuch es später noch einmal.', 'That did not work. Please try again later.');
-        try {
-          const j = await (error as { context?: Response })?.context?.json();
-          if (j?.fehler) meldung = j.fehler;
-        } catch {}
-        toast(meldung);
-        wallet.disabled = false;
-        label.textContent = t('Zu Google Wallet hinzufügen', 'Add to Google Wallet');
-        return;
-      }
+      const { data: antwort, error } = await ctx.sb.functions.invoke<{ url?: string }>(funktion, { body: { sprache } });
+      knopf.disabled = false;
+      label.textContent = vorher;
+      if (!error && antwort?.url) return antwort.url;
+      let meldung = t('Das hat nicht geklappt. Bitte versuch es später noch einmal.', 'That did not work. Please try again later.');
+      try {
+        const j = await (error as { context?: Response })?.context?.json();
+        if (j?.fehler) meldung = j.fehler;
+      } catch {}
+      toast(meldung);
+      return null;
+    };
+    wallet?.addEventListener('click', async () => {
+      const adresse = await holen(wallet, 'ausweis');
+      if (!adresse) return;
       const wann = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
       try {
         localStorage.setItem(merkKey, wann);
       } catch {}
       zeigeGespeichert(wann);
-      location.assign(antwort.url);
+      location.assign(adresse);
     });
+
+    // Apple Wallet gibt es nur auf dem iPhone, Google Wallet dort nicht (supabase/functions/ausweis-apple)
+    const apple = q<HTMLButtonElement>('[data-ms-apple]');
+    if (apple && /iPhone|iPod/.test(navigator.userAgent)) {
+      apple.hidden = false;
+      apple.disabled = !ok;
+      if (wallet) wallet.hidden = true;
+      if (ok) text('[data-ms-handy-text]', t('Speichere deinen Ausweis in Apple Wallet. Dann hast du ihn beim Training oder an der Abendkasse immer dabei.', 'Save your card in Apple Wallet. Then you always have it with you at training or at the box office.'));
+      apple.addEventListener('click', async () => {
+        const adresse = await holen(apple, 'ausweis-apple');
+        if (adresse) location.assign(adresse);
+      });
+    }
     q('[data-ms-wallet-zurueck]')?.addEventListener('click', () => {
       try {
         localStorage.removeItem(merkKey);
       } catch {}
       zeigeGespeichert(null);
-      if (wallet) {
-        wallet.disabled = false;
-        q('[data-ms-wallet-label]')!.textContent = t('Zu Google Wallet hinzufügen', 'Add to Google Wallet');
-      }
     });
   }
 

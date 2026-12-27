@@ -251,32 +251,94 @@ Austritt: „Mitglied bis“ eintragen.
 | abgelaufen | „Mitglied bis“ liegt in der Vergangenheit | grauer Ausweis, Hinweis „Mitgliedschaft verlängern“ |
 
 Die Frist steht an drei Stellen und muss überall gleich sein: `BEITRAG_FAELLIG` in `src/lib/mitgliedschaft.ts`,
-`privat.ausweis_stand()` in der Datenbank (`20261225000000_ausweis_frist.sql`) und `inFrist()` in der Funktion `ausweis`.
+`privat.ausweis_stand()` in der Datenbank (`20261225000000_ausweis_frist.sql`) und `aktiv()` in der Funktion `ausweis`.
 
 **Prüfen:** Der QR-Code auf der Rückseite führt auf `/mitglied/pruefen/?c=<Prüfcode>`. Die Seite zeigt Name, Nummer,
 Art, Status und „gültig bis“, ohne Anmeldung, aber nur mit dem zufälligen Code. Ausweis verloren: im SQL-Editor
 `update public.mitgliedschaften set pruefcode = gen_random_uuid() where nummer = 'TNDD-…';` – der alte Code gilt dann
 nicht mehr.
 
-### Google Wallet (optional)
+### Google Wallet
 
-„Zu Google Wallet hinzufügen“ erscheint erst, wenn `wallet: true` in `src/settings/supabase.ts` steht. Vorher einmal
-einrichten:
+Die Karten für Google Wallet stellt nur eine Stelle aus: die Google-Tabelle **„TNDD Vereinsausweise“** mit ihrem Skript.
+Sie legt Karten an, sperrt sie und gleicht sie jede Nacht mit der Mitgliederliste ab. Die Website ist der Eingang:
 
-1. In der [Google Pay & Wallet Console](https://pay.google.com/business/console) ein Ausstellerkonto für den Verein
-   anlegen und die **Issuer ID** notieren. Für den Livebetrieb dort „Publishing access“ beantragen (vorher sehen nur
-   Testkonten den Pass).
-2. In der Google Cloud Console die *Google Wallet API* aktivieren, ein **Dienstkonto** anlegen und einen Schlüssel
-   (JSON) erzeugen. Das Dienstkonto in der Wallet Console unter *Users* als Entwickler eintragen.
-3. Supabase: Funktion `supabase/functions/ausweis/index.ts` deployen (*Edge Functions → Deploy a new function → Via
-   Editor*, Name `ausweis`, Inhalt der Datei hineinkopieren) und unter *Edge Functions → Secrets* eintragen:
-   `WALLET_ISSUER_ID`, `WALLET_SA_EMAIL` (client_email aus der JSON-Datei), `WALLET_SA_KEY` (private_key aus der
-   JSON-Datei), `SITE_URL` (z. B. `https://tanznetzdresden.de/`), optional `WALLET_LOGO_URL` (PNG-Logo).
-   **Den Schlüssel nie ins Repository legen.**
-4. `wallet: true` in `src/settings/supabase.ts` setzen.
+```
+Mein Status → „Zu Google Wallet hinzufügen“ → Funktion „ausweis“ → Ausweistabelle (Dienst „link“) → Google Wallet
+              Anmeldung, Beitrag                Nummer + E-Mail     Karte anlegen oder auffrischen
+```
 
-An Google gehen Name, Mitgliedsnummer, „gültig bis“ und der Prüf-Link erst, wenn ein Mitglied selbst auf den Knopf
-drückt und den Pass speichert. Das gehört in die Datenschutzerklärung, bevor der Schalter an ist.
+- Jedes Mitglied hat **eine** Karte. Sie bleibt über die Jahre dieselbe und wird von selbst gültig oder ungültig.
+- Nummer und E-Mail-Adresse des Kontos müssen in der Ausweistabelle zusammengehören. Sonst gibt es keinen Link: Die Nummern
+  der alten Liste und des Registers können sich überschneiden, und niemand soll die Karte einer anderen Person bekommen.
+- Der Dienst verschickt nichts. Holt sich jemand die Karte über die Website, steht die Person beim nächsten *Ausweise
+  ausstellen und versenden* in der Tabelle trotzdem noch in der Vorschau („Mail fehlt noch“); die Mail schadet nicht.
+- Der QR-Code der Karte führt auf die Prüfseite der Tabelle (mit Check-in zum Profitraining), der QR-Code des Ausweises
+  auf der Website auf `/mitglied/pruefen/`.
+
+**Einrichten** (der Knopf erscheint erst mit dem letzten Schritt):
+
+1. **Skript:** In „TNDD Vereinsausweise“ *Erweiterungen → Apps Script*, den Inhalt von `55_Ausweise_Dienst` durch
+   `google/vereinsausweise/55_Ausweise_Dienst.gs` ersetzen (Fassung 2.5) und prüfen, dass `56_Ausweise_Einstieg` oben
+   „Fassung 2.4“ nennt, sonst ebenfalls ersetzen. Speichern, dann *Bereitstellen → Bereitstellungen verwalten → Stift →
+   Version: Neue Version*. Die Adresse bleibt gleich.
+2. **Schlüssel:** Tabelle neu laden, *Vereinsausweise → Einrichtung → Prüfdienst & Check-in einrichten*, dann
+   *Dienstschlüssel anzeigen*. Dort stehen Schlüssel und Adresse (`…/exec`).
+3. **Register:** *Einrichtung → Auf das Mitgliederregister umstellen …* Beim ersten Mal entsteht nur ein Probeblatt; dort
+   einmal „Zugriff erlauben“. Beim zweiten Mal zeigt der Punkt, welche Karten ungültig würden und ob eine Nummer für zwei
+   Personen steht, und stellt erst nach „Ja“ um. Vorher müssen die Mitglieder im Register freigegeben sein. Ohne
+   Umstellung gilt eine Karte unabhängig vom Beitrag.
+4. **Supabase:** Funktion `supabase/functions/ausweis/index.ts` einspielen (*Edge Functions → Deploy a new function → Via
+   Editor*, Name `ausweis`). Unter *Secrets* `AUSWEISE_URL` (Adresse) und `AUSWEISE_SCHLUESSEL` (Dienstschlüssel) eintragen.
+   **Den Schlüssel nie ins Repository legen.** Die früheren Secrets `WALLET_…` braucht die Funktion nicht mehr.
+5. **Datenschutz:** den Absatz unten prüfen lassen und in `src/content/seiten/datenschutz.md` und `en/datenschutz.md` unter
+   „Mitgliederverwaltung“ einfügen.
+6. **Einschalten:** `wallet: true` in `src/settings/supabase.ts`. Erst mit der eigenen Karte testen: In der Ausweistabelle
+   steht dafür `ausweis.testmodus` auf „ja“ und die eigene Nummer in `ausweis.test_mitglieder`; alle anderen sehen dann „testen
+   wir gerade noch“. Danach `ausweis.testmodus` auf „nein“.
+
+Entwurf für den Datenschutz (kein Rechtsrat):
+
+> Den Mitgliedsausweis gibt es auch als Karte für Google Wallet. Dafür übermitteln wir Name, Mitgliedsnummer, Art und Beginn
+> der Mitgliedschaft und die Adresse der Prüfseite an Google (Google Ireland Limited). Speicherst du die Karte, liegt sie in
+> deinem Google-Konto, und es gilt zusätzlich die Datenschutzerklärung von Google. Das ist freiwillig; der Ausweis im internen
+> Bereich und als PDF gilt genauso.
+
+> The membership card is also available for Google Wallet. For this we send your name, membership number, type and start of
+> membership and the address of the verification page to Google (Google Ireland Limited). If you save the card, it is stored in
+> your Google account and Google's privacy policy applies as well. This is voluntary; the card in the members area and the PDF
+> are just as valid.
+
+### Apple Wallet
+
+Vorbereitet und ausgeschaltet (`appleWallet: false`). Eine Karte für Apple Wallet muss mit dem Zertifikat eines
+[Apple-Entwicklerkontos](https://developer.apple.com/programs/) unterschrieben sein, sonst nimmt kein iPhone sie an
+(99 US-Dollar im Jahr; gemeinnützige Organisationen können eine
+[Befreiung](https://developer.apple.com/support/fee-waiver) beantragen).
+
+Googles [pass-converter](https://github.com/google-pay/pass-converter) wandelt Google-Karten in Apple-Karten um, braucht aber
+dasselbe Zertifikat und dazu einen eigenen Server, der immer läuft. Deshalb baut die Supabase-Funktion `ausweis-apple` die
+Karte selbst, ohne Server und ohne fremde Bibliothek. Sie nimmt die Angaben der Prüfseite, zeigt auf `/mitglied/pruefen/` und
+läuft mit dem Beitrag ab. Im neuen Jahr holt sich das Mitglied die nächste Karte, sie ersetzt die alte.
+
+**Einrichten**, sobald es ein Entwicklerkonto gibt:
+
+1. *Certificates, Identifiers & Profiles → Identifiers*: eine **Pass Type ID** anlegen, z. B. `pass.de.tanznetzdresden.ausweis`.
+2. Schlüssel und Zertifikat (nicht im Repository-Ordner ausführen, die Dateien danach sicher ablegen):
+
+   ```sh
+   openssl req -newkey rsa:2048 -nodes -keyout pass.key -out pass.csr -subj "/CN=TNDD Mitgliedsausweis"
+   # pass.csr bei der Pass Type ID unter „Create Certificate“ hochladen, pass.cer herunterladen
+   openssl x509 -inform DER -in pass.cer -out pass.pem
+   # Zwischenzertifikat „Worldwide Developer Relations - G4“ von https://www.apple.com/certificateauthority/
+   openssl x509 -inform DER -in AppleWWDRCAG4.cer -out wwdr.pem
+   ```
+3. Supabase: Funktion `supabase/functions/ausweis-apple/index.ts` unter dem Namen `ausweis-apple` einspielen und bei ihr
+   **„Verify JWT“ ausschalten**: Das iPhone lädt die Karte ohne Anmeldung, die Funktion prüft den unterschriebenen Link selbst.
+   Secrets: `APPLE_PASS_TYPE_ID`, `APPLE_TEAM_ID`, `APPLE_ZERTIFIKAT` (pass.pem), `APPLE_SCHLUESSEL` (pass.key), `APPLE_WWDR`
+   (wwdr.pem), dazu `SITE_URL`. **Schlüssel und Zertifikate nie ins Repository legen.**
+4. `appleWallet: true` in `src/settings/supabase.ts`, dann auf einem echten iPhone testen. Der Knopf erscheint nur dort.
+5. Das Zertifikat läuft nach einem Jahr ab: Schritt 2 wiederholen, Secrets ersetzen. Gespeicherte Karten bleiben.
 
 ## Open Calls
 

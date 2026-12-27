@@ -1,41 +1,32 @@
 /**
- * Supabase Edge Function „ausweis“ – Mitgliedsausweis für Google Wallet (Intern → Mein Status).
+ * Supabase Edge Function „ausweis“ – Mitgliedsausweis fürs Handy (Intern → Mein Status).
  *
- * Für die angemeldete Person: liest Profil und Mitgliedschaft (mit deren eigener Anmeldung, also unter
- * Row Level Security), baut daraus einen Google-Wallet-Pass („Generic Pass“) und gibt den Link
- * „Zu Google Wallet hinzufügen“ zurück. Der Pass enthält Name, Mitgliedsnummer, „gültig bis“ und als
- * QR-Code die öffentliche Prüfseite (/mitglied/pruefen/?c=…). Nur bei bezahltem Beitrag; bis 31. März gilt
- * der Beitrag des Vorjahres weiter (Regel wie in src/lib/mitgliedschaft.ts).
- *
- * Der Link ist ein mit dem Dienstkonto signiertes JWT (RS256); der private Schlüssel liegt nur hier
- * (Supabase-Secret). An Google geht der Pass erst, wenn die Person den Link öffnet und speichert.
- *
- * Einrichtung: docs/intern.md (Abschnitt „Google Wallet“). Secrets: WALLET_ISSUER_ID, WALLET_SA_EMAIL,
- * WALLET_SA_KEY (privater Schlüssel des Dienstkontos, PEM), SITE_URL (Adresse der Website mit Unterpfad),
- * optional WALLET_LOGO_URL (PNG). SUPABASE_URL und SUPABASE_ANON_KEY setzt Supabase selbst.
+ * Google Wallet: Aussteller der Karten ist allein die Google-Tabelle „TNDD Vereinsausweise“ (Apps Script). Sie legt die
+ * Karten an, sperrt sie und gleicht sie jede Nacht mit der Mitgliederliste ab. Diese Funktion ist nur der Eingang für
+ * angemeldete Mitglieder: Sie prüft Anmeldung und Beitrag und holt dort mit Mitgliedsnummer und E-Mail-Adresse des
+ * Kontos den persönlichen Link „Zu Google Wallet hinzufügen“. Passen Nummer und Adresse nicht zusammen, gibt es keinen
+ * Link: Die Nummern der alten Liste und des Registers können sich überschneiden.
  *
  * Bewusst eine einzige Datei ohne Importe (wie „inhalte“): lässt sich im Dashboard hineinkopieren.
+ *
+ * Aufruf: POST { sprache?: "de" | "en" } mit der Anmeldung der Person → { url }, sonst { fehler }.
+ *
+ * Gegenstück: google/vereinsausweise/55_Ausweise_Dienst.gs (Dienst „link“). Einrichtung: docs/intern.md („Google Wallet“).
+ * Secrets: AUSWEISE_URL (Adresse der Web-App, …/exec), AUSWEISE_SCHLUESSEL (Dienstschlüssel aus dem Menü der Tabelle).
+ * SUPABASE_URL und SUPABASE_ANON_KEY setzt Supabase selbst.
  */
 
 export interface Env {
-  issuerId: string;
-  saEmail: string;
-  /** privater Schlüssel des Dienstkontos (PEM, „-----BEGIN PRIVATE KEY-----“) */
-  saKey: string;
-  /** Adresse der Website, z. B. https://tanznetzdresden.de/ */
-  siteUrl: string;
-  logoUrl?: string;
   supabaseUrl: string;
   anonKey: string;
+  ausweiseUrl: string;
+  ausweiseSchluessel: string;
 }
 
 interface Mitgliedschaft {
-  person: string;
   nummer: string | null;
-  art: string;
   bezahlt_bis: number | null;
   ende: string | null;
-  pruefcode: string;
 }
 
 const CORS = {
@@ -43,114 +34,94 @@ const CORS = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
-
-class Fehler extends Error {
-  constructor(public status: number, message: string) {
-    super(message);
-  }
-}
-
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8' } });
 
-const b64url = (bytes: Uint8Array) => {
-  let s = '';
-  bytes.forEach((b) => (s += String.fromCharCode(b)));
-  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-};
-const text64 = (s: string) => b64url(new TextEncoder().encode(s));
+/** Status, deutscher und englischer Satz (die Seite gibt es unter /intern/ und /en/intern/) */
+const FEHLER = {
+  anmelden: [401, 'Bitte melde dich neu an.', 'Please log in again.'],
+  leer: [404, 'Für dich sind noch keine Mitgliedsdaten eingetragen.', 'Your membership details have not been entered yet.'],
+  beitrag: [409, 'Der Ausweis gilt erst mit bezahltem Beitrag.', 'The card is only valid once your fee is paid.'],
+  einrichten: [503, 'Google Wallet ist noch nicht eingerichtet.', 'Google Wallet has not been set up yet.'],
+  dienst: [502, 'Das hat gerade nicht geklappt. Bitte versuch es in ein paar Minuten noch einmal.', 'That did not work. Please try again in a few minutes.'],
+  // Gründe aus der Ausweistabelle (waDienstLink_)
+  gestoert: [502, 'Die Mitgliederliste antwortet gerade nicht. Bitte versuch es später noch einmal.', 'The member list is not responding right now. Please try again later.'],
+  unbekannt: [409, 'Für deine Mitgliedsnummer gibt es noch keine Karte. Bitte schreib dem Vorstand.', 'There is no card for your membership number yet. Please write to the board.'],
+  email: [409, 'In der Mitgliederliste steht eine andere E-Mail-Adresse als in deinem Konto. Bitte schreib dem Vorstand.', 'The member list has a different email address than your account. Please write to the board.'],
+  test: [409, 'Die Karte für Google Wallet testen wir gerade noch. Bald gibt es sie für alle.', 'We are still testing the Google Wallet card. It will be available to everyone soon.'],
+  ohne: [409, 'Für dich ist eingetragen, dass du keine Karte möchtest. Bitte schreib dem Vorstand, wenn sich das geändert hat.', 'You asked us not to issue a card. Please write to the board if you have changed your mind.'],
+  ungueltig: [409, 'In der Mitgliederliste ist deine Karte noch nicht freigeschaltet. Ist dein Beitrag bezahlt? Dann schreib bitte dem Vorstand.', 'Your card is not active in the member list yet. If your fee is paid, please write to the board.'],
+  gesperrt: [409, 'Deine Karte ist gesperrt. Eine neue bekommst du vom Vorstand.', 'Your card is blocked. The board can issue you a new one.'],
+} as const satisfies Record<string, readonly [number, string, string]>;
 
-/** JWT mit RS256 signieren (privater Schlüssel als PKCS#8-PEM) */
-export async function signieren(payload: Record<string, unknown>, pem: string): Promise<string> {
-  const roh = pem.replace(/\\n/g, '\n').replace(/-----[^-]+-----/g, '').replace(/\s+/g, '');
-  const der = Uint8Array.from(atob(roh), (c) => c.charCodeAt(0));
-  const key = await crypto.subtle.importKey('pkcs8', der, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
-  const kopf = `${text64(JSON.stringify({ alg: 'RS256', typ: 'JWT' }))}.${text64(JSON.stringify(payload))}`;
-  const sig = new Uint8Array(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(kopf)));
-  return `${kopf}.${b64url(sig)}`;
+class Fehler extends Error {
+  constructor(public art: keyof typeof FEHLER) {
+    super(art);
+  }
 }
 
-const heute = () => new Date().toISOString().slice(0, 10);
 type Stand = Pick<Mitgliedschaft, 'bezahlt_bis' | 'ende'>;
-/** Übergangsfrist: Beitrag für das Vorjahr bezahlt, der neue ist erst bis 31. März fällig */
-const inFrist = (m: Stand, jetzt: Date) =>
-  m.bezahlt_bis === jetzt.getUTCFullYear() - 1 && jetzt.toISOString().slice(0, 10) <= `${jetzt.getUTCFullYear()}-03-31`;
-export const aktiv = (m: Stand, jetzt = new Date()) =>
-  !(m.ende && m.ende < jetzt.toISOString().slice(0, 10)) && m.bezahlt_bis != null && (m.bezahlt_bis >= jetzt.getUTCFullYear() || inFrist(m, jetzt));
+/** Beitrag für das laufende Jahr bezahlt oder bis 31. März für das Vorjahr (Regel wie in src/lib/mitgliedschaft.ts) */
+export const aktiv = (m: Stand, jetzt = new Date()) => {
+  const tag = jetzt.toISOString().slice(0, 10);
+  const jahr = jetzt.getUTCFullYear();
+  if ((m.ende && m.ende < tag) || m.bezahlt_bis == null) return false;
+  return m.bezahlt_bis >= jahr || (m.bezahlt_bis === jahr - 1 && tag <= `${jahr}-03-31`);
+};
 
-/** Inhalt des Passes (Google Wallet API, genericClasses/genericObjects) */
-export function pass(env: Env, name: string, m: Mitgliedschaft, jetzt = new Date()) {
-  const frist = inFrist(m, jetzt);
-  const jahr = jetzt.getUTCFullYear() - (frist ? 1 : 0);
-  const spaetestens = frist ? `${jahr + 1}-03-31` : `${jahr}-12-31`;
-  const bis = m.ende && m.ende < spaetestens ? m.ende : spaetestens;
-  const [y, mo, d] = bis.split('-');
-  const site = env.siteUrl.replace(/\/?$/, '/');
-  const classId = `${env.issuerId}.tndd-mitglied`;
-  const t = (value: string) => ({ defaultValue: { language: 'de', value } });
-  return {
-    iss: env.saEmail,
-    aud: 'google',
-    typ: 'savetowallet',
-    iat: Math.floor(jetzt.getTime() / 1000),
-    origins: [new URL(site).origin],
-    payload: {
-      genericClasses: [{ id: classId }],
-      genericObjects: [
-        {
-          id: `${env.issuerId}.m-${m.person.replace(/[^a-zA-Z0-9]/g, '')}-${jahr}${frist ? '-frist' : ''}`,
-          classId,
-          state: 'ACTIVE',
-          cardTitle: t('TanzNetzDresden e.V.'),
-          subheader: t(`Mitgliedsausweis ${jahr}`),
-          header: t(name),
-          hexBackgroundColor: '#2E1A4D',
-          ...(env.logoUrl ? { logo: { sourceUri: { uri: env.logoUrl } } } : {}),
-          textModulesData: [
-            { id: 'nummer', header: 'Mitgliedsnummer', body: m.nummer ?? '' },
-            { id: 'gueltig', header: 'Gültig bis', body: `${d}.${mo}.${y}` },
-            { id: 'art', header: 'Art', body: m.art },
-          ],
-          barcode: { type: 'QR_CODE', value: `${site}mitglied/pruefen/?c=${m.pruefcode}`, alternateText: m.nummer ?? '' },
-          validTimeInterval: { end: { date: `${bis}T23:59:59Z` } },
-        },
-      ],
-    },
-  };
-}
-
+/** Konto und Mitgliedschaft der angemeldeten Person, gelesen mit ihrer eigenen Anmeldung (Row Level Security) */
 async function laden(req: Request, env: Env, f: typeof fetch) {
   const auth = req.headers.get('Authorization') ?? '';
-  if (!/^Bearer\s+\S+/.test(auth)) throw new Fehler(401, 'Bitte melde dich an.');
+  if (!/^Bearer\s+\S+/.test(auth)) throw new Fehler('anmelden');
   const h = { apikey: env.anonKey, Authorization: auth };
   const u = await f(`${env.supabaseUrl}/auth/v1/user`, { headers: h });
-  if (!u.ok) throw new Fehler(401, 'Deine Anmeldung ist abgelaufen. Bitte melde dich neu an.');
-  const { id } = (await u.json()) as { id: string };
-  const q = encodeURIComponent(id);
-  const [p, m] = await Promise.all([
-    f(`${env.supabaseUrl}/rest/v1/profiles?select=display_name&id=eq.${q}`, { headers: h }),
-    f(`${env.supabaseUrl}/rest/v1/mitgliedschaften?select=person,nummer,art,bezahlt_bis,ende,pruefcode&person=eq.${q}`, { headers: h }),
-  ]);
-  const [profil] = p.ok ? ((await p.json()) as { display_name: string }[]) : [];
-  const [ms] = m.ok ? ((await m.json()) as Mitgliedschaft[]) : [];
-  if (!ms) throw new Fehler(404, 'Für dich sind noch keine Mitgliedsdaten eingetragen.');
-  return { name: profil?.display_name || 'Mitglied', ms };
+  if (!u.ok) throw new Fehler('anmelden');
+  const { id, email } = (await u.json()) as { id: string; email?: string };
+  const r = await f(`${env.supabaseUrl}/rest/v1/mitgliedschaften?select=nummer,bezahlt_bis,ende&person=eq.${encodeURIComponent(id)}`, { headers: h });
+  if (!r.ok) throw new Fehler('dienst');
+  const [ms] = (await r.json()) as Mitgliedschaft[];
+  if (!ms) throw new Fehler('leer');
+  return { email: email ?? '', ms };
+}
+
+async function googleLink(env: Env, nummer: string, email: string, f: typeof fetch): Promise<string> {
+  let antwort: { ok?: boolean; url?: string; grund?: string; fehler?: string };
+  try {
+    const r = await f(env.ausweiseUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ dienst: 'link', k: env.ausweiseSchluessel, mitglied: nummer, email }),
+      signal: AbortSignal.timeout(60_000),
+    });
+    // Ohne neue Bereitstellung oder mit falscher Adresse antwortet Google mit einer HTML-Seite
+    antwort = await r.json();
+  } catch (e) {
+    console.error('Ausweistabelle antwortet nicht:', e);
+    throw new Fehler('dienst');
+  }
+  if (antwort.grund) throw new Fehler(Object.hasOwn(FEHLER, antwort.grund) ? (antwort.grund as keyof typeof FEHLER) : 'dienst');
+  if (!antwort.ok || !antwort.url?.startsWith('https://pay.google.com/gp/v/save/')) {
+    console.error('Ausweistabelle lehnt ab:', antwort.fehler ?? 'kein Link');
+    throw new Fehler('dienst');
+  }
+  return antwort.url;
 }
 
 export async function handle(req: Request, env: Env, f: typeof fetch = fetch): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   if (req.method !== 'POST') return json({ fehler: 'Nur POST.' }, 405);
+  const { sprache } = ((await req.json().catch(() => null)) ?? {}) as { sprache?: string };
   try {
-    if (!env.issuerId || !env.saEmail || !env.saKey || !env.siteUrl) {
-      throw new Fehler(503, 'Google Wallet ist noch nicht eingerichtet (docs/intern.md).');
-    }
-    const { name, ms } = await laden(req, env, f);
-    if (!aktiv(ms)) throw new Fehler(409, `Der Ausweis gilt erst mit bezahltem Beitrag (Stand ${heute()}).`);
-    const jwt = await signieren(pass(env, name, ms), env.saKey);
-    return json({ url: `https://pay.google.com/gp/v/save/${jwt}` });
+    if (!env.ausweiseUrl || !env.ausweiseSchluessel) throw new Fehler('einrichten');
+    const { email, ms } = await laden(req, env, f);
+    if (!aktiv(ms)) throw new Fehler('beitrag');
+    // Nummern aus der Zeit vor dem Register (TNDD-2026-001) kennt die Ausweistabelle nicht
+    if (!ms.nummer || !/^M-\d+$/.test(ms.nummer)) throw new Fehler('unbekannt');
+    return json({ url: await googleLink(env, ms.nummer, email, f) });
   } catch (e) {
-    const status = e instanceof Fehler ? e.status : 500;
-    return json({ fehler: e instanceof Fehler ? e.message : 'Das hat nicht geklappt.' }, status);
+    if (!(e instanceof Fehler)) console.error(e);
+    const [status, de, en] = FEHLER[e instanceof Fehler ? e.art : 'dienst'];
+    return json({ fehler: sprache === 'en' ? en : de }, status);
   }
 }
 
@@ -160,13 +131,10 @@ if (typeof Deno !== 'undefined') {
   const e = (k: string) => Deno!.env.get(k) ?? '';
   Deno.serve((req) =>
     handle(req, {
-      issuerId: e('WALLET_ISSUER_ID'),
-      saEmail: e('WALLET_SA_EMAIL'),
-      saKey: e('WALLET_SA_KEY'),
-      siteUrl: e('SITE_URL'),
-      logoUrl: e('WALLET_LOGO_URL') || undefined,
       supabaseUrl: e('SUPABASE_URL'),
       anonKey: e('SUPABASE_ANON_KEY'),
+      ausweiseUrl: e('AUSWEISE_URL'),
+      ausweiseSchluessel: e('AUSWEISE_SCHLUESSEL'),
     }),
   );
 }

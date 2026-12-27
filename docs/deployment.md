@@ -38,7 +38,7 @@ Google). Die Server-Header stehen in `cloudflare/_headers`; die Content-Security
 
 **Umzug der Domain:** tanznetzdresden.de im Cloudflare-Projekt unter *Custom domains* eintragen (für die Adresse ohne
 „www“ muss die Domain meist mit ihren Nameservern zu Cloudflare); `CLOUDFLARE_SITE_URL=https://tanznetzdresden.de`;
-in Supabase die Redirect URLs und die Site URL sowie `SITE_URL` der Funktion `ausweis` anpassen; Cloudflare in
+in Supabase die Redirect URLs, die Site URL und das Secret `SITE_URL` (Funktionen `einladen` und `erinnerungen`) anpassen; Cloudflare in
 `src/content/seiten/datenschutz.md` unter „Hosting“ eintragen und den Vertrag zur Auftragsverarbeitung im Dashboard
 abschließen; danach „Deploy (GitHub Pages)“ abschalten.
 

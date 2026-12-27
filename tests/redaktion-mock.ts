@@ -455,6 +455,7 @@ export async function redaktion(page: Page, o: MockOptionen = {}): Promise<Mock>
       m.wallet++;
       return json({ url: 'https://pay.google.com/gp/v/save/test-jwt' });
     }
+    if (url.pathname === '/functions/v1/ausweis-apple') return json({ url: `${url.origin}/functions/v1/ausweis-apple?c=x` });
     if (url.pathname === '/rest/v1/rpc/offene_freigaben' || url.pathname === '/rest/v1/profiles_pending') return json([]);
     return json({ message: 'nicht nachgebaut' }, 404);
   });
