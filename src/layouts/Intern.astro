@@ -16,7 +16,7 @@ import { getLang, tr, url } from '../lib/i18n';
 import { gegenstueck, internPfad, SPRACHE_KEY } from '../lib/intern-sprache';
 import '../styles/intern.css';
 
-type Punkt = 'website' | 'status' | 'profil' | 'training' | 'opencalls' | 'mitglieder' | 'dokumente' | 'beitraege' | 'medien' | 'inhalte' | 'seiten' | 'texte' | 'freigaben' | 'kalender' | 'keepup-meine' | 'verwaltung' | 'aenderungen' | 'feedback';
+type Punkt = 'website' | 'status' | 'profil' | 'training' | 'opencalls' | 'mitglieder' | 'dokumente' | 'beitraege' | 'medien' | 'inhalte' | 'seiten' | 'texte' | 'freigaben' | 'kalender' | 'keepup-meine' | 'verwaltung' | 'aenderungen' | 'feedback' | 'funktionen';
 interface Props {
   title: string;
   /** aktiver Menüpunkt */
@@ -40,6 +40,7 @@ const t = tr(lang, {
     bereich: 'Interner Bereich', logo: 'Interner Bereich: Mein Status', status: 'Mein Status', profil: 'Mein Profil', mitglieder: 'Mitglieder',
     dokumente: 'Dokumente', feedback: 'Feedback', trainings: 'Meine Trainings', kalender: 'Termine', beitraege: 'Beiträge', medien: 'Medien',
     inhalte: 'Website-Inhalte', uebersicht: 'Übersicht', website: 'Website bearbeiten', seiten: 'Seiten', texte: 'Texte', freigaben: 'Freigaben', verwaltung: 'Verwaltung', aenderungen: 'Änderungen',
+    admin: 'Adminpanel', funktionen: 'Funktionen',
     menue: 'Menü', web: 'Website ansehen →', aus: 'Abmelden',
     zurWebsite: '← Zur Website', moment: 'Einen Moment …', setupH: 'Noch nicht eingerichtet', sprache: 'Sprache',
     leisteZu: 'Seitenleiste einklappen', leisteAuf: 'Seitenleiste zeigen',
@@ -48,6 +49,7 @@ const t = tr(lang, {
     bereich: 'Members area', logo: 'Members area: My status', status: 'My status', profil: 'My profile', mitglieder: 'Members',
     dokumente: 'Documents', feedback: 'Feedback', trainings: 'My classes', kalender: 'Events', beitraege: 'Posts', medien: 'Media',
     inhalte: 'Website content', uebersicht: 'Overview', website: 'Edit website', seiten: 'Pages', texte: 'Texts', freigaben: 'Approvals', verwaltung: 'Administration', aenderungen: 'Changes',
+    admin: 'Admin panel', funktionen: 'Features',
     menue: 'Menu', web: 'View website →', aus: 'Log out',
     zurWebsite: '← To the website', moment: 'One moment …', setupH: 'Not set up yet', sprache: 'Language',
     leisteZu: 'Collapse sidebar', leisteAuf: 'Show sidebar',
@@ -160,7 +162,12 @@ const LEISTE_STANDARD = leisteZu ? 'zu' : 'auf';
             {i.n && <span class="rd-nav__n" data-nav-n={i.n}></span>}
           </a>
         ))}
-        <!-- Technisches (Rechtliches, Status, Demo, Datenbank): nur Vorstand und Admin, ganz unten -->
+        <!-- Adminpanel, nur Vorstand und Admin, ganz unten: ob alles läuft, dazu Rechtliches, Demo und Datenbank -->
+        <span class="rd-nav__gruppe" data-vorstand-only hidden>{t.admin}</span>
+        <a href={ziel('funktionen/')} aria-current={current === 'funktionen' ? 'page' : undefined} data-vorstand-only hidden>
+          <span class="rd-nav__m" aria-hidden="true"></span>
+          <span class="rd-nav__l">{t.funktionen}</span>
+        </a>
         <a href={ziel('redaktion/verwaltung/')} aria-current={current === 'verwaltung' ? 'page' : undefined} data-vorstand-only hidden>
           <span class="rd-nav__m" aria-hidden="true"></span>
           <span class="rd-nav__l">{t.verwaltung}</span>

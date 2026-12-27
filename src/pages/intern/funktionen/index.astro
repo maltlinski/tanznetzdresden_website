@@ -1,0 +1,258 @@
+---
+/**
+ * Adminpanel → Funktionen (nur Vorstand und Admin): zeigt auf einen Blick, ob jede Funktion der Website läuft,
+ * absichtlich aus ist oder noch etwas braucht. Geprüft wird live beim Öffnen (scripts/intern/funktionen.ts).
+ */
+import Intern from '../../../layouts/Intern.astro';
+import { locales, routes, url, type RouteKey } from '../../../lib/i18n';
+import { jsonImHtml } from '../../../lib/json-im-html';
+import '../../../styles/redaktion.css';
+
+const seiten = (Object.keys(routes) as RouteKey[]).filter((r) => r !== 'intern').flatMap((r) => locales.filter((l) => routes[r][l] !== null).map((l) => url(l, r)));
+---
+<Intern title="Funktionen" current="funktionen">
+  <div class="r-head">
+    <div>
+      <p class="r-kicker">Adminpanel · nur Vorstand und Admin</p>
+      <h1 class="i-h1">Funktionen</h1>
+      <p class="i-lead">Läuft alles, wie es soll? Beim Öffnen prüft die Seite jede Funktion der Website, ohne etwas zu verändern.</p>
+    </div>
+    <div class="fp-knoepfe" data-access hidden>
+      <button type="button" class="btn btn--primary" data-neu>Erneut prüfen</button>
+      <button type="button" class="btn btn--secondary" data-kopieren>Bericht kopieren</button>
+    </div>
+  </div>
+
+  <div class="i-card" data-no-access hidden>
+    <p>Das Adminpanel ist für den <strong>Vorstand</strong> und den <strong>Admin</strong>.</p>
+  </div>
+
+  <div data-access hidden>
+    <div class="fp-fazit" data-fazit data-zustand="laeuft">
+      <h2 class="fp-fazit__h" role="status" data-fazit-h>Wird geprüft …</h2>
+      <p class="fp-fazit__zeit datum" data-fazit-zeit></p>
+      <ul class="fp-fazit__liste" data-fazit-liste></ul>
+    </div>
+    <div class="fp-filter" role="group" aria-label="Ergebnisse filtern" data-filter></div>
+    <div data-gruppen></div>
+  </div>
+  <script type="application/json" data-seiten set:html={jsonImHtml(seiten)} />
+</Intern>
+
+<script>
+  import { initIntern, internUrl } from '../../../scripts/intern/session';
+  import { ausfuehren, pruefungen, registerAbgleichen, wann, ZUSTAENDE, type Ergebnis, type Pruefung, type Zustand } from '../../../scripts/intern/funktionen';
+
+  const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+  const el = <K extends keyof HTMLElementTagNameMap>(tag: K, klasse: string, text = '') => {
+    const e = document.createElement(tag);
+    e.className = klasse;
+    e.textContent = text;
+    return e;
+  };
+
+  const ctx = await initIntern(true);
+  if (ctx && !ctx.isVorstand) $('[data-no-access]').hidden = false;
+  if (ctx?.isVorstand) {
+    document.querySelectorAll<HTMLElement>('[data-access]').forEach((e) => (e.hidden = false));
+    const seiten = JSON.parse($('[data-seiten]').textContent ?? '[]') as string[];
+    const neu = $<HTMLButtonElement>('[data-neu]');
+    const kopieren = $<HTMLButtonElement>('[data-kopieren]');
+    const ergebnisse = new Map<string, Ergebnis>();
+    let liste: Pruefung[] = [];
+    let filter: Zustand | '' = '';
+    let geprueft = '';
+
+    const zeile = (id: string) => document.getElementById(`fp-${id}`)!;
+
+    function zeigen(p: Pruefung, e: Ergebnis) {
+      ergebnisse.set(p.id, e);
+      const li = zeile(p.id);
+      li.dataset.zustand = e.zustand;
+      li.querySelector('[data-stand]')!.textContent = ZUSTAENDE[e.zustand];
+      li.querySelector('[data-text]')!.textContent = e.text;
+      const technik = li.querySelector<HTMLElement>('[data-technik]')!;
+      technik.textContent = e.technik ? `Für die Technik: ${e.technik}` : '';
+      technik.hidden = !e.technik;
+    }
+
+    /** Gerüst: je Gruppe eine Liste, je Funktion eine Zeile */
+    function aufbauen() {
+      const gruppen = [...new Set(liste.map((p) => p.gruppe))];
+      $('[data-gruppen]').replaceChildren(...gruppen.map((g, i) => {
+        const s = el('section', 'r-gruppe');
+        const h = el('h2', 'r-gruppe__h', g);
+        h.id = `fp-gruppe-${i}`;
+        s.setAttribute('aria-labelledby', h.id);
+        const ul = el('ul', 'fp-liste');
+        ul.append(...liste.filter((p) => p.gruppe === g).map((p) => {
+          const li = el('li', 'fp-zeile');
+          li.id = `fp-${p.id}`;
+          li.dataset.zustand = 'laeuft';
+          const stand = el('span', 'fp-zeile__stand', 'Wird geprüft');
+          stand.dataset.stand = '';
+          const h3 = el('h3', 'fp-zeile__titel');
+          if (p.ziel === undefined) h3.textContent = p.titel;
+          else {
+            const a = el('a', '', p.titel);
+            a.href = internUrl(p.ziel);
+            h3.append(a);
+          }
+          const text = el('p', 'fp-zeile__text');
+          text.dataset.text = '';
+          const technik = el('p', 'fp-zeile__technik');
+          technik.dataset.technik = '';
+          technik.hidden = true;
+          const inhalt = el('div', 'fp-zeile__inhalt');
+          inhalt.append(h3, text, technik);
+          li.append(stand, inhalt);
+          if (p.id === 'register') li.append(abgleichKnopf(p));
+          return li;
+        }));
+        s.append(h, ul);
+        return s;
+      }));
+    }
+
+    function abgleichKnopf(p: Pruefung) {
+      const b = el('button', 'btn btn--secondary btn--sm fp-zeile__knopf', 'Jetzt abgleichen');
+      b.type = 'button';
+      b.title = 'Macht dasselbe wie der nächtliche Lauf';
+      b.addEventListener('click', async () => {
+        b.disabled = true;
+        b.textContent = 'Wird abgeglichen …';
+        zeigen(p, await registerAbgleichen(ctx!.sb));
+        b.disabled = false;
+        b.textContent = 'Jetzt abgleichen';
+        fazit();
+      });
+      return b;
+    }
+
+    const mit = (...z: Zustand[]) => liste.filter((p) => z.includes(ergebnisse.get(p.id)!.zustand));
+
+    function fazit() {
+      const kaputt = mit('fehler');
+      const offen = mit('einrichten', 'hinweis', 'unklar');
+      const box = $('[data-fazit]');
+      box.dataset.zustand = kaputt.length ? 'fehler' : offen.length ? 'einrichten' : 'ok';
+      const laufen = `${mit('ok').length} von ${liste.length - mit('aus').length} eingeschalteten Funktionen laufen.`;
+      $('[data-fazit-h]').textContent = kaputt.length
+        ? `${kaputt.length === 1 ? 'Eine Funktion klappt' : `${kaputt.length} Funktionen klappen`} nicht. ${laufen}`
+        : offen.length ? `Nichts ist kaputt, ${offen.length === 1 ? 'ein Punkt ist' : `${offen.length} Punkte sind`} noch offen. ${laufen}` : 'Alles läuft.';
+      $('[data-fazit-zeit]').textContent = `Geprüft am ${geprueft}`;
+      $('[data-fazit-liste]').replaceChildren(...[...kaputt, ...offen].map((p) => {
+        const li = document.createElement('li');
+        const a = el('a', '', p.titel);
+        a.href = `#fp-${p.id}`;
+        // eine ausgeblendete Zeile lässt sich nicht anspringen
+        a.addEventListener('click', () => filtern(''));
+        li.append(a, `: ${ZUSTAENDE[ergebnisse.get(p.id)!.zustand]}`);
+        return li;
+      }));
+      filterZeigen();
+    }
+
+    function filterZeigen() {
+      const knopf = (z: Zustand | '', text: string) => {
+        const b = el('button', 'fp-filter__knopf', text);
+        b.type = 'button';
+        b.dataset.wahl = z;
+        b.setAttribute('aria-pressed', String(filter === z));
+        b.addEventListener('click', () => filtern(z));
+        return b;
+      };
+      $('[data-filter]').replaceChildren(
+        knopf('', `Alle ${liste.length}`),
+        ...(Object.keys(ZUSTAENDE) as Zustand[]).filter((z) => mit(z).length || z === filter).map((z) => knopf(z, `${ZUSTAENDE[z]} ${mit(z).length}`)),
+      );
+      document.querySelectorAll<HTMLElement>('.fp-zeile').forEach((li) => (li.hidden = !!filter && li.dataset.zustand !== filter));
+      document.querySelectorAll<HTMLElement>('[data-gruppen] > section').forEach((s) => (s.hidden = !s.querySelector('.fp-zeile:not([hidden])')));
+    }
+    function filtern(z: Zustand | '') {
+      filter = z;
+      filterZeigen();
+      $(`[data-wahl="${z}"]`).focus({ preventScroll: true });
+    }
+
+    async function pruefen() {
+      neu.disabled = kopieren.disabled = true;
+      filter = '';
+      $('[data-filter]').replaceChildren();
+      $('[data-fazit]').dataset.zustand = 'laeuft';
+      $('[data-fazit-h]').textContent = 'Wird geprüft …';
+      $('[data-fazit-zeit]').textContent = '';
+      $('[data-fazit-liste]').replaceChildren();
+      ergebnisse.clear();
+      liste = pruefungen(ctx!.sb, seiten, import.meta.env.BASE_URL.replace(/\/?$/, '/'));
+      aufbauen();
+      await Promise.all(liste.map(async (p) => zeigen(p, await ausfuehren(p))));
+      geprueft = wann(new Date().toISOString());
+      fazit();
+      neu.disabled = kopieren.disabled = false;
+    }
+
+    // Bericht als Text, z. B. zum Weitergeben an die Entwicklung (enthält keine Namen von Mitgliedern)
+    kopieren.addEventListener('click', async () => {
+      const text = [`Funktionsprüfung ${location.host}, ${geprueft}`, ...liste.map((p) => {
+        const e = ergebnisse.get(p.id)!;
+        return `[${ZUSTAENDE[e.zustand]}] ${p.titel}: ${e.text}${e.technik ? ` (${e.technik})` : ''}`;
+      })].join('\n');
+      const klappt = await navigator.clipboard.writeText(text).then(() => true, () => false);
+      kopieren.textContent = klappt ? 'Kopiert' : 'Kopieren nicht erlaubt';
+      setTimeout(() => (kopieren.textContent = 'Bericht kopieren'), 2500);
+    });
+    neu.addEventListener('click', () => void pruefen());
+    void pruefen();
+  }
+</script>
+
+<style>
+  .fp-knoepfe { display: flex; flex-wrap: wrap; gap: 10px; }
+  .fp-knoepfe[hidden] { display: none; }
+  .fp-fazit { padding: clamp(20px, 3vw, 30px); background: var(--paper); border-left: 6px solid var(--rule); }
+  .fp-fazit[data-zustand='ok'] { border-left-color: var(--cyan-2); }
+  .fp-fazit[data-zustand='einrichten'] { border-left-color: var(--purple); }
+  .fp-fazit[data-zustand='fehler'] { border-left-color: var(--magenta); }
+  .fp-fazit__h { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(20px, 2.4vw, 27px); line-height: 1.2; letter-spacing: -0.02em; color: var(--purple); }
+  .fp-fazit__zeit { margin: 8px 0 0; font-size: 12.5px; color: var(--ink-muted); }
+  .fp-fazit__zeit:empty, .fp-fazit__liste:empty { display: none; }
+  .fp-fazit__liste { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 14.5px; color: var(--ink-soft); }
+  .fp-fazit__liste :global(a) { color: var(--purple); font-weight: 600; text-decoration: underline; text-decoration-color: var(--magenta); text-underline-offset: 3px; }
+  .fp-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .fp-filter :global(.fp-filter__knopf) {
+    padding: 7px 11px; border: 1.5px solid var(--purple); border-radius: 0; background: var(--paper); color: var(--purple); cursor: pointer;
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .fp-filter :global(.fp-filter__knopf:hover) { border-color: var(--magenta); color: var(--magenta-2); }
+  .fp-filter :global(.fp-filter__knopf[aria-pressed='true']) { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+  :global(.fp-liste) { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  :global(.fp-zeile) {
+    display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; gap: 6px 20px; align-items: start; padding: 16px 18px;
+    background: var(--paper); scroll-margin-top: 20px;
+  }
+  :global(.fp-zeile[hidden]) { display: none; }
+  :global(.fp-zeile[data-zustand='fehler']) { background: var(--magenta-tint); }
+  :global(.fp-zeile__stand) {
+    display: flex; align-items: center; gap: 9px; padding-top: 4px;
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft);
+  }
+  /* Quadrat wie überall im Designsystem; das Wort daneben trägt die Aussage, nicht die Farbe */
+  :global(.fp-zeile__stand)::before { content: ''; flex: none; box-sizing: border-box; width: 10px; height: 10px; border: 2px solid var(--ink-muted); }
+  :global([data-zustand='ok'] > .fp-zeile__stand)::before { background: var(--cyan-2); border-color: var(--cyan-2); }
+  :global([data-zustand='fehler'] > .fp-zeile__stand) { color: var(--magenta-2); }
+  :global([data-zustand='fehler'] > .fp-zeile__stand)::before { background: var(--magenta); border-color: var(--magenta); }
+  :global([data-zustand='einrichten'] > .fp-zeile__stand), :global([data-zustand='hinweis'] > .fp-zeile__stand) { color: var(--purple); }
+  :global([data-zustand='einrichten'] > .fp-zeile__stand)::before { background: var(--purple); border-color: var(--purple); }
+  :global([data-zustand='hinweis'] > .fp-zeile__stand)::before { border-color: var(--purple); }
+  :global(.fp-zeile__titel) { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 17px; letter-spacing: -0.01em; color: var(--purple); }
+  :global(.fp-zeile__titel a) { color: inherit; }
+  :global(.fp-zeile__titel a:hover) { color: var(--magenta-2); text-decoration: underline; text-decoration-color: var(--magenta); text-underline-offset: 3px; }
+  :global(.fp-zeile__text) { margin: 3px 0 0; max-width: 75ch; font-size: 14.5px; line-height: var(--lh-text); color: var(--ink-soft); overflow-wrap: anywhere; }
+  :global(.fp-zeile__technik) { margin: 6px 0 0; max-width: 85ch; font-size: 12.5px; line-height: var(--lh-text); color: var(--ink-soft); hyphens: manual; overflow-wrap: anywhere; }
+  @media (max-width: 640px) {
+    :global(.fp-zeile) { grid-template-columns: minmax(0, 1fr); }
+    :global(.fp-zeile__knopf) { justify-self: start; margin-top: 6px; }
+  }
+</style>
