@@ -9,7 +9,7 @@
  *   - zuruecknehmen: nicht angenommene Einladung löschen (z. B. Tippfehler in der Adresse)
  * Rolle und Mitgliedschaft setzt danach die Seite selbst, mit der Anmeldung des Vorstands (Row Level Security).
  *
- * Secrets: SITE_URL (Adresse der Website mit Unterpfad, wie bei „ausweis“). SUPABASE_URL, SUPABASE_ANON_KEY und
+ * Secrets: SITE_URL (Adresse der Website mit Unterpfad). SUPABASE_URL, SUPABASE_ANON_KEY und
  * SUPABASE_SERVICE_ROLE_KEY setzt Supabase selbst – der Service-Schlüssel steht nie im Repository oder im Browser.
  *
  * Bewusst eine einzige Datei ohne Importe (wie „inhalte“ und „ausweis“): lässt sich im Dashboard hineinkopieren.

@@ -18,6 +18,8 @@ Ausweis, Karten  ← Supabase (mitgliedschaften)  ← Funktion „register“ �
   steht, bleibt unverändert. Von Hand geänderte Angaben auf den Karten überschreibt der nächste Abgleich.
 - **Nicht dabei:** Organisationen bekommen keinen Ausweis und werden nicht zurückgespielt. Der freie Text („Wer bist
   du?“) bleibt auf der Website. Die Mails des Registers sind deutsch.
+- **Google Wallet:** Die Karten stellt die Tabelle „TNDD Vereinsausweise“ aus; auch sie soll aus dem Register lesen
+  ([intern.md](intern.md#google-wallet)).
 - Das Google-Formular kann geschlossen bleiben. Ist es offen, landen beide Wege in derselben Liste.
 
 ## Warum so
